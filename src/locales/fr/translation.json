@@ -490,7 +490,7 @@
         {
           "id": "law",
           "titre": "Quelles règles appliquons-nous ?",
-          "texte": "Nous traitons vos données dans le respect de la **loi algérienne n° 18-07 du 10 juin 2018** relative à la protection des personnes physiques dans le traitement des données à caractère personnel, telle que modifiée, et, pour les personnes qui se trouvent dans l'Union européenne, du **Règlement général sur la protection des données (RGPD)**.\n\nNous ne collectons que les données nécessaires, pour des finalités précises, et nous ne demandons **aucune donnée sensible** (santé, opinions, origine…)."
+          "texte": "Nous traitons vos données dans le respect de la **loi algérienne n° 18-07 du 10 juin 2018** relative à la protection des personnes physiques dans le traitement des données à caractère personnel, telle que modifiée.\n\nNous ne collectons que les données nécessaires, pour des finalités précises, et nous ne demandons **aucune donnée sensible** (santé, opinions, origine…)."
         },
         {
           "id": "data",
@@ -535,7 +535,7 @@
         {
           "id": "rights",
           "titre": "Vos droits",
-          "texte": "Conformément à la loi 18-07 (et au RGPD si vous êtes dans l'Union européenne), vous pouvez à tout moment :\n\n- être **informé** de l'usage de vos données (c'est l'objet de cette page) ;\n- **accéder** à vos données et en obtenir une copie ;\n- les **corriger**, directement depuis [Mon profil](/profile) ;\n- vous **opposer** à un traitement pour un motif légitime ;\n- **supprimer** votre compte et vos données, directement avec le bouton « Supprimer mon compte » de [Mon profil](/profile), ou sur simple demande.\n\nPour exercer ces droits : [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com). Nous répondons dans les meilleurs délais, et au plus tard dans un mois.\n\nSi vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'**Autorité nationale de protection des données à caractère personnel (ANPDP)** en Algérie, ou la **CNIL** si vous êtes en France."
+          "texte": "Conformément à la loi 18-07, vous pouvez à tout moment :\n\n- être **informé** de l'usage de vos données (c'est l'objet de cette page) ;\n- **accéder** à vos données et en obtenir une copie ;\n- les **corriger**, directement depuis [Mon profil](/profile) ;\n- vous **opposer** à un traitement pour un motif légitime ;\n- **supprimer** votre compte et vos données, directement avec le bouton « Supprimer mon compte » de [Mon profil](/profile), ou sur simple demande.\n\nPour exercer ces droits : [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com). Nous répondons dans les meilleurs délais, et au plus tard dans un mois.\n\nSi vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'**Autorité nationale de protection des données à caractère personnel (ANPDP)** (Algérie)."
         }
       ]
     },
@@ -552,7 +552,7 @@
         {
           "id": "access",
           "titre": "Accès",
-          "texte": "La consultation et le téléchargement des données sont **libres et sans compte**.\n\nLe compte sert à personnaliser votre profil et, plus tard, à contribuer."
+          "texte": "La consultation et le téléchargement des données sont **libres et sans compte**.\n\nLe compte sert à personnaliser votre profil, à proposer des données, à commenter, à suivre vos données favorites et à poser vos questions à DjazAI."
         },
         {
           "id": "account",
@@ -562,7 +562,7 @@
         {
           "id": "content",
           "titre": "Ce que vous publiez",
-          "texte": "Aujourd'hui votre profil, plus tard vos contributions : vous garantissez avoir le droit de publier ce contenu.\n\nSont interdits : les contenus illicites, haineux, diffamatoires, trompeurs ou publicitaires, les données personnelles d'autres personnes et les liens malveillants.\n\nL'équipe peut modérer ou supprimer un contenu, et suspendre un compte en cas d'abus."
+          "texte": "Votre profil, vos commentaires, vos propositions de données et vos idées : vous garantissez avoir le droit de publier ce contenu.\n\nSont interdits : les contenus illicites, haineux, diffamatoires, trompeurs ou publicitaires, les données personnelles d'autres personnes et les liens malveillants.\n\nL'équipe peut modérer ou supprimer un contenu, et suspendre un compte en cas d'abus."
         },
         {
           "id": "licenses",
@@ -572,7 +572,7 @@
         {
           "id": "warranty",
           "titre": "Pas de garantie",
-          "texte": "Les données sont fournies **« en l'état »**, sans garantie d'exactitude, d'exhaustivité ni de mise à jour.\n\nPour tout usage important (financier, juridique, médical, administratif), vérifiez auprès de la source officielle."
+          "texte": "Les données sont fournies **« en l'état »**, sans garantie d'exactitude, d'exhaustivité ni de mise à jour.\n\nPour tout usage important (financier, juridique, médical, administratif), vérifiez auprès de la source officielle.\n\nLes réponses de **DjazAI** sont générées automatiquement à partir du catalogue : elles peuvent contenir des erreurs, vérifiez toujours les sources citées."
         },
         {
           "id": "liability",
@@ -597,7 +597,7 @@
         {
           "id": "governing-law",
           "titre": "Droit applicable",
-          "texte": "Ces conditions sont soumises au droit français."
+          "texte": "Ces conditions sont soumises au **droit algérien**.\n\nEn cas de désaccord, nous chercherons d'abord une solution à l'amiable : écrivez-nous. À défaut, les juridictions algériennes compétentes pourront être saisies."
         }
       ]
     }

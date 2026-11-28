@@ -490,7 +490,7 @@
         {
           "id": "law",
           "titre": "Which rules do we follow?",
-          "texte": "We process your data in accordance with **Algerian Law No. 18-07 of 10 June 2018** on the protection of individuals in the processing of personal data, as amended, and, for people located in the European Union, the **General Data Protection Regulation (GDPR)**.\n\nWe only collect the data we need, for specific purposes, and we never ask for **sensitive data** (health, opinions, origin…)."
+          "texte": "We process your data in accordance with **Algerian Law No. 18-07 of 10 June 2018** on the protection of individuals in the processing of personal data, as amended.\n\nWe only collect the data we need, for specific purposes, and we never ask for **sensitive data** (health, opinions, origin…)."
         },
         {
           "id": "data",
@@ -535,7 +535,7 @@
         {
           "id": "rights",
           "titre": "Your rights",
-          "texte": "Under Law 18-07 (and the GDPR if you are in the European Union), you can at any time:\n\n- be **informed** of how your data is used (that is what this page is for);\n- **access** your data and get a copy;\n- **correct** it, directly from [My profile](/profile);\n- **object** to processing on legitimate grounds;\n- **delete** your account and your data, directly with the “Delete my account” button in [My profile](/profile), or on request.\n\nTo exercise these rights: [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com). We reply as soon as possible, and within one month at the latest.\n\nIf you believe your rights are not respected, you can contact the **National Authority for the Protection of Personal Data (ANPDP)** in Algeria, or the **CNIL** if you are in France."
+          "texte": "Under Law 18-07, you can at any time:\n\n- be **informed** of how your data is used (that is what this page is for);\n- **access** your data and get a copy;\n- **correct** it, directly from [My profile](/profile);\n- **object** to processing on legitimate grounds;\n- **delete** your account and your data, directly with the “Delete my account” button in [My profile](/profile), or on request.\n\nTo exercise these rights: [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com). We reply as soon as possible, and within one month at the latest.\n\nIf you believe your rights are not respected, you can contact the **National Authority for the Protection of Personal Data (ANPDP)** (Algeria)."
         }
       ]
     },
@@ -552,7 +552,7 @@
         {
           "id": "access",
           "titre": "Access",
-          "texte": "Browsing and downloading data is **free and requires no account**.\n\nAn account lets you personalise your profile and, later, contribute."
+          "texte": "Browsing and downloading data is **free and requires no account**.\n\nAn account lets you personalise your profile, submit datasets, comment, follow your favourite datasets and ask DjazAI your questions."
         },
         {
           "id": "account",
@@ -562,7 +562,7 @@
         {
           "id": "content",
           "titre": "What you publish",
-          "texte": "Today your profile, later your contributions: you guarantee that you have the right to publish this content.\n\nNot allowed: illegal, hateful, defamatory, misleading or advertising content, other people's personal data, and malicious links.\n\nThe team may moderate or remove content, and suspend an account in case of abuse."
+          "texte": "Your profile, your comments, your dataset submissions and your ideas: you guarantee that you have the right to publish this content.\n\nNot allowed: illegal, hateful, defamatory, misleading or advertising content, other people's personal data, and malicious links.\n\nThe team may moderate or remove content, and suspend an account in case of abuse."
         },
         {
           "id": "licenses",
@@ -572,7 +572,7 @@
         {
           "id": "warranty",
           "titre": "No warranty",
-          "texte": "The data is provided **“as is”**, with no guarantee of accuracy, completeness or freshness.\n\nFor any important use (financial, legal, medical, administrative), check with the official source."
+          "texte": "The data is provided **“as is”**, with no guarantee of accuracy, completeness or freshness.\n\nFor any important use (financial, legal, medical, administrative), check with the official source.\n\n**DjazAI** answers are generated automatically from the catalogue: they may contain mistakes, so always check the sources it cites."
         },
         {
           "id": "liability",
@@ -597,7 +597,7 @@
         {
           "id": "governing-law",
           "titre": "Governing law",
-          "texte": "These terms are governed by French law."
+          "texte": "These terms are governed by **Algerian law**.\n\nIn case of disagreement, we will first look for an amicable solution: write to us. Failing that, the competent Algerian courts may hear the matter."
         }
       ]
     }
