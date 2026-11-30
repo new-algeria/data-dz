@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("./supabase", () => ({ supabase: {} }));
-const { bornesInscription, lireBlocage } = await import("./admin");
+const { bornesInscription, lireBlocage, relationBlocage } = await import("./admin");
 
 describe("bornesInscription", () => {
   const maintenant = new Date("2026-11-30T12:00:00Z");
@@ -36,5 +36,12 @@ describe("lireBlocage", () => {
     expect(lireBlocage([blocage])).toEqual(blocage);
     expect(lireBlocage([])).toBeNull();
     expect(lireBlocage(null)).toBeNull();
+  });
+});
+
+describe("relationBlocage", () => {
+  it("nomme la clé du membre bloqué (deux clés vers profils : sinon PGRST201)", () => {
+    expect(relationBlocage(false)).toBe("membres_bloques!membres_bloques_utilisateur_id_fkey(motif, bloque_le)");
+    expect(relationBlocage(true)).toBe("membres_bloques!membres_bloques_utilisateur_id_fkey!inner(motif, bloque_le)");
   });
 });
