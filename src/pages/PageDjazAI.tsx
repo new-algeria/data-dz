@@ -18,6 +18,7 @@ import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
 import { Textarea } from "@/components/ui/textarea";
 import { SOURCES_ACCUEIL, type SourceBandeau } from "@/components/accueil/sources-accueil";
+import { EnTravauxDjazAI } from "@/components/djazai/EnTravauxDjazAI";
 import { HeroDjazAI } from "@/components/djazai/HeroDjazAI";
 import { AvatarDjazAI, IndicateurReflexion, ReponseMarkdown, SourcesDjazAI } from "@/components/djazai/ContenuDjazAI";
 import { useAuth } from "@/contexte/ContexteAuth";
@@ -37,7 +38,7 @@ import {
   type ConversationDjazAI,
   type MessageConversation,
 } from "@/lib/conversations-djazai";
-import { chargerQuotaDjazAI, cleErreurDjazAI, interrogerDjazAI, peutPoser, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
+import { chargerQuotaDjazAI, cleErreurDjazAI, DJAZAI_EN_TRAVAUX, interrogerDjazAI, peutPoser, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
 import { avecSuite, routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -288,7 +289,8 @@ export default function PageDjazAI() {
   }, []);
 
   useEffect(() => {
-    if (chargementAuth || !utilisateurId) return;
+    // En travaux : aucun appel à l'API, pas même pour le quota.
+    if (chargementAuth || !utilisateurId || DJAZAI_EN_TRAVAUX) return;
     void rechargerQuota();
   }, [chargementAuth, utilisateurId, rechargerQuota]);
 
@@ -318,7 +320,7 @@ export default function PageDjazAI() {
     setConversations((courantes) => ajouterMessage(courantes, id, message));
 
   const quotaEpuise = Boolean(session && quota && !peutPoser(quota));
-  const champBloque = chargementAuth || envoiEnCours || (Boolean(session) && (quotaEnCours || erreurQuota || !quota || quotaEpuise));
+  const champBloque = DJAZAI_EN_TRAVAUX || chargementAuth || envoiEnCours || (Boolean(session) && (quotaEnCours || erreurQuota || !quota || quotaEpuise));
 
   const envoyer = async (valeur: string) => {
     const texte = valeur.trim();
@@ -498,9 +500,17 @@ export default function PageDjazAI() {
                   role="log"
                   aria-live="polite"
                   aria-relevant="additions text"
-                  className="h-[min(62vh,620px)] min-h-[380px] space-y-5 overflow-y-auto overscroll-contain px-3 py-5 sm:px-6"
+                  className={cn(
+                    "min-h-[380px] space-y-5 overflow-y-auto overscroll-contain px-3 py-5 sm:px-6",
+                    // En travaux, sans conversation à relire : la zone prend la hauteur du message (rien de coupé).
+                    DJAZAI_EN_TRAVAUX && messages.length === 0 ? "" : "h-[min(62vh,620px)]"
+                  )}
                 >
-                  {chargementAuth ? (
+                  {DJAZAI_EN_TRAVAUX && messages.length === 0 ? (
+                    <div className="flex min-h-full items-center justify-center">
+                      <EnTravauxDjazAI />
+                    </div>
+                  ) : chargementAuth ? (
                     <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground" role="status">
                       <LoaderCircle className="h-5 w-5 animate-spin text-emerald-700" aria-hidden />
                       {t("ia.verificationConnexion")}
@@ -533,7 +543,11 @@ export default function PageDjazAI() {
                       )}
                     </div>
                   ) : (
-                    messages.map((message) => <BulleMessage key={message.id} message={message} suite={suite} />)
+                    <>
+                      {/* Ancienne conversation relue pendant les travaux : un rappel discret en haut du fil. */}
+                      {DJAZAI_EN_TRAVAUX && <EnTravauxDjazAI compact />}
+                      {messages.map((message) => <BulleMessage key={message.id} message={message} suite={suite} />)}
+                    </>
                   )}
                   {envoiEnCours && (
                     <div className="flex justify-start gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
@@ -545,7 +559,12 @@ export default function PageDjazAI() {
 
                 <div className="border-t border-border bg-card/60 px-3 pb-3 pt-3 sm:px-5">
                   <div className="mb-2 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
-                    {visiteur ? (
+                    {DJAZAI_EN_TRAVAUX ? (
+                      <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 font-medium text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">
+                        <span className="h-2 w-2 rounded-full bg-amber-500 motion-safe:animate-pulse" aria-hidden />
+                        {t("ia.travaux.statut")}
+                      </span>
+                    ) : visiteur ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
                         <Lock className="h-3.5 w-3.5" aria-hidden />
                         {t("pageDjazai.conversation.reserve")}
@@ -570,7 +589,7 @@ export default function PageDjazAI() {
                       value={question}
                       onChange={(event) => setQuestion(event.target.value)}
                       onKeyDown={toucheQuestion}
-                      placeholder={t("ia.question")}
+                      placeholder={DJAZAI_EN_TRAVAUX ? t("ia.travaux.placeholder") : t("ia.question")}
                       aria-label={t("ia.question")}
                       maxLength={1200}
                       rows={1}

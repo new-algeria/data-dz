@@ -138,3 +138,13 @@
     transform: translate(-50%, 0) scale(1);
   }
 }
+
+/* DjazAI en cours d'amélioration (EnTravauxDjazAI) : barre qui glisse en continu, halo qui tourne. */
+@keyframes djazai-travaux-barre {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}

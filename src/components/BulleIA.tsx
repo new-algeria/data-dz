@@ -3,6 +3,7 @@ import { Expand, LoaderCircle, LogIn, RotateCcw, Send, ShieldCheck, UserPlus, X 
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { AvatarDjazAI, IndicateurReflexion, NomDjazAI, ReponseMarkdown, SourcesDjazAI } from "@/components/djazai/ContenuDjazAI";
+import { EnTravauxDjazAI } from "@/components/djazai/EnTravauxDjazAI";
 import {
   Dialog,
   DialogClose,
@@ -16,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ErreurApi } from "@/lib/api";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { historiquePourApi, slugsRecents } from "@/lib/conversations-djazai";
-import { chargerQuotaDjazAI, cleErreurDjazAI, interrogerDjazAI, quotaApresLimite, type QuotaDjazAI, type SourceDjazAI } from "@/lib/djazai";
+import { chargerQuotaDjazAI, cleErreurDjazAI, DJAZAI_EN_TRAVAUX, interrogerDjazAI, quotaApresLimite, type QuotaDjazAI, type SourceDjazAI } from "@/lib/djazai";
 import { avecSuite, routes } from "@/lib/routes";
 
 type Message = {
@@ -69,7 +70,8 @@ export const BulleIA = () => {
   }, [utilisateurId]);
 
   useEffect(() => {
-    if (!ouverte || chargementAuth) return;
+    // En travaux : aucun appel à l'API, pas même pour le quota.
+    if (!ouverte || chargementAuth || DJAZAI_EN_TRAVAUX) return;
     if (!session) {
       setQuota(null);
       setErreurQuota(false);
@@ -95,7 +97,7 @@ export const BulleIA = () => {
 
   const envoyerQuestion = async (valeur: string) => {
     const texte = valeur.trim();
-    if (!texte || envoiEnCours || !session || chargementAuth || quotaEnCours || erreurQuota || !quota) return;
+    if (DJAZAI_EN_TRAVAUX || !texte || envoiEnCours || !session || chargementAuth || quotaEnCours || erreurQuota || !quota) return;
     if (!quota.is_admin && (quota.remaining ?? 0) < 1) return;
 
     const historique = historiquePourApi(messages);
@@ -192,9 +194,9 @@ export const BulleIA = () => {
                   <NomDjazAI className="truncate" />
                 </DialogTitle>
                 <DialogDescription className="flex items-center gap-1.5 text-start text-xs text-muted-foreground sm:mt-0.5 sm:text-sm">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2f80ed]" aria-hidden />
-                  <span className="truncate sm:hidden">{t("ia.enDeveloppement")}</span>
-                  <span className="hidden truncate sm:inline">{t("ia.descriptionChat")}</span>
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${DJAZAI_EN_TRAVAUX ? "bg-amber-500" : "bg-[#2f80ed]"}`} aria-hidden />
+                  <span className="truncate sm:hidden">{DJAZAI_EN_TRAVAUX ? t("ia.travaux.statut") : t("ia.enDeveloppement")}</span>
+                  <span className="hidden truncate sm:inline">{DJAZAI_EN_TRAVAUX ? t("ia.travaux.statut") : t("ia.descriptionChat")}</span>
                 </DialogDescription>
               </div>
               {/* Actions de l'en-tête : nouvelle conversation (dès qu'il y a des messages) et fermer. */}
@@ -235,7 +237,11 @@ export const BulleIA = () => {
             aria-relevant="additions text"
             className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-muted/30 px-3 py-4 sm:space-y-5 sm:px-7 sm:py-5"
           >
-            {chargementAuth ? (
+            {DJAZAI_EN_TRAVAUX ? (
+              <div className="flex min-h-full items-center justify-center">
+                <EnTravauxDjazAI onNaviguer={() => setOuverte(false)} />
+              </div>
+            ) : chargementAuth ? (
               <div className="flex min-h-full items-center justify-center gap-2 text-sm text-muted-foreground" role="status">
                 <LoaderCircle className="h-5 w-5 animate-spin text-emerald-700" aria-hidden />
                 {t("ia.verificationConnexion")}
@@ -342,7 +348,7 @@ export const BulleIA = () => {
             <div ref={finMessagesRef} />
           </div>
 
-          {session && (
+          {session && !DJAZAI_EN_TRAVAUX && (
           <div className="shrink-0 border-t border-border bg-background px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-5 sm:pb-3 sm:pt-3">
             {!quotaEnCours && erreurQuota && (
               <p role="alert" className="mb-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
