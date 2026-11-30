@@ -15,6 +15,7 @@ import { texteTraduit } from "@/lib/traduction";
 import { useLangue } from "@/hooks/use-langue";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { feterTelechargement } from "@/lib/confettis";
+import { rappelerSoutien } from "@/lib/rappel-soutien";
 import { cleErreurTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
 import type { Donnee, Ressource } from "@/lib/types";
 import { catalogueParCategorie, routes } from "@/lib/routes";
@@ -91,6 +92,7 @@ const BoutonTelechargementDirect = ({ slug, nom, format, etiquette }: { slug: st
     try {
       window.location.assign(await lienTelechargementSite(slug, nom, format));
       void feterTelechargement();
+      rappelerSoutien(t);
     } catch (probleme) {
       toast.error(t(cleErreurTelechargement(probleme)));
     } finally {

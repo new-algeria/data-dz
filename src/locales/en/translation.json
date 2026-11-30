@@ -510,7 +510,7 @@
         {
           "id": "providers",
           "titre": "Hosting and service providers",
-          "texte": "The site relies on these services, which only receive what they need:\n\n- **Supabase**: accounts, database, avatars and submission files;\n- **Vercel** (United States): website hosting and anonymous, cookie-free visit statistics;\n- **Cloudflare**: storage and delivery of data files;\n- **Resend** (United States): sending emails;\n- **OpenAI** (United States): DjazAI answers. Only your question and the conversation thread are sent; we attach neither your email nor your name. Avoid writing personal information there;\n- **OpenStreetMap**: map backgrounds;\n- **Google, Facebook, GitHub**: only if you choose to sign in with one of them.\n\nAs with any website, these services receive technical information (IP address, browser type) needed to display pages and serve files."
+          "texte": "The site relies on these services, which only receive what they need:\n\n- **Supabase**: accounts, database, avatars and submission files;\n- **Vercel** (United States): website hosting and anonymous, cookie-free visit statistics;\n- **Cloudflare**: storage and delivery of data files;\n- **Resend** (United States): sending emails;\n- **OpenAI** (United States): DjazAI answers. Only your question and the conversation thread are sent; we attach neither your email nor your name. Avoid writing personal information there;\n- **OpenStreetMap**: map backgrounds;\n- **Ko-fi** (United Kingdom): donations, only if you choose to support the project. Payment happens on Ko-fi's website: data-dz neither receives nor sees your payment details;\n- **Google, Facebook, GitHub**: only if you choose to sign in with one of them.\n\nAs with any website, these services receive technical information (IP address, browser type) needed to display pages and serve files."
         },
         {
           "id": "transfers",
@@ -1886,6 +1886,63 @@
         "indisponible": "Deletion is not available yet. Write to us at {{email}} and we will delete your account.",
         "inconnue": "Deletion failed. Try again, or write to us at {{email}}."
       }
+    }
+  },
+  "soutien": {
+    "menu": "Support data-dz",
+    "metaTitre": "Support data-dz",
+    "metaDescription": "data-dz is free, ad-free and open source. Help us keep data about Algeria accessible to everyone.",
+    "surtitre": "A volunteer, open source project",
+    "titre": "Keep data-dz free for everyone",
+    "texte": "data-dz is free, ad-free, and never sells any data. Servers, file storage, AI: it all has a cost, carried by volunteers. If the site helped you, you can buy us a coffee ☕",
+    "bouton": "Buy us a coffee on Ko-fi",
+    "securite": "Secure payment by Ko-fi, one-time or monthly. data-dz never sees your payment details.",
+    "pourquoi": "Why your support matters",
+    "valeurs": [
+      {
+        "titre": "Free for everyone",
+        "texte": "Students, researchers, journalists, startups: everyone downloads the data for free, and it must stay that way."
+      },
+      {
+        "titre": "No ads, no data sales",
+        "texte": "No ads, no data reselling, no tracking. Your support keeps us independent."
+      },
+      {
+        "titre": "Run by volunteers",
+        "texte": "A team of enthusiasts builds data-dz in their free time, for Algeria."
+      }
+    ],
+    "frais": {
+      "titre": "What your support pays for",
+      "texte": "Every donation helps cover the site's technical costs:",
+      "liste": [
+        "Hosting for the site and the API",
+        "Database and file storage",
+        "DjazAI, the AI assistant"
+      ],
+      "engagement": "Everything goes back into the project. The code is public on GitHub, and data-dz will stay free whether you donate or not 💚"
+    },
+    "autrement": {
+      "titre": "Can't afford it? Help another way",
+      "texte": "Your help matters just as much, without spending a cent:",
+      "partager": {
+        "titre": "Share the site",
+        "texte": "Tell your classmates, your teacher or your network about data-dz."
+      },
+      "proposer": {
+        "titre": "Submit a dataset",
+        "texte": "Know a useful dataset? Add it to the catalogue."
+      },
+      "code": {
+        "titre": "Contribute code",
+        "texte": "Developer? The project is open source on GitHub."
+      }
+    },
+    "merci": "Thank you, from the bottom of our hearts 🇩🇿",
+    "rappel": {
+      "titre": "Did this data help you? 💚",
+      "texte": "data-dz is free and run by volunteers. A small coffee helps us keep it open.",
+      "bouton": "Support"
     }
   }
 }
