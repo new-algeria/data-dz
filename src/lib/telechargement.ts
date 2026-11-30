@@ -49,3 +49,14 @@ export async function lienTelechargementSite(slug: string, nom: string, format: 
     return ancien;
   }
 }
+
+/**
+ * Clé du message d'erreur d'un téléchargement du site : format impossible (422), compte bloqué par un
+ * administrateur (403 `member_blocked`, voir /admin/users), sinon erreur générique.
+ */
+export function cleErreurTelechargement(erreur: unknown): string {
+  if (!(erreur instanceof ErreurApi)) return "telechargement.erreur";
+  if (erreur.statut === 422) return "telechargement.indisponible";
+  if (erreur.code === "member_blocked") return "telechargement.bloque";
+  return "telechargement.erreur";
+}

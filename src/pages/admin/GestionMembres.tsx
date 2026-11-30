@@ -1,14 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ChevronLeft, ChevronRight, KeyRound, Loader2, Lock, Search, UsersRound } from "lucide-react";
+import { Ban, CalendarDays, ChevronLeft, ChevronRight, KeyRound, Loader2, Lock, Search, ShieldCheck, UsersRound } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { EtatErreur } from "@/components/EtatErreur";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -21,10 +22,22 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useAuth } from "@/contexte/ContexteAuth";
 import { useLangue } from "@/hooks/use-langue";
 import { usePermissions, useRoles } from "@/hooks/use-roles";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
-import { changerRole, chargerMembres, MEMBRES_PAR_PAGE, type MembreAdmin } from "@/lib/admin";
+import {
+  blocageDisponible,
+  bloquerMembre,
+  bornesInscription,
+  changerRole,
+  chargerMembres,
+  MEMBRES_PAR_PAGE,
+  PERIODES_INSCRIPTION,
+  type MembreAdmin,
+  type PeriodeInscription,
+  type StatutMembres,
+} from "@/lib/admin";
 import { cleErreur } from "@/lib/erreurs";
 import { formaterNombre, localeNombres } from "@/lib/fichiers";
 import { CLASSES_COULEUR, codeRole, descriptionRole, nomRole, trouverRole, type Role } from "@/lib/roles";
@@ -38,15 +51,19 @@ interface ChangementRole {
   nouveau: string;
 }
 
+const LONGUEUR_MAX_MOTIF = 300;
+
 /**
  * /admin/users : liste des membres et changement de rôle (sauf pour les administrateurs).
  * Rôles système et personnalisés (table `roles`) ; un gestionnaire non admin ne donne que des rôles sans permission.
+ * Filtres par date d'inscription et statut ; blocage des téléchargements (rpc bloquer_membre, migration 20261202000041).
  */
 const GestionMembres = () => {
   const { t } = useTranslation();
   const langue = useLangue();
   const clientRequetes = useQueryClient();
   const { admin } = usePermissions();
+  const { utilisateur } = useAuth();
   const { data: roles = [] } = useRoles();
   const [saisie, setSaisie] = useState("");
   const terme = useValeurDifferee(saisie.trim(), 300);
@@ -54,12 +71,20 @@ const GestionMembres = () => {
   const [page, setPage] = useState(0);
   const [changement, setChangement] = useState<ChangementRole | null>(null);
   const [enCours, setEnCours] = useState<string | null>(null);
+  const [periode, setPeriode] = useState<PeriodeInscription>("tout");
+  const [du, setDu] = useState("");
+  const [au, setAu] = useState("");
+  const [statut, setStatut] = useState<StatutMembres>("tous");
+  const [blocage, setBlocage] = useState<MembreAdmin | null>(null);
+  const [motif, setMotif] = useState("");
+  // Bornes recalculées seulement quand le filtre change (pas à chaque rendu : « maintenant » bougerait la clé de cache).
+  const { depuis, avant } = useMemo(() => bornesInscription(periode, du, au), [periode, du, au]);
 
-  useEffect(() => setPage(0), [terme, filtreRole]);
+  useEffect(() => setPage(0), [terme, filtreRole, depuis, avant, statut]);
 
   const requete = useQuery({
-    queryKey: ["admin", "membres", terme, filtreRole, page],
-    queryFn: () => chargerMembres({ terme, role: filtreRole === TOUS ? null : filtreRole, page }),
+    queryKey: ["admin", "membres", terme, filtreRole, page, statut, depuis, avant],
+    queryFn: () => chargerMembres({ terme, role: filtreRole === TOUS ? null : filtreRole, page, statut, depuis, avant }),
     placeholderData: keepPreviousData,
   });
   const total = requete.data?.total ?? 0;
@@ -72,6 +97,50 @@ const GestionMembres = () => {
   const attribuables = (roles as Role[]).filter((role) => role.role_base !== "admin" && (admin || role.permissions.length === 0));
   const modifiable = (membre: MembreAdmin) =>
     membre.role !== "admin" && (admin || (trouverRole(roles, codeRole(membre))?.permissions.length ?? 0) === 0);
+  // Mêmes règles que la base : ni un admin, ni soi-même ; sans être admin, pas un membre qui a des permissions.
+  const bloquable = (membre: MembreAdmin) => blocageDisponible() && membre.id !== utilisateur?.id && modifiable(membre);
+
+  const boutonBlocage = (membre: MembreAdmin, compact = false) =>
+    bloquable(membre) && (
+      <Button
+        variant="outline"
+        size={compact ? "icon" : "sm"}
+        onClick={() => ouvrirBlocage(membre)}
+        disabled={enCours !== null}
+        aria-label={t(membre.blocage ? "admin.debloquerNom" : "admin.bloquerNom", { nom: nom(membre) })}
+        className={cn(
+          compact ? "h-8 w-8 shrink-0 rounded-full" : "gap-1.5",
+          membre.blocage
+            ? "text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
+            : "text-red-700 hover:bg-red-50 hover:text-red-800 dark:text-red-400 dark:hover:bg-red-500/10"
+        )}
+      >
+        {membre.blocage ? <ShieldCheck className="h-4 w-4" aria-hidden /> : <Ban className="h-4 w-4" aria-hidden />}
+        {!compact && t(membre.blocage ? "admin.debloquer" : "admin.bloquer")}
+      </Button>
+    );
+
+  const ouvrirBlocage = (membre: MembreAdmin) => {
+    setMotif("");
+    setBlocage(membre);
+  };
+
+  const confirmerBlocage = async () => {
+    if (!blocage) return;
+    const membre = blocage;
+    const bloquer = !membre.blocage;
+    setBlocage(null);
+    setEnCours(membre.id);
+    try {
+      await bloquerMembre(membre.id, bloquer, motif);
+      await clientRequetes.invalidateQueries({ queryKey: ["admin", "membres"] });
+      toast.success(t(bloquer ? "admin.bloqueOk" : "admin.debloqueOk", { nom: nom(membre) }));
+    } catch (e) {
+      toast.error(t("admin.erreurBlocage"), { description: t(cleErreur(e)) });
+    } finally {
+      setEnCours(null);
+    }
+  };
 
   const confirmer = async () => {
     if (!changement) return;
@@ -105,8 +174,24 @@ const GestionMembres = () => {
             className="ps-9 bg-white dark:bg-gray-900"
           />
         </div>
+        <Select value={periode} onValueChange={(valeur) => setPeriode(valeur as PeriodeInscription)}>
+          <SelectTrigger className="w-full bg-white dark:bg-gray-900 sm:w-60" aria-label={t("admin.filtrerInscription")}>
+            {/* Un div, pas un span : le déclencheur coupe ses span enfants sur une ligne (line-clamp), ce qui casserait l'alignement. */}
+            <div className="flex min-w-0 items-center gap-2">
+              <CalendarDays className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+              <SelectValue />
+            </div>
+          </SelectTrigger>
+          <SelectContent>
+            {PERIODES_INSCRIPTION.map((valeur) => (
+              <SelectItem key={valeur} value={valeur}>
+                {t(`admin.periodes.${valeur}`)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Select value={filtreRole} onValueChange={setFiltreRole}>
-          <SelectTrigger className="w-52 bg-white dark:bg-gray-900" aria-label={t("admin.filtrerRole")}>
+          <SelectTrigger className="w-[calc(50%-0.375rem)] bg-white dark:bg-gray-900 sm:w-52" aria-label={t("admin.filtrerRole")}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -118,6 +203,17 @@ const GestionMembres = () => {
             ))}
           </SelectContent>
         </Select>
+        {blocageDisponible() && (
+          <Select value={statut} onValueChange={(valeur) => setStatut(valeur as StatutMembres)}>
+            <SelectTrigger className="w-[calc(50%-0.375rem)] bg-white dark:bg-gray-900 sm:w-48" aria-label={t("admin.filtrerStatut")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="tous">{t("admin.statuts.tous")}</SelectItem>
+              <SelectItem value="bloques">{t("admin.statuts.bloques")}</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
         {admin && (
           <Button asChild variant="outline" className="gap-2">
             <Link to={routes.adminRoles}>
@@ -127,6 +223,19 @@ const GestionMembres = () => {
           </Button>
         )}
       </div>
+
+      {periode === "perso" && (
+        <div className="mb-4 grid grid-cols-2 gap-3 sm:flex sm:items-end">
+          <label className="grid gap-1 text-sm text-muted-foreground">
+            {t("admin.du")}
+            <Input type="date" value={du} max={au || undefined} onChange={(e) => setDu(e.target.value)} className="bg-white text-base dark:bg-gray-900 sm:w-44 sm:text-sm" />
+          </label>
+          <label className="grid gap-1 text-sm text-muted-foreground">
+            {t("admin.au")}
+            <Input type="date" value={au} min={du || undefined} onChange={(e) => setAu(e.target.value)} className="bg-white text-base dark:bg-gray-900 sm:w-44 sm:text-sm" />
+          </label>
+        </div>
+      )}
 
       <p className="mb-4 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 dark:bg-violet-500/10 dark:text-violet-100">{t("admin.aide")}</p>
 
@@ -138,23 +247,24 @@ const GestionMembres = () => {
         <>
           <div
             className={cn(
-              "overflow-x-auto rounded-2xl border border-gray-200/80 bg-white shadow-sm transition-opacity dark:border-white/10 dark:bg-gray-800",
+              "relative overflow-x-auto rounded-2xl border border-gray-200/80 bg-white shadow-sm transition-opacity dark:border-white/10 dark:bg-gray-800",
               requete.isPlaceholderData && "opacity-60"
             )}
           >
             <table className="w-full text-sm">
               <thead className="border-b bg-gray-50 text-xs uppercase tracking-wide text-muted-foreground dark:bg-white/5">
                 <tr>
-                  <th scope="col" className="px-4 py-3 text-start font-semibold">{t("admin.colonnes.membre")}</th>
+                  <th scope="col" className="px-3 py-3 text-start font-semibold sm:px-4">{t("admin.colonnes.membre")}</th>
                   <th scope="col" className="hidden px-4 py-3 text-end font-semibold sm:table-cell">{t("admin.colonnes.reputation")}</th>
                   <th scope="col" className="hidden px-4 py-3 text-start font-semibold md:table-cell">{t("admin.colonnes.inscription")}</th>
-                  <th scope="col" className="px-4 py-3 text-start font-semibold">{t("admin.colonnes.role")}</th>
+                  <th scope="col" className="px-3 py-3 text-start font-semibold sm:px-4">{t("admin.colonnes.role")}</th>
+                  <th scope="col" className="hidden px-4 py-3 text-end font-semibold sm:table-cell">{t("admin.colonnes.actions")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {requete.data.membres.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="px-4 py-12 text-center text-muted-foreground">
+                    <td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">
                       <UsersRound className="mx-auto mb-2 h-8 w-8 opacity-50" aria-hidden />
                       {t("admin.aucun")}
                     </td>
@@ -164,7 +274,7 @@ const GestionMembres = () => {
                     const code = codeRole(membre);
                     return (
                       <tr key={membre.id} className="align-middle">
-                        <td className="px-4 py-3">
+                        <td className="px-3 py-3 sm:px-4">
                           <Link to={routes.membre(membre.pseudo)} className="flex min-w-0 items-center gap-3 hover:underline">
                             <AvatarMembre profil={membre} className="h-9 w-9 text-xs" />
                             <span className="min-w-0">
@@ -174,14 +284,28 @@ const GestionMembres = () => {
                               <span className="block truncate text-xs text-muted-foreground" dir="ltr">
                                 @{membre.pseudo}
                               </span>
+                              {/* Sur téléphone, la colonne « Inscription » est masquée : la date passe sous le pseudo. */}
+                              <span className="block text-xs text-muted-foreground md:hidden">
+                                <time dateTime={membre.cree_le}>{t("admin.inscritLe", { date: formatDate.format(new Date(membre.cree_le)) })}</time>
+                              </span>
                             </span>
                           </Link>
+                          {membre.blocage && (
+                            <span
+                              className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-500/15 dark:text-red-300"
+                              title={membre.blocage.motif ?? undefined}
+                            >
+                              <Ban className="h-3 w-3" aria-hidden />
+                              {t("admin.bloqueDepuis", { date: formatDate.format(new Date(membre.blocage.bloque_le)) })}
+                            </span>
+                          )}
                         </td>
                         <td className="hidden px-4 py-3 text-end tabular-nums sm:table-cell">{formaterNombre(membre.reputation ?? 0, langue)}</td>
                         <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">
                           <time dateTime={membre.cree_le}>{formatDate.format(new Date(membre.cree_le))}</time>
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-3 py-3 sm:px-4">
+                          <div className="flex items-center gap-2">
                           {!modifiable(membre) ? (
                             <span
                               className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold", couleur(code))}
@@ -199,7 +323,7 @@ const GestionMembres = () => {
                                 disabled={enCours !== null}
                               >
                                 <SelectTrigger
-                                  className={cn("h-8 w-44 rounded-full border-0 text-xs font-semibold", couleur(code))}
+                                  className={cn("h-8 w-[7.5rem] rounded-full border-0 text-xs font-semibold sm:w-44", couleur(code))}
                                   aria-label={t("admin.changerRole", { nom: nom(membre) })}
                                 >
                                   <SelectValue>{libelle(code)}</SelectValue>
@@ -215,6 +339,12 @@ const GestionMembres = () => {
                               {enCours === membre.id && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-hidden />}
                             </div>
                           )}
+                          {/* Sur téléphone, pas de colonne « Actions » : le bouton suit le rôle. */}
+                          <span className="sm:hidden">{boutonBlocage(membre, true)}</span>
+                          </div>
+                        </td>
+                        <td className="hidden px-4 py-3 text-end sm:table-cell">
+                          {boutonBlocage(membre)}
                         </td>
                       </tr>
                     );
@@ -261,6 +391,40 @@ const GestionMembres = () => {
             <AlertDialogCancel>{t("propositions.detail.annuler")}</AlertDialogCancel>
             <AlertDialogAction onClick={confirmer} className="bg-emerald-700 text-white hover:bg-emerald-800">
               {t("admin.confirmer")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={blocage !== null} onOpenChange={(ouvert) => !ouvert && setBlocage(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {blocage && t(blocage.blocage ? "admin.debloquerTitre" : "admin.bloquerTitre", { nom: nom(blocage) })}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {blocage && t(blocage.blocage ? "admin.debloquerTexte" : "admin.bloquerTexte", { nom: nom(blocage) })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {blocage && !blocage.blocage && (
+            <label className="grid gap-1.5 text-sm font-medium">
+              {t("admin.motif")}
+              <Textarea
+                value={motif}
+                onChange={(e) => setMotif(e.target.value.slice(0, LONGUEUR_MAX_MOTIF))}
+                placeholder={t("admin.motifExemple")}
+                rows={2}
+                className="text-base sm:text-sm"
+              />
+            </label>
+          )}
+          {blocage?.blocage?.motif && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">« {blocage.blocage.motif} »</p>}
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("propositions.detail.annuler")}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={confirmerBlocage}
+              className={blocage?.blocage ? "bg-emerald-700 text-white hover:bg-emerald-800" : "bg-red-600 text-white hover:bg-red-700"}
+            >
+              {t(blocage?.blocage ? "admin.confirmerDeblocage" : "admin.confirmerBlocage")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

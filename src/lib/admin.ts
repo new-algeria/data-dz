@@ -16,28 +16,105 @@ export interface MembreAdmin {
   role_code?: string | null;
   reputation: number | null;
   cree_le: string;
+  /** Blocage des téléchargements (table membres_bloques, visible des admins et gestionnaires) ; `null` sinon. */
+  blocage: BlocageMembre | null;
 }
+
+export interface BlocageMembre {
+  motif: string | null;
+  bloque_le: string;
+}
+
+/** Filtre sur la date d'inscription : période glissante ou dates choisies. */
+export type PeriodeInscription = "tout" | "7j" | "30j" | "90j" | "perso";
+export const PERIODES_INSCRIPTION: PeriodeInscription[] = ["tout", "7j", "30j", "90j", "perso"];
+export type StatutMembres = "tous" | "bloques";
 
 export interface FiltresMembres {
   terme: string;
   /** Code du rôle (système ou personnalisé). */
   role: string | null;
   page: number;
+  statut?: StatutMembres;
+  /** Bornes de `cree_le` (ISO) : inscrit à partir de `depuis`, avant `avant` (exclu). */
+  depuis?: string | null;
+  avant?: string | null;
 }
 
+const JOURS_PERIODE: Partial<Record<PeriodeInscription, number>> = { "7j": 7, "30j": 30, "90j": 90 };
 
-export async function chargerMembres({ terme, role, page }: FiltresMembres): Promise<{ membres: MembreAdmin[]; total: number }> {
+/** Début du jour local d'une date « AAAA-MM-JJ » (champ `<input type="date">`), ou `null` si elle est invalide. */
+function debutDuJour(texte: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(texte)) return null;
+  const date = new Date(`${texte}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+/**
+ * Bornes de la date d'inscription pour une période : les N derniers jours, ou du `du` au `au` inclus
+ * (jours entiers, heure de l'appareil). Une date vide ou invalide laisse ce côté ouvert ; dates inversées remises dans l'ordre.
+ */
+export function bornesInscription(periode: PeriodeInscription, du: string, au: string, maintenant = new Date()): { depuis: string | null; avant: string | null } {
+  const jours = JOURS_PERIODE[periode];
+  if (jours) return { depuis: new Date(maintenant.getTime() - jours * 86_400_000).toISOString(), avant: null };
+  if (periode !== "perso") return { depuis: null, avant: null };
+  let debut = debutDuJour(du);
+  let fin = debutDuJour(au);
+  if (debut && fin && debut > fin) [debut, fin] = [fin, debut];
+  const lendemain = fin ? new Date(fin.getFullYear(), fin.getMonth(), fin.getDate() + 1) : null;
+  return { depuis: debut?.toISOString() ?? null, avant: lendemain?.toISOString() ?? null };
+}
+
+/** Le blocage arrive en objet (relation 1-1) ou en tableau selon PostgREST. */
+export function lireBlocage(valeur: unknown): BlocageMembre | null {
+  const ligne = Array.isArray(valeur) ? valeur[0] : valeur;
+  return ligne && typeof ligne === "object" && "bloque_le" in ligne ? (ligne as BlocageMembre) : null;
+}
+
+// Migration 20261202000041 absente : on relit la liste sans les blocages (le site garde son comportement d'avant).
+let blocageAbsent = false;
+const relationAbsente = (erreur: unknown) => ["PGRST200", "PGRST100", "42P01"].includes((erreur as { code?: string } | null)?.code ?? "");
+
+
+export async function chargerMembres({ terme, role, page, statut = "tous", depuis = null, avant = null }: FiltresMembres): Promise<{ membres: MembreAdmin[]; total: number }> {
   const recherche = nettoyerRechercheMembre(terme);
   const debut = page * MEMBRES_PAR_PAGE;
-  return avecRoleCode("id, pseudo, nom_affiche, avatar_url, role, reputation, cree_le", async (select) => {
-    let requete = supabase.from("profils").select(select, { count: "exact" });
-    if (recherche) requete = requete.or(`pseudo.ilike.*${recherche}*,nom_affiche.ilike.*${recherche}*`);
-    // Avant la migration, seul le niveau de base existe : on filtre dessus.
-    if (role) requete = select.includes("role_code") ? requete.eq("role_code", role) : requete.eq("role", role);
-    const { data, error, count } = await requete.order("cree_le", { ascending: false }).range(debut, debut + MEMBRES_PAR_PAGE - 1);
-    return { data: { membres: (data ?? []) as unknown as MembreAdmin[], total: count ?? 0 }, error };
-  });
+  const lire = (avecBlocage: boolean) => {
+    const blocage = avecBlocage ? `, membres_bloques${statut === "bloques" ? "!inner" : ""}(motif, bloque_le)` : "";
+    return avecRoleCode(`id, pseudo, nom_affiche, avatar_url, role, reputation, cree_le${blocage}`, async (select) => {
+      let requete = supabase.from("profils").select(select, { count: "exact" });
+      if (recherche) requete = requete.or(`pseudo.ilike.*${recherche}*,nom_affiche.ilike.*${recherche}*`);
+      // Avant la migration, seul le niveau de base existe : on filtre dessus.
+      if (role) requete = select.includes("role_code") ? requete.eq("role_code", role) : requete.eq("role", role);
+      if (depuis) requete = requete.gte("cree_le", depuis);
+      if (avant) requete = requete.lt("cree_le", avant);
+      const { data, error, count } = await requete.order("cree_le", { ascending: false }).range(debut, debut + MEMBRES_PAR_PAGE - 1);
+      const membres = ((data ?? []) as unknown as (Omit<MembreAdmin, "blocage"> & { membres_bloques?: unknown })[]).map(
+        ({ membres_bloques, ...membre }) => ({ ...membre, blocage: lireBlocage(membres_bloques) })
+      );
+      return { data: { membres, total: count ?? 0 }, error };
+    });
+  };
+  if (!blocageAbsent) {
+    try {
+      return await lire(true);
+    } catch (erreur) {
+      if (!relationAbsente(erreur)) throw erreur;
+      blocageAbsent = true;
+    }
+  }
+  if (statut === "bloques") return { membres: [], total: 0 };
+  return lire(false);
 }
+
+/** Bloque (ou débloque) les téléchargements d'un membre : rpc bloquer_membre, droits vérifiés par la base. */
+export async function bloquerMembre(utilisateurId: string, bloquer: boolean, motif?: string): Promise<void> {
+  const { error } = await supabase.rpc("bloquer_membre", { p_utilisateur_id: utilisateurId, p_bloquer: bloquer, p_motif: motif?.trim() || null });
+  if (error) throw error;
+}
+
+/** Blocage indisponible (migration non appliquée) : le site masque le bouton. */
+export const blocageDisponible = () => !blocageAbsent;
 
 export async function changerRole(utilisateurId: string, nouveauRole: string): Promise<void> {
   const { error } = await supabase.rpc("changer_role", { utilisateur_id: utilisateurId, nouveau_role: nouveauRole });
