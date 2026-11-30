@@ -1568,7 +1568,23 @@
       "Preparing the answer and sources…"
     ],
     "apercuDataset": "Preview of the “{{titre}}” dataset",
-    "pleinePage": "Open DjazAI full page"
+    "pleinePage": "Open DjazAI full page",
+    "travaux": {
+      "badge": "Being improved",
+      "titre": "DjazAI is getting a makeover ✨",
+      "texte": "We're improving DjazAI so it understands your questions even better and gives you more useful answers, always with their sources. It'll be back very soon!",
+      "points": [
+        "More accurate answers",
+        "More datasets cited",
+        "Faster"
+      ],
+      "patience": "Thanks for your patience, it will be worth it 💙",
+      "explorer": "Explore the data meanwhile",
+      "wilayas": "My wilaya in numbers",
+      "court": "It'll be back very soon, more useful than ever.",
+      "placeholder": "DjazAI will be back very soon…",
+      "statut": "Being improved"
+    }
   },
   "pageDjazai": {
     "metaTitre": "DjazAI · the assistant for Algerian data | data-dz",

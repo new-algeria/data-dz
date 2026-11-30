@@ -1,5 +1,11 @@
 import { appelerApi, ErreurApi } from "@/lib/api";
 
+/**
+ * DjazAI temporairement fermé : la bulle et la page /djazai restent, mais affichent « en cours d'amélioration »
+ * (`EnTravauxDjazAI`) au lieu de la conversation, sans aucun appel à l'API. Repasser à `false` pour rouvrir.
+ */
+export const DJAZAI_EN_TRAVAUX = true;
+
 export type RoleMessageDjazAI = "user" | "assistant";
 
 export interface MessageDjazAI {
