@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fichierDemande, lienRetourTelechargement, lienTelechargementSite } from "./telechargement";
+import { cleErreurTelechargement, fichierDemande, lienRetourTelechargement, lienTelechargementSite } from "./telechargement";
 import { suiteSure } from "./auth";
+import { ErreurApi } from "./api";
 
 describe("téléchargement après connexion", () => {
   it("revient sur la fiche avec le fichier choisi", () => {
@@ -45,5 +46,14 @@ describe("lien de téléchargement du site", () => {
   it("garde l'erreur d'une conversion impossible", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => reponse(422, { code: "not_convertible", title: "Pas de coordonnées" })));
     await expect(lienTelechargementSite("x", "x", "geojson")).rejects.toMatchObject({ statut: 422 });
+  });
+});
+
+describe("cleErreurTelechargement", () => {
+  it("distingue format impossible, compte bloqué et erreur générique", () => {
+    expect(cleErreurTelechargement(new ErreurApi(422, "conversion_impossible", "x"))).toBe("telechargement.indisponible");
+    expect(cleErreurTelechargement(new ErreurApi(403, "member_blocked", "x"))).toBe("telechargement.bloque");
+    expect(cleErreurTelechargement(new ErreurApi(403, "not_redistributable", "x"))).toBe("telechargement.erreur");
+    expect(cleErreurTelechargement(new Error("réseau"))).toBe("telechargement.erreur");
   });
 });

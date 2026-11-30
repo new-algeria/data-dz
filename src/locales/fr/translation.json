@@ -495,7 +495,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif."
         },
         {
           "id": "purpose",
@@ -1104,7 +1104,8 @@
       "membre": "Membre",
       "reputation": "Réputation",
       "inscription": "Inscription",
-      "role": "Rôle"
+      "role": "Rôle",
+      "actions": "Actions"
     },
     "aucun": "Aucun membre ne correspond.",
     "adminProtege": "Le rôle d'un administrateur ne peut pas être changé depuis le site",
@@ -1118,7 +1119,40 @@
     "compteur_other": "{{nombre}} membres",
     "page": "Page {{page}} / {{total}}",
     "precedente": "Page précédente",
-    "suivante": "Page suivante"
+    "suivante": "Page suivante",
+    "filtrerInscription": "Filtrer par date d'inscription",
+    "periodes": {
+      "tout": "Toutes les dates",
+      "7j": "Inscrits ces 7 derniers jours",
+      "30j": "Inscrits ces 30 derniers jours",
+      "90j": "Inscrits ces 90 derniers jours",
+      "perso": "Dates précises…"
+    },
+    "du": "Inscrit du",
+    "au": "au",
+    "inscritLe": "Inscrit le {{date}}",
+    "filtrerStatut": "Filtrer par statut",
+    "statuts": {
+      "tous": "Tous les membres",
+      "bloques": "Membres bloqués"
+    },
+    "bloque": "Bloqué",
+    "bloqueDepuis": "Téléchargements bloqués depuis le {{date}}",
+    "bloquer": "Bloquer",
+    "debloquer": "Débloquer",
+    "bloquerNom": "Bloquer les téléchargements de {{nom}}",
+    "debloquerNom": "Débloquer les téléchargements de {{nom}}",
+    "bloquerTitre": "Bloquer {{nom}} ?",
+    "bloquerTexte": "{{nom}} ne pourra plus télécharger de données depuis le site. Son compte, ses commentaires et ses propositions restent en place, et vous pourrez le débloquer à tout moment.",
+    "motif": "Motif (facultatif, visible seulement des administrateurs)",
+    "motifExemple": "Ex. : téléchargements massifs automatisés",
+    "confirmerBlocage": "Bloquer",
+    "debloquerTitre": "Débloquer {{nom}} ?",
+    "debloquerTexte": "{{nom}} pourra de nouveau télécharger des données depuis le site.",
+    "confirmerDeblocage": "Débloquer",
+    "bloqueOk": "{{nom}} ne peut plus télécharger.",
+    "debloqueOk": "{{nom}} peut de nouveau télécharger.",
+    "erreurBlocage": "Le blocage n'a pas pu être modifié."
   },
   "drapeau": "Drapeau de l'Algérie",
   "telechargement": {
@@ -1173,7 +1207,8 @@
       "autreMode": "Autre mode de connexion",
       "gratuit": "Gratuit, sans engagement. Votre compte sert aussi à suivre vos données préférées.",
       "verification": "Vérification de la connexion…"
-    }
+    },
+    "bloque": "Votre compte ne peut plus télécharger de données. Si vous pensez qu'il s'agit d'une erreur, écrivez-nous."
   },
   "api": {
     "copier": "Copier l'URL de l'API",

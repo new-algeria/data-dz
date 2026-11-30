@@ -495,7 +495,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason."
         },
         {
           "id": "purpose",
@@ -1104,7 +1104,8 @@
       "membre": "Member",
       "reputation": "Reputation",
       "inscription": "Joined",
-      "role": "Role"
+      "role": "Role",
+      "actions": "Actions"
     },
     "aucun": "No member matches.",
     "adminProtege": "An administrator's role cannot be changed from the site",
@@ -1118,7 +1119,40 @@
     "compteur_other": "{{nombre}} members",
     "page": "Page {{page}} / {{total}}",
     "precedente": "Previous page",
-    "suivante": "Next page"
+    "suivante": "Next page",
+    "filtrerInscription": "Filter by sign-up date",
+    "periodes": {
+      "tout": "All dates",
+      "7j": "Joined in the last 7 days",
+      "30j": "Joined in the last 30 days",
+      "90j": "Joined in the last 90 days",
+      "perso": "Specific dates…"
+    },
+    "du": "Joined from",
+    "au": "to",
+    "inscritLe": "Joined on {{date}}",
+    "filtrerStatut": "Filter by status",
+    "statuts": {
+      "tous": "All members",
+      "bloques": "Blocked members"
+    },
+    "bloque": "Blocked",
+    "bloqueDepuis": "Downloads blocked since {{date}}",
+    "bloquer": "Block",
+    "debloquer": "Unblock",
+    "bloquerNom": "Block {{nom}}'s downloads",
+    "debloquerNom": "Unblock {{nom}}'s downloads",
+    "bloquerTitre": "Block {{nom}}?",
+    "bloquerTexte": "{{nom}} will no longer be able to download data from the site. Their account, comments and submissions stay in place, and you can unblock them at any time.",
+    "motif": "Reason (optional, visible to administrators only)",
+    "motifExemple": "E.g. automated bulk downloads",
+    "confirmerBlocage": "Block",
+    "debloquerTitre": "Unblock {{nom}}?",
+    "debloquerTexte": "{{nom}} will be able to download data from the site again.",
+    "confirmerDeblocage": "Unblock",
+    "bloqueOk": "{{nom}} can no longer download.",
+    "debloqueOk": "{{nom}} can download again.",
+    "erreurBlocage": "The block could not be changed."
   },
   "drapeau": "Flag of Algeria",
   "telechargement": {
@@ -1173,7 +1207,8 @@
       "autreMode": "Other sign-in options",
       "gratuit": "Free, no strings attached. Your account also lets you follow your favourite datasets.",
       "verification": "Checking your session…"
-    }
+    },
+    "bloque": "Your account can no longer download data. If you think this is a mistake, please contact us."
   },
   "api": {
     "copier": "Copy the API URL",

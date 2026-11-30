@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { appelerApi, ErreurApi } from "@/lib/api";
+import { appelerApi } from "@/lib/api";
 import { feterTelechargement } from "@/lib/confettis";
-import { fichierDemande, lienRetourTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
+import { cleErreurTelechargement, fichierDemande, lienRetourTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
 import { formaterTaille, sourcesDesFichiers } from "@/lib/fichiers";
 import { aSourceConvertible, telechargementsRessource } from "@/lib/fiche";
 import { useLangue } from "@/hooks/use-langue";
@@ -156,7 +156,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
       setOuvert(false);
     } catch (probleme) {
       setStatut("erreur");
-      setErreur(probleme instanceof ErreurApi && probleme.statut === 422 ? t("telechargement.indisponible") : t("telechargement.erreur"));
+      setErreur(t(cleErreurTelechargement(probleme)));
     }
   };
 
