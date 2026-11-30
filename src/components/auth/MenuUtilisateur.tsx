@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChartColumn, ChevronDown, Database, FilePlus2, Inbox, KeyRound, LogOut, RefreshCw, ShieldCheck, Star, UserRound, UsersRound, type LucideIcon } from "lucide-react";
+import { ChartColumn, ChevronDown, Database, FilePlus2, Heart, Inbox, KeyRound, LogOut, RefreshCw, ShieldCheck, Star, UserRound, UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -111,6 +111,9 @@ export const MenuUtilisateur = () => {
         </Element>
         <Element vers={routes.proposer} icone={FilePlus2}>
           {t("navbar.proposer")}
+        </Element>
+        <Element vers={routes.soutien} icone={Heart}>
+          {t("soutien.menu")}
         </Element>
         {(moderateur || gestion) && <DropdownMenuSeparator />}
         {moderateur && (

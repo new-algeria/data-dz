@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { faGithub, faLinkedin, faXTwitter, type IconDefinition } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { Heart } from "lucide-react";
 import { useSection } from "@/hooks/use-section";
 import { routes } from "@/lib/routes";
 import { DrapeauAlgerie } from "./DrapeauAlgerie";
@@ -91,6 +92,12 @@ const Footer = () => {
         <nav aria-labelledby="pied-contribuer" className="space-y-3">
           <TitreColonne><span id="pied-contribuer">{t("footer.contribuer")}</span></TitreColonne>
           <ul className="space-y-2">
+            <li>
+              <Link to={routes.soutien} className={`${classeLien} inline-flex items-center gap-1.5 font-medium text-rose-600 dark:text-rose-400`}>
+                <Heart className="h-3.5 w-3.5 fill-current" aria-hidden />
+                {t("soutien.menu")}
+              </Link>
+            </li>
             <LienInterne vers={routes.proposer}>{t("navbar.proposer")}</LienInterne>
             <li>
               <a href={URL_DEPOT} target="_blank" rel="noopener noreferrer" className={classeLien}>{t("footer.codeSource")}</a>

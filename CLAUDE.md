@@ -86,6 +86,7 @@ Toutes les URL sont en anglais ; les noms de variables et de composants restent 
 | `/wilayas`, `/wilayas/:wilaya` (identifiant `16-alger`) | « Ma wilaya en chiffres » : carte cliquable et liste des 69 wilayas, puis page d'une wilaya (voir « Ma wilaya en chiffres ») | public |
 | `/ai-datasets` | Données pour l'IA : par domaine (santé en premier), données algériennes du catalogue puis ressources mondiales (voir « Données pour l'IA ») | public |
 | `/walk` | La balade : galerie 3D des illustrations des données ; un clic s'approche d'un tableau, un second ouvre sa fiche (voir « La balade ») | public |
+| `/support` | Soutenir data-dz : pourquoi, ce que couvre le soutien, dons sur Ko-fi, aider autrement (voir « Soutien ») | public |
 | `/api` | Page de l'API publique (thème violet) : adresse, exemples, routes, liste de toutes les données avec leur URL API | public |
 | `/privacy`, `/terms` | Pages légales | public |
 
@@ -299,6 +300,13 @@ Code : `src/pages/PageApi.tsx`. Couleur de l'API sur tout le site : **violet** (
 - Ailleurs, lien « API » dans l'en-tête (grand écran), dans « Explorer » du menu mobile et dans le pied de page.
 - Contenu (sous le hero, section `#demarrer`) : adresse de base `${URL_API}/v1` à copier, liens vers la documentation interactive (`/docs`) et la spécification (`/openapi.json`), trois points clés (sans clé, formats, limites 120 / 30 appels par minute), exemple curl / JavaScript / Python avec une vraie donnée, routes principales, puis **toutes les données** (même requête que le catalogue, clé `["catalogue", "", null]`), filtrables, avec leur URL API à copier, « Voir le JSON » (`/data?limit=100`) et le lien vers la fiche.
 - Le code des exemples passe à la ligne (`whitespace-pre-wrap`) et les colonnes de grille ont `min-w-0` : sinon une longue URL élargit la page sur mobile.
+
+## Soutien (`/support`)
+Code : `src/pages/PageSoutien.tsx`, `src/lib/soutien.ts` (testé, `URL_KOFI` = https://ko-fi.com/datadz), `src/lib/rappel-soutien.ts`. Textes `soutien.*`.
+- Page : cœur qui bat et drapeau, « Garde data-dz gratuit pour tous », bouton « Offrir un café sur Ko-fi » (nouvel onglet), pourquoi (gratuit, sans pub ni revente, bénévoles), ce que couvre le soutien (hébergement, base et stockage, DjazAI : **jamais de montant sans chiffres réels fournis par le responsable**), « Pas les moyens ? Aide autrement » (partager, proposer une donnée, code sur GitHub). Aucun paiement ne passe par le site.
+- Liens : pied de page (« Contribuer », en premier, cœur rose), menu du compte, menu mobile, `sitemap.xml`.
+- Rappel après un téléchargement du site (`rappelerSoutien()` après les confettis, dialogue et bouton direct) : `toast` discret avec « Soutenir », jamais au premier téléchargement, puis une fois tous les 30 jours au plus (`data-dz:soutien:rappel:v1`). Jamais de fenêtre bloquante.
+- Ko-fi figure dans les prestataires de la page Confidentialité. Message aux entreprises : on ne leur demande pas de financement ; le soutien vient des utilisateurs.
 
 ## Interface
 - **En-tête** (`Navbar.tsx`) : logo à gauche, grande recherche au centre (`RechercheNavbar`, à partir de `md`), à droite langue, thème, cloche (membre) et compte. Visiteur : un seul bouton vert « Se connecter » (l'inscription est proposée sur la page de connexion), jamais deux. Membre : avatar + nom ▾ (`MenuUtilisateur` : avatar, nom, email, badge du rôle `admin.roles.*`, Mon profil, Mes propositions, Mes favoris, Proposer une donnée, Modération avec le nombre en attente, pages admin, « Se déconnecter » en rouge). « Proposer », « Modération » et « API » ne sont plus des boutons de l'en-tête (menu du compte, menu mobile, pied de page). En dessous de `md` : loupe (recherche dans un `Dialog` en haut de l'écran), puis pour un membre thème, cloche et avatar ; pour un visiteur, bouton vert « Se connecter » (icône seule sous 360 px, le thème passe dans le menu) et hamburger. Dans le menu d'un visiteur, « Se connecter » est l'action principale (encadré vert avec ce qu'apporte un compte et « Créer mon compte »), « Proposer une donnée » devient secondaire, qui ouvrent tous deux `MenuMobile.tsx` (panneau `Sheet` pleine largeur sur téléphone, à droite, à gauche en arabe : navigation dont « Thématiques », compte, modération, langue et thème en sélecteurs segmentés épinglés en bas ; « Se déconnecter » est dans « Mon espace »).
