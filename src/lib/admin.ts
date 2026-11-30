@@ -71,16 +71,25 @@ export function lireBlocage(valeur: unknown): BlocageMembre | null {
   return ligne && typeof ligne === "object" && "bloque_le" in ligne ? (ligne as BlocageMembre) : null;
 }
 
-// Migration 20261202000041 absente : on relit la liste sans les blocages (le site garde son comportement d'avant).
+// Migration 20261202000041 absente (ou relation illisible) : on relit la liste sans les blocages,
+// pour que la page s'affiche toujours (le site garde alors son comportement d'avant).
 let blocageAbsent = false;
-const relationAbsente = (erreur: unknown) => ["PGRST200", "PGRST100", "42P01"].includes((erreur as { code?: string } | null)?.code ?? "");
+const relationAbsente = (erreur: unknown) =>
+  ["PGRST200", "PGRST201", "PGRST100", "42P01"].includes((erreur as { code?: string } | null)?.code ?? "");
+
+/**
+ * Relation vers les blocages. `membres_bloques` a deux clés vers `profils` (le membre bloqué et `bloque_par`) :
+ * sans le nom de la clé, PostgREST ne sait pas laquelle suivre (erreur PGRST201, « Une erreur inattendue »).
+ */
+export const relationBlocage = (seulementBloques: boolean) =>
+  `membres_bloques!membres_bloques_utilisateur_id_fkey${seulementBloques ? "!inner" : ""}(motif, bloque_le)`;
 
 
 export async function chargerMembres({ terme, role, page, statut = "tous", depuis = null, avant = null }: FiltresMembres): Promise<{ membres: MembreAdmin[]; total: number }> {
   const recherche = nettoyerRechercheMembre(terme);
   const debut = page * MEMBRES_PAR_PAGE;
   const lire = (avecBlocage: boolean) => {
-    const blocage = avecBlocage ? `, membres_bloques${statut === "bloques" ? "!inner" : ""}(motif, bloque_le)` : "";
+    const blocage = avecBlocage ? `, ${relationBlocage(statut === "bloques")}` : "";
     return avecRoleCode(`id, pseudo, nom_affiche, avatar_url, role, reputation, cree_le${blocage}`, async (select) => {
       let requete = supabase.from("profils").select(select, { count: "exact" });
       if (recherche) requete = requete.or(`pseudo.ilike.*${recherche}*,nom_affiche.ilike.*${recherche}*`);
