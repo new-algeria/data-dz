@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { ArrowLeft, Bug, CheckCircle2, FilePlus2, Loader2, RefreshCw, Search, Trash2, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FilePlus2, Loader2, RefreshCw, Search, Trash2, X } from "lucide-react";
 import { MiseEnPage, Carte } from "@/components/MiseEnPage";
 import { MessageAuth } from "@/components/auth/MessageAuth";
 import { ChampsProposition } from "@/components/propositions/ChampsProposition";
@@ -17,7 +17,7 @@ import { useLangue } from "@/hooks/use-langue";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
 import { cleErreur, cleErreurFichier } from "@/lib/erreurs";
 import { valeursDepuisDonnee, valeursVides, validerValeurs, versChamps, type ValeursFormulaire } from "@/lib/formulaire-soumission";
-import { estSynchronisee, rechercherDonnees, type DonneeModifiable } from "@/lib/referentiels";
+import { rechercherDonnees, type DonneeModifiable } from "@/lib/referentiels";
 import { routes } from "@/lib/routes";
 import {
   creerSoumission,
@@ -32,8 +32,6 @@ import {
 } from "@/lib/soumissions";
 import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
-
-const URL_SIGNALEMENT_GEOALGERIA = "https://github.com/yasserstudio/geoalgeria/issues";
 
 interface FichierAEnvoyer {
   cle: string;
@@ -75,32 +73,18 @@ const ChoixDonnee = ({ surChoix }: { surChoix: (donnee: DonneeModifiable) => voi
         <p className="py-6 text-center text-sm text-muted-foreground">{t("propositions.aucuneDonnee")}</p>
       ) : (
         <ul className="divide-y rounded-xl border bg-white dark:bg-gray-900">
-          {requete.data.map((donnee) => {
-            const synchronisee = estSynchronisee(donnee);
-            return (
-              <li key={donnee.id} className="flex flex-wrap items-center gap-3 p-3">
-                <div className="min-w-0 flex-1">
-                  <p className={cn("font-medium", synchronisee && "text-muted-foreground")}>{texteTraduit(donnee.titre, langue)}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {donnee.sources?.nom}
-                    {synchronisee && ` · ${t("propositions.donneeSynchronisee")}`}
-                  </p>
-                </div>
-                {synchronisee ? (
-                  <Button asChild size="sm" variant="ghost" className="gap-1.5 text-amber-700 dark:text-amber-400">
-                    <a href={URL_SIGNALEMENT_GEOALGERIA} target="_blank" rel="noopener noreferrer">
-                      <Bug className="h-4 w-4" />
-                      {t("propositions.signalerGeoalgeria")}
-                    </a>
-                  </Button>
-                ) : (
-                  <Button size="sm" variant="outline" onClick={() => surChoix(donnee)}>
-                    {t("propositions.choisir")}
-                  </Button>
-                )}
-              </li>
-            );
-          })}
+          {/* Les données de GeoAlgeria n'apparaissent pas ici : elles se corrigent chez GeoAlgeria (voir rechercherDonnees). */}
+          {requete.data.map((donnee) => (
+            <li key={donnee.id} className="flex flex-wrap items-center gap-3 p-3">
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">{texteTraduit(donnee.titre, langue)}</p>
+                <p className="text-xs text-muted-foreground">{donnee.sources?.nom}</p>
+              </div>
+              <Button size="sm" variant="outline" onClick={() => surChoix(donnee)}>
+                {t("propositions.choisir")}
+              </Button>
+            </li>
+          ))}
         </ul>
       )}
     </div>

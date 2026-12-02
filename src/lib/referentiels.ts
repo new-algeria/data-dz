@@ -97,6 +97,11 @@ export interface DonneeModifiable {
 export const estSynchronisee = (donnee: Pick<DonneeModifiable, "sources">) =>
   donnee.sources?.type === "synchronisee" || donnee.sources?.slug === "geoalgeria";
 
+/**
+ * Données qu'un membre peut proposer de mettre à jour : jamais celles de GeoAlgeria ni des sources synchronisées
+ * (elles se corrigent chez leur source). Le catalogue est petit : on lit large puis on retire ces données, pour
+ * que la liste ne paraisse pas vide.
+ */
 export async function rechercherDonnees(terme: string): Promise<DonneeModifiable[]> {
   let requete = supabase
     .from("datasets")
@@ -105,7 +110,7 @@ export async function rechercherDonnees(terme: string): Promise<DonneeModifiable
   if (terme.trim()) {
     requete = requete.textSearch("recherche", terme.trim(), { config: "simple", type: "websearch" });
   }
-  const { data, error } = await requete.order("titre->>fr").limit(20);
+  const { data, error } = await requete.order("titre->>fr").limit(200);
   if (error) throw error;
-  return (data ?? []) as unknown as DonneeModifiable[];
+  return ((data ?? []) as unknown as DonneeModifiable[]).filter((donnee) => !estSynchronisee(donnee)).slice(0, 20);
 }
