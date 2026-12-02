@@ -179,6 +179,6 @@ Toute aide est bienvenue : code, design, traduction, signalement d'erreurs dans 
 
 <div align="center">
 
-Un projet de [New Algeria](https://newalgeria.org) · [GitHub](https://github.com/new-algeria) · [X](https://x.com/newalgeria_org) · [hello@newalgeria.org](mailto:hello@newalgeria.org)
+Un projet de [New Algeria](https://newalgeria.org) · [GitHub](https://github.com/new-algeria) · [LinkedIn](https://www.linkedin.com/company/106182021/) · [Instagram](https://www.instagram.com/newalgeria_org) · [TikTok](https://www.tiktok.com/@newalgeria_org) · [hello@newalgeria.org](mailto:hello@newalgeria.org)
 
 </div>
