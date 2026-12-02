@@ -15,7 +15,10 @@ import { texteTraduit } from "@/lib/traduction";
 import { useLangue } from "@/hooks/use-langue";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { feterTelechargement } from "@/lib/confettis";
-import { rappelerSoutien } from "@/lib/rappel-soutien";
+import { compterTelechargementSite } from "@/lib/compteur-telechargements";
+import { estMomentInvitation } from "@/lib/soutien";
+import { InvitationSoutien } from "@/components/soutien/InvitationSoutien";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { cleErreurTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
 import type { Donnee, Ressource } from "@/lib/types";
 import { catalogueParCategorie, routes } from "@/lib/routes";
@@ -87,24 +90,45 @@ const BoutonTelecharger = ({ ressources, slug }: { ressources: Ressource[]; slug
 const BoutonTelechargementDirect = ({ slug, nom, format, etiquette }: { slug: string; nom: string; format: string; etiquette: string }) => {
   const { t } = useTranslation();
   const [enCours, setEnCours] = useState(false);
+  /** Tous les 5 téléchargements : invitation à soutenir avant de lancer celui-ci (voir `InvitationSoutien`). */
+  const [invitation, setInvitation] = useState<number | null>(null);
   const telecharger = async () => {
     setEnCours(true);
     try {
       window.location.assign(await lienTelechargementSite(slug, nom, format));
       void feterTelechargement();
-      rappelerSoutien(t);
     } catch (probleme) {
       toast.error(t(cleErreurTelechargement(probleme)));
     } finally {
       setEnCours(false);
     }
   };
+  const demander = () => {
+    const nombre = compterTelechargementSite();
+    if (estMomentInvitation(nombre)) setInvitation(nombre);
+    else void telecharger();
+  };
   return (
-    <Button size="lg" onClick={() => void telecharger()} disabled={enCours} className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
+    <>
+    <Dialog open={invitation !== null} onOpenChange={(ouvert) => !ouvert && setInvitation(null)}>
+      <DialogContent className="sm:max-w-md">
+        {invitation !== null && (
+          <InvitationSoutien
+            nombre={invitation}
+            onContinuer={() => {
+              setInvitation(null);
+              void telecharger();
+            }}
+          />
+        )}
+      </DialogContent>
+    </Dialog>
+    <Button size="lg" onClick={demander} disabled={enCours} className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
       {enCours ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Download className="h-5 w-5" aria-hidden />}
       {t("fiche.telecharger")}
       <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs font-semibold" dir="ltr">{etiquette}</span>
     </Button>
+    </>
   );
 };
 

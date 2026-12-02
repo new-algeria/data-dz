@@ -485,7 +485,7 @@
         {
           "id": "controller",
           "titre": "Who is responsible?",
-          "texte": "The **data-dz** ([data-dz.com](https://www.data-dz.com)) and **New Algeria** ([newalgeria.org](https://newalgeria.org)) websites are run by the New Algeria project. They share the same account and the same privacy rules.\n\nFor any question about your data: [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com)."
+          "texte": "The **data-dz** ([data-dz.com](https://www.data-dz.com)) and **New Algeria** ([newalgeria.org](https://newalgeria.org)) websites are run by the New Algeria project. They share the same account and the same privacy rules.\n\nFor any question about your data: [hello@newalgeria.org](mailto:hello@newalgeria.org)."
         },
         {
           "id": "law",
@@ -535,7 +535,7 @@
         {
           "id": "rights",
           "titre": "Your rights",
-          "texte": "Under Law 18-07, you can at any time:\n\n- be **informed** of how your data is used (that is what this page is for);\n- **access** your data and get a copy;\n- **correct** it, directly from [My profile](/profile);\n- **object** to processing on legitimate grounds;\n- **delete** your account and your data, directly with the “Delete my account” button in [My profile](/profile), or on request.\n\nTo exercise these rights: [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com). We reply as soon as possible, and within one month at the latest.\n\nIf you believe your rights are not respected, you can contact the **National Authority for the Protection of Personal Data (ANPDP)** (Algeria)."
+          "texte": "Under Law 18-07, you can at any time:\n\n- be **informed** of how your data is used (that is what this page is for);\n- **access** your data and get a copy;\n- **correct** it, directly from [My profile](/profile);\n- **object** to processing on legitimate grounds;\n- **delete** your account and your data, directly with the “Delete my account” button in [My profile](/profile), or on request.\n\nTo exercise these rights: [hello@newalgeria.org](mailto:hello@newalgeria.org). We reply as soon as possible, and within one month at the latest.\n\nIf you believe your rights are not respected, you can contact the **National Authority for the Protection of Personal Data (ANPDP)** (Algeria)."
         }
       ]
     },
@@ -587,7 +587,7 @@
         {
           "id": "report",
           "titre": "Report a problem",
-          "texte": "An error in the data, abusive content or just a question: write to [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com).\n\nFor GeoAlgeria data, you can also use the “Report an error” link on the dataset page."
+          "texte": "An error in the data, abusive content or just a question: write to [hello@newalgeria.org](mailto:hello@newalgeria.org).\n\nFor GeoAlgeria data, you can also use the “Report an error” link on the dataset page."
         },
         {
           "id": "changes",
@@ -1208,7 +1208,8 @@
       "gratuit": "Free, no strings attached. Your account also lets you follow your favourite datasets.",
       "verification": "Checking your session…"
     },
-    "bloque": "Your account can no longer download data. If you think this is a mistake, please contact us."
+    "bloque": "Your account can no longer download data. If you think this is a mistake, please contact us.",
+    "pause": "Wow, lots of downloads today! 😅 Take a little break and come back tomorrow. Need large volumes? The public API is made for that."
   },
   "api": {
     "copier": "Copy the API URL",
@@ -1939,10 +1940,13 @@
       }
     },
     "merci": "Thank you, from the bottom of our hearts 🇩🇿",
-    "rappel": {
-      "titre": "Did this data help you? 💚",
-      "texte": "data-dz is free and run by volunteers. A small coffee helps us keep it open.",
-      "bouton": "Support"
+    "invitation": {
+      "titre": "Is this data useful to you?",
+      "compteur": "You've already started {{nombre}} downloads on data-dz 🎉",
+      "texte": "The site is free, ad-free and run by volunteers. If this data helps with your studies, research or project, a small coffee helps us keep it open for everyone.",
+      "soutenir": "Support data-dz on Ko-fi",
+      "continuer": "No thanks, download",
+      "note": "Your download starts either way 💚"
     }
   }
 }

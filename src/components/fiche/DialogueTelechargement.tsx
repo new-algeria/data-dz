@@ -8,7 +8,9 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { appelerApi } from "@/lib/api";
 import { feterTelechargement } from "@/lib/confettis";
-import { rappelerSoutien } from "@/lib/rappel-soutien";
+import { compterTelechargementSite } from "@/lib/compteur-telechargements";
+import { estMomentInvitation } from "@/lib/soutien";
+import { InvitationSoutien } from "@/components/soutien/InvitationSoutien";
 import { cleErreurTelechargement, fichierDemande, lienRetourTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
 import { formaterTaille, sourcesDesFichiers } from "@/lib/fichiers";
 import { aSourceConvertible, telechargementsRessource } from "@/lib/fiche";
@@ -72,6 +74,8 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
   const [erreur, setErreur] = useState<string | null>(null);
   const [apercu, setApercu] = useState<Record<string, unknown>[]>([]);
   const [etatApercu, setEtatApercu] = useState<"repos" | "chargement" | "pret" | "erreur">("repos");
+  /** Tous les 5 téléchargements : invitation à soutenir avant de lancer celui-ci (nombre de téléchargements). */
+  const [invitation, setInvitation] = useState<number | null>(null);
 
   // Chaque ouverture (bouton ou pilotage extérieur) repart du fichier demandé.
   const [ouvertAvant, setOuvertAvant] = useState(ouvert);
@@ -81,6 +85,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
       setNom(nomParDefaut());
       setStatut("pret");
       setErreur(null);
+      setInvitation(null);
     }
   }
 
@@ -153,13 +158,19 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
       // Un seul téléchargement enregistré, avec le compte du membre (route download-link de l'API).
       window.location.assign(await lienTelechargementSite(slug, ressource.nom, choisi.format));
       void feterTelechargement();
-      rappelerSoutien(t);
       setStatut("pret");
       setOuvert(false);
     } catch (probleme) {
       setStatut("erreur");
       setErreur(t(cleErreurTelechargement(probleme)));
     }
+  };
+
+  // Le compteur avance à chaque demande ; au 5e, 10e… l'invitation passe avant le téléchargement (jamais bloquant).
+  const demanderTelechargement = () => {
+    const nombre = compterTelechargementSite();
+    if (estMomentInvitation(nombre)) setInvitation(nombre);
+    else void telecharger();
   };
 
   return (
@@ -185,8 +196,16 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
         </DialogTrigger>
       )}
 
-      <DialogContent className={cn("max-h-[90vh] overflow-y-auto", session ? "sm:max-w-5xl" : "sm:max-w-md")}>
-        {!session ? (
+      <DialogContent className={cn("max-h-[90vh] overflow-y-auto", session && invitation === null ? "sm:max-w-5xl" : "sm:max-w-md")}>
+        {session && invitation !== null ? (
+          <InvitationSoutien
+            nombre={invitation}
+            onContinuer={() => {
+              setInvitation(null);
+              void telecharger();
+            }}
+          />
+        ) : !session ? (
           chargement ? (
             <div className="flex justify-center py-16" role="status" aria-label={t("telechargement.connexion.verification")}>
               <Loader2 className="h-6 w-6 animate-spin text-emerald-700" aria-hidden />
@@ -304,7 +323,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
         )}
 
         <DialogFooter>
-          <Button onClick={telecharger} disabled={statut === "conversion"} className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800">
+          <Button onClick={demanderTelechargement} disabled={statut === "conversion"} className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800">
             {statut === "conversion" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
             {statut === "conversion" ? t("telechargement.preparation") : t("telechargement.bouton", { format: choisi.format.toUpperCase() })}
           </Button>

@@ -5,6 +5,7 @@ import { faGithub, faLinkedin, faXTwitter, type IconDefinition } from "@fortawes
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Heart } from "lucide-react";
 import { useSection } from "@/hooks/use-section";
+import { EMAIL_CONTACT } from "@/lib/contact";
 import { routes } from "@/lib/routes";
 import { DrapeauAlgerie } from "./DrapeauAlgerie";
 import { MascottePied } from "./MascottePied";
@@ -37,7 +38,7 @@ const Footer = () => {
   const { t } = useTranslation();
   const section = useSection();
   const annee = new Date().getFullYear();
-  const lienContact = `mailto:admin@newalgeria.org?subject=${encodeURIComponent(t("contact.sujet"))}&body=${encodeURIComponent(t("contact.corps"))}`;
+  const lienContact = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent(t("contact.sujet"))}&body=${encodeURIComponent(t("contact.corps"))}`;
 
   return (
     <footer className="mt-auto w-full border-t border-border bg-muted/40 dark:bg-black/25">

@@ -485,7 +485,7 @@
         {
           "id": "controller",
           "titre": "Qui est responsable ?",
-          "texte": "Les sites **data-dz** ([data-dz.com](https://www.data-dz.com)) et **New Algeria** ([newalgeria.org](https://newalgeria.org)) sont portés par le projet New Algeria. Ils partagent le même compte et les mêmes règles de confidentialité.\n\nPour toute question sur vos données : [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com)."
+          "texte": "Les sites **data-dz** ([data-dz.com](https://www.data-dz.com)) et **New Algeria** ([newalgeria.org](https://newalgeria.org)) sont portés par le projet New Algeria. Ils partagent le même compte et les mêmes règles de confidentialité.\n\nPour toute question sur vos données : [hello@newalgeria.org](mailto:hello@newalgeria.org)."
         },
         {
           "id": "law",
@@ -535,7 +535,7 @@
         {
           "id": "rights",
           "titre": "Vos droits",
-          "texte": "Conformément à la loi 18-07, vous pouvez à tout moment :\n\n- être **informé** de l'usage de vos données (c'est l'objet de cette page) ;\n- **accéder** à vos données et en obtenir une copie ;\n- les **corriger**, directement depuis [Mon profil](/profile) ;\n- vous **opposer** à un traitement pour un motif légitime ;\n- **supprimer** votre compte et vos données, directement avec le bouton « Supprimer mon compte » de [Mon profil](/profile), ou sur simple demande.\n\nPour exercer ces droits : [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com). Nous répondons dans les meilleurs délais, et au plus tard dans un mois.\n\nSi vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'**Autorité nationale de protection des données à caractère personnel (ANPDP)** (Algérie)."
+          "texte": "Conformément à la loi 18-07, vous pouvez à tout moment :\n\n- être **informé** de l'usage de vos données (c'est l'objet de cette page) ;\n- **accéder** à vos données et en obtenir une copie ;\n- les **corriger**, directement depuis [Mon profil](/profile) ;\n- vous **opposer** à un traitement pour un motif légitime ;\n- **supprimer** votre compte et vos données, directement avec le bouton « Supprimer mon compte » de [Mon profil](/profile), ou sur simple demande.\n\nPour exercer ces droits : [hello@newalgeria.org](mailto:hello@newalgeria.org). Nous répondons dans les meilleurs délais, et au plus tard dans un mois.\n\nSi vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'**Autorité nationale de protection des données à caractère personnel (ANPDP)** (Algérie)."
         }
       ]
     },
@@ -587,7 +587,7 @@
         {
           "id": "report",
           "titre": "Signaler un problème",
-          "texte": "Erreur dans une donnée, contenu abusif ou simple question : écrivez à [newalgeria.org@gmail.com](mailto:newalgeria.org@gmail.com).\n\nPour les données GeoAlgeria, vous pouvez aussi utiliser le lien « Signaler une erreur » de la fiche."
+          "texte": "Erreur dans une donnée, contenu abusif ou simple question : écrivez à [hello@newalgeria.org](mailto:hello@newalgeria.org).\n\nPour les données GeoAlgeria, vous pouvez aussi utiliser le lien « Signaler une erreur » de la fiche."
         },
         {
           "id": "changes",
@@ -1208,7 +1208,8 @@
       "gratuit": "Gratuit, sans engagement. Votre compte sert aussi à suivre vos données préférées.",
       "verification": "Vérification de la connexion…"
     },
-    "bloque": "Votre compte ne peut plus télécharger de données. Si vous pensez qu'il s'agit d'une erreur, écrivez-nous."
+    "bloque": "Votre compte ne peut plus télécharger de données. Si vous pensez qu'il s'agit d'une erreur, écrivez-nous.",
+    "pause": "Waouh, beaucoup de téléchargements aujourd'hui ! 😅 Fais une petite pause et reviens demain. Besoin de gros volumes ? L'API publique est faite pour ça."
   },
   "api": {
     "copier": "Copier l'URL de l'API",
@@ -1933,10 +1934,13 @@
       }
     },
     "merci": "Merci, du fond du cœur 🇩🇿",
-    "rappel": {
-      "titre": "Ces données t'ont aidé ? 💚",
-      "texte": "data-dz est gratuit et porté par des bénévoles. Un petit café nous aide à le garder ouvert.",
-      "bouton": "Soutenir"
+    "invitation": {
+      "titre": "Ces données te sont utiles ?",
+      "compteur": "Tu as déjà lancé {{nombre}} téléchargements sur data-dz 🎉",
+      "texte": "Le site est gratuit, sans publicité, et porté par des bénévoles. Si ces données t'aident pour tes études, tes recherches ou ton projet, un petit café nous aide à le garder ouvert pour tous.",
+      "soutenir": "Soutenir data-dz sur Ko-fi",
+      "continuer": "Non merci, télécharger",
+      "note": "Ton téléchargement démarre dans tous les cas 💚"
     }
   }
 }

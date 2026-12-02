@@ -168,7 +168,7 @@ Toute aide est bienvenue : code, design, traduction, signalement d'erreurs dans 
 - Le dépôt est **public** : aucun secret ne doit y être commité (seul `.env.example` est versionné).
 - Seule la clé **publishable** de Supabase va dans le site, jamais la clé secrète / `service_role`.
 - La RLS est active sur toutes les tables : il ne faut jamais chercher à la contourner.
-- Une faille se signale en privé à **admin@newalgeria.org**, pas dans une issue publique.
+- Une faille se signale en privé à **hello@newalgeria.org**, pas dans une issue publique.
 
 ## 📜 Licences
 
@@ -179,6 +179,6 @@ Toute aide est bienvenue : code, design, traduction, signalement d'erreurs dans 
 
 <div align="center">
 
-Un projet de [New Algeria](https://newalgeria.org) · [GitHub](https://github.com/new-algeria) · [X](https://x.com/newalgeria_org) · [admin@newalgeria.org](mailto:admin@newalgeria.org)
+Un projet de [New Algeria](https://newalgeria.org) · [GitHub](https://github.com/new-algeria) · [X](https://x.com/newalgeria_org) · [hello@newalgeria.org](mailto:hello@newalgeria.org)
 
 </div>
