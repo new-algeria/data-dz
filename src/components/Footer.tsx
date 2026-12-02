@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { faGithub, faLinkedin, faXTwitter, type IconDefinition } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faInstagram, faLinkedin, faTiktok, type IconDefinition } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Heart } from "lucide-react";
 import { useSection } from "@/hooks/use-section";
@@ -14,7 +14,8 @@ const URL_DEPOT = "https://github.com/new-algeria/data-dz";
 
 const RESEAUX: { nom: string; url: string; icone: IconDefinition }[] = [
   { nom: "GitHub", url: URL_DEPOT, icone: faGithub },
-  { nom: "X", url: "https://x.com/newalgeria_org", icone: faXTwitter },
+  { nom: "Instagram", url: "https://www.instagram.com/newalgeria_org", icone: faInstagram },
+  { nom: "TikTok", url: "https://www.tiktok.com/@newalgeria_org", icone: faTiktok },
   { nom: "LinkedIn", url: "https://www.linkedin.com/company/106182021/", icone: faLinkedin },
 ];
 
