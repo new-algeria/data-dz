@@ -52,11 +52,13 @@ export async function lienTelechargementSite(slug: string, nom: string, format: 
 
 /**
  * Clé du message d'erreur d'un téléchargement du site : format impossible (422), compte bloqué par un
- * administrateur (403 `member_blocked`, voir /admin/users), sinon erreur générique.
+ * administrateur (403 `member_blocked`, voir /admin/users), limite du jour atteinte (429 `daily_download_limit` :
+ * « fais une pause, reviens demain »), sinon erreur générique.
  */
 export function cleErreurTelechargement(erreur: unknown): string {
   if (!(erreur instanceof ErreurApi)) return "telechargement.erreur";
   if (erreur.statut === 422) return "telechargement.indisponible";
   if (erreur.code === "member_blocked") return "telechargement.bloque";
+  if (erreur.code === "daily_download_limit") return "telechargement.pause";
   return "telechargement.erreur";
 }

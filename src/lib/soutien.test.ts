@@ -1,25 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { etatApresTelechargement, rappelSoutienDu } from "./soutien";
+import { estMomentInvitation, lireCompteur } from "./soutien";
 
-describe("rappel de soutien après un téléchargement", () => {
-  const maintenant = new Date("2026-12-01T12:00:00Z");
-
-  it("jamais au tout premier téléchargement, puis au suivant", () => {
-    expect(rappelSoutienDu(null, maintenant)).toBe(false);
-    expect(etatApresTelechargement(null, false, maintenant)).toBe("premier");
-    expect(rappelSoutienDu("premier", maintenant)).toBe(true);
+describe("invitation à soutenir", () => {
+  it("tous les 5 téléchargements, jamais avant", () => {
+    expect([1, 2, 3, 4].some(estMomentInvitation)).toBe(false);
+    expect(estMomentInvitation(5)).toBe(true);
+    expect([6, 7, 8, 9].some(estMomentInvitation)).toBe(false);
+    expect(estMomentInvitation(10)).toBe(true);
+    expect(estMomentInvitation(0)).toBe(false);
   });
 
-  it("une fois tous les 30 jours au plus", () => {
-    const etat = etatApresTelechargement("premier", true, maintenant);
-    expect(etat).toBe("2026-12-01T12:00:00.000Z");
-    expect(rappelSoutienDu(etat, new Date("2026-12-20T12:00:00Z"))).toBe(false);
-    expect(rappelSoutienDu(etat, new Date("2026-12-31T12:00:00Z"))).toBe(true);
-    // Sans rappel, la date du dernier rappel est gardée.
-    expect(etatApresTelechargement(etat, false, maintenant)).toBe(etat);
-  });
-
-  it("une valeur abîmée relance le rappel", () => {
-    expect(rappelSoutienDu("n'importe quoi", maintenant)).toBe(true);
+  it("lit un compteur absent ou abîmé comme 0", () => {
+    expect(lireCompteur(null)).toBe(0);
+    expect(lireCompteur("abc")).toBe(0);
+    expect(lireCompteur("-3")).toBe(0);
+    expect(lireCompteur("12")).toBe(12);
   });
 });

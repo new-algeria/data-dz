@@ -4,23 +4,17 @@
  */
 export const URL_KOFI = "https://ko-fi.com/datadz";
 
-/** Dernière fois que le petit rappel « soutenir » a été montré après un téléchargement (localStorage). */
-export const CLE_RAPPEL_SOUTIEN = "data-dz:soutien:rappel:v1";
+/** Nombre de téléchargements lancés depuis le site, dans ce navigateur (localStorage). */
+export const CLE_COMPTEUR_TELECHARGEMENTS = "data-dz:soutien:telechargements:v1";
 
-/** Le rappel ne revient pas plus d'une fois tous les 30 jours, et jamais au tout premier téléchargement. */
-export const JOURS_ENTRE_RAPPELS = 30;
+/** Tous les 5 téléchargements, une invitation à soutenir s'affiche avant que le téléchargement démarre. */
+export const TELECHARGEMENTS_ENTRE_INVITATIONS = 5;
 
-/**
- * Faut-il montrer le rappel ? `etat` = valeur stockée : `null` (jamais rien vu), « premier » (un premier
- * téléchargement a eu lieu, sans rappel), ou la date ISO du dernier rappel.
- */
-export function rappelSoutienDu(etat: string | null, maintenant = new Date()): boolean {
-  if (etat === null || etat === "premier") return etat === "premier";
-  const derniere = new Date(etat).getTime();
-  if (Number.isNaN(derniere)) return true;
-  return maintenant.getTime() - derniere >= JOURS_ENTRE_RAPPELS * 86_400_000;
+/** Compteur lu dans le stockage : une valeur absente ou abîmée vaut 0. */
+export function lireCompteur(valeur: string | null): number {
+  const nombre = Number.parseInt(valeur ?? "", 10);
+  return Number.isFinite(nombre) && nombre >= 0 ? nombre : 0;
 }
 
-/** Valeur à stocker après un téléchargement, selon qu'on a montré le rappel ou non. */
-export const etatApresTelechargement = (etat: string | null, rappelMontre: boolean, maintenant = new Date()) =>
-  rappelMontre ? maintenant.toISOString() : etat ?? "premier";
+/** Le n-ième téléchargement montre-t-il l'invitation ? (5e, 10e, 15e…) */
+export const estMomentInvitation = (nombre: number) => nombre > 0 && nombre % TELECHARGEMENTS_ENTRE_INVITATIONS === 0;
