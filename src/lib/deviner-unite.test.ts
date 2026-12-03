@@ -19,14 +19,15 @@ describe("unité des données connues (table par identifiant)", () => {
     ["poste", "bureaux et GAB", "offices and ATMs", "مكاتب وصرافات"],
     ["divisions-administratives", "communes", "municipalities", "بلديات"],
     ["mobilis", "points de vente", "outlets", "نقاط بيع"],
+    ["barrages-surface-eau", "barrages suivis", "dams tracked", "سدود متابَعة"],
   ])("%s", (slug, fr, en, ar) => {
     expect(devinerUnite("peu importe", "fr", slug)).toBe(fr);
     expect(devinerUnite("whatever", "en", slug)).toBe(en);
     expect(devinerUnite("أي", "ar", slug)).toBe(ar);
   });
 
-  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur et urbanisation", () => {
-    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(57);
+  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation et barrages", () => {
+    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(58);
     for (const unites of Object.values(UNITES_PAR_SLUG)) {
       expect(unites.fr && unites.en && unites.ar).toBeTruthy();
     }
