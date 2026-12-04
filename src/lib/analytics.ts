@@ -163,3 +163,14 @@ export function cumulsCatalogue(donnees: DonneeCumul[], limite = 10) {
     .slice(0, limite);
   return { totaux, top };
 }
+
+/**
+ * Vues ou téléchargements comptés avant le suivi détaillé (20 novembre 2026) : compteur cumulé du catalogue moins
+ * ce que la table datée a enregistré. Arrondi à la centaine inférieure (au-delà de 100) : c'est une indication.
+ * `null` s'il n'y a rien à signaler.
+ */
+export function avantSuivi(cumul: number, detaille: number): number | null {
+  const ecart = Math.max(0, enNombre(cumul) - enNombre(detaille));
+  const arrondi = ecart >= 100 ? Math.floor(ecart / 100) * 100 : ecart;
+  return arrondi > 0 ? arrondi : null;
+}

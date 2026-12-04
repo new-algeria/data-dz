@@ -13,6 +13,7 @@ import { useLangue } from "@/hooks/use-langue";
 import { chargerCatalogue } from "@/lib/catalogue";
 import {
   chargerComptes,
+  avantSuivi,
   cumulsCatalogue,
   chargerRepartition,
   chargerSerie,
@@ -44,7 +45,7 @@ const Carte = ({ titre, children, className }: { titre: string; children: React.
   </section>
 );
 
-const Tuile = ({ icone: Icone, libelle, valeur, couleur }: { icone: typeof Eye; libelle: string; valeur: string; couleur: string }) => (
+const Tuile = ({ icone: Icone, libelle, valeur, couleur, complement }: { icone: typeof Eye; libelle: string; valeur: string; couleur: string; complement?: string | null }) => (
   <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 dark:border-white/10 dark:bg-gray-950">
     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${couleur}1a`, color: couleur }}>
       <Icone className="h-5 w-5" aria-hidden />
@@ -52,6 +53,7 @@ const Tuile = ({ icone: Icone, libelle, valeur, couleur }: { icone: typeof Eye; 
     <div className="min-w-0">
       <p className="text-sm text-muted-foreground">{libelle}</p>
       <p className="text-2xl font-bold tabular-nums">{valeur}</p>
+      {complement && <p className="text-xs text-muted-foreground">{complement}</p>}
     </div>
   </div>
 );
@@ -63,58 +65,6 @@ const Vide = () => {
 
 const messageErreur = (erreur: unknown, t: (cle: string) => string) =>
   erreur instanceof MigrationAnalyticsAbsente ? t("analytics.migration") : t("analytics.erreur");
-
-/** Compteurs cumulés depuis la mise en ligne (datasets.nb_vues / nb_telechargements, lus dans le catalogue). */
-const CumulsDepuisLancement = () => {
-  const { t } = useTranslation();
-  const langue = useLangue();
-  const catalogue = useQuery({ queryKey: ["catalogue", "", null], queryFn: () => chargerCatalogue({ terme: "", categorie: null }) });
-  const { totaux, top } = useMemo(() => cumulsCatalogue(catalogue.data ?? []), [catalogue.data]);
-  const nombre = (n: number) => formaterNombre(n, langue);
-  return (
-    <Carte titre={t("analytics.cumul.titre")}>
-      <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t("analytics.cumul.aide")}</p>
-      {catalogue.isLoading && <Skeleton className="h-48 w-full" />}
-      {catalogue.error && <p className="text-sm text-red-600">{t("analytics.erreur")}</p>}
-      {catalogue.data && (
-        <div className="grid gap-4 lg:grid-cols-3">
-          <div className="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <Tuile icone={Eye} libelle={t("analytics.cumul.vues")} valeur={nombre(totaux.vues)} couleur={COULEUR_VUES} />
-            <Tuile icone={Download} libelle={t("analytics.cumul.telechargements")} valeur={nombre(totaux.telechargements)} couleur={COULEUR_TELECHARGEMENTS} />
-          </div>
-          <div className="min-w-0 lg:col-span-2">
-            {top.length === 0 ? (
-              <Vide />
-            ) : (
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-xs text-muted-foreground">
-                    <th className="pb-2 text-start font-medium">{t("analytics.donnee")}</th>
-                    <th className="pb-2 text-end font-medium">{t("analytics.vues")}</th>
-                    <th className="pb-2 text-end font-medium">{t("analytics.telechargementsCourt")}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-white/10">
-                  {top.map((d) => (
-                    <tr key={d.slug}>
-                      <td className="max-w-0 truncate py-2 pe-3">
-                        <Link to={routes.donnee(d.slug)} className="hover:underline">
-                          {texteTraduit(d.titre, langue) || d.slug}
-                        </Link>
-                      </td>
-                      <td className="py-2 text-end tabular-nums">{nombre(d.vues)}</td>
-                      <td className="py-2 text-end font-semibold tabular-nums">{nombre(d.telechargements)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        </div>
-      )}
-    </Carte>
-  );
-};
 
 const DetailCompte = ({ compte, intervalle, onFermer }: { compte: CompteTelechargements | null; intervalle: Intervalle; onFermer: () => void }) => {
   const { t } = useTranslation();
@@ -174,10 +124,21 @@ const PageAnalytics = () => {
   const top = useQuery({ queryKey: [...cle, "top"], queryFn: () => chargerTopDonnees(intervalle) });
   const repartition = useQuery({ queryKey: [...cle, "repartition"], queryFn: () => chargerRepartition(intervalle) });
   const comptes = useQuery({ queryKey: [...cle, "comptes"], queryFn: () => chargerComptes(intervalle) });
+  // « Depuis le début » : ce qui a été compté avant le suivi détaillé, en indication sous chaque chiffre.
+  const catalogue = useQuery({
+    queryKey: ["catalogue", "", null],
+    queryFn: () => chargerCatalogue({ terme: "", categorie: null }),
+    enabled: periode === "tout",
+  });
 
   const nombre = (n: number) => formaterNombre(n, langue);
   const locale = localeNombres(langue);
   const totaux = totauxSerie(serie.data ?? []);
+  const cumuls = periode === "tout" && catalogue.data ? cumulsCatalogue(catalogue.data).totaux : null;
+  const avant = (cumul: number | undefined, detaille: number) => {
+    const n = cumul === undefined ? null : avantSuivi(cumul, detaille);
+    return n ? t("analytics.avantSuivi", { nombre: nombre(n) }) : null;
+  };
   const points = (serie.data ?? []).map((p) => ({ ...p, libelle: libellePeriode(p.periode, intervalle.pas, locale) }));
   const formats = (repartition.data ?? []).filter((r) => r.dimension === "format");
   const origines = (repartition.data ?? []).filter((r) => r.dimension === "origine");
@@ -189,7 +150,6 @@ const PageAnalytics = () => {
       <MiseEnPage titre={t("analytics.titre")} sousTitre={t("analytics.sousTitre")} chemin={routes.adminAnalytics} largeur="large">
         <div className="grid gap-6">
           <EtatErreur message={messageErreur(serie.error, t)} onReessayer={() => void serie.refetch()} />
-          <CumulsDepuisLancement />
         </div>
       </MiseEnPage>
     );
@@ -222,8 +182,14 @@ const PageAnalytics = () => {
             [0, 1, 2].map((i) => <Skeleton key={i} className="h-[74px] rounded-2xl" />)
           ) : (
             <>
-              <Tuile icone={Eye} libelle={t("analytics.vues")} valeur={nombre(totaux.vues)} couleur={COULEUR_VUES} />
-              <Tuile icone={Download} libelle={t("analytics.telechargements")} valeur={nombre(totaux.telechargements)} couleur={COULEUR_TELECHARGEMENTS} />
+              <Tuile icone={Eye} libelle={t("analytics.vues")} valeur={nombre(totaux.vues)} couleur={COULEUR_VUES} complement={avant(cumuls?.vues, totaux.vues)} />
+              <Tuile
+                icone={Download}
+                libelle={t("analytics.telechargements")}
+                valeur={nombre(totaux.telechargements)}
+                couleur={COULEUR_TELECHARGEMENTS}
+                complement={avant(cumuls?.telechargements, totaux.telechargements)}
+              />
               <Tuile icone={UsersRound} libelle={t("analytics.comptesActifs")} valeur={nombre(comptes.data?.length ?? 0)} couleur="#8b5cf6" />
             </>
           )}
@@ -315,8 +281,6 @@ const PageAnalytics = () => {
             )}
           </Carte>
         </div>
-
-        <CumulsDepuisLancement />
 
         <Carte titre={t("analytics.parCompte")}>
           <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t("analytics.parCompteAide")}</p>

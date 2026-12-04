@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cumulsCatalogue, DEBUT_STATISTIQUES, enNombre, estPeriode, intervallePeriode, libellePeriode, part, pasPourDuree, totauxSerie } from "./analytics";
+import { avantSuivi, cumulsCatalogue, DEBUT_STATISTIQUES, enNombre, estPeriode, intervallePeriode, libellePeriode, part, pasPourDuree, totauxSerie } from "./analytics";
 
 const maintenant = new Date("2026-11-20T12:00:00Z");
 
@@ -65,5 +65,16 @@ describe("cumulsCatalogue", () => {
     );
     expect(totaux).toEqual({ vues: 63, telechargements: 13 });
     expect(top.map((l) => l.slug)).toEqual(["c", "b"]);
+  });
+});
+
+describe("avantSuivi", () => {
+  it("donne l'écart arrondi à la centaine inférieure", () => {
+    expect(avantSuivi(3480, 1210)).toBe(2200);
+    expect(avantSuivi(130, 75)).toBe(55);
+  });
+  it("ne signale rien sans écart", () => {
+    expect(avantSuivi(100, 100)).toBeNull();
+    expect(avantSuivi(90, 120)).toBeNull();
   });
 });
