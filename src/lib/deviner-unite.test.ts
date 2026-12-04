@@ -20,6 +20,7 @@ describe("unité des données connues (table par identifiant)", () => {
     ["divisions-administratives", "communes", "municipalities", "بلديات"],
     ["mobilis", "points de vente", "outlets", "نقاط بيع"],
     ["barrages-surface-eau", "barrages suivis", "dams tracked", "سدود متابَعة"],
+    ["patrimoine-unesco-algerie", "inscriptions à l'UNESCO", "UNESCO inscriptions", "عناصر مسجَّلة لدى اليونسكو"],
   ])("%s", (slug, fr, en, ar) => {
     expect(devinerUnite("peu importe", "fr", slug)).toBe(fr);
     expect(devinerUnite("whatever", "en", slug)).toBe(en);
@@ -27,7 +28,7 @@ describe("unité des données connues (table par identifiant)", () => {
   });
 
   it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation et barrages", () => {
-    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(58);
+    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(59);
     for (const unites of Object.values(UNITES_PAR_SLUG)) {
       expect(unites.fr && unites.en && unites.ar).toBeTruthy();
     }
