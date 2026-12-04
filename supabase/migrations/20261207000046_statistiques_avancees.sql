@@ -23,7 +23,7 @@ security definer
 set search_path = ''
 as $$
 begin
-  if not (public.est_admin() or coalesce((select auth.role()), '') = 'service_role') then
+  if not (public.est_admin() or coalesce((select auth.role()), '') = 'service_role' or current_setting('role', true) = 'service_role') then
     raise exception 'Réservé aux administrateurs' using errcode = '42501';
   end if;
   if p_debut is null or p_fin is null or p_fin <= p_debut then
