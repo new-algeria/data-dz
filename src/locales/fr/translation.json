@@ -283,9 +283,9 @@
     },
     "photoObjet": {
       "credit": "Photo : {{credits}}",
-      "voir": "Voir la photo sur Wikimedia Commons (auteur et licence)",
       "colonne": "Photo",
-      "sans": "Pas de photo"
+      "sans": "Pas de photo",
+      "agrandir": "Agrandir la photo de {{nom}}"
     }
   },
   "attribution": {
