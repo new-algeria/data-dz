@@ -3,6 +3,7 @@ import {
   angleGlisser,
   angleLePlusProche,
   angleMolette,
+  BAS_ZELLIGE,
   cibleVoisine,
   decalageMarche,
   DUREE_ENTREE,
@@ -11,8 +12,10 @@ import {
   HAUTEUR_CENTRE,
   HAUTEUR_MUR,
   HAUTEUR_TABLEAU,
+  HAUTEUR_ZELLIGE,
   interpolerPose,
   LARGEUR_TABLEAU,
+  nombreCarreaux,
   poseFocus,
   poseMarche,
   RAYON_EXT,
@@ -91,6 +94,141 @@ function textureTache(couleur: string, plein: number): THREE.Texture {
   ctx.fillRect(0, 0, 256, 256);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** Polygone fermé à partir de points en coordonnées polaires autour de (cx, cy). */
+function polygonePolaire(ctx: CanvasRenderingContext2D, cx: number, cy: number, points: [number, number][]) {
+  ctx.beginPath();
+  points.forEach(([r, a], i) => {
+    const x = cx + r * Math.cos(a);
+    const y = cy + r * Math.sin(a);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+}
+
+/** Étoile à `n` branches (rayons extérieur et intérieur alternés). */
+function etoile(ctx: CanvasRenderingContext2D, cx: number, cy: number, n: number, rExt: number, rInt: number, depart = 0) {
+  const points: [number, number][] = [];
+  for (let i = 0; i < 2 * n; i++) points.push([i % 2 ? rInt : rExt, depart + (i * Math.PI) / n]);
+  polygonePolaire(ctx, cx, cy, points);
+}
+
+/**
+ * Carreau de zellige dessiné sur canvas (motif original, géométrique, inspiré du zellige algérien) : rosace bleue de
+ * 16 pétales autour d'une étoile noire à 16 branches, joints blancs, étoiles ocre aux coins (elles se complètent d'un
+ * carreau à l'autre), pointes vertes, entre deux bordures noires et ocre. Répété horizontalement le long des murs.
+ */
+function textureZellige(): THREE.CanvasTexture {
+  const S = 512;
+  const BORD = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = S;
+  canvas.height = S + 2 * BORD;
+  const ctx = canvas.getContext("2d")!;
+  const JOINT = "#F3EEE2";
+  const BLEU = "#1D5BA6";
+  const BLEU_FONCE = "#143F78";
+  const NOIR = "#1C1A19";
+  const OCRE = "#C98E35";
+  const VERT = "#1E7A4E";
+  ctx.fillStyle = JOINT;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.lineJoin = "round";
+
+  // Bordures : filet ocre, bande noire ponctuée de losanges verts et ocre, filet ocre (en haut et en bas).
+  // Dessinée pour le haut, puis recopiée en miroir pour le bas.
+  const bordure = (y: (v: number) => number) => {
+    ctx.fillStyle = OCRE;
+    ctx.fillRect(0, Math.min(y(4), y(16)), S, 12);
+    ctx.fillStyle = NOIR;
+    ctx.fillRect(0, Math.min(y(22), y(56)), S, 34);
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = i % 2 ? OCRE : VERT;
+      polygonePolaire(ctx, 32 + i * 64, y(39), [[13, 0], [13, Math.PI / 2], [13, Math.PI], [13, (3 * Math.PI) / 2]]);
+      ctx.fill();
+    }
+  };
+  bordure((v) => v);
+  bordure((v) => canvas.height - v);
+
+  ctx.save();
+  ctx.translate(0, BORD);
+  ctx.beginPath();
+  ctx.rect(0, 0, S, S);
+  ctx.clip();
+  const c = S / 2;
+  const n = 16;
+  const pas = (2 * Math.PI) / n;
+
+  // Étoiles ocre à 8 branches aux quatre coins (un quart par carreau), cœur noir.
+  for (const [x, y] of [[0, 0], [S, 0], [0, S], [S, S]]) {
+    ctx.fillStyle = OCRE;
+    etoile(ctx, x, y, 8, 104, 66, Math.PI / 8);
+    ctx.fill();
+    ctx.strokeStyle = JOINT;
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    ctx.fillStyle = NOIR;
+    etoile(ctx, x, y, 8, 46, 30);
+    ctx.fill();
+  }
+
+  // Pointes vertes entre les pétales, et petits carreaux noirs au milieu des côtés.
+  for (let i = 0; i < n; i++) {
+    const a = (i + 0.5) * pas;
+    ctx.fillStyle = VERT;
+    polygonePolaire(ctx, c, c, [[150, a], [206, a - pas * 0.22], [232, a], [206, a + pas * 0.22]]);
+    ctx.fill();
+  }
+  for (const [x, y] of [[c, 0], [c, S], [0, c], [S, c]]) {
+    ctx.fillStyle = NOIR;
+    polygonePolaire(ctx, x, y, [[26, 0], [26, Math.PI / 2], [26, Math.PI], [26, (3 * Math.PI) / 2]]);
+    ctx.fill();
+  }
+
+  // Rosace : 16 pétales bleus en losange allongé, bord plus foncé, joint blanc.
+  for (let i = 0; i < n; i++) {
+    const a = i * pas;
+    const petale: [number, number][] = [[70, a], [138, a - pas * 0.46], [214, a], [138, a + pas * 0.46]];
+    const degrade = ctx.createLinearGradient(
+      c + 70 * Math.cos(a), c + 70 * Math.sin(a), c + 214 * Math.cos(a), c + 214 * Math.sin(a)
+    );
+    degrade.addColorStop(0, BLEU_FONCE);
+    degrade.addColorStop(0.45, BLEU);
+    degrade.addColorStop(1, BLEU_FONCE);
+    ctx.fillStyle = degrade;
+    polygonePolaire(ctx, c, c, petale);
+    ctx.fill();
+    ctx.strokeStyle = JOINT;
+    ctx.lineWidth = 6;
+    ctx.stroke();
+  }
+
+  // Étoile noire à 16 branches au centre, rehaussée d'un petit disque ocre.
+  ctx.fillStyle = NOIR;
+  etoile(ctx, c, c, n, 74, 50, pas / 2);
+  ctx.fill();
+  ctx.strokeStyle = JOINT;
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  ctx.fillStyle = OCRE;
+  etoile(ctx, c, c, 8, 26, 17);
+  ctx.fill();
+
+  // Reflet de l'émail : léger halo clair au centre du carreau.
+  const reflet = ctx.createRadialGradient(c * 0.8, c * 0.7, 0, c, c, S * 0.75);
+  reflet.addColorStop(0, "rgba(255,255,255,0.16)");
+  reflet.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = reflet;
+  ctx.fillRect(0, 0, S, S);
+  ctx.restore();
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
   return texture;
 }
 
@@ -301,6 +439,20 @@ export class SceneBalade {
     );
     plafond.rotation.x = -Math.PI / 2;
     plafond.position.y = HAUTEUR_MUR;
+
+    // Frise de zellige au bas des deux murs, juste devant eux (un nombre entier de carreaux sur chaque tour).
+    const anisotropie = this.rendu.capabilities.getMaxAnisotropy();
+    const frise = (rayon: number, cote: THREE.Side) => {
+      const texture = this.ajouter(textureZellige());
+      texture.repeat.x = nombreCarreaux(rayon);
+      texture.anisotropy = anisotropie;
+      ajouterMesh(
+        new THREE.CylinderGeometry(rayon, rayon, HAUTEUR_ZELLIGE, 240, 1, true),
+        new THREE.MeshBasicMaterial({ map: texture, side: cote })
+      ).position.y = BAS_ZELLIGE + HAUTEUR_ZELLIGE / 2;
+    };
+    frise(RAYON_EXT - 0.01, THREE.BackSide);
+    frise(RAYON_INT + 0.01, THREE.FrontSide);
   }
 
   private accrocherTableaux() {

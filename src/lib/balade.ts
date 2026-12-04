@@ -23,6 +23,20 @@ export const LARGEUR_TABLEAU = 1.9;
 export const HAUTEUR_TABLEAU = (LARGEUR_TABLEAU * 3) / 5;
 export const HAUTEUR_CENTRE = 1.95;
 
+/**
+ * Frise de zellige au bas des deux murs (clin d'œil à l'inscription du zellige au patrimoine de l'UNESCO) :
+ * carreaux de 50 cm entre deux bordures, sous les cartels (bas du cartel ≈ 0,8 m).
+ */
+export const COTE_ZELLIGE = 0.5;
+export const BAS_ZELLIGE = 0.06;
+/** Hauteur de la frise : un carreau et ses deux bordures (texture de 512 × 640 px). */
+export const HAUTEUR_ZELLIGE = (COTE_ZELLIGE * 640) / 512;
+
+/** Nombre entier de carreaux sur le tour d'un mur, pour que la frise se referme sans raccord visible. */
+export function nombreCarreaux(rayon: number, cote = COTE_ZELLIGE): number {
+  return Math.max(1, Math.round((2 * Math.PI * rayon) / cote));
+}
+
 /** Durées (ms) et constante de lissage de la marche (s). */
 export const DUREE_GLISSEMENT = 950;
 export const DUREE_ENTREE = 1400;

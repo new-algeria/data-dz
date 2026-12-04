@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  BAS_ZELLIGE,
+  HAUTEUR_CENTRE,
+  HAUTEUR_TABLEAU,
+  HAUTEUR_ZELLIGE,
+  nombreCarreaux,
   angleGlisser,
   angleLePlusProche,
   angleMolette,
@@ -113,5 +118,19 @@ describe("ordreBalade", () => {
     const d = (slug: string, nb_telechargements: number, nb_vues = 0) => ({ slug, nb_telechargements, nb_vues });
     expect(ordreBalade([d("a", 1), d("b", 5), d("c", 1, 9)]).map((x) => x.slug)).toEqual(["b", "c", "a"]);
     expect(ordreBalade(Array.from({ length: 80 }, (_, i) => d(String(i), i)))).toHaveLength(60);
+  });
+});
+
+describe("frise de zellige", () => {
+  it("referme le tour avec un nombre entier de carreaux d'environ 50 cm", () => {
+    expect(nombreCarreaux(RAYON_EXT)).toBe(226);
+    expect(nombreCarreaux(RAYON_INT)).toBe(153);
+    expect(nombreCarreaux(0.01)).toBe(1);
+    expect((2 * Math.PI * RAYON_EXT) / nombreCarreaux(RAYON_EXT)).toBeCloseTo(0.5, 2);
+  });
+
+  it("reste sous les cartels des tableaux", () => {
+    const basCartel = HAUTEUR_CENTRE - HAUTEUR_TABLEAU / 2 - 0.36 - (1.5 * 260) / 900 / 2;
+    expect(BAS_ZELLIGE + HAUTEUR_ZELLIGE).toBeLessThan(basCartel);
   });
 });
