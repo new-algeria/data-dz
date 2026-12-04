@@ -18,6 +18,8 @@ import type { Fichier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { champsLisibles, COULEUR_SANS_VALEUR, DEGRADE_VERT } from "@/lib/carte";
 import { useZoneCarte } from "@/components/fiche/ZoneCarte";
+import { chargerImageObjet, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
+import type { TFunction } from "i18next";
 
 // Au-delà de cette taille, le globe ne se charge que si le visiteur le demande.
 const SEUIL_GROS_FICHIER = 10 * 1024 * 1024;
@@ -71,6 +73,43 @@ function contenuPopup(proprietes: Record<string, unknown>, langue: string, couch
     conteneur.appendChild(ligne);
   });
   return conteneur;
+}
+
+// Valeurs Wikidata / Commons répétées dans une couche (erreurs de saisie), calculées une fois par fichier.
+const repeteesParDonnees = new WeakMap<object, Set<string>>();
+function repeteesDe(donnees: GeoJsonObject | undefined): Set<string> {
+  if (!donnees) return new Set();
+  let repetees = repeteesParDonnees.get(donnees);
+  if (!repetees) {
+    const entites = (donnees as FeatureCollection).features ?? [];
+    repetees = valeursRepetees(entites.map((entite) => (entite.properties ?? {}) as Record<string, unknown>));
+    repeteesParDonnees.set(donnees, repetees);
+  }
+  return repetees;
+}
+
+/** Photo de l'objet en haut de la popup, avec auteur, licence et lien vers sa page Commons (crédit obligatoire). */
+function figurePhoto(photo: PhotoObjet, alt: string, t: TFunction): HTMLElement {
+  const figure = document.createElement("figure");
+  figure.className = "popup-photo";
+  const image = document.createElement("img");
+  image.src = photo.vignette;
+  image.alt = alt;
+  image.decoding = "async";
+  image.referrerPolicy = "no-referrer";
+  image.addEventListener("error", () => figure.remove());
+  const legende = document.createElement("figcaption");
+  const lien = document.createElement("a");
+  lien.href = photo.page;
+  lien.target = "_blank";
+  lien.rel = "noopener noreferrer";
+  lien.title = t("fiche.photoObjet.voir");
+  lien.dir = "auto";
+  const credits = [photo.auteur, photo.licence].filter(Boolean).join(" · ");
+  lien.textContent = t("fiche.photoObjet.credit", { credits: credits || "Wikimedia Commons" });
+  legende.appendChild(lien);
+  figure.append(image, legende);
+  return figure;
 }
 
 // Couleurs des couches superposées, lisibles sur le fond OpenStreetMap.
@@ -210,11 +249,33 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
       }
       const contenu = contenuPopup(entite.properties, refLangue.current, new Set(parCalque.values()).size > 1 ? couche : undefined);
       if (!contenu) return;
+      const enveloppe = document.createElement("div");
+      enveloppe.appendChild(contenu);
       // La popup ne doit jamais être plus large que la carte, sinon elle est coupée sur mobile.
-      new maplibregl.Popup({ maxWidth: `${Math.min(300, carte.getContainer().clientWidth - 32)}px`, className: "popup-globe" })
+      const popup = new maplibregl.Popup({ maxWidth: `${Math.min(300, carte.getContainer().clientWidth - 32)}px`, className: "popup-globe" })
         .setLngLat(evenement.lngLat)
-        .setDOMContent(contenu)
+        .setDOMContent(enveloppe)
         .addTo(carte);
+      // Photo Wikidata / Commons de l'objet, ajoutée seulement si elle existe (rien ne bouge sinon).
+      const reference = referenceImage(entite.properties, repeteesDe(couche?.donnees));
+      if (reference) {
+        const titre = contenu.querySelector(".popup-donnee__titre")?.textContent ?? "";
+        chargerImageObjet(reference).then((photo) => {
+          if (!photo || !popup.isOpen()) return;
+          const figure = figurePhoto(photo, titre, i18n.t);
+          // Ajoutée une fois l'image prête, puis popup replacée : MapLibre choisit alors le côté où elle tient.
+          figure.querySelector("img")?.addEventListener("load", () => {
+            if (!popup.isOpen()) return;
+            enveloppe.prepend(figure);
+            popup.setLngLat(popup.getLngLat());
+            // Si la popup dépasse encore (point au bord d'une carte basse), la carte glisse juste ce qu'il faut.
+            const cadre = carte.getContainer().getBoundingClientRect();
+            const boite = popup.getElement().getBoundingClientRect();
+            const decalage = boite.bottom > cadre.bottom ? boite.bottom - cadre.bottom + 12 : boite.top < cadre.top ? boite.top - cadre.top - 12 : 0;
+            if (decalage) carte.panBy([0, decalage], { duration: 300 });
+          });
+        });
+      }
     });
     carte.on("mousemove", (evenement) => {
       const { calques, couches: parCalque } = calquesActifs.current;
