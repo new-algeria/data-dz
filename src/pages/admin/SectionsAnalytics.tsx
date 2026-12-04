@@ -244,7 +244,7 @@ export const CarteHeures = ({ cases, chargement, erreur }: { cases: CaseHeure[] 
         <Vide />
       ) : (
         <div className="overflow-x-auto" dir="ltr">
-          <div className="grid min-w-[560px] gap-1" style={{ gridTemplateColumns: "3rem repeat(24, minmax(0, 1fr))" }}>
+          <div className="grid min-w-[420px] gap-[3px]" style={{ gridTemplateColumns: "2.5rem repeat(24, minmax(0, 1fr))" }}>
             <span />
             {Array.from({ length: 24 }, (_, h) => (
               <span key={h} className="text-center text-[10px] tabular-nums text-muted-foreground">
@@ -554,7 +554,7 @@ export const GestionReperes = ({ reperes, erreur }: { reperes: Repere[] | undefi
           onChange={(e) => setLibelle(e.target.value)}
           placeholder={t("analytics.exempleRepere")}
           aria-label={t("analytics.libelleRepere")}
-          className="!m-0 h-9 min-w-0 flex-1 rounded-lg !border !border-gray-200 !bg-transparent px-3 text-base sm:text-sm dark:!border-white/10"
+          className="!m-0 order-first h-9 min-w-0 basis-full rounded-lg sm:order-none sm:basis-0 sm:flex-1 !border !border-gray-200 !bg-transparent px-3 text-base sm:text-sm dark:!border-white/10"
         />
         <button
           type="submit"
