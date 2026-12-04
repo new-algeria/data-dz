@@ -68,6 +68,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "commerce-exterieur-algerie": { fr: "valeurs annuelles", en: "yearly values", ar: "قيم سنوية" },
   "surface-batie-wilayas": { fr: "mesures par wilaya", en: "wilaya measurements", ar: "قياسات حسب الولاية" },
   "barrages-surface-eau": { fr: "barrages suivis", en: "dams tracked", ar: "سدود متابَعة" },
+  "patrimoine-unesco-algerie": { fr: "inscriptions à l'UNESCO", en: "UNESCO inscriptions", ar: "عناصر مسجَّلة لدى اليونسكو" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },
