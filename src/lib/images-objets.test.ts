@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { aColonneImage, chargerImagesObjets, cleReference, fichierCommons, lireP18, qidValide, referenceImage, valeursRepetees } from "./images-objets";
+import { aColonneImage, champImage, chargerImagesObjets, cleReference, fichierCommons, lireP18, qidValide, referenceImage, valeursRepetees } from "./images-objets";
 
 describe("qidValide", () => {
   it("accepte un identifiant seul", () => {
@@ -36,6 +36,9 @@ describe("referenceImage", () => {
     expect(referenceImage({ wikidata: "Q12218510" }, new Set(["Q12218510"]))).toBeNull();
     expect(referenceImage(null)).toBeNull();
   });
+  it("lit refs.wikidata (GeoAlgeria)", () => {
+    expect(referenceImage({ name: "Boukadir", refs: { osm: "node/4273180789", wikidata: "Q118134311" } })).toEqual({ wikidata: "Q118134311" });
+  });
 });
 
 describe("valeursRepetees", () => {
@@ -44,12 +47,29 @@ describe("valeursRepetees", () => {
     expect([...valeursRepetees(lignes)]).toEqual(["Q9"]);
     expect([...valeursRepetees(lignes, 2)].sort()).toEqual(["Q1", "Q9"]);
   });
+  it("compte un objet sur plusieurs lieux une seule fois", () => {
+    const lignes = ["Timimoun", "Adrar", "In Salah"].map((lieu) => ({ nom: "Foggaras", lieu, wikidata: "Q5" }));
+    expect(valeursRepetees(lignes).size).toBe(0);
+  });
+  it("lit aussi refs.wikidata", () => {
+    expect([...valeursRepetees([1, 2, 3].map((i) => ({ name: `Gare ${i}`, refs: { wikidata: "Q7" } })))]).toEqual(["Q7"]);
+  });
 });
 
 describe("aColonneImage", () => {
-  it("ne compte que les colonnes exactes", () => {
-    expect(aColonneImage(["nom", "wikidata"])).toBe(true);
-    expect(aColonneImage(["nom", "brand:wikidata", "operator:wikidata"])).toBe(false);
+  it("ne compte que les colonnes exactes, à la racine ou dans refs", () => {
+    expect(aColonneImage([{ nom: "A", wikidata: "Q1" }])).toBe(true);
+    expect(aColonneImage([{ nom: "A", refs: { osm: "node/1", wikidata: "Q1" } }])).toBe(true);
+    expect(aColonneImage([{ "brand:wikidata": "Q1", "operator:wikidata": "Q2" }])).toBe(false);
+  });
+});
+
+describe("champImage", () => {
+  it("lit refs en objet ou en texte JSON (propriétés MapLibre)", () => {
+    expect(champImage({ refs: { osm: "node/1", wikidata: "Q118134311" } }, "wikidata")).toBe("Q118134311");
+    expect(champImage({ refs: '{"osm":"node/1","wikidata":"Q118134311"}' }, "wikidata")).toBe("Q118134311");
+    expect(champImage({ refs: "{abîmé" }, "wikidata")).toBeNull();
+    expect(champImage({ wikidata: "Q1", refs: { wikidata: "Q2" } }, "wikidata")).toBe("Q1");
   });
 });
 

@@ -22,7 +22,7 @@ export interface ReferenceImage {
 const WIKIDATA = "https://www.wikidata.org";
 const COMMONS = "https://commons.wikimedia.org";
 export const LARGEUR_POPUP = 480;
-export const LARGEUR_MINIATURE = 96;
+export const LARGEUR_MINIATURE = 240;
 /** Une valeur présente sur autant d'objets (ou plus) n'est pas propre à un objet. */
 export const SEUIL_REPETITION = 3;
 
@@ -66,26 +66,64 @@ export function fichierCommons(valeur: unknown): string | null {
   return nom && MOTIF_FICHIER.test(nom) && !nom.includes("|") ? nom : null;
 }
 
-/** Valeurs (wikidata, fichier) présentes sur au moins `seuil` objets : à ignorer. */
-export function valeursRepetees(lignes: Record<string, unknown>[], seuil = SEUIL_REPETITION): Set<string> {
-  const comptes = new Map<string, number>();
-  for (const ligne of lignes) {
-    for (const cle of COLONNES_IMAGES) {
-      const v = texte(ligne?.[cle]);
-      if (v) comptes.set(v, (comptes.get(v) ?? 0) + 1);
+/** Sous-objets où certaines sources rangent leurs identifiants (GeoAlgeria : `refs: { osm, wikidata }`). */
+const SOUS_OBJETS = ["refs"] as const;
+
+/** Objet lu tel quel, ou depuis le texte JSON qu'en fait MapLibre dans les propriétés d'une entité. */
+function sousObjet(valeur: unknown): Record<string, unknown> | null {
+  if (valeur && typeof valeur === "object" && !Array.isArray(valeur)) return valeur as Record<string, unknown>;
+  if (typeof valeur === "string" && valeur.startsWith("{")) {
+    try {
+      const objet: unknown = JSON.parse(valeur);
+      return objet && typeof objet === "object" && !Array.isArray(objet) ? (objet as Record<string, unknown>) : null;
+    } catch {
+      return null;
     }
   }
-  return new Set([...comptes].filter(([, n]) => n >= seuil).map(([v]) => v));
+  return null;
 }
 
-/** Une donnée a-t-elle une colonne qui peut porter une photo ? */
-export const aColonneImage = (noms: Iterable<string>) => [...noms].some((nom) => (COLONNES_IMAGES as readonly string[]).includes(nom));
+/** Valeur d'une colonne d'image : à la racine de l'objet, sinon dans `refs`. */
+export function champImage(proprietes: Record<string, unknown> | null | undefined, cle: (typeof COLONNES_IMAGES)[number]): string | null {
+  if (!proprietes) return null;
+  const direct = texte(proprietes[cle]);
+  if (direct) return direct;
+  for (const nom of SOUS_OBJETS) {
+    const v = texte(sousObjet(proprietes[nom])?.[cle]);
+    if (v) return v;
+  }
+  return null;
+}
+
+const nomObjet = (ligne: Record<string, unknown>) => texte(ligne.nom_affiche) ?? texte(ligne.nom) ?? texte(ligne.name_fr) ?? texte(ligne.name);
+
+/**
+ * Valeurs (wikidata, fichier) portées par au moins `seuil` objets différents : à ignorer. Deux lignes du même nom
+ * (point + bâtiment, site sur plusieurs lieux) sont un seul objet.
+ */
+export function valeursRepetees(lignes: Record<string, unknown>[], seuil = SEUIL_REPETITION): Set<string> {
+  const objets = new Map<string, Set<string>>();
+  lignes.forEach((ligne, indice) => {
+    if (!ligne) return;
+    const objet = nomObjet(ligne) ?? `#${indice}`;
+    for (const cle of COLONNES_IMAGES) {
+      const v = champImage(ligne, cle);
+      if (!v) continue;
+      if (!objets.has(v)) objets.set(v, new Set());
+      objets.get(v)!.add(objet);
+    }
+  });
+  return new Set([...objets].filter(([, noms]) => noms.size >= seuil).map(([v]) => v));
+}
+
+/** Une donnée a-t-elle une colonne qui peut porter une photo (à la racine ou dans `refs`) ? */
+export const aColonneImage = (lignes: Record<string, unknown>[]) => lignes.some((ligne) => COLONNES_IMAGES.some((cle) => champImage(ligne, cle) !== null));
 
 /** Référence de la photo d'un objet : fichier Commons d'abord (direct), sinon Wikidata. */
 export function referenceImage(proprietes: Record<string, unknown> | null | undefined, repetees: Set<string> = new Set()): ReferenceImage | null {
   if (!proprietes) return null;
-  const garder = (cle: string) => {
-    const v = texte(proprietes[cle]);
+  const garder = (cle: (typeof COLONNES_IMAGES)[number]) => {
+    const v = champImage(proprietes, cle);
     return v && !repetees.has(v) ? v : null;
   };
   const fichier = fichierCommons(garder("wikimedia_commons")) ?? fichierCommons(garder("image"));

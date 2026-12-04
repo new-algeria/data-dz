@@ -99,15 +99,10 @@ function figurePhoto(photo: PhotoObjet, alt: string, t: TFunction): HTMLElement 
   image.referrerPolicy = "no-referrer";
   image.addEventListener("error", () => figure.remove());
   const legende = document.createElement("figcaption");
-  const lien = document.createElement("a");
-  lien.href = photo.page;
-  lien.target = "_blank";
-  lien.rel = "noopener noreferrer";
-  lien.title = t("fiche.photoObjet.voir");
-  lien.dir = "auto";
-  const credits = [photo.auteur, photo.licence].filter(Boolean).join(" · ");
-  lien.textContent = t("fiche.photoObjet.credit", { credits: credits || "Wikimedia Commons" });
-  legende.appendChild(lien);
+  legende.dir = "auto";
+  const credits = [photo.auteur, photo.licence, "Wikimedia Commons"].filter(Boolean).join(" · ");
+  legende.textContent = t("fiche.photoObjet.credit", { credits });
+  legende.title = legende.textContent;
   figure.append(image, legende);
   return figure;
 }
