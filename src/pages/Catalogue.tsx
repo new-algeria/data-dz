@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowDownWideNarrow, Compass, FileText, MapPin, RotateCcw, Search, SearchX } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -213,6 +214,11 @@ const Catalogue = () => {
     return recentsEnPremier(trierDonnees(filtrees, tri, langue), seuil);
   }, [requeteCatalogue.data, wilaya, format, tri, langue, seuil]);
   const filtresActifs = Boolean(saisie.trim() || categorie || wilaya || format);
+  // Recherche seule (sans autre filtre), réponse reçue et vide : le terme est noté, anonymement, pour /admin/analytics.
+  useRechercheSansResultat(
+    terme,
+    Boolean(terme) && !categorie && !wilaya && !format && requeteCatalogue.isSuccess && !requeteCatalogue.isPlaceholderData && listeDonnees.length === 0
+  );
 
   // Ressources mondiales pour l'IA : jamais dans la grille (le catalogue reste algérien), seulement un bandeau discret
   // vers /ai-datasets quand une recherche ou une catégorie correspond. Sans objet avec un filtre wilaya ou format.
