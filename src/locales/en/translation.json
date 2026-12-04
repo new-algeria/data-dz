@@ -501,7 +501,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason."
         },
         {
           "id": "purpose",
@@ -536,7 +536,7 @@
         {
           "id": "retention",
           "titre": "How long?",
-          "texte": "Your account data is kept as long as your account exists.\n\nWhen you delete your account: your profile, avatar, votes, favourites, notifications and submissions (with their files) are deleted. Your comments and ideas stay visible **without your name**, so discussions keep their meaning, and your downloads are no longer linked to you in the statistics."
+          "texte": "Your account data is kept as long as your account exists. Searches with no results are kept for 12 months.\n\nWhen you delete your account: your profile, avatar, votes, favourites, notifications and submissions (with their files) are deleted. Your comments and ideas stay visible **without your name**, so discussions keep their meaning, and your downloads are no longer linked to you in the statistics."
         },
         {
           "id": "rights",
@@ -1665,12 +1665,53 @@
     "vide": "No events in this period.",
     "migration": "Analytics are not enabled yet: apply migration 20261120000032_evenements_donnees.sql in Supabase.",
     "erreur": "Could not load analytics.",
-    "cumul": {
-      "titre": "Since launch",
-      "aide": "All-time counters for each published dataset, including before dated analytics started (20 November 2026). They don't depend on the selected period.",
-      "vues": "Total views",
-      "telechargements": "Total downloads"
-    }
+    "avantSuivi": "≈ +{{nombre}} before detailed tracking",
+    "migrationAvancee": "Section not enabled yet: apply the 20261207000046_statistiques_avancees.sql migration in Supabase.",
+    "csv": "CSV",
+    "vsPrecedente": "vs previous period",
+    "sansComparaison": "Nothing in the previous period",
+    "analyseDonnees": "What visitors do with the data",
+    "enHausse": "Trending up",
+    "enHausseAide": "Downloads gained compared with the previous period.",
+    "pasAssezHistorique": "Not enough history yet to compare this period: try \"7 days\".",
+    "nouveau": "new",
+    "avantApres": "{{avant}} → {{apres}} downloads",
+    "interetSansTelechargement": "Views without downloads",
+    "interetAide": "Many views, fewer than one download in 10: title, preview or formats to review?",
+    "vuesTaux": "{{vues}} views · {{taux}}%",
+    "dormantes": "No activity ({{nombre}} of {{total}})",
+    "dormantesAide": "No view and no download in this period: worth promoting or reviewing.",
+    "heures": "When visitors come",
+    "heuresAide": "Views and downloads by day and hour (Algiers time): the right time to publish a post.",
+    "caseHeure": "{{jour}} {{heure}}:00: {{nombre}}",
+    "moins": "Less",
+    "plus": "More",
+    "membres": "Members",
+    "membresAide": "Per week: new sign-ups, members who downloaded, and among them those who had already downloaded before.",
+    "nouveauxInscrits": "New sign-ups",
+    "inscritsActifs": "Of whom downloaded",
+    "activation": "Activation rate",
+    "inscrits": "Signed up",
+    "actifs": "Downloaded",
+    "revenants": "Came back",
+    "surveillance": "To watch today",
+    "surveillanceAide": "Accounts with 20 or more downloads since midnight (Algiers time); the limit is {{limite}} a day. Refreshed every minute.",
+    "rienASurveiller": "No account is close to the limit today.",
+    "compteJour": "{{nombre}}/{{limite}} · {{donnees}} datasets · last at {{heure}}",
+    "bloque": "{{nom}} is blocked.",
+    "debloque": "{{nom}} is unblocked.",
+    "erreurBlocage": "The change could not be saved.",
+    "recherches": "Searches with no results",
+    "recherchesAide": "What visitors search for without finding anything: data to add, or keywords to complete.",
+    "aucuneRecherche": "No search without results in this period.",
+    "rechercheDetail": "Searched on {{jours}} day(s), last on {{date}}",
+    "reperes": "Markers on the chart",
+    "jourRepere": "Marker day",
+    "libelleRepere": "Marker label",
+    "exempleRepere": "E.g. Instagram post on pharmacies",
+    "ajouterRepere": "Add",
+    "supprimerRepere": "Delete the marker \"{{libelle}}\"",
+    "erreurRepere": "The marker could not be saved."
   },
   "ressourcesIA": {
     "titre": "Data for AI",

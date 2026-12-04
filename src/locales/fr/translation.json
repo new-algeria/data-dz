@@ -501,7 +501,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif."
         },
         {
           "id": "purpose",
@@ -536,7 +536,7 @@
         {
           "id": "retention",
           "titre": "Combien de temps ?",
-          "texte": "Vos données de compte sont conservées tant que votre compte existe.\n\nQuand vous supprimez votre compte : votre profil, votre avatar, vos votes, favoris, notifications et propositions (avec leurs fichiers) sont supprimés. Vos commentaires et vos idées restent visibles **sans votre nom**, pour que les discussions gardent leur sens, et vos téléchargements ne sont plus rattachés à vous dans les statistiques."
+          "texte": "Vos données de compte sont conservées tant que votre compte existe. Les recherches sans résultat sont gardées 12 mois.\n\nQuand vous supprimez votre compte : votre profil, votre avatar, vos votes, favoris, notifications et propositions (avec leurs fichiers) sont supprimés. Vos commentaires et vos idées restent visibles **sans votre nom**, pour que les discussions gardent leur sens, et vos téléchargements ne sont plus rattachés à vous dans les statistiques."
         },
         {
           "id": "rights",
@@ -1659,12 +1659,53 @@
     "vide": "Aucun événement sur cette période.",
     "migration": "Les statistiques ne sont pas encore activées : appliquez la migration 20261120000032_evenements_donnees.sql dans Supabase.",
     "erreur": "Impossible de charger les statistiques.",
-    "cumul": {
-      "titre": "Depuis la mise en ligne",
-      "aide": "Compteurs cumulés de chaque donnée publiée, y compris avant le début des statistiques datées (20 novembre 2026). Ils ne dépendent pas de la période choisie.",
-      "vues": "Vues au total",
-      "telechargements": "Téléchargements au total"
-    }
+    "avantSuivi": "≈ +{{nombre}} avant le suivi détaillé",
+    "migrationAvancee": "Section pas encore activée : appliquez la migration 20261207000046_statistiques_avancees.sql dans Supabase.",
+    "csv": "CSV",
+    "vsPrecedente": "vs période précédente",
+    "sansComparaison": "Rien sur la période précédente",
+    "analyseDonnees": "Ce que font les visiteurs avec les données",
+    "enHausse": "En hausse",
+    "enHausseAide": "Téléchargements gagnés par rapport à la période précédente.",
+    "pasAssezHistorique": "Pas encore assez d'historique pour comparer cette période : essaie « 7 jours ».",
+    "nouveau": "nouveau",
+    "avantApres": "{{avant}} → {{apres}} téléchargements",
+    "interetSansTelechargement": "Vues sans téléchargement",
+    "interetAide": "Beaucoup de vues, moins d'un téléchargement pour 10 : titre, aperçu ou formats à revoir ?",
+    "vuesTaux": "{{vues}} vues · {{taux}} %",
+    "dormantes": "Sans activité ({{nombre}} sur {{total}})",
+    "dormantesAide": "Ni vue ni téléchargement sur la période : à mettre en avant, ou à revoir.",
+    "heures": "Quand les visiteurs viennent",
+    "heuresAide": "Vues et téléchargements par jour et par heure (heure d'Alger) : le bon moment pour publier un post.",
+    "caseHeure": "{{jour}} {{heure}} h : {{nombre}}",
+    "moins": "Moins",
+    "plus": "Plus",
+    "membres": "Membres",
+    "membresAide": "Par semaine : nouveaux inscrits, membres qui ont téléchargé, et parmi eux ceux qui étaient déjà venus télécharger avant.",
+    "nouveauxInscrits": "Nouveaux inscrits",
+    "inscritsActifs": "Dont ont téléchargé",
+    "activation": "Taux d'activation",
+    "inscrits": "Inscrits",
+    "actifs": "Ont téléchargé",
+    "revenants": "Sont revenus",
+    "surveillance": "À surveiller aujourd'hui",
+    "surveillanceAide": "Comptes à 20 téléchargements ou plus depuis minuit (heure d'Alger), la limite étant de {{limite}} par jour. Rafraîchi chaque minute.",
+    "rienASurveiller": "Aucun compte ne s'approche de la limite aujourd'hui.",
+    "compteJour": "{{nombre}}/{{limite}} · {{donnees}} données · dernier à {{heure}}",
+    "bloque": "{{nom}} est bloqué.",
+    "debloque": "{{nom}} est débloqué.",
+    "erreurBlocage": "Le changement n'a pas pu être enregistré.",
+    "recherches": "Recherches sans résultat",
+    "recherchesAide": "Ce que les visiteurs cherchent sans rien trouver : des données à ajouter, ou des mots-clés à compléter.",
+    "aucuneRecherche": "Aucune recherche sans résultat sur cette période.",
+    "rechercheDetail": "Cherché {{jours}} jour(s), dernière fois le {{date}}",
+    "reperes": "Repères sur la courbe",
+    "jourRepere": "Jour du repère",
+    "libelleRepere": "Libellé du repère",
+    "exempleRepere": "Ex. : post Instagram pharmacies",
+    "ajouterRepere": "Ajouter",
+    "supprimerRepere": "Supprimer le repère « {{libelle}} »",
+    "erreurRepere": "Le repère n'a pas pu être enregistré."
   },
   "ressourcesIA": {
     "titre": "Données pour l'IA",

@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Download, Eye, Loader2, UsersRound } from "lucide-react";
-import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { EtatErreur } from "@/components/EtatErreur";
 import { AvatarMembre } from "@/components/AvatarMembre";
@@ -13,6 +13,21 @@ import { useLangue } from "@/hooks/use-langue";
 import { chargerCatalogue } from "@/lib/catalogue";
 import {
   chargerComptes,
+  chargerComptesDuJour,
+  chargerDonneesPeriode,
+  chargerHeures,
+  chargerMembres,
+  chargerRecherches,
+  chargerReperes,
+  comparaisonPossible,
+  donneesDormantes,
+  interetSansTelechargement,
+  intervallePrecedent,
+  reperesSurSerie,
+  tendances,
+  totauxDonnees,
+  variation,
+  avantSuivi,
   cumulsCatalogue,
   chargerRepartition,
   chargerSerie,
@@ -21,7 +36,8 @@ import {
   estPeriode,
   intervallePeriode,
   libellePeriode,
-  MigrationAnalyticsAbsente,
+  messageErreurAnalytics,
+  MigrationAvanceeAbsente,
   part,
   PERIODES,
   totauxSerie,
@@ -33,18 +49,50 @@ import { formaterNombre, localeNombres } from "@/lib/fichiers";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
+import {
+  BoutonCsv,
+  Carte,
+  CarteDonneesAnalyse,
+  CarteHeures,
+  CarteMembres,
+  CarteRecherches,
+  CarteSurveillance,
+  GestionReperes,
+  Vide,
+} from "./SectionsAnalytics";
 
 const COULEUR_VUES = "#2f80ed";
 const COULEUR_TELECHARGEMENTS = "#10b981";
 
-const Carte = ({ titre, children, className }: { titre: string; children: React.ReactNode; className?: string }) => (
-  <section className={cn("min-w-0 rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 dark:border-white/10 dark:bg-gray-950", className)}>
-    <h2 className="mb-4 text-base font-semibold">{titre}</h2>
-    {children}
-  </section>
-);
+const abreger = (texte: string, longueur = 28) => (texte.length > longueur ? `${texte.slice(0, longueur - 1)}…` : texte);
 
-const Tuile = ({ icone: Icone, libelle, valeur, couleur }: { icone: typeof Eye; libelle: string; valeur: string; couleur: string }) => (
+const Evolution = ({ valeur }: { valeur: number | null | undefined }) => {
+  const { t } = useTranslation();
+  if (valeur === undefined) return null;
+  if (valeur === null) return <p className="text-xs text-muted-foreground">{t("analytics.sansComparaison")}</p>;
+  const couleur = valeur > 0 ? "text-emerald-600 dark:text-emerald-400" : valeur < 0 ? "text-red-600 dark:text-red-400" : "text-muted-foreground";
+  return (
+    <p className="text-xs text-muted-foreground">
+      <span className={cn("font-semibold tabular-nums", couleur)}>{valeur > 0 ? `+${valeur}` : valeur} %</span> {t("analytics.vsPrecedente")}
+    </p>
+  );
+};
+
+const Tuile = ({
+  icone: Icone,
+  libelle,
+  valeur,
+  couleur,
+  complement,
+  evolution,
+}: {
+  icone: typeof Eye;
+  libelle: string;
+  valeur: string;
+  couleur: string;
+  complement?: string | null;
+  evolution?: number | null;
+}) => (
   <div className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 dark:border-white/10 dark:bg-gray-950">
     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: `${couleur}1a`, color: couleur }}>
       <Icone className="h-5 w-5" aria-hidden />
@@ -52,69 +100,11 @@ const Tuile = ({ icone: Icone, libelle, valeur, couleur }: { icone: typeof Eye; 
     <div className="min-w-0">
       <p className="text-sm text-muted-foreground">{libelle}</p>
       <p className="text-2xl font-bold tabular-nums">{valeur}</p>
+      {complement && <p className="text-xs text-muted-foreground">{complement}</p>}
+      <Evolution valeur={evolution} />
     </div>
   </div>
 );
-
-const Vide = () => {
-  const { t } = useTranslation();
-  return <p className="py-6 text-center text-sm text-muted-foreground">{t("analytics.vide")}</p>;
-};
-
-const messageErreur = (erreur: unknown, t: (cle: string) => string) =>
-  erreur instanceof MigrationAnalyticsAbsente ? t("analytics.migration") : t("analytics.erreur");
-
-/** Compteurs cumulés depuis la mise en ligne (datasets.nb_vues / nb_telechargements, lus dans le catalogue). */
-const CumulsDepuisLancement = () => {
-  const { t } = useTranslation();
-  const langue = useLangue();
-  const catalogue = useQuery({ queryKey: ["catalogue", "", null], queryFn: () => chargerCatalogue({ terme: "", categorie: null }) });
-  const { totaux, top } = useMemo(() => cumulsCatalogue(catalogue.data ?? []), [catalogue.data]);
-  const nombre = (n: number) => formaterNombre(n, langue);
-  return (
-    <Carte titre={t("analytics.cumul.titre")}>
-      <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t("analytics.cumul.aide")}</p>
-      {catalogue.isLoading && <Skeleton className="h-48 w-full" />}
-      {catalogue.error && <p className="text-sm text-red-600">{t("analytics.erreur")}</p>}
-      {catalogue.data && (
-        <div className="grid gap-4 lg:grid-cols-3">
-          <div className="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <Tuile icone={Eye} libelle={t("analytics.cumul.vues")} valeur={nombre(totaux.vues)} couleur={COULEUR_VUES} />
-            <Tuile icone={Download} libelle={t("analytics.cumul.telechargements")} valeur={nombre(totaux.telechargements)} couleur={COULEUR_TELECHARGEMENTS} />
-          </div>
-          <div className="min-w-0 lg:col-span-2">
-            {top.length === 0 ? (
-              <Vide />
-            ) : (
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-xs text-muted-foreground">
-                    <th className="pb-2 text-start font-medium">{t("analytics.donnee")}</th>
-                    <th className="pb-2 text-end font-medium">{t("analytics.vues")}</th>
-                    <th className="pb-2 text-end font-medium">{t("analytics.telechargementsCourt")}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-white/10">
-                  {top.map((d) => (
-                    <tr key={d.slug}>
-                      <td className="max-w-0 truncate py-2 pe-3">
-                        <Link to={routes.donnee(d.slug)} className="hover:underline">
-                          {texteTraduit(d.titre, langue) || d.slug}
-                        </Link>
-                      </td>
-                      <td className="py-2 text-end tabular-nums">{nombre(d.vues)}</td>
-                      <td className="py-2 text-end font-semibold tabular-nums">{nombre(d.telechargements)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
-        </div>
-      )}
-    </Carte>
-  );
-};
 
 const DetailCompte = ({ compte, intervalle, onFermer }: { compte: CompteTelechargements | null; intervalle: Intervalle; onFermer: () => void }) => {
   const { t } = useTranslation();
@@ -133,7 +123,7 @@ const DetailCompte = ({ compte, intervalle, onFermer }: { compte: CompteTelechar
           <DialogDescription>{t("analytics.detailDescription")}</DialogDescription>
         </DialogHeader>
         {isLoading && <Loader2 className="mx-auto h-6 w-6 animate-spin text-muted-foreground" aria-hidden />}
-        {error && <p className="text-sm text-red-600">{messageErreur(error, t)}</p>}
+        {error && <p className="text-sm text-red-600">{messageErreurAnalytics(error, t)}</p>}
         {data && data.length === 0 && <Vide />}
         {data && data.length > 0 && (
           <ul className="divide-y divide-gray-100 text-sm dark:divide-white/10">
@@ -174,11 +164,33 @@ const PageAnalytics = () => {
   const top = useQuery({ queryKey: [...cle, "top"], queryFn: () => chargerTopDonnees(intervalle) });
   const repartition = useQuery({ queryKey: [...cle, "repartition"], queryFn: () => chargerRepartition(intervalle) });
   const comptes = useQuery({ queryKey: [...cle, "comptes"], queryFn: () => chargerComptes(intervalle) });
+  // Catalogue : données dormantes et, sur « Depuis le début », ce qui a été compté avant le suivi détaillé.
+  const catalogue = useQuery({ queryKey: ["catalogue", "", null], queryFn: () => chargerCatalogue({ terme: "", categorie: null }) });
+  // Statistiques avancées (migration 20261207000046) : chaque section gère sa propre erreur.
+  const comparable = periode !== "tout" && comparaisonPossible(intervalle);
+  const precedent = intervallePrecedent(intervalle);
+  const sansReessai = { retry: (n: number, e: unknown) => !(e instanceof MigrationAvanceeAbsente) && n < 2 };
+  const donnees = useQuery({ queryKey: [...cle, "donnees"], queryFn: () => chargerDonneesPeriode(intervalle), ...sansReessai });
+  const donneesAvant = useQuery({ queryKey: [...cle, "donnees-avant"], queryFn: () => chargerDonneesPeriode(precedent), enabled: comparable, ...sansReessai });
+  const heures = useQuery({ queryKey: [...cle, "heures"], queryFn: () => chargerHeures(intervalle), ...sansReessai });
+  const membres = useQuery({ queryKey: [...cle, "membres"], queryFn: () => chargerMembres(intervalle), ...sansReessai });
+  const recherches = useQuery({ queryKey: [...cle, "recherches"], queryFn: () => chargerRecherches(intervalle), ...sansReessai });
+  const reperes = useQuery({ queryKey: [...cle, "reperes"], queryFn: () => chargerReperes(intervalle), ...sansReessai });
+  const surveillance = useQuery({ queryKey: ["admin", "analytics", "comptes-du-jour"], queryFn: () => chargerComptesDuJour(), refetchInterval: 60_000, ...sansReessai });
 
   const nombre = (n: number) => formaterNombre(n, langue);
   const locale = localeNombres(langue);
   const totaux = totauxSerie(serie.data ?? []);
+  const cumuls = periode === "tout" && catalogue.data ? cumulsCatalogue(catalogue.data).totaux : null;
+  const avant = (cumul: number | undefined, detaille: number) => {
+    const n = cumul === undefined ? null : avantSuivi(cumul, detaille);
+    return n ? t("analytics.avantSuivi", { nombre: nombre(n) }) : null;
+  };
   const points = (serie.data ?? []).map((p) => ({ ...p, libelle: libellePeriode(p.periode, intervalle.pas, locale) }));
+  const marques = reperesSurSerie(reperes.data ?? [], serie.data ?? []);
+  const totauxAvant = comparable && donneesAvant.data ? totauxDonnees(donneesAvant.data) : null;
+  const evolution = (actuel: number, cle: "vues" | "telechargements") => (totauxAvant ? variation(actuel, totauxAvant[cle]) : undefined);
+  const titreDe = (d: { slug: string; titre: Record<string, string> | null }) => texteTraduit(d.titre, langue) || d.slug;
   const formats = (repartition.data ?? []).filter((r) => r.dimension === "format");
   const origines = (repartition.data ?? []).filter((r) => r.dimension === "origine");
   const totalRepartition = origines.reduce((s, r) => s + r.nombre, 0);
@@ -188,8 +200,7 @@ const PageAnalytics = () => {
     return (
       <MiseEnPage titre={t("analytics.titre")} sousTitre={t("analytics.sousTitre")} chemin={routes.adminAnalytics} largeur="large">
         <div className="grid gap-6">
-          <EtatErreur message={messageErreur(serie.error, t)} onReessayer={() => void serie.refetch()} />
-          <CumulsDepuisLancement />
+          <EtatErreur message={messageErreurAnalytics(serie.error, t)} onReessayer={() => void serie.refetch()} />
         </div>
       </MiseEnPage>
     );
@@ -222,14 +233,38 @@ const PageAnalytics = () => {
             [0, 1, 2].map((i) => <Skeleton key={i} className="h-[74px] rounded-2xl" />)
           ) : (
             <>
-              <Tuile icone={Eye} libelle={t("analytics.vues")} valeur={nombre(totaux.vues)} couleur={COULEUR_VUES} />
-              <Tuile icone={Download} libelle={t("analytics.telechargements")} valeur={nombre(totaux.telechargements)} couleur={COULEUR_TELECHARGEMENTS} />
+              <Tuile
+                icone={Eye}
+                libelle={t("analytics.vues")}
+                valeur={nombre(totaux.vues)}
+                couleur={COULEUR_VUES}
+                complement={avant(cumuls?.vues, totaux.vues)}
+                evolution={evolution(totaux.vues, "vues")}
+              />
+              <Tuile
+                icone={Download}
+                libelle={t("analytics.telechargements")}
+                valeur={nombre(totaux.telechargements)}
+                couleur={COULEUR_TELECHARGEMENTS}
+                complement={avant(cumuls?.telechargements, totaux.telechargements)}
+                evolution={evolution(totaux.telechargements, "telechargements")}
+              />
               <Tuile icone={UsersRound} libelle={t("analytics.comptesActifs")} valeur={nombre(comptes.data?.length ?? 0)} couleur="#8b5cf6" />
             </>
           )}
         </div>
 
-        <Carte titre={t("analytics.evolution")}>
+        <Carte
+          titre={t("analytics.evolution")}
+          actions={
+            <BoutonCsv
+              nom={`evolution-${periode}`}
+              desactive={!serie.data?.length}
+              entetes={["periode", "vues", "telechargements"]}
+              lignes={() => (serie.data ?? []).map((p) => [p.periode, p.vues, p.telechargements])}
+            />
+          }
+        >
           {serie.isLoading ? (
             <Skeleton className="h-72 w-full" />
           ) : (
@@ -246,15 +281,43 @@ const PageAnalytics = () => {
                   <Legend wrapperStyle={{ fontSize: 13 }} />
                   <Line type="monotone" dataKey="vues" name={t("analytics.vues")} stroke={COULEUR_VUES} strokeWidth={2} dot={false} />
                   <Line type="monotone" dataKey="telechargements" name={t("analytics.telechargements")} stroke={COULEUR_TELECHARGEMENTS} strokeWidth={2} dot={false} />
+                  {marques.map((m) => (
+                    <ReferenceLine
+                      key={m.indice}
+                      x={points[m.indice]?.libelle}
+                      stroke="#f59e0b"
+                      strokeDasharray="4 3"
+                      label={{ value: abreger(m.libelles.join(" · ")), position: "insideTopLeft", fontSize: 11, fill: "#d97706" }}
+                    />
+                  ))}
                 </LineChart>
               </ResponsiveContainer>
             </div>
           )}
           <p className="mt-3 text-xs text-muted-foreground">{t("analytics.note")}</p>
+          <GestionReperes reperes={reperes.data} erreur={reperes.error} />
         </Carte>
 
+        <CarteSurveillance comptes={surveillance.data} chargement={surveillance.isLoading} erreur={surveillance.error} />
+
         <div className="grid gap-4 lg:grid-cols-3">
-          <Carte titre={t("analytics.topDonnees")} className="lg:col-span-2">
+          <Carte
+            titre={t("analytics.topDonnees")}
+            className="lg:col-span-2"
+            actions={
+              <BoutonCsv
+                nom={`donnees-${periode}`}
+                desactive={!donnees.data?.length}
+                entetes={["slug", "titre", "vues", "telechargements"]}
+                lignes={() =>
+                  (donnees.data ?? [])
+                    .slice()
+                    .sort((a, b) => b.telechargements - a.telechargements || b.vues - a.vues)
+                    .map((d) => [d.slug, titreDe(d), d.vues, d.telechargements])
+                }
+              />
+            }
+          >
             {top.isLoading && <Skeleton className="h-48 w-full" />}
             {top.data && top.data.length === 0 && <Vide />}
             {top.data && top.data.length > 0 && (
@@ -316,12 +379,37 @@ const PageAnalytics = () => {
           </Carte>
         </div>
 
-        <CumulsDepuisLancement />
+        <CarteDonneesAnalyse
+          tendances={donnees.data && donneesAvant.data ? tendances(donnees.data, donneesAvant.data) : undefined}
+          comparable={comparable}
+          interet={donnees.data ? interetSansTelechargement(donnees.data) : undefined}
+          dormantes={donnees.data && catalogue.data ? donneesDormantes(catalogue.data, donnees.data, titreDe) : undefined}
+          totalCatalogue={catalogue.data?.length ?? 0}
+          chargement={donnees.isLoading || catalogue.isLoading || (comparable && donneesAvant.isLoading)}
+          erreur={donnees.error ?? donneesAvant.error}
+        />
 
-        <Carte titre={t("analytics.parCompte")}>
-          <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t("analytics.parCompteAide")}</p>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <CarteHeures cases={heures.data} chargement={heures.isLoading} erreur={heures.error} />
+          <CarteRecherches recherches={recherches.data} chargement={recherches.isLoading} erreur={recherches.error} />
+        </div>
+
+        <CarteMembres semaines={membres.data} chargement={membres.isLoading} erreur={membres.error} />
+
+        <Carte
+          titre={t("analytics.parCompte")}
+          aide={t("analytics.parCompteAide")}
+          actions={
+            <BoutonCsv
+              nom={`comptes-${periode}`}
+              desactive={!comptes.data?.length}
+              entetes={["pseudo", "nom", "telechargements", "donnees", "dernier"]}
+              lignes={() => (comptes.data ?? []).map((c) => [c.pseudo ?? "", c.nom_affiche ?? "", c.telechargements, c.donnees, c.dernier])}
+            />
+          }
+        >
           {comptes.isLoading && <Skeleton className="h-48 w-full" />}
-          {comptes.error && <p className="text-sm text-red-600">{messageErreur(comptes.error, t)}</p>}
+          {comptes.error && <p className="text-sm text-red-600">{messageErreurAnalytics(comptes.error, t)}</p>}
           {comptes.data && comptes.data.length === 0 && <Vide />}
           {comptes.data && comptes.data.length > 0 && (
             <div className="overflow-x-auto">

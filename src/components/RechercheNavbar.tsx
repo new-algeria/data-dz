@@ -1,6 +1,7 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { ArrowRight, MapPin, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AvatarMembre } from "@/components/AvatarMembre";
@@ -87,6 +88,8 @@ export const RechercheNavbar = ({
   const debutMembres = debutDonnees + resultats.length;
   const nbOptions = debutMembres + membresAffiches.length;
   const montrer = ouvert && terme.length > 0;
+  // Ni donnée ni wilaya pour ce terme (catalogue chargé) : noté anonymement pour /admin/analytics.
+  useRechercheSansResultat(terme, catalogue.length > 0 && resultats.length === 0 && wilayas.length === 0);
 
   const fermer = () => {
     setOuvert(false);
