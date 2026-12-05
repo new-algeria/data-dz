@@ -18,7 +18,7 @@ import type { Fichier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { champsLisibles, COULEUR_SANS_VALEUR, DEGRADE_VERT } from "@/lib/carte";
 import { useZoneCarte } from "@/components/fiche/ZoneCarte";
-import { chargerImageObjet, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
+import { chargerImageObjet, estImageEntiere, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
 import type { TFunction } from "i18next";
 
 // Au-delà de cette taille, le globe ne se charge que si le visiteur le demande.
@@ -91,7 +91,7 @@ function repeteesDe(donnees: GeoJsonObject | undefined): Set<string> {
 /** Photo de l'objet en haut de la popup, avec auteur, licence et lien vers sa page Commons (crédit obligatoire). */
 function figurePhoto(photo: PhotoObjet, alt: string, t: TFunction): HTMLElement {
   const figure = document.createElement("figure");
-  figure.className = "popup-photo";
+  figure.className = estImageEntiere(photo) ? "popup-photo popup-photo--entiere" : "popup-photo";
   const image = document.createElement("img");
   image.src = photo.vignette;
   image.alt = alt;
@@ -140,9 +140,12 @@ const nbPoints = (donnees: GeoJsonObject) =>
     ? (donnees.features as { geometry?: { type?: string } | null }[]).filter((feature) => feature.geometry?.type === "Point").length
     : 0;
 
-/** Vrai si l'emprise des données recoupe l'Algérie : on garde alors le cadrage sur l'Algérie. */
+/**
+ * Vrai si l'emprise des données recoupe l'Algérie sans s'étendre bien au-delà : on garde alors le cadrage sur
+ * l'Algérie. Des données à l'échelle du monde (pays partenaires, plus de 60° de longitude) sont cadrées entières.
+ */
 const recoupeAlgerie = ([ouest, sud, est, nord]: Emprise) =>
-  ouest <= EMPRISE_ALGERIE[2] && est >= EMPRISE_ALGERIE[0] && sud <= EMPRISE_ALGERIE[3] && nord >= EMPRISE_ALGERIE[1];
+  ouest <= EMPRISE_ALGERIE[2] && est >= EMPRISE_ALGERIE[0] && sud <= EMPRISE_ALGERIE[3] && nord >= EMPRISE_ALGERIE[1] && est - ouest <= 60;
 
 /** Union des emprises des couches, ou null si aucune ne contient de coordonnées. */
 function empriseGlobale(couches: Couche[]): Emprise | null {
@@ -428,7 +431,15 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     // Une zone est choisie : c'est elle qui fixe le cadrage.
     if (refZone.current) return;
     if (!emprise || (premiere && recoupeAlgerie(emprise))) return;
-    carte.fitBounds(emprise, { padding: 40, maxZoom: 9, duration: mouvementReduit || premiere ? 0 : 1200, essential: false });
+    const duree = mouvementReduit || premiere ? 0 : 1200;
+    // Données à l'échelle du monde (pays partenaires) : planisphère à la largeur du cadre, centré près de l'Algérie.
+    // `fitBounds` descendrait sous ce zoom dans un cadre bas et ferait apparaître le monde en double.
+    if (emprise[2] - emprise[0] > 180) {
+      const largeur = carte.getContainer().clientWidth;
+      carte.easeTo({ center: [15, 25], zoom: Math.max(Math.log2(largeur / 512), 0), duration: duree, essential: false });
+      return;
+    }
+    carte.fitBounds(emprise, { padding: 40, maxZoom: 9, duration: duree, essential: false });
   }, [couches, prete, mouvementReduit]);
 
   // Zone choisie : voile sombre autour, double contour (blanc puis vert), carte cadrée sur la zone.

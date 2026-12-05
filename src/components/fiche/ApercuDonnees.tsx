@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { estObjet, valeurEnTexte } from "@/lib/valeurs";
 import { BadgeType } from "./BadgeType";
-import { aColonneImage, cleReference, referenceImage, urlVignetteObjet, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
+import { aColonneImage, cleReference, estImageEntiere, referenceImage, urlVignetteObjet, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
+import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useImagesObjets } from "@/hooks/use-images-objets";
 import type { Colonne } from "@/lib/types";
@@ -72,7 +73,7 @@ const Miniature = ({ photo, chargement, alt }: { photo?: PhotoObjet; chargement:
     <Dialog>
       <DialogTrigger asChild>
         <button type="button" className="block cursor-zoom-in rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500" aria-label={t("fiche.photoObjet.agrandir", { nom: alt })}>
-          <img src={photo.vignette} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-14 w-20 min-w-20 max-w-none rounded-lg object-cover ring-1 ring-black/5 transition hover:opacity-90 dark:ring-white/10" />
+          <img src={photo.vignette} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" className={cn("h-14 w-20 min-w-20 max-w-none rounded-lg ring-1 ring-black/5 transition hover:opacity-90 dark:ring-white/10", estImageEntiere(photo) ? "bg-gray-50 object-contain p-1 dark:bg-white/5" : "object-cover")} />
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-3xl gap-3 p-3 sm:p-4">

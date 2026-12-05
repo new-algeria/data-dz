@@ -22,6 +22,8 @@ describe("fichierCommons", () => {
     expect(fichierCommons("Category:BADR")).toBeNull();
     expect(fichierCommons("https://exemple.dz/photo.jpg")).toBeNull();
     expect(fichierCommons("File:Plan.pdf")).toBeNull();
+    // Drapeaux des pays (donnée partenaires-algerie) : SVG, que Commons rend en PNG pour les vignettes.
+    expect(fichierCommons("File:Flag of South Korea.svg")).toBe("Flag of South Korea.svg");
     expect(fichierCommons("pas une url")).toBeNull();
   });
 });

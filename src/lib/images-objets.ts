@@ -28,6 +28,8 @@ export const SEUIL_REPETITION = 3;
 
 const MOTIF_QID = /^Q[1-9]\d{0,9}$/;
 const MOTIF_FICHIER = /\.(jpe?g|png|webp|gif|tiff?)$/i;
+/** Fichier Commons cité directement : aussi les SVG (drapeaux des pays, rendus en PNG par les vignettes de Commons). */
+const MOTIF_FICHIER_DIRECT = /\.(jpe?g|png|webp|gif|tiff?|svg)$/i;
 
 export const COLONNES_IMAGES = ["wikidata", "wikimedia_commons", "image"] as const;
 
@@ -63,7 +65,7 @@ export function fichierCommons(valeur: unknown): string | null {
     }
   }
   nom = nom?.replace(/_/g, " ").trim() ?? null;
-  return nom && MOTIF_FICHIER.test(nom) && !nom.includes("|") ? nom : null;
+  return nom && MOTIF_FICHIER_DIRECT.test(nom) && !nom.includes("|") ? nom : null;
 }
 
 /** Sous-objets où certaines sources rangent leurs identifiants (GeoAlgeria : `refs: { osm, wikidata }`). */
@@ -131,6 +133,9 @@ export function referenceImage(proprietes: Record<string, unknown> | null | unde
   const wikidata = qidValide(garder("wikidata"));
   return wikidata ? { wikidata } : null;
 }
+
+/** Image vectorielle (drapeau) : affichée entière, jamais rognée. */
+export const estImageEntiere = (photo: { fichier: string }) => /\.svg$/i.test(photo.fichier);
 
 export const cleReference = (reference: ReferenceImage) => (reference.fichier ? `F:${reference.fichier}` : `Q:${reference.wikidata}`);
 
