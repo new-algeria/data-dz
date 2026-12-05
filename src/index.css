@@ -108,6 +108,10 @@
   .popup-photo img {
     @apply block aspect-[2/1] max-h-28 w-full rounded-t-xl sm:max-h-none bg-gray-100 object-cover dark:bg-gray-800;
   }
+  /* Drapeau (SVG) : affiché entier sur un fond clair, jamais rogné */
+  .popup-photo--entiere img {
+    @apply object-contain p-3;
+  }
   .popup-photo figcaption {
     @apply line-clamp-2 px-4 pt-1.5 text-[11px] leading-4 text-gray-500 dark:text-gray-400;
   }
