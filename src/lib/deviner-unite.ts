@@ -73,6 +73,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "potentiel-solaire-wilayas": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مغطاة" },
   "potentiel-eolien-wilayas": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مغطاة" },
   "lumieres-nuit-wilayas": { fr: "mesures par wilaya", en: "wilaya measurements", ar: "قياسات حسب الولاية" },
+  "vegetation-wilayas": { fr: "mesures par wilaya", en: "wilaya measurements", ar: "قياسات حسب الولاية" },
+  "barrage-vert-algerie": { fr: "valeurs annuelles", en: "yearly values", ar: "قيم سنوية" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },

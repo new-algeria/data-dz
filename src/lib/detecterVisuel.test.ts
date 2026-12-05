@@ -269,6 +269,7 @@ describe("unités", () => {
     expect(uniteDepuisMesure("densite_puissance_100m_w_m2", null)).toBe("W/m²");
     expect(uniteDepuisMesure("part_territoire_pct", null)).toBe("%");
     expect(uniteDepuisMesure("surface_batie_km2", null)).toBe("km²");
+    expect(uniteDepuisMesure("pluie_annuelle_mm", null)).toBe("mm");
     const { libelleColonne } = await import("./detecterVisuel");
     expect(libelleColonne("vitesse_vent_100m_ms")).toBe("Vitesse vent 100m");
     expect(libelleColonne("production_pv_kwh_kwc_an")).toBe("Production pv");
