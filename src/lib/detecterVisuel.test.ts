@@ -264,6 +264,16 @@ describe("unités", () => {
     expect(uniteDepuisMesure("nombre_de_lits", null)).toBe("lits");
     expect(uniteDepuisMesure("valeur", "% du PIB")).toBe("% du PIB");
     expect(uniteDepuisMesure("pib", null)).toBeNull();
+    expect(uniteDepuisMesure("production_pv_kwh_kwc_an", null)).toBe("kWh/kWc par an");
+    expect(uniteDepuisMesure("vitesse_vent_100m_ms", null)).toBe("m/s");
+    expect(uniteDepuisMesure("densite_puissance_100m_w_m2", null)).toBe("W/m²");
+    expect(uniteDepuisMesure("part_territoire_pct", null)).toBe("%");
+    expect(uniteDepuisMesure("surface_batie_km2", null)).toBe("km²");
+    const { libelleColonne } = await import("./detecterVisuel");
+    expect(libelleColonne("vitesse_vent_100m_ms")).toBe("Vitesse vent 100m");
+    expect(libelleColonne("production_pv_kwh_kwc_an")).toBe("Production pv");
+    expect(libelleColonne("dette_publique_brute")).toBe("Dette publique brute");
+    expect(libelleColonne("pct")).toBe("Pct");
     expect(uniteDepuisMesure("spi_3", null)).toBe("indice SPI");
     expect(uniteDepuisMesure("precipitation_mm", null)).toBe("mm");
     expect(uniteDepuisMesure("anomalie_precipitation_pct", null)).toBe("%");

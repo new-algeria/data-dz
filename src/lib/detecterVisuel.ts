@@ -292,9 +292,26 @@ export function detecterVisuel(fichiers: Fichier[], contenuJson: unknown | null)
 // Données des visuels
 // ---------------------------------------------------------------------------------------------
 
-/** « dette_publique_brute » → « Dette publique brute ». */
+/**
+ * Suffixes d'unité reconnus à la fin d'un nom de mesure (« vitesse_vent_100m_ms » → « m/s »), du plus long au plus
+ * court. Le libellé de la colonne les retire (l'unité est affichée à part).
+ */
+const SUFFIXES_UNITE: [RegExp, string][] = [
+  [/_kwh_kwc_an$/, "kWh/kWc par an"],
+  [/_kwh_kwc_jour$/, "kWh/kWc par jour"],
+  [/_kwh_kwc$/, "kWh/kWc"],
+  [/_kwh_m2_an$/, "kWh/m² par an"],
+  [/_w_m2$/, "W/m²"],
+  [/_km2$/, "km²"],
+  [/_ms$/, "m/s"],
+  [/_pct$/, "%"],
+  [/_deg$/, "°"],
+];
+
+/** « dette_publique_brute » → « Dette publique brute » ; « vitesse_vent_100m_ms » → « Vitesse vent 100m ». */
 export function libelleColonne(nom: string): string {
-  const texte = nom.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+  const sansUnite = SUFFIXES_UNITE.reduce((texte, [motif]) => (motif.test(texte) ? texte.replace(motif, "") : texte), nom);
+  const texte = (sansUnite || nom).replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
   return texte.charAt(0).toUpperCase() + texte.slice(1);
 }
 
@@ -477,6 +494,8 @@ export function uniteDepuisMesure(mesure: string, unite: string | null): string 
   if (cle === "anomalie_precipitation_pct" || cle === "percentile_humidite_sol") return "%";
   if (/^humidite_sol_/.test(cle)) return "m³/m³";
   if (cle === "temperature_moyenne_c") return "°C";
+  const suffixe = SUFFIXES_UNITE.find(([motif]) => motif.test(cle));
+  if (suffixe) return suffixe[1];
   const correspondance = /^(nb|nbre|nombre)_(?:de_|d_)?(.+)$/.exec(cle);
   return correspondance ? correspondance[2].replace(/_/g, " ") : null;
 }
