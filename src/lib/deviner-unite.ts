@@ -70,6 +70,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "barrages-surface-eau": { fr: "barrages suivis", en: "dams tracked", ar: "سدود متابَعة" },
   "patrimoine-unesco-algerie": { fr: "inscriptions à l'UNESCO", en: "UNESCO inscriptions", ar: "عناصر مسجَّلة لدى اليونسكو" },
   "partenaires-algerie": { fr: "pays partenaires", en: "partner countries", ar: "بلدًا شريكًا" },
+  "potentiel-solaire-wilayas": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مغطاة" },
+  "potentiel-eolien-wilayas": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مغطاة" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },
