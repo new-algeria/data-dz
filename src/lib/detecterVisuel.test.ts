@@ -279,6 +279,11 @@ describe("unités", () => {
     expect(libelleColonne("neige_cumulee_km2_mois")).toBe("Neige cumulee");
     expect(uniteDepuisMesure("neige_cumulee_km2_mois", null)).toBe("km² × mois");
     expect(uniteDepuisMesure("perte_couvert_arbore_ha", null)).toBe("ha");
+    expect(uniteDepuisMesure("volume_2025_millions_m3", null)).toBe("millions de m³");
+    expect(libelleColonne("volume_2025_millions_m3")).toBe("Volume 2025");
+    expect(uniteDepuisMesure("emissions_mt_co2e", null)).toBe("Mt CO₂e");
+    expect(uniteDepuisMesure("emissions_2025_t_co2e", null)).toBe("t CO₂e");
+    expect(libelleColonne("emissions_mt_co2e")).toBe("Emissions");
     expect(uniteDepuisMesure("temps_voiture_minutes", null)).toBe("min");
     expect(libelleColonne("temps_voiture_minutes")).toBe("Temps voiture");
     expect(uniteDepuisMesure("temperature_min", null)).not.toBe("min");
