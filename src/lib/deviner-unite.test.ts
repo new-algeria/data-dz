@@ -29,7 +29,7 @@ describe("unité des données connues (table par identifiant)", () => {
   });
 
   it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation, barrages, solaire, éolien, lumières de la nuit, végétation, Barrage vert, recherche scientifique, population par âge et mer", () => {
-    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(69);
+    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(70);
     for (const unites of Object.values(UNITES_PAR_SLUG)) {
       expect(unites.fr && unites.en && unites.ar).toBeTruthy();
     }
