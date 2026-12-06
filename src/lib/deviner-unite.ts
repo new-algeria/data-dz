@@ -76,6 +76,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "vegetation-wilayas": { fr: "mesures par wilaya", en: "wilaya measurements", ar: "قياسات حسب الولاية" },
   "barrage-vert-algerie": { fr: "valeurs annuelles", en: "yearly values", ar: "قيم سنوية" },
   "recherche-scientifique-algerie": { fr: "publications scientifiques", en: "scientific publications", ar: "منشورًا علميًا" },
+  "population-ages-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
+  "temperature-mer-algerie": { fr: "mesures par wilaya", en: "wilaya measurements", ar: "قياسات حسب الولاية" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },
