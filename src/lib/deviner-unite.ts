@@ -84,6 +84,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "occupation-sol-wilayas": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "neige-algerie": { fr: "hivers suivis", en: "winters tracked", ar: "شتاء مرصود" },
   "poussieres-wilayas": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
+  "population-communes": { fr: "communes", en: "municipalities", ar: "بلدية" },
+  "acces-soins-communes": { fr: "communes", en: "municipalities", ar: "بلدية" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },

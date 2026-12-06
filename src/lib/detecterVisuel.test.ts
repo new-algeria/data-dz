@@ -279,6 +279,9 @@ describe("unités", () => {
     expect(libelleColonne("neige_cumulee_km2_mois")).toBe("Neige cumulee");
     expect(uniteDepuisMesure("neige_cumulee_km2_mois", null)).toBe("km² × mois");
     expect(uniteDepuisMesure("perte_couvert_arbore_ha", null)).toBe("ha");
+    expect(uniteDepuisMesure("temps_voiture_minutes", null)).toBe("min");
+    expect(libelleColonne("temps_voiture_minutes")).toBe("Temps voiture");
+    expect(uniteDepuisMesure("temperature_min", null)).not.toBe("min");
     expect(uniteDepuisMesure("spi_3", null)).toBe("indice SPI");
     expect(uniteDepuisMesure("precipitation_mm", null)).toBe("mm");
     expect(uniteDepuisMesure("anomalie_precipitation_pct", null)).toBe("%");
