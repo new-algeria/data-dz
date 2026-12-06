@@ -306,6 +306,7 @@ const SUFFIXES_UNITE: [RegExp, string][] = [
   [/_ms$/, "m/s"],
   [/_pct$/, "%"],
   [/_deg$/, "°"],
+  [/_mm$/, "mm"],
 ];
 
 /** « dette_publique_brute » → « Dette publique brute » ; « vitesse_vent_100m_ms » → « Vitesse vent 100m ». */
