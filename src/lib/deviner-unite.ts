@@ -78,6 +78,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "recherche-scientifique-algerie": { fr: "publications scientifiques", en: "scientific publications", ar: "منشورًا علميًا" },
   "population-ages-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
   "temperature-mer-algerie": { fr: "mesures par wilaya", en: "wilaya measurements", ar: "قياسات حسب الولاية" },
+  "diaspora-algerienne": { fr: "émigrés algériens", en: "Algerian emigrants", ar: "مهاجر جزائري" },
+  "medailles-olympiques-algerie": { fr: "médailles olympiques et paralympiques", en: "Olympic and Paralympic medals", ar: "ميدالية أولمبية وبارالمبية" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },
