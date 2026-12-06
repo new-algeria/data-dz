@@ -286,6 +286,15 @@ describe("unités", () => {
     expect(libelleColonne("emissions_mt_co2e")).toBe("Emissions");
     expect(uniteDepuisMesure("temps_voiture_minutes", null)).toBe("min");
     expect(libelleColonne("temps_voiture_minutes")).toBe("Temps voiture");
+    expect(uniteDepuisMesure("batiments_par_km2", null)).toBe("par km²");
+    expect(uniteDepuisMesure("surface_batiments_km2", null)).toBe("km²");
+    expect(uniteDepuisMesure("surface_moyenne_batiment_m2", null)).toBe("m²");
+    expect(uniteDepuisMesure("batiments_pour_1000_hab", null)).toBe("pour 1 000 habitants");
+    expect(libelleColonne("batiments_pour_1000_hab")).toBe("Batiments");
+    expect(uniteDepuisMesure("tmax_moyenne_fort_degc", null)).toBe("°C");
+    expect(libelleColonne("ecart_tmax_intermediaire_degc")).toBe("Ecart tmax intermediaire");
+    expect(uniteDepuisMesure("or_kg", null)).toBe("kg");
+    expect(uniteDepuisMesure("phosphate_t", null)).toBe("t");
     expect(uniteDepuisMesure("temperature_min", null)).not.toBe("min");
     expect(uniteDepuisMesure("spi_3", null)).toBe("indice SPI");
     expect(uniteDepuisMesure("precipitation_mm", null)).toBe("mm");
