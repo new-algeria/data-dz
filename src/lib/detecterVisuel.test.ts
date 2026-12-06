@@ -275,6 +275,10 @@ describe("unités", () => {
     expect(libelleColonne("production_pv_kwh_kwc_an")).toBe("Production pv");
     expect(libelleColonne("dette_publique_brute")).toBe("Dette publique brute");
     expect(libelleColonne("pct")).toBe("Pct");
+    expect(libelleColonne("perte_couvert_arbore_ha")).toBe("Perte couvert arbore");
+    expect(libelleColonne("neige_cumulee_km2_mois")).toBe("Neige cumulee");
+    expect(uniteDepuisMesure("neige_cumulee_km2_mois", null)).toBe("km² × mois");
+    expect(uniteDepuisMesure("perte_couvert_arbore_ha", null)).toBe("ha");
     expect(uniteDepuisMesure("spi_3", null)).toBe("indice SPI");
     expect(uniteDepuisMesure("precipitation_mm", null)).toBe("mm");
     expect(uniteDepuisMesure("anomalie_precipitation_pct", null)).toBe("%");
