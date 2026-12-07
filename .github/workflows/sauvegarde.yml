@@ -1,0 +1,86 @@
+# Sauvegarde de la base de production (lancement manuel : Actions → Sauvegarde de la base → Run workflow).
+# Le dépôt est public : la sauvegarde contient les comptes des membres (emails, loi 18-07), donc elle n'est
+# JAMAIS publiée en clair. Elle est chiffrée avec la clé publique age donnée au lancement (« age1… ») ;
+# seule la personne qui a la clé privée correspondante peut l'ouvrir (age -d -i cle.txt sauvegarde.tar.gz.age).
+# L'archive chiffrée est gardée 1 jour comme artifact du run, puis supprimée par GitHub.
+# Mêmes secrets que les migrations : SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD, SUPABASE_PROJECT_REF.
+# Contenu : roles.sql (rôles), schema.sql (tables, fonctions, RLS), data.sql (données, auth comprise).
+# Les fichiers du Storage (avatars, propositions) ne sont pas dans la base, donc pas dans cette sauvegarde.
+name: Sauvegarde de la base
+
+on:
+  workflow_dispatch:
+    inputs:
+      destinataire:
+        description: "Clé publique age qui pourra ouvrir la sauvegarde (commence par age1)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sauvegarde-supabase
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SUPABASE_CLI: "3.3.0"
+
+jobs:
+  sauvegarde:
+    name: Sauvegarde chiffrée
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      DESTINATAIRE: ${{ inputs.destinataire }}
+    steps:
+      - name: Contrôles
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ] || [ -z "$SUPABASE_PROJECT_REF" ]; then
+            echo "::error::Secrets Supabase absents."
+            exit 1
+          fi
+          if ! [[ "$DESTINATAIRE" =~ ^age1[0-9a-z]{58}$ ]]; then
+            echo "::error::La clé publique doit être une clé age (age1 suivi de 58 caractères)."
+            exit 1
+          fi
+          sudo apt-get install -y -qq age > /dev/null
+
+      - name: Exporter la base
+        run: |
+          mkdir -p sauvegarde
+          umask 077
+          cible=(--remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes)
+          npx --yes "supabase@$SUPABASE_CLI" db dump "${cible[@]}" --role-only -f sauvegarde/roles.sql
+          npx --yes "supabase@$SUPABASE_CLI" db dump "${cible[@]}" -f sauvegarde/schema.sql
+          npx --yes "supabase@$SUPABASE_CLI" db dump "${cible[@]}" --data-only --use-copy -f sauvegarde/data.sql
+          for f in sauvegarde/*.sql; do
+            [ -s "$f" ] || { echo "::error::$f est vide."; exit 1; }
+          done
+
+      - name: Chiffrer
+        id: chiffrer
+        run: |
+          nom="data-dz-$(TZ=Africa/Algiers date +%Y-%m-%d-%H%M).tar.gz.age"
+          tar -czf - sauvegarde | age -r "$DESTINATAIRE" -o "$nom"
+          rm -rf sauvegarde
+          echo "nom=$nom" >> "$GITHUB_OUTPUT"
+          {
+            echo "### ✅ Sauvegarde chiffrée : $nom"
+            echo "Taille : $(du -h "$nom" | cut -f1). Gardée 1 jour dans les artifacts de ce run."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-chiffree
+          path: ${{ steps.chiffrer.outputs.nom }}
+          retention-days: 1
+          if-no-files-found: error
