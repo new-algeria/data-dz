@@ -253,7 +253,9 @@
       "colonnes_few": "{{count}} أعمدة",
       "colonnes_many": "{{count}} عمودًا",
       "colonnes_other": "{{count}} عمود",
-      "publieeLe": "نُشرت في {{date}}"
+      "publieeLe": "نُشرت في {{date}}",
+      "paquet": "الحزمة الكاملة",
+      "paquetAide": "ملف zip يضم كل الملفات الأصلية مع README.md وLICENCE.txt وdatapackage.json (Frictionless Data)."
     },
     "utile": {
       "question": "هل كانت هذه البيانات مفيدة لك؟",
@@ -1342,7 +1344,21 @@
       "verification": "جارٍ التحقق من الجلسة…"
     },
     "bloque": "لم يعد بإمكان حسابك تنزيل البيانات. إذا كنت تعتقد أن هذا خطأ، راسلنا.",
-    "pause": "واو، تحميلات كثيرة اليوم! 😅 خذ استراحة قصيرة وعد غدًا. تحتاج كميات كبيرة؟ الواجهة البرمجية العامة مصمّمة لذلك."
+    "pause": "واو، تحميلات كثيرة اليوم! 😅 خذ استراحة قصيرة وعد غدًا. تحتاج كميات كبيرة؟ الواجهة البرمجية العامة مصمّمة لذلك.",
+    "paquet": {
+      "titre": "الكل في ملف ‎.zip‎ واحد",
+      "fichiers_zero": "{{count}} ملف",
+      "fichiers_one": "ملف واحد",
+      "fichiers_two": "ملفان",
+      "fichiers_few": "{{count}} ملفات",
+      "fichiers_many": "{{count}} ملفًا",
+      "fichiers_other": "{{count}} ملف",
+      "inclus": "مع ملف README والترخيص",
+      "ouUnFichier": "أو ملف واحد",
+      "bouton": "تنزيل الحزمة (‎.zip‎)",
+      "preparation": "جارٍ تحضير الحزمة…",
+      "tropGros": "هذه البيانات كبيرة جدًا لحزمة واحدة: نزّل الملفات واحدًا تلو الآخر."
+    }
   },
   "api": {
     "copier": "نسخ رابط الواجهة البرمجية",

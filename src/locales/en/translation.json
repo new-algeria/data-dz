@@ -202,7 +202,9 @@
       "formats": "Formats",
       "colonnes_one": "{{count}} column",
       "colonnes_other": "{{count}} columns",
-      "publieeLe": "published on {{date}}"
+      "publieeLe": "published on {{date}}",
+      "paquet": "Full package",
+      "paquetAide": "Zip of all original files, with README.md, LICENCE.txt and datapackage.json (Frictionless Data)."
     },
     "utile": {
       "question": "Was this data useful to you?",
@@ -1227,7 +1229,17 @@
       "verification": "Checking your session…"
     },
     "bloque": "Your account can no longer download data. If you think this is a mistake, please contact us.",
-    "pause": "Wow, lots of downloads today! 😅 Take a little break and come back tomorrow. Need large volumes? The public API is made for that."
+    "pause": "Wow, lots of downloads today! 😅 Take a little break and come back tomorrow. Need large volumes? The public API is made for that.",
+    "paquet": {
+      "titre": "Everything in one .zip",
+      "fichiers_one": "{{count}} file",
+      "fichiers_other": "{{count}} files",
+      "inclus": "README and licence included",
+      "ouUnFichier": "Or a single file",
+      "bouton": "Download the pack (.zip)",
+      "preparation": "Preparing the pack…",
+      "tropGros": "This data is too large for a pack: download the files one by one."
+    }
   },
   "api": {
     "copier": "Copy the API URL",

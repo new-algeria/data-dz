@@ -1,4 +1,5 @@
 import { appelerApi, ErreurApi, urlTelechargement } from "./api";
+import { FORMAT_PAQUET } from "./paquet";
 import { routes } from "./routes";
 
 /**
@@ -35,7 +36,9 @@ export function fichierDemande(valeur: string | null, noms: string[]): string | 
  * puis ce même lien. Une conversion impossible lève `ErreurApi` 422, comme avant.
  */
 export async function lienTelechargementSite(slug: string, nom: string, format: string): Promise<string> {
-  const params = new URLSearchParams({ format, file: nom });
+  // Paquet complet : tous les fichiers, donc pas de `file`, et pas d'ancien chemin de repli.
+  const paquet = format === FORMAT_PAQUET;
+  const params = new URLSearchParams(paquet ? { format } : { format, file: nom });
   try {
     const { url } = await appelerApi<{ url: string }>(`/v1/datasets/${encodeURIComponent(slug)}/download-link?${params}`, {
       method: "POST",
@@ -43,7 +46,7 @@ export async function lienTelechargementSite(slug: string, nom: string, format: 
     });
     return url;
   } catch (erreur) {
-    if (!(erreur instanceof ErreurApi) || (erreur.statut !== 404 && erreur.statut !== 405)) throw erreur;
+    if (paquet || !(erreur instanceof ErreurApi) || (erreur.statut !== 404 && erreur.statut !== 405)) throw erreur;
     const ancien = urlTelechargement(slug, nom, format);
     await verifierLien(ancien);
     return ancien;
@@ -52,12 +55,13 @@ export async function lienTelechargementSite(slug: string, nom: string, format: 
 
 /**
  * Clé du message d'erreur d'un téléchargement du site : format impossible (422), compte bloqué par un
- * administrateur (403 `member_blocked`, voir /admin/users), limite du jour atteinte (429 `daily_download_limit` :
+ * administrateur (403 `member_blocked`, voir /admin/users), paquet trop lourd (413 `package_too_large`), limite du jour atteinte (429 `daily_download_limit` :
  * « fais une pause, reviens demain »), sinon erreur générique.
  */
 export function cleErreurTelechargement(erreur: unknown): string {
   if (!(erreur instanceof ErreurApi)) return "telechargement.erreur";
   if (erreur.statut === 422) return "telechargement.indisponible";
+  if (erreur.code === "package_too_large") return "telechargement.paquet.tropGros";
   if (erreur.code === "member_blocked") return "telechargement.bloque";
   if (erreur.code === "daily_download_limit") return "telechargement.pause";
   return "telechargement.erreur";

@@ -202,7 +202,9 @@
       "formats": "Formats",
       "colonnes_one": "{{count}} colonne",
       "colonnes_other": "{{count}} colonnes",
-      "publieeLe": "publiée le {{date}}"
+      "publieeLe": "publiée le {{date}}",
+      "paquet": "Paquet complet",
+      "paquetAide": "Zip de tous les fichiers d'origine, avec README.md, LICENCE.txt et datapackage.json (Frictionless Data)."
     },
     "utile": {
       "question": "Ces données vous ont-elles été utiles ?",
@@ -1227,7 +1229,17 @@
       "verification": "Vérification de la connexion…"
     },
     "bloque": "Votre compte ne peut plus télécharger de données. Si vous pensez qu'il s'agit d'une erreur, écrivez-nous.",
-    "pause": "Waouh, beaucoup de téléchargements aujourd'hui ! 😅 Fais une petite pause et reviens demain. Besoin de gros volumes ? L'API publique est faite pour ça."
+    "pause": "Waouh, beaucoup de téléchargements aujourd'hui ! 😅 Fais une petite pause et reviens demain. Besoin de gros volumes ? L'API publique est faite pour ça.",
+    "paquet": {
+      "titre": "Tout en un .zip",
+      "fichiers_one": "{{count}} fichier",
+      "fichiers_other": "{{count}} fichiers",
+      "inclus": "README et licence inclus",
+      "ouUnFichier": "Ou un seul fichier",
+      "bouton": "Télécharger le pack (.zip)",
+      "preparation": "Préparation du pack…",
+      "tropGros": "Ces données sont trop volumineuses pour un pack : télécharge les fichiers un par un."
+    }
   },
   "api": {
     "copier": "Copier l'URL de l'API",

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { URL_API } from "@/lib/api";
 import { localeNombres } from "@/lib/fichiers";
 import { telechargementsRessource } from "@/lib/fiche";
+import { FORMAT_PAQUET, infosPaquet } from "@/lib/paquet";
 import { useLangue } from "@/hooks/use-langue";
 import type { Donnee } from "@/lib/types";
 import { BoutonApi } from "./BoutonApi";
@@ -49,6 +50,14 @@ export const PourDeveloppeurs = ({ donnee }: { donnee: Donnee }) => {
         {formats.length > 0 && (
           <Ligne libelle={t("fiche.developpeurs.formats")}>
             <span dir="ltr">{formats.map((format) => t(`telechargement.formatsCourts.${format}`, { defaultValue: format.toUpperCase() })).join(" · ")}</span>
+          </Ligne>
+        )}
+        {infosPaquet(donnee.ressources) && (
+          <Ligne libelle={t("fiche.developpeurs.paquet")}>
+            <code className="block break-all rounded bg-muted px-2 py-1 font-mono text-xs" dir="ltr">
+              {`${URL_API}/v1/datasets/${donnee.slug}/download?format=${FORMAT_PAQUET}`}
+            </code>
+            <span className="mt-1 block text-xs text-muted-foreground">{t("fiche.developpeurs.paquetAide")}</span>
           </Ligne>
         )}
         {colonnes.length > 0 && (
