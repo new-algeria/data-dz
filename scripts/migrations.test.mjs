@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compterMigrations, problemesNoms, versionsJusqua } from "./migrations.mjs";
+import { compterMigrations, messageErreur, problemesNoms, versionsJusqua } from "./migrations.mjs";
 
 describe("migrations", () => {
   it("repère les noms invalides et les versions en double", () => {
@@ -18,5 +18,12 @@ describe("migrations", () => {
     const sortie = "Would push these migrations:\n • 20261215000054_synchro_teledetection.sql\n • 20261216000055_synchro_communes.sql\n";
     expect(compterMigrations(sortie)).toBe(2);
     expect(compterMigrations("Remote database is up to date.")).toBe(0);
+  });
+
+  it("lit le message d'erreur de la CLI", () => {
+    const json = '{"_tag":"Error","error":{"code":"DbConfigIpv6Error","message":"IPv6 is not supported","suggestion":"Use the pooler"}}';
+    expect(messageErreur(`Target: project x\n${json}\n`)).toBe("DbConfigIpv6Error — IPv6 is not supported — Use the pooler");
+    expect(messageErreur("WARN: x\nfailed SASL auth\n")).toBe("failed SASL auth");
+    expect(messageErreur("Target: project x\nDRY RUN: y\n")).toMatch(/diagnostic/);
   });
 });

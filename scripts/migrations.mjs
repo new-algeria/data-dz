@@ -5,6 +5,7 @@
  *   node scripts/migrations.mjs verifier [<ref de base>]   noms, numéros uniques et, avec une base, aucun fichier existant modifié
  *   node scripts/migrations.mjs jusqua <version>            versions locales jusqu'à <version> incluse (pour « migration repair »)
  *   node scripts/migrations.mjs compter <fichier>           nombre de migrations citées dans la sortie de « db push --dry-run »
+ *   node scripts/migrations.mjs erreur <fichier…>           message lisible d'une erreur de la CLI (sortie JSON ou texte)
  */
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
@@ -48,6 +49,21 @@ export function compterMigrations(sortie) {
   return new Set(sortie.match(/\b\d{14}(?=_[a-z0-9_]+\.sql)/g) ?? []).size;
 }
 
+/** Message d'une erreur de la CLI : objet JSON `{ _tag: "Error", error: { code, message, suggestion } }`, sinon dernière ligne utile. */
+export function messageErreur(texte) {
+  for (const ligne of texte.split("\n").reverse()) {
+    if (!ligne.trim().startsWith("{")) continue;
+    try {
+      const { error } = JSON.parse(ligne);
+      if (error?.message) return [error.code, error.message, error.suggestion].filter(Boolean).join(" — ");
+    } catch {
+      // ligne JSON incomplète : on continue
+    }
+  }
+  const lignes = texte.split("\n").map((l) => l.trim()).filter((l) => l && !/^(WARN|Target|DRY RUN)/.test(l));
+  return lignes.at(-1) ?? "aucun message (relancer avec « diagnostic » coché)";
+}
+
 const lister = () => readdirSync(DOSSIER).filter((f) => f.endsWith(".sql")).sort();
 
 function principal([commande, argument]) {
@@ -67,6 +83,8 @@ function principal([commande, argument]) {
     console.log(versionsJusqua(lister(), argument ?? "").join(" "));
   } else if (commande === "compter") {
     console.log(compterMigrations(readFileSync(argument, "utf8")));
+  } else if (commande === "erreur") {
+    console.log(messageErreur(process.argv.slice(3).map((f) => readFileSync(f, "utf8")).join("\n")));
   } else {
     console.error("Usage : node scripts/migrations.mjs verifier [<base>] | jusqua <version> | compter <fichier>");
     process.exit(2);
