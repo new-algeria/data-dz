@@ -309,9 +309,16 @@ const SUFFIXES_UNITE: [RegExp, string][] = [
   [/_par_km2$/, "par km²"],
   [/_km2$/, "km²"],
   [/_m2$/, "m²"],
+  [/_km_pour_1000_hab$/, "km pour 1 000 habitants"],
+  [/_km_pour_100km2$/, "km pour 100 km²"],
   [/_pour_1000_hab$/, "pour 1 000 habitants"],
   [/_degc$/, "°C"],
+  [/_cmol_kg$/, "cmol(c)/kg"],
+  [/_kg_dm3$/, "kg/dm³"],
+  [/_g_kg$/, "g/kg"],
   [/_kg$/, "kg"],
+  [/_t_ha$/, "t/ha"],
+  [/_mt$/, "Mt"],
   [/_t$/, "t"],
   [/_ha$/, "ha"],
   [/_ms$/, "m/s"],
@@ -319,6 +326,8 @@ const SUFFIXES_UNITE: [RegExp, string][] = [
   [/_deg$/, "°"],
   [/_mm$/, "mm"],
   [/_minutes$/, "min"],
+  [/_km$/, "km"],
+  [/_m$/, "m"],
 ];
 
 /** « dette_publique_brute » → « Dette publique brute » ; « vitesse_vent_100m_ms » → « Vitesse vent 100m ». */
