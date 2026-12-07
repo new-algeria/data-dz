@@ -28,6 +28,10 @@ on:
         description: "Autoriser plus de 5 migrations d'un coup (après avoir vérifié la liste)"
         type: boolean
         default: false
+      diagnostic:
+        description: "Journal détaillé de la CLI (--debug) pour comprendre une erreur ; secrets masqués par GitHub"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -74,6 +78,7 @@ jobs:
       ACTION: ${{ github.event_name == 'push' && 'appliquer' || inputs.action }}
       JUSQUA: ${{ inputs.jusqua }}
       BEAUCOUP: ${{ inputs.beaucoup && 'oui' || 'non' }}
+      DEBUG: ${{ inputs.diagnostic && '--debug' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -95,20 +100,30 @@ jobs:
         run: |
           versions=$(node scripts/migrations.mjs jusqua "$JUSQUA")
           echo "Versions marquées comme appliquées (sans les exécuter) : $versions"
-          npx --yes "supabase@$SUPABASE_CLI" migration repair --status applied $versions \
+          npx --yes "supabase@$SUPABASE_CLI" migration repair --status applied $versions $DEBUG \
             --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
 
       - name: Migrations en attente
         id: attente
         if: steps.secrets.outputs.ok == 'oui'
         run: |
-          npx --yes "supabase@$SUPABASE_CLI" db push --dry-run --skip-vault \
-            --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes 2>&1 | tee sortie.txt
+          set +e
+          npx --yes "supabase@$SUPABASE_CLI" db push --dry-run --skip-vault --output-format json $DEBUG \
+            --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes > sortie.txt 2> erreurs.txt
+          code=$?
+          set -e
+          cat sortie.txt erreurs.txt
+          if [ "$code" -ne 0 ]; then
+            message=$(node scripts/migrations.mjs erreur sortie.txt erreurs.txt)
+            echo "::error::La CLI Supabase a échoué : $message"
+            echo "### ❌ $message" >> "$GITHUB_STEP_SUMMARY"
+            exit "$code"
+          fi
           nombre=$(node scripts/migrations.mjs compter sortie.txt)
           echo "nombre=$nombre" >> "$GITHUB_OUTPUT"
           {
             echo "### Migrations en attente : $nombre"
-            grep -oE '[0-9]{14}_[a-z0-9_]+\.sql' sortie.txt | sort -u | sed 's/^/- /' || true
+            grep -ohE '[0-9]{14}_[a-z0-9_]+\.sql' sortie.txt | sort -u | sed 's/^/- /' || true
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Appliquer
@@ -120,6 +135,6 @@ jobs:
             echo "::error::$NOMBRE migrations en attente : l'historique de la base est peut-être vide. Lancer « marquer-appliquees » avec la dernière version déjà passée, ou relancer « appliquer » en cochant « beaucoup » après avoir vérifié la liste."
             exit 1
           fi
-          npx --yes "supabase@$SUPABASE_CLI" db push --skip-vault \
+          npx --yes "supabase@$SUPABASE_CLI" db push --skip-vault $DEBUG \
             --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
           echo "### ✅ $NOMBRE migration(s) appliquée(s)" >> "$GITHUB_STEP_SUMMARY"
