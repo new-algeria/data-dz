@@ -65,6 +65,41 @@ export function bornesInscription(periode: PeriodeInscription, du: string, au: s
   return { depuis: debut?.toISOString() ?? null, avant: lendemain?.toISOString() ?? null };
 }
 
+/** Décalage de l'heure d'Alger (UTC+1, sans heure d'été). */
+const DECALAGE_ALGER_MS = 3_600_000;
+
+/** Bornes des compteurs : minuit à Alger aujourd'hui, 7 et 30 derniers jours (ISO). */
+export function bornesCompteurs(maintenant = new Date()): { jour: string; semaine: string; mois: string } {
+  const alger = maintenant.getTime() + DECALAGE_ALGER_MS;
+  const minuit = alger - (alger % 86_400_000) - DECALAGE_ALGER_MS;
+  return {
+    jour: new Date(minuit).toISOString(),
+    semaine: new Date(maintenant.getTime() - 7 * 86_400_000).toISOString(),
+    mois: new Date(maintenant.getTime() - 30 * 86_400_000).toISOString(),
+  };
+}
+
+export interface CompteursMembres {
+  total: number;
+  jour: number;
+  semaine: number;
+  mois: number;
+}
+
+/** Nombre de membres inscrits, au total et depuis minuit / 7 jours / 30 jours (comptes seuls, aucune ligne lue). */
+export async function compterMembres(maintenant = new Date()): Promise<CompteursMembres> {
+  const bornes = bornesCompteurs(maintenant);
+  const compter = async (depuis?: string) => {
+    let requete = supabase.from("profils").select("id", { count: "exact", head: true });
+    if (depuis) requete = requete.gte("cree_le", depuis);
+    const { count, error } = await requete;
+    if (error) throw error;
+    return count ?? 0;
+  };
+  const [total, jour, semaine, mois] = await Promise.all([compter(), compter(bornes.jour), compter(bornes.semaine), compter(bornes.mois)]);
+  return { total, jour, semaine, mois };
+}
+
 /** Le blocage arrive en objet (relation 1-1) ou en tableau selon PostgREST. */
 export function lireBlocage(valeur: unknown): BlocageMembre | null {
   const ligne = Array.isArray(valeur) ? valeur[0] : valeur;

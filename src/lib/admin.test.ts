@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("./supabase", () => ({ supabase: {} }));
-const { bornesInscription, lireBlocage, relationBlocage } = await import("./admin");
+const { bornesCompteurs, bornesInscription, lireBlocage, relationBlocage } = await import("./admin");
 
 describe("bornesInscription", () => {
   const maintenant = new Date("2026-11-30T12:00:00Z");
@@ -43,5 +43,19 @@ describe("relationBlocage", () => {
   it("nomme la clé du membre bloqué (deux clés vers profils : sinon PGRST201)", () => {
     expect(relationBlocage(false)).toBe("membres_bloques!membres_bloques_utilisateur_id_fkey(motif, bloque_le)");
     expect(relationBlocage(true)).toBe("membres_bloques!membres_bloques_utilisateur_id_fkey!inner(motif, bloque_le)");
+  });
+});
+
+describe("bornesCompteurs", () => {
+  it("le jour commence à minuit, heure d'Alger", () => {
+    expect(bornesCompteurs(new Date("2026-11-30T12:00:00Z")).jour).toBe("2026-11-29T23:00:00.000Z");
+    // 23 h 30 UTC = 0 h 30 à Alger le lendemain.
+    expect(bornesCompteurs(new Date("2026-11-30T23:30:00Z")).jour).toBe("2026-11-30T23:00:00.000Z");
+  });
+
+  it("7 et 30 derniers jours", () => {
+    const bornes = bornesCompteurs(new Date("2026-11-30T12:00:00Z"));
+    expect(bornes.semaine).toBe("2026-11-23T12:00:00.000Z");
+    expect(bornes.mois).toBe("2026-10-31T12:00:00.000Z");
   });
 });
