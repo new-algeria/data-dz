@@ -286,6 +286,15 @@ describe("unités", () => {
     expect(libelleColonne("emissions_mt_co2e")).toBe("Emissions");
     expect(uniteDepuisMesure("temps_voiture_minutes", null)).toBe("min");
     expect(libelleColonne("temps_voiture_minutes")).toBe("Temps voiture");
+    expect(libelleColonne("autoroutes_km")).toBe("Autoroutes");
+    expect(libelleColonne("densite_km_pour_100km2")).toBe("Densite");
+    expect(libelleColonne("routes_km_pour_1000_hab")).toBe("Routes");
+    expect(libelleColonne("altitude_moyenne_m")).toBe("Altitude moyenne");
+    expect(libelleColonne("carbone_organique_g_kg")).toBe("Carbone organique");
+    expect(libelleColonne("cec_cmol_kg")).toBe("Cec");
+    expect(libelleColonne("densite_apparente_kg_dm3")).toBe("Densite apparente");
+    expect(libelleColonne("stock_carbone_t_ha")).toBe("Stock carbone");
+    expect(libelleColonne("stock_carbone_total_mt")).toBe("Stock carbone total");
     expect(uniteDepuisMesure("batiments_par_km2", null)).toBe("par km²");
     expect(uniteDepuisMesure("surface_batiments_km2", null)).toBe("km²");
     expect(uniteDepuisMesure("surface_moyenne_batiment_m2", null)).toBe("m²");
