@@ -10,6 +10,7 @@ import { urlIllustration } from "@/lib/illustrations";
 import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
 import { LONGUEUR_MIN_RECHERCHE_MEMBRE, nettoyerRechercheMembre, rechercherMembres } from "@/lib/profils";
 import { rechercherDonnees, rechercherWilayas, type WilayaRecherche } from "@/lib/recherche-rapide";
+import { analyserRecherche } from "@/lib/moteur-recherche";
 import { chargerWilayas } from "@/lib/referentiels";
 import { identifiantWilaya } from "@/lib/wilayas";
 import { routes } from "@/lib/routes";
@@ -73,7 +74,10 @@ export const RechercheNavbar = ({
   // Noms des wilayas : même clé que l'accueil et les propositions (liste légère, lue une fois).
   const { data: listeWilayas = [] } = useQuery({ queryKey: ["wilayas"], queryFn: chargerWilayas, enabled: utilise, staleTime: 24 * 60 * 60 * 1000 });
   const wilayas = useMemo(() => rechercherWilayas(listeWilayas, saisie), [listeWilayas, saisie]);
-  const resultats = useMemo(() => rechercherDonnees(catalogue, saisie, langue), [catalogue, saisie, langue]);
+  // Wilaya citée (« pharmacies oran ») : les fiches proposées s'ouvrent sur sa carte (`?zone=31`).
+  const analyse = useMemo(() => analyserRecherche(saisie), [saisie]);
+  const resultats = useMemo(() => rechercherDonnees(catalogue, saisie, langue, 6, analyse), [catalogue, saisie, langue, analyse]);
+  const nomWilayaRecherche = analyse.wilaya ? (langue === "ar" && analyse.wilaya.nom.ar) || analyse.wilaya.nom.fr : null;
   const terme = saisie.trim();
   // Membres : interrogés dans la base, 300 ms après la dernière frappe et à partir de 2 caractères.
   const termeMembres = useValeurDifferee(nettoyerRechercheMembre(terme));
@@ -123,7 +127,7 @@ export const RechercheNavbar = ({
   };
 
   const ouvrirDonnee = (slug: string) => {
-    naviguer(routes.donnee(slug));
+    naviguer(routes.donnee(slug, analyse.wilaya?.code));
     setSaisie("");
     champ.current?.blur();
     fermer();
@@ -251,7 +255,13 @@ export const RechercheNavbar = ({
                           <MiniatureDonnee donnee={donnee} icone={donnee.categorie_slug ? icones.get(donnee.categorie_slug) : null} />
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-sm font-medium">{texteTraduit(donnee.titre, langue)}</span>
-                            {donnee.sources?.nom && <span className="block truncate text-xs text-muted-foreground">{donnee.sources.nom}</span>}
+                            {nomWilayaRecherche ? (
+                              <span className="block truncate text-xs text-emerald-700 dark:text-emerald-400">
+                                {t("navbar.surLaCarte", { wilaya: nomWilayaRecherche })}
+                              </span>
+                            ) : (
+                              donnee.sources?.nom && <span className="block truncate text-xs text-muted-foreground">{donnee.sources.nom}</span>
+                            )}
                           </span>
                         </button>
                       </li>

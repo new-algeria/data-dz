@@ -4,7 +4,8 @@
 export const routes = {
   accueil: "/",
   catalogue: "/#catalog",
-  donnee: (slug: string) => `/datasets/${encodeURIComponent(slug)}`,
+  /** Fiche d'une donnée ; `zone` (code de wilaya) ouvre sa carte sur cette wilaya (`?zone=31`, voir ZoneCarte). */
+  donnee: (slug: string, zone?: string | null) => `/datasets/${encodeURIComponent(slug)}${zone ? `?zone=${encodeURIComponent(zone)}` : ""}`,
   membre: (pseudo: string) => `/members/${encodeURIComponent(pseudo)}`,
   profil: "/profile",
   connexion: "/login",

@@ -30,7 +30,8 @@
     "groupeDonnees": "البيانات",
     "groupeMembres": "الأعضاء",
     "groupeWilayas": "الولايات",
-    "voirWilaya": "الولاية بالأرقام"
+    "voirWilaya": "الولاية بالأرقام",
+    "surLaCarte": "على الخريطة: {{wilaya}}"
   },
   "langue": {
     "choisir": "اختر اللغة"
@@ -189,7 +190,9 @@
     "filtrerWilaya": "الولاية",
     "toutesWilayas": "كل الولايات",
     "filtrerFormat": "الصيغة",
-    "tousFormats": "كل الصيغ"
+    "tousFormats": "كل الصيغ",
+    "wilayaRecherche": "تم التعرّف على الولاية: {{wilaya}}. تُفتح خرائط البطاقات مباشرة على هذه الولاية.",
+    "wilayaChiffres": "{{wilaya}} بالأرقام"
   },
   "fiche": {
     "sources": {

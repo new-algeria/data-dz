@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { motion } from "framer-motion";
@@ -38,6 +38,9 @@ import { recentsEnPremier } from "@/lib/recents";
 import { RESSOURCES_IA, ressourcesCorrespondantes } from "@/lib/ressources-ia";
 import { useSeuilNouveautes } from "@/hooks/use-nouveautes";
 import { texteTraduit } from "@/lib/traduction";
+import { analyserRecherche } from "@/lib/moteur-recherche";
+import { identifiantWilaya } from "@/lib/wilayas";
+import { routes } from "@/lib/routes";
 import { useLangue } from "@/hooks/use-langue";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
 import { telechargementsRessource } from "@/lib/fiche";
@@ -61,6 +64,8 @@ const Catalogue = () => {
   const tri: Tri = estTri(triDemande) ? triDemande : TRI_PAR_DEFAUT;
   const [saisie, setSaisie] = useState(parametres.get("q") ?? "");
   const terme = useValeurDifferee(saisie.trim());
+  // Wilaya citée dans la recherche (« pharmacies oran ») : l'API la retire des mots, les fiches s'ouvrent dessus.
+  const wilayaRecherche = useMemo(() => analyserRecherche(terme).wilaya, [terme]);
   const [nbVisibles, setNbVisibles] = useState(TAILLE_PAGE);
   /** Repère sous la grille : quand il approche de l'écran, la page suivante s'affiche toute seule. */
   const sentinelle = useRef<HTMLDivElement>(null);
@@ -493,6 +498,21 @@ const Catalogue = () => {
                 {t("catalogue.resultats", { count: listeDonnees.length })}
               </p>
 
+              {wilayaRecherche && (
+                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border bg-card px-4 py-3 text-sm">
+                  <MapPin className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    {t("catalogue.wilayaRecherche", { wilaya: (langue === "ar" && wilayaRecherche.nom.ar) || wilayaRecherche.nom.fr })}
+                  </span>
+                  <Link
+                    to={routes.wilaya(identifiantWilaya(wilayaRecherche))}
+                    className="font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+                  >
+                    {t("catalogue.wilayaChiffres", { wilaya: (langue === "ar" && wilayaRecherche.nom.ar) || wilayaRecherche.nom.fr })}
+                  </Link>
+                </div>
+              )}
+
               {ressourcesIA.length > 0 && <BandeauRessourcesIA ressources={ressourcesIA} recherche={terme} />}
 
               {listeDonnees.length === 0 ? (
@@ -523,6 +543,7 @@ const Catalogue = () => {
                       <CarteDonnee
                         donnee={donnee}
                         categorie={donnee.categorie_slug ? categoriesParSlug.get(donnee.categorie_slug) : undefined}
+                        zone={wilayaRecherche?.code}
                       />
                     </motion.div>
                   ))}
