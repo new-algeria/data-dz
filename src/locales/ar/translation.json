@@ -1273,7 +1273,19 @@
     "confirmerDeblocage": "رفع الحظر",
     "bloqueOk": "لم يعد بإمكان {{nom}} التنزيل.",
     "debloqueOk": "أصبح بإمكان {{nom}} التنزيل مجددًا.",
-    "erreurBlocage": "تعذر تعديل الحظر."
+    "erreurBlocage": "تعذر تعديل الحظر.",
+    "compteurs": {
+      "membresInscrits_zero": "عضو مسجل",
+      "membresInscrits_one": "عضو مسجل",
+      "membresInscrits_two": "عضوان مسجلان",
+      "membresInscrits_few": "أعضاء مسجلين",
+      "membresInscrits_many": "عضوًا مسجلًا",
+      "membresInscrits_other": "عضو مسجل",
+      "aujourdhui": "اليوم",
+      "semaine": "خلال 7 أيام",
+      "mois": "خلال 30 يومًا",
+      "titre": "الأعضاء الجدد"
+    }
   },
   "drapeau": "علم الجزائر",
   "telechargement": {

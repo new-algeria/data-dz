@@ -1162,7 +1162,15 @@
     "confirmerDeblocage": "Débloquer",
     "bloqueOk": "{{nom}} ne peut plus télécharger.",
     "debloqueOk": "{{nom}} peut de nouveau télécharger.",
-    "erreurBlocage": "Le blocage n'a pas pu être modifié."
+    "erreurBlocage": "Le blocage n'a pas pu être modifié.",
+    "compteurs": {
+      "membresInscrits_one": "membre inscrit",
+      "membresInscrits_other": "membres inscrits",
+      "aujourdhui": "aujourd'hui",
+      "semaine": "sur 7 jours",
+      "mois": "sur 30 jours",
+      "titre": "Nouveaux inscrits"
+    }
   },
   "drapeau": "Drapeau de l'Algérie",
   "telechargement": {

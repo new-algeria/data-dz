@@ -1162,7 +1162,15 @@
     "confirmerDeblocage": "Unblock",
     "bloqueOk": "{{nom}} can no longer download.",
     "debloqueOk": "{{nom}} can download again.",
-    "erreurBlocage": "The block could not be changed."
+    "erreurBlocage": "The block could not be changed.",
+    "compteurs": {
+      "membresInscrits_one": "registered member",
+      "membresInscrits_other": "registered members",
+      "aujourdhui": "today",
+      "semaine": "last 7 days",
+      "mois": "last 30 days",
+      "titre": "New members"
+    }
   },
   "drapeau": "Flag of Algeria",
   "telechargement": {

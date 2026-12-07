@@ -32,6 +32,7 @@ import {
   bornesInscription,
   changerRole,
   chargerMembres,
+  compterMembres,
   MEMBRES_PAR_PAGE,
   PERIODES_INSCRIPTION,
   type MembreAdmin,
@@ -45,6 +46,58 @@ import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const TOUS = "tous";
+
+/** En haut de la page : nombre de membres en grand, puis les nouveaux inscrits du jour, de la semaine et du mois. */
+const CompteurMembres = () => {
+  const { t } = useTranslation();
+  const langue = useLangue();
+  const { data, isError } = useQuery({
+    queryKey: ["admin", "membres", "compteurs"],
+    queryFn: () => compterMembres(),
+    refetchInterval: 60_000,
+  });
+  if (isError) return null;
+  const nombre = (valeur: number) => formaterNombre(valeur, langue);
+  const tuiles = [
+    { cle: "aujourdhui", valeur: data?.jour },
+    { cle: "semaine", valeur: data?.semaine },
+    { cle: "mois", valeur: data?.mois },
+  ];
+  return (
+    <section
+      aria-label={t("admin.compteurs.titre")}
+      className="mb-6 flex flex-col gap-4 rounded-2xl border bg-white p-5 dark:bg-gray-900 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+    >
+      <div className="flex items-center gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+          <UsersRound className="h-6 w-6" aria-hidden />
+        </span>
+        <div>
+          {data ? (
+            <p className="text-4xl font-extrabold leading-none tracking-tight tabular-nums sm:text-5xl">{nombre(data.total)}</p>
+          ) : (
+            <Skeleton className="h-10 w-28 sm:h-12" />
+          )}
+          <p className="mt-1 text-sm text-muted-foreground">{t("admin.compteurs.membresInscrits", { count: data?.total ?? 0 })}</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+        {tuiles.map(({ cle, valeur }) => (
+          <div key={cle} className="min-w-0 rounded-xl bg-muted/60 px-3 py-2.5 text-center sm:min-w-[7.5rem] sm:px-4">
+            {valeur === undefined ? (
+              <Skeleton className="mx-auto h-7 w-10" />
+            ) : (
+              <p className={cn("text-2xl font-bold tabular-nums", valeur > 0 && "text-emerald-700 dark:text-emerald-400")}>
+                {valeur > 0 ? `+${nombre(valeur)}` : nombre(valeur)}
+              </p>
+            )}
+            <p className="truncate text-xs text-muted-foreground">{t(`admin.compteurs.${cle}`)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
 
 interface ChangementRole {
   membre: MembreAdmin;
@@ -162,6 +215,7 @@ const GestionMembres = () => {
 
   return (
     <MiseEnPage titre={t("admin.titre")} sousTitre={t("admin.sousTitre")} chemin={routes.adminMembres} largeur="large">
+      <CompteurMembres />
       <div className="mb-4 flex flex-wrap gap-3">
         <div className="relative min-w-[14rem] flex-1">
           <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
