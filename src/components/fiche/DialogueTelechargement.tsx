@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Check, Download, Loader2 } from "lucide-react";
+import { Check, Download, Loader2, Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -14,6 +14,7 @@ import { InvitationSoutien } from "@/components/soutien/InvitationSoutien";
 import { cleErreurTelechargement, fichierDemande, lienRetourTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
 import { formaterTaille, sourcesDesFichiers } from "@/lib/fichiers";
 import { aSourceConvertible, telechargementsRessource } from "@/lib/fiche";
+import { FORMAT_PAQUET, infosPaquet } from "@/lib/paquet";
 import { useLangue } from "@/hooks/use-langue";
 import { useAuth } from "@/contexte/ContexteAuth";
 import type { Ressource } from "@/lib/types";
@@ -37,6 +38,8 @@ interface DialogueTelechargementProps {
   apercu?: boolean;
   /** Fichier choisi à l'ouverture (sinon le principal). */
   nomInitial?: string;
+  /** Ouvre le dialogue avec le paquet complet (zip) déjà choisi, s'il est proposé. */
+  paquetInitial?: boolean;
   /** Bouton qui ouvre le dialogue (sinon le grand bouton « Télécharger » de l'en-tête) ; `null` : aucun bouton. */
   declencheur?: ReactElement | null;
   /** Ouverture pilotée de l'extérieur (ex. depuis un menu, qui se ferme avant le dialogue). */
@@ -55,7 +58,7 @@ interface DialogueTelechargementProps {
  * Il faut être connecté pour télécharger : un visiteur voit d'abord l'étape de connexion (`ConnexionTelechargement`),
  * puis revient sur la fiche, où le dialogue se rouvre sur le fichier choisi.
  */
-export const DialogueTelechargement = ({ ressources, slug, apercu: afficherApercu = false, nomInitial, declencheur, ouvert: ouvertExterne, onOuvertChange, rouvrirApresConnexion = false }: DialogueTelechargementProps) => {
+export const DialogueTelechargement = ({ ressources, slug, apercu: afficherApercu = false, nomInitial, paquetInitial = false, declencheur, ouvert: ouvertExterne, onOuvertChange, rouvrirApresConnexion = false }: DialogueTelechargementProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const { session, chargement } = useAuth();
@@ -70,6 +73,9 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
   const nomParDefaut = () => nomRetour ?? nomInitial ?? (ressources.find((ressource) => ressource.principal) ?? ressources[0])?.nom ?? "";
   const [nom, setNom] = useState(nomParDefaut);
   const [format, setFormat] = useState("csv");
+  /** Paquet complet choisi (tous les fichiers en un zip, avec README et licence) au lieu d'un fichier. */
+  const paquetPropose = infosPaquet(ressources);
+  const [paquet, setPaquet] = useState(paquetInitial && Boolean(paquetPropose));
   const [statut, setStatut] = useState<"pret" | "conversion" | "erreur">("pret");
   const [erreur, setErreur] = useState<string | null>(null);
   const [apercu, setApercu] = useState<Record<string, unknown>[]>([]);
@@ -83,6 +89,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
     setOuvertAvant(ouvert);
     if (ouvert) {
       setNom(nomParDefaut());
+      setPaquet(paquetInitial && Boolean(paquetPropose));
       setStatut("pret");
       setErreur(null);
       setInvitation(null);
@@ -106,7 +113,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
   }, [demande, session]);
 
   const ressource = ressources.find((element) => element.nom === nom) ?? ressources[0];
-  const apercuPossible = Boolean(session && afficherApercu && ressource && aSourceConvertible(ressource));
+  const apercuPossible = Boolean(session && afficherApercu && ressource && aSourceConvertible(ressource) && !paquet);
 
   useEffect(() => {
     if (!ouvert || !apercuPossible || !ressource) {
@@ -147,6 +154,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
 
   const choisir = (suite: () => void) => {
     suite();
+    setPaquet(false);
     setStatut("pret");
     setErreur(null);
   };
@@ -156,7 +164,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
     setErreur(null);
     try {
       // Un seul téléchargement enregistré, avec le compte du membre (route download-link de l'API).
-      window.location.assign(await lienTelechargementSite(slug, ressource.nom, choisi.format));
+      window.location.assign(await lienTelechargementSite(slug, ressource.nom, paquet ? FORMAT_PAQUET : choisi.format));
       void feterTelechargement();
       setStatut("pret");
       setOuvert(false);
@@ -222,6 +230,41 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
 
         <div className={apercuPossible ? "grid gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : "space-y-5"}>
           <div className="space-y-5">
+            {paquetPropose && (
+              <button
+                type="button"
+                aria-pressed={paquet}
+                onClick={() => {
+                  setPaquet((valeur) => !valeur);
+                  setStatut("pret");
+                  setErreur(null);
+                }}
+                className={cn(
+                  "relative flex w-full items-start gap-3 rounded-xl border p-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",
+                  paquet ? "border-emerald-600 bg-emerald-50 dark:border-emerald-400 dark:bg-emerald-500/10" : "border-dashed hover:bg-muted/60"
+                )}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
+                  <Package className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold">{t("telechargement.paquet.titre")}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {[
+                      t("telechargement.paquet.fichiers", { count: paquetPropose.fichiers }),
+                      paquetPropose.taille != null ? formaterTaille(paquetPropose.taille, langue) : null,
+                      t("telechargement.paquet.inclus"),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </span>
+                {paquet && <Check className="absolute end-2 top-2 h-4 w-4 text-emerald-700 dark:text-emerald-300" aria-hidden />}
+              </button>
+            )}
+
+            {paquetPropose && <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("telechargement.paquet.ouUnFichier")}</p>}
+
             {ressources.length > 1 && (
               <div className="space-y-2">
                 <Label htmlFor="telechargement-fichier">{t("telechargement.fichier")}</Label>
@@ -247,7 +290,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
               <legend className="mb-2 text-sm font-medium">{t("telechargement.format")}</legend>
               <div role="radiogroup" className="grid grid-cols-2 gap-2">
                 {telechargements.map((element) => {
-                  const actif = element.format === choisi.format;
+                  const actif = !paquet && element.format === choisi.format;
                   const original = ressource.fichiers.find((fichier) => fichier.format === element.format);
                   return (
                     <button
@@ -325,7 +368,11 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
         <DialogFooter>
           <Button onClick={demanderTelechargement} disabled={statut === "conversion"} className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800">
             {statut === "conversion" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
-            {statut === "conversion" ? t("telechargement.preparation") : t("telechargement.bouton", { format: choisi.format.toUpperCase() })}
+            {statut === "conversion"
+              ? t(paquet ? "telechargement.paquet.preparation" : "telechargement.preparation")
+              : paquet
+                ? t("telechargement.paquet.bouton")
+                : t("telechargement.bouton", { format: choisi.format.toUpperCase() })}
           </Button>
         </DialogFooter>
         </>

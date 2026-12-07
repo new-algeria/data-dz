@@ -54,6 +54,7 @@ describe("cleErreurTelechargement", () => {
     expect(cleErreurTelechargement(new ErreurApi(422, "conversion_impossible", "x"))).toBe("telechargement.indisponible");
     expect(cleErreurTelechargement(new ErreurApi(403, "member_blocked", "x"))).toBe("telechargement.bloque");
     expect(cleErreurTelechargement(new ErreurApi(429, "daily_download_limit", "x"))).toBe("telechargement.pause");
+    expect(cleErreurTelechargement(new ErreurApi(413, "package_too_large", "x"))).toBe("telechargement.paquet.tropGros");
     expect(cleErreurTelechargement(new ErreurApi(403, "not_redistributable", "x"))).toBe("telechargement.erreur");
     expect(cleErreurTelechargement(new Error("réseau"))).toBe("telechargement.erreur");
   });
