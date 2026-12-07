@@ -26,7 +26,8 @@
     "groupeDonnees": "Données",
     "groupeMembres": "Membres",
     "groupeWilayas": "Wilayas",
-    "voirWilaya": "Ma wilaya en chiffres"
+    "voirWilaya": "Ma wilaya en chiffres",
+    "surLaCarte": "Sur la carte : {{wilaya}}"
   },
   "langue": {
     "choisir": "Choisir la langue"
@@ -158,7 +159,9 @@
     "filtrerWilaya": "Wilaya",
     "toutesWilayas": "Toutes les wilayas",
     "filtrerFormat": "Format",
-    "tousFormats": "Tous les formats"
+    "tousFormats": "Tous les formats",
+    "wilayaRecherche": "Wilaya reconnue : {{wilaya}}. Les cartes des fiches s'ouvrent directement sur cette wilaya.",
+    "wilayaChiffres": "Voir {{wilaya}} en chiffres"
   },
   "fiche": {
     "sources": {

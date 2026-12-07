@@ -35,6 +35,21 @@ describe("recherche de l'en-tête", () => {
   });
 });
 
+describe("recherche de l'en-tête : moteur commun", () => {
+  it("ignore les accents, rapproche pluriels et synonymes", () => {
+    expect(slugs(rechercherDonnees(liste, "pharmacy", "en"))).toEqual(["pharmacies", "industrie-pharmaceutique"]);
+    expect(slugs(rechercherDonnees(liste, "صيدلية", "ar"))).toEqual(["pharmacies"]);
+    expect(slugs(rechercherDonnees(liste, "beach", "fr"))).toEqual(["plages"]);
+    expect(slugs(rechercherDonnees(liste, "plage", "fr"))).toEqual(["plages"]);
+  });
+
+  it("retire la wilaya citée, et ne propose rien pour une wilaya seule", () => {
+    expect(slugs(rechercherDonnees(liste, "pharmacies oran", "fr"))).toEqual(["pharmacies", "industrie-pharmaceutique"]);
+    expect(slugs(rechercherDonnees(liste, "écoles de Béjaïa", "fr"))).toEqual(["ecoles"]);
+    expect(rechercherDonnees(liste, "oran", "fr")).toEqual([]);
+  });
+});
+
 describe("recherche des wilayas", () => {
   const wilayas = [
     { code: "06", nom: { fr: "Béjaïa", ar: "بجاية" } },

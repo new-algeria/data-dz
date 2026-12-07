@@ -26,7 +26,8 @@
     "groupeDonnees": "Datasets",
     "groupeMembres": "Members",
     "groupeWilayas": "Wilayas",
-    "voirWilaya": "Wilaya in numbers"
+    "voirWilaya": "Wilaya in numbers",
+    "surLaCarte": "On the map: {{wilaya}}"
   },
   "langue": {
     "choisir": "Choose language"
@@ -158,7 +159,9 @@
     "filtrerWilaya": "Wilaya",
     "toutesWilayas": "All wilayas",
     "filtrerFormat": "Format",
-    "tousFormats": "All formats"
+    "tousFormats": "All formats",
+    "wilayaRecherche": "Wilaya recognised: {{wilaya}}. Dataset maps open directly on this wilaya.",
+    "wilayaChiffres": "See {{wilaya}} in figures"
   },
   "fiche": {
     "sources": {

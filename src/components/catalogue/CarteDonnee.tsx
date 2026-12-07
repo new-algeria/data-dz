@@ -25,6 +25,8 @@ import { cn } from "@/lib/utils";
 interface CarteDonneeProps {
   donnee: ResumeDonnee;
   categorie?: Categorie;
+  /** Wilaya citée dans la recherche : la fiche s'ouvre sur sa carte de cette wilaya. */
+  zone?: string | null;
 }
 
 /**
@@ -32,7 +34,7 @@ interface CarteDonneeProps {
  * licence / source / fraîcheur, puis « Voir la carte » ou « Graphique » et « Télécharger ».
  * Toute la carte mène à la fiche (lien du titre étendu) ; l'étoile et les boutons passent au-dessus.
  */
-export function CarteDonnee({ donnee, categorie }: CarteDonneeProps) {
+export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps) {
   const { t } = useTranslation();
   const langue = useLangue();
   const titre = texteTraduit(donnee.titre, langue);
@@ -124,7 +126,7 @@ export function CarteDonnee({ donnee, categorie }: CarteDonneeProps) {
           {/* 2. Titre et résumé */}
           <div className="space-y-1.5">
             <h3 className="line-clamp-2 text-lg font-semibold leading-snug">
-              <Link to={routes.donnee(donnee.slug)} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none">
+              <Link to={routes.donnee(donnee.slug, zone)} className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none">
                 {titre}
               </Link>
             </h3>
@@ -215,7 +217,7 @@ export function CarteDonnee({ donnee, categorie }: CarteDonneeProps) {
             <div className={cn("relative z-10 grid gap-2 pt-1", action && principal ? "grid-cols-2" : "grid-cols-1")}>
               {action && (
                 <Button asChild className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800">
-                  <Link to={routes.donnee(donnee.slug)}>
+                  <Link to={routes.donnee(donnee.slug, zone)}>
                     {action === "carte" ? <IconeCarte className="h-4 w-4" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-4 w-4" aria-hidden /> : <ChartLine className="h-4 w-4" aria-hidden />}
                     {t(action === "carte" ? "catalogue.carte.voirCarte" : action === "calendrier" ? "catalogue.carte.calendrier" : "catalogue.carte.graphique")}
                   </Link>
