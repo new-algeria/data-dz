@@ -31,7 +31,9 @@
     "groupeMembres": "الأعضاء",
     "groupeWilayas": "الولايات",
     "voirWilaya": "الولاية بالأرقام",
-    "surLaCarte": "على الخريطة: {{wilaya}}"
+    "surLaCarte": "على الخريطة: {{wilaya}}",
+    "recentes": "شوهدت مؤخرًا",
+    "effacerRecentes": "مسح"
   },
   "langue": {
     "choisir": "اختر اللغة"
@@ -239,7 +241,30 @@
       "telechargements_two": "تنزيلان",
       "telechargements_few": "تنزيلات",
       "telechargements_many": "تنزيلًا",
-      "telechargements_other": "تنزيل"
+      "telechargements_other": "تنزيل",
+      "fraicheur": {
+        "aujourdhui": "اليوم",
+        "hier": "أمس",
+        "jours_zero": "{{count}} يوم",
+        "jours_one": "يوم",
+        "jours_two": "يومان",
+        "jours_few": "{{count}} أيام",
+        "jours_many": "{{count}} يومًا",
+        "jours_other": "{{count}} يوم",
+        "mois_zero": "{{count}} شهر",
+        "mois_one": "شهر",
+        "mois_two": "شهران",
+        "mois_few": "{{count}} أشهر",
+        "mois_many": "{{count}} شهرًا",
+        "mois_other": "{{count}} شهر",
+        "ans_zero": "{{count}} سنة",
+        "ans_one": "سنة",
+        "ans_two": "سنتان",
+        "ans_few": "{{count}} سنوات",
+        "ans_many": "{{count}} سنة",
+        "ans_other": "{{count}} سنة"
+      },
+      "depuisMiseAJour": "منذ آخر تحديث"
     },
     "developpeurs": {
       "titre": "للمطوّرين",
@@ -343,6 +368,17 @@
       "colonne": "صورة",
       "sans": "لا توجد صورة",
       "agrandir": "تكبير صورة {{nom}}"
+    },
+    "navigation": {
+      "titre": "أقسام الصفحة",
+      "carte": "الخريطة",
+      "graphique": "الرسم البياني",
+      "calendrier": "التقويم",
+      "apercu": "معاينة",
+      "colonnes": "الأعمدة",
+      "documentation": "التوثيق",
+      "fichiers": "الملفات",
+      "commentaires": "التعليقات"
     }
   },
   "attribution": {
@@ -465,7 +501,45 @@
       "admin": "مدير"
     },
     "donneesProposees": "البيانات المقترحة",
-    "aucuneDonneeProposee": "لم تُنشر أي من اقتراحاتك بعد. شارك بيانات مفيدة: ستظهر هنا بمجرد نشرها."
+    "aucuneDonneeProposee": "لم تُنشر أي من اقتراحاتك بعد. شارك بيانات مفيدة: ستظهر هنا بمجرد نشرها.",
+    "badges": {
+      "titre": "الشارات",
+      "texteSoi": "ما قدّمته بالفعل لـ data-dz، والشارات التالية التي يمكنك كسبها.",
+      "obtenu": "شارة مكتسبة",
+      "aGagner": "شارة يمكن كسبها",
+      "liste": {
+        "premiereDonnee": {
+          "nom": "أول بيانات",
+          "texte": "اقترح بيانات نُشرت على data-dz",
+          "objectif": "اقترح بيانات واجعلها تُنشر"
+        },
+        "cinqDonnees": {
+          "nom": "ركيزة الفهرس",
+          "texte": "5 بيانات مقترحة ومنشورة",
+          "objectif": "اجعل 5 بيانات تُنشر"
+        },
+        "premierProjet": {
+          "nom": "أول مشروع",
+          "texte": "نشر مشروعًا أُنجز بالبيانات",
+          "objectif": "اعرض مشروعًا أنجزته بالبيانات"
+        },
+        "premierCommentaire": {
+          "nom": "أول تعليق",
+          "texte": "شارك في النقاش",
+          "objectif": "اترك تعليقًا على بيانات"
+        },
+        "dixCommentaires": {
+          "nom": "صوت المجتمع",
+          "texte": "10 تعليقات على البيانات",
+          "objectif": "اكتب 10 تعليقات"
+        },
+        "unAn": {
+          "nom": "سنة على data-dz",
+          "texte": "عضو منذ أكثر من سنة",
+          "objectif": "ابقَ معنا سنة"
+        }
+      }
+    }
   },
   "introuvable": {
     "retourAccueil": "العودة إلى الصفحة الرئيسية"
@@ -590,7 +664,7 @@
         {
           "id": "cookies",
           "titre": "ملفات تعريف الارتباط والتخزين المحلي",
-          "texte": "**لا ملفات تعريف ارتباط إعلانية أو للتتبع.**\n\nيحتفظ الموقع في متصفحك (التخزين المحلي) بما يلزم لعمله فقط: جلسة الدخول، اللغة والمظهر المختاران، سجل محادثات DjazAI وبعض تفضيلات العرض. يمكنك مسح كل ذلك من إعدادات متصفحك."
+          "texte": "**لا ملفات تعريف ارتباط إعلانية أو للتتبع.**\n\nيحتفظ الموقع في متصفحك (التخزين المحلي) بما يلزم لعمله فقط: جلسة الدخول، اللغة والمظهر المختاران، سجل محادثات DjazAI، وآخر البطاقات التي اطلعت عليها (للبحث)، وبعض تفضيلات العرض. يمكنك مسح كل ذلك من إعدادات متصفحك."
         },
         {
           "id": "retention",

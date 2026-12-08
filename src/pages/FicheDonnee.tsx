@@ -21,8 +21,11 @@ import { BlocAttribution } from "@/components/fiche/BlocAttribution";
 import { BlocLicence } from "@/components/fiche/BlocLicence";
 import { InfosSource } from "@/components/fiche/InfosSource";
 import { aDesInfosSource } from "@/lib/couverture";
-import { estRestreinte } from "@/lib/carte-catalogue";
+import { actionVisuelle, estRestreinte } from "@/lib/carte-catalogue";
 import { EnTeteFiche } from "@/components/fiche/EnTeteFiche";
+import { NavigationFiche } from "@/components/fiche/NavigationFiche";
+import { sectionsFiche } from "@/lib/fiche";
+import { noterConsultee } from "@/lib/consultees";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { PourDeveloppeurs } from "@/components/fiche/PourDeveloppeurs";
 import { ListeFichiers } from "@/components/fiche/ListeFichiers";
@@ -45,16 +48,20 @@ const GlobeDonnees = lazyAvecRechargement(() => import("@/components/fiche/Globe
 
 const Section = ({
   id,
+  ancre,
   titre,
   icone: Icone,
   children,
 }: {
   id: string;
+  /** Ancre de la section (barre de sections du téléphone). */
+  ancre?: string;
   titre: string;
   icone: typeof Info;
   children: ReactNode;
 }) => (
   <motion.section
+    id={ancre}
     aria-labelledby={id}
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
@@ -94,6 +101,9 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
   const langue = useLangue();
   const [nombreEvenementsCalendrier, setNombreEvenementsCalendrier] = useState<number | null>(null);
   const publierNombreEvenements = useCallback((nombre: number | null) => setNombreEvenementsCalendrier(nombre), []);
+
+  // « Récemment consultées » de la recherche de l'en-tête (dans ce navigateur seulement).
+  useEffect(() => noterConsultee(donnee.slug), [donnee.slug]);
 
   const [vuesEnregistrees, setVuesEnregistrees] = useState<{ slug: string; nombre: number } | null>(null);
   useEffect(() => {
@@ -158,6 +168,15 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
       />
 
       <EnTeteFiche donnee={donnee} nombreEvenementsCalendrier={nombreEvenementsCalendrier} nombreVues={nombreVues} />
+      <NavigationFiche
+        sections={sectionsFiche({
+          visuel: actionVisuelle(donnee),
+          restreinte,
+          calendrierICS: estCalendrierICS,
+          documentation: Boolean(donnee.readme),
+          nbFichiers: fichiers.length,
+        })}
+      />
 
       <div className="container mx-auto px-4 pb-12">
         {/* Ancre des boutons « Voir la carte » / « Voir le graphique » de l'en-tête */}
@@ -190,6 +209,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
+                id="preview"
                 className="rounded-2xl border border-gray-200/80 dark:border-white/10 bg-white dark:bg-gray-800 p-5 md:p-6 shadow-sm"
               >
               <Tabs defaultValue={restreinte ? "colonnes" : "apercu"}>
@@ -223,7 +243,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
               </motion.section>
             )}
             {estCalendrierICS && donnee.readme && (
-              <Section id="titre-documentation" titre={t("fiche.readme")} icone={Info}>
+              <Section id="titre-documentation" ancre="documentation" titre={t("fiche.readme")} icone={Info}>
                 <div className="prose dark:prose-invert max-w-none" dir="auto">
                   <CustomMarkdown content={donnee.readme} />
                 </div>
@@ -231,7 +251,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
             )}
 
             {!restreinte && fichiers.length > 0 && (
-              <Section id="titre-fichiers" titre={t("fiche.fichiers")} icone={FileArchive}>
+              <Section id="titre-fichiers" ancre="files" titre={t("fiche.fichiers")} icone={FileArchive}>
                 <ListeFichiers fichiers={fichiers} ressources={donnee.ressources} slug={donnee.slug} />
               </Section>
             )}

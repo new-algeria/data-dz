@@ -93,3 +93,42 @@ export function formatsBouton(ressource: Ressource | undefined): FormatsBouton |
 
 /** Ressource du bouton de l'en-tête : le fichier principal, sinon le premier. */
 export const ressourcePrincipale = (ressources: Ressource[]) => ressources.find((ressource) => ressource.principal) ?? ressources[0];
+
+/** Fraîcheur du chiffre clé, en mots courts : « Aujourd'hui », « Hier », « 3 jours », « 2 mois », « 1 an ». */
+export type Fraicheur = { cle: "aujourdhui" | "hier" | "jours" | "mois" | "ans"; nombre: number };
+
+/** Jours calendaires (heure locale) entre la date et maintenant ; null si la date est illisible. */
+export function fraicheurCourte(date: string | null | undefined, maintenant = Date.now()): Fraicheur | null {
+  const instant = date ? Date.parse(date) : Number.NaN;
+  if (Number.isNaN(instant)) return null;
+  const debutJour = (t: number) => {
+    const d = new Date(t);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  };
+  const jours = Math.max(0, Math.round((debutJour(maintenant) - debutJour(instant)) / 86_400_000));
+  if (jours === 0) return { cle: "aujourdhui", nombre: 0 };
+  if (jours === 1) return { cle: "hier", nombre: 1 };
+  if (jours < 30) return { cle: "jours", nombre: jours };
+  if (jours < 365) return { cle: "mois", nombre: Math.floor(jours / 30) };
+  return { cle: "ans", nombre: Math.floor(jours / 365) };
+}
+
+/** Une entrée de la barre de sections collante (fiche sur téléphone). `id` = ancre de la section. */
+export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrier" | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
+
+/** Sections présentes sur la fiche, dans l'ordre de la page (mêmes conditions que `FicheDonnee`). */
+export function sectionsFiche(options: {
+  visuel: "carte" | "graphique" | "calendrier" | null;
+  restreinte: boolean;
+  calendrierICS: boolean;
+  documentation: boolean;
+  nbFichiers: number;
+}): SectionFiche[] {
+  const sections: SectionFiche[] = [];
+  if (options.visuel && !options.restreinte) sections.push({ id: "visuel", cle: options.visuel });
+  if (!options.calendrierICS) sections.push({ id: "preview", cle: options.restreinte ? "colonnes" : "apercu" });
+  else if (options.documentation) sections.push({ id: "documentation", cle: "documentation" });
+  if (!options.restreinte && options.nbFichiers > 0) sections.push({ id: "files", cle: "fichiers" });
+  sections.push({ id: "comments", cle: "commentaires" });
+  return sections;
+}

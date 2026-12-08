@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
-import { ArrowRight, MapPin, Search } from "lucide-react";
+import { ArrowRight, History, MapPin, Search, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { MiniatureDonnee } from "@/components/MiniatureDonnee";
@@ -10,6 +10,7 @@ import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
 import { LONGUEUR_MIN_RECHERCHE_MEMBRE, nettoyerRechercheMembre, rechercherMembres } from "@/lib/profils";
 import { rechercherDonnees, rechercherWilayas, type WilayaRecherche } from "@/lib/recherche-rapide";
 import { analyserRecherche } from "@/lib/moteur-recherche";
+import { effacerConsultees, lireConsultees } from "@/lib/consultees";
 import { chargerWilayas } from "@/lib/referentiels";
 import { identifiantWilaya } from "@/lib/wilayas";
 import { routes } from "@/lib/routes";
@@ -60,6 +61,8 @@ export const RechercheNavbar = ({
   const [actif, setActif] = useState(-1);
   const [utilise, setUtilise] = useState(autoFocus);
   const champ = useRef<HTMLInputElement>(null);
+  // Dernières fiches ouvertes, relues à chaque focus (une fiche visitée entre-temps apparaît).
+  const [consultees, setConsultees] = useState<string[]>([]);
 
   // Chargé seulement quand le champ sert : l'en-tête ne télécharge pas le catalogue sur toutes les pages.
   const { data: catalogue = [] } = useQuery({
@@ -91,6 +94,13 @@ export const RechercheNavbar = ({
   const debutDonnees = wilayas.length;
   const debutMembres = debutDonnees + resultats.length;
   const nbOptions = debutMembres + membresAffiches.length;
+  // Champ vide : « Récemment consultées » (données encore au catalogue, 5 au plus).
+  const recentes = useMemo(() => {
+    if (terme) return [];
+    const parSlug = new Map(catalogue.map((donnee) => [donnee.slug, donnee]));
+    return consultees.flatMap((slug) => parSlug.get(slug) ?? []).slice(0, 5);
+  }, [terme, catalogue, consultees]);
+  const montrerRecentes = ouvert && !terme && recentes.length > 0;
   const montrer = ouvert && terme.length > 0;
   // Ni donnée ni wilaya pour ce terme (catalogue chargé) : noté anonymement pour /admin/analytics.
   useRechercheSansResultat(terme, catalogue.length > 0 && resultats.length === 0 && wilayas.length === 0);
@@ -133,6 +143,13 @@ export const RechercheNavbar = ({
   };
 
   const surTouche = (evenement: KeyboardEvent<HTMLInputElement>) => {
+    if (montrerRecentes && (evenement.key === "ArrowDown" || evenement.key === "ArrowUp" || evenement.key === "Enter")) {
+      evenement.preventDefault();
+      if (evenement.key === "ArrowDown") setActif((indice) => Math.min(indice + 1, recentes.length - 1));
+      else if (evenement.key === "ArrowUp") setActif((indice) => Math.max(indice - 1, -1));
+      else if (actif >= 0) ouvrirDonnee(recentes[actif].slug);
+      return;
+    }
     if (evenement.key === "ArrowDown") {
       evenement.preventDefault();
       setOuvert(true);
@@ -163,10 +180,10 @@ export const RechercheNavbar = ({
         ref={champ}
         type="search"
         role="combobox"
-        aria-expanded={montrer}
+        aria-expanded={montrer || montrerRecentes}
         aria-controls={idListe}
         aria-autocomplete="list"
-        aria-activedescendant={montrer && actif >= 0 ? `${idListe}-${actif}` : undefined}
+        aria-activedescendant={(montrer || montrerRecentes) && actif >= 0 ? `${idListe}-${actif}` : undefined}
         aria-label={ariaLabel ?? t("navbar.rechercher")}
         placeholder={placeholder ?? t("navbar.rechercher")}
         autoFocus={autoFocus}
@@ -179,6 +196,7 @@ export const RechercheNavbar = ({
         onFocus={() => {
           setUtilise(true);
           setOuvert(true);
+          setConsultees(lireConsultees());
         }}
         onBlur={() => window.setTimeout(() => setOuvert(false), 150)}
         onKeyDown={surTouche}
@@ -197,6 +215,49 @@ export const RechercheNavbar = ({
         >
           <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
         </button>
+      )}
+
+      {montrerRecentes && (
+        <div
+          id={idListe}
+          role="listbox"
+          aria-label={t("navbar.recentes")}
+          className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-gray-200 bg-popover py-1 text-popover-foreground shadow-xl dark:border-white/10"
+        >
+          <div className="flex items-center justify-between gap-2 pe-2">
+            <TitreGroupe>{t("navbar.recentes")}</TitreGroupe>
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                effacerConsultees();
+                setConsultees([]);
+                setActif(-1);
+              }}
+              className="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              <X className="h-3 w-3" aria-hidden />
+              {t("navbar.effacerRecentes")}
+            </button>
+          </div>
+          <ul>
+            {recentes.map((donnee, indice) => (
+              <li key={donnee.slug} id={`${idListe}-${indice}`} role="option" aria-selected={actif === indice}>
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => ouvrirDonnee(donnee.slug)}
+                  onMouseEnter={() => setActif(indice)}
+                  className={cn("flex w-full items-center gap-3 px-4 py-2.5 text-start", actif === indice && "bg-accent")}
+                >
+                  <MiniatureDonnee donnee={donnee} icone={donnee.categorie_slug ? icones.get(donnee.categorie_slug) : null} />
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{texteTraduit(donnee.titre, langue)}</span>
+                  <History className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {montrer && (

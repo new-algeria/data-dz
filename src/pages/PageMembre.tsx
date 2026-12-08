@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
 import { CarteBio, EnTeteMembre } from "@/components/membres/FicheMembre";
 import { DonneesProposees } from "@/components/membres/DonneesProposees";
+import { BadgesMembre } from "@/components/membres/BadgesMembre";
 import { ReutilisationsMembre } from "@/components/reutilisations/BlocsReutilisations";
 import { EtatErreur } from "@/components/EtatErreur";
 import { PageIntrouvable } from "@/components/PageIntrouvable";
@@ -23,6 +24,9 @@ const FicheMembre = ({ membre }: { membre: Profil }) => {
       <EnTeteMembre membre={membre} />
       <div className="container mx-auto max-w-3xl px-4 pt-8">
         <CarteBio membre={membre} />
+        <div className="mt-6">
+          <BadgesMembre membre={membre} />
+        </div>
       </div>
       {/* Plus large que la bio : jusqu'à 3 cartes par ligne sur grand écran, comme le catalogue. */}
       <div className="container mx-auto max-w-6xl px-4 py-8">
