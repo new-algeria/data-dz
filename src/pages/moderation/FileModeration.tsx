@@ -1,7 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, Database, FileStack, Inbox, UsersRound } from "lucide-react";
+import { ChevronRight, Database, FileStack, FolderGit2, Inbox, UsersRound } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { EtatErreur } from "@/components/EtatErreur";
@@ -9,6 +9,7 @@ import { BadgeStatut } from "@/components/propositions/BadgeStatut";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLangue } from "@/hooks/use-langue";
+import { useNbReutilisationsEnAttente } from "@/hooks/use-moderateur";
 import { usePermissions } from "@/hooks/use-roles";
 import { cleErreur } from "@/lib/erreurs";
 import { localeNombres } from "@/lib/fichiers";
@@ -27,6 +28,7 @@ const FileModeration = () => {
   const brut = parametres.get("status");
   const statut: StatutSoumission = estStatut(brut) ? brut : "en_attente";
 
+  const reutilisationsEnAttente = useNbReutilisationsEnAttente(true);
   const comptes = useQuery({ queryKey: ["moderation", "comptes"], queryFn: compterParStatut });
   const file = useQuery({ queryKey: ["moderation", "file", statut], queryFn: () => chargerFileModeration(statut) });
   const formatDate = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "medium", timeStyle: "short" });
@@ -42,6 +44,15 @@ const FileModeration = () => {
       largeur="large"
       actions={
         <>
+          <Button asChild variant="outline" className="gap-2">
+            <Link to={routes.moderationReutilisations}>
+              <FolderGit2 className="h-4 w-4" />
+              {t("reutilisations.moderation.lien")}
+              {Boolean(reutilisationsEnAttente.data) && (
+                <span className="rounded-full bg-emerald-700 px-1.5 text-xs font-semibold text-white">{reutilisationsEnAttente.data}</span>
+              )}
+            </Link>
+          </Button>
           <Button asChild variant="outline" className="gap-2">
             <Link to={routes.moderationDatasets}>
               <Database className="h-4 w-4" />

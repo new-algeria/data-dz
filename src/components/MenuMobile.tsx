@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Braces, BrainCircuit, ChartColumn, Database, FilePlus2, Footprints, Heart, Inbox, KeyRound, Languages, LayoutGrid, LogIn, LogOut, MapPin, Menu, Moon, RefreshCw, ShieldCheck, Sparkles, Star, Sun, SunMoon, UserRoundPen, UsersRound, type LucideIcon } from "lucide-react";
+import { Braces, BrainCircuit, ChartColumn, Database, FilePlus2, FolderGit2, Footprints, GraduationCap, Heart, Inbox, KeyRound, Languages, LayoutGrid, LogIn, LogOut, MapPin, Menu, Moon, RefreshCw, ShieldCheck, Sparkles, Star, Sun, SunMoon, UserRoundPen, UsersRound, type LucideIcon } from "lucide-react";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -178,6 +178,9 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
           <Lien vers={routes.api} icone={Braces}>
             {t("navbar.apiLong")}
           </Lien>
+          <Lien vers={routes.reutilisations} icone={FolderGit2}>
+            {t("reutilisations.menu")}
+          </Lien>
           <Lien vers={routes.soutien} icone={Heart}>
             {t("soutien.menu")}
           </Lien>
@@ -190,6 +193,9 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
               </Lien>
               <Lien vers={routes.mesPropositions} icone={Inbox}>
                 {t("propositions.mesTitre")}
+              </Lien>
+              <Lien vers={routes.mesReutilisations} icone={FolderGit2}>
+                {t("reutilisations.mesTitre")}
               </Lien>
               <Lien vers={routes.profil} icone={UserRoundPen}>
                 {t("auth.monProfil")}
@@ -231,6 +237,11 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
               {admin && (
                 <Lien vers={routes.adminRoles} icone={KeyRound}>
                   {t("roles.titre")}
+                </Lien>
+              )}
+              {admin && (
+                <Lien vers={routes.adminEtablissements} icone={GraduationCap}>
+                  {t("reutilisations.etablissements.titre")}
                 </Lien>
               )}
               {a("donnees.gerer") && (

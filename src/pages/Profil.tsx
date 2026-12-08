@@ -10,6 +10,7 @@ import { AvatarMembre } from "@/components/AvatarMembre";
 import { MessageAuth } from "@/components/auth/MessageAuth";
 import { EnTeteMembre } from "@/components/membres/FicheMembre";
 import { DonneesProposees } from "@/components/membres/DonneesProposees";
+import { ReutilisationsMembre } from "@/components/reutilisations/BlocsReutilisations";
 import { SuppressionCompte } from "@/components/compte/SuppressionCompte";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -420,6 +421,9 @@ const Profil = () => {
             {/* Plus large que le formulaire : jusqu'à 3 cartes par ligne sur grand écran, comme le catalogue. */}
             <div className="container mx-auto max-w-6xl px-4 pb-16">
               <DonneesProposees pseudo={profil.pseudo} soi />
+              <div className="pt-10">
+                <ReutilisationsMembre auteurId={profil.id} />
+              </div>
             </div>
           </>
         )}

@@ -3,7 +3,7 @@ import { fonctionAbsente } from "./contributions";
 
 /**
  * Suppression de son propre compte (droit à l'effacement, loi 18-07) : fichiers du membre d'abord (avatar,
- * fichiers de ses propositions, avec ses propres droits de stockage), puis rpc("supprimer_mon_compte")
+ * fichiers de ses propositions, captures de ses projets, avec ses propres droits de stockage), puis rpc("supprimer_mon_compte")
  * (migration 20261201000040), qui supprime le profil et le compte, puis déconnexion.
  */
 
@@ -50,6 +50,7 @@ async function viderDossier(bucket: string, dossier: string) {
 export async function supprimerMonCompte(idUtilisateur: string): Promise<void> {
   await viderDossier("avatars", idUtilisateur);
   await viderDossier("soumissions", idUtilisateur);
+  await viderDossier("reutilisations", idUtilisateur);
   const { error } = await supabase.rpc("supprimer_mon_compte");
   if (error) throw new SuppressionImpossible(raisonErreur(error));
   await supabase.auth.signOut({ scope: "local" });

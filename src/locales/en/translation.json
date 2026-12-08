@@ -479,7 +479,9 @@
     "reponseImpossible": "You can only reply to a top-level comment on this dataset.",
     "reserveAdmins": "This action is restricted to administrators.",
     "roleAdminProtege": "An administrator's role cannot be changed from the site.",
-    "roleAdminInterdit": "The administrator role cannot be given from the site."
+    "roleAdminInterdit": "The administrator role cannot be given from the site.",
+    "propreProjet": "You can't approve your own project: another moderator must handle it.",
+    "tropDeProjets": "You already have 5 projects awaiting review."
   },
   "legal": {
     "miseAJour": "Last updated: {{date}}",
@@ -507,7 +509,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
         },
         {
           "id": "purpose",
@@ -517,7 +519,7 @@
         {
           "id": "public",
           "titre": "What is public",
-          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**"
+          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent."
         },
         {
           "id": "providers",
@@ -542,7 +544,7 @@
         {
           "id": "retention",
           "titre": "How long?",
-          "texte": "Your account data is kept as long as your account exists. Searches with no results are kept for 12 months.\n\nWhen you delete your account: your profile, avatar, votes, favourites, notifications and submissions (with their files) are deleted. Your comments and ideas stay visible **without your name**, so discussions keep their meaning, and your downloads are no longer linked to you in the statistics."
+          "texte": "Your account data is kept as long as your account exists. Searches with no results are kept for 12 months.\n\nWhen you delete your account: your profile, avatar, votes, favourites, notifications and submissions (with their files) are deleted. Your comments and ideas stay visible **without your name**, so discussions keep their meaning, and your downloads are no longer linked to you in the statistics.\n\nYour projects (reuses) and their screenshots are deleted with your account; you can also delete a project at any time from [My reuses](/my-reuses)."
         },
         {
           "id": "rights",
@@ -927,7 +929,13 @@
       "reponse": "New reply to your comment on “{{titre}}”",
       "nouvelle_version": "New version {{version}} of “{{titre}}”",
       "autre": "New notification",
-      "role_attribue": "A special role has been assigned to you: {{role}}."
+      "role_attribue": "A special role has been assigned to you: {{role}}.",
+      "nouvelle_reutilisation": "New project to review: “{{titre}}”.",
+      "reutilisation": {
+        "publiee": "Your project “{{titre}}” is published 🎉",
+        "modifications_demandees": "The team requests changes on your project “{{titre}}”.",
+        "refusee": "Your project “{{titre}}” was not accepted."
+      }
     }
   },
   "roles": {
@@ -2019,5 +2027,200 @@
       "continuer": "No thanks, download",
       "note": "Your download starts either way 💚"
     }
+  },
+  "reutilisations": {
+    "metaTitre": "Reuses: projects built with the data - data-dz",
+    "metaDescription": "Open source analyses, maps, apps and notebooks built with data-dz open data by students, researchers and developers.",
+    "surtitre": "Reuses",
+    "titre": "They built with data-dz",
+    "texte": "Analyses, maps, apps, notebooks… Open source projects built with data-dz data. Made something? Show it here.",
+    "proposer": "Submit my project",
+    "commentCaMarche": "How does it work?",
+    "projets": "Projects",
+    "chiffres": {
+      "projets_one": "project",
+      "projets_other": "projects",
+      "etablissements_one": "school",
+      "etablissements_other": "schools",
+      "donnees_one": "dataset reused",
+      "donnees_other": "datasets reused"
+    },
+    "filtres": {
+      "type": "Project type",
+      "tousTypes": "All types",
+      "etablissement": "School",
+      "tousEtablissements": "All schools",
+      "donnee": "Dataset used",
+      "toutesDonnees": "All datasets",
+      "effacer": "Clear filters"
+    },
+    "aucunResultat": "No project matches these filters.",
+    "vide": {
+      "titre": "The first project could be yours 🚀",
+      "texte": "No project has been published yet. Built an analysis, a map or an app with our data? Share the link to your code and we'll feature it here."
+    },
+    "types": {
+      "analyse": "Analysis",
+      "visualisation": "Visualization",
+      "carte": "Map",
+      "application": "App",
+      "notebook": "Notebook",
+      "article": "Article or thesis",
+      "autre": "Other"
+    },
+    "statuts": {
+      "en_attente": "Awaiting review",
+      "modifications_demandees": "Changes requested",
+      "publiee": "Published",
+      "refusee": "Declined"
+    },
+    "explications": {
+      "en_attente": "The team will review your project. You can still edit it.",
+      "modifications_demandees": "The team asks for a few changes: update your project and it will go back to review.",
+      "publiee": "Your project is live on the Reuses page 🎉",
+      "refusee": "Your project was not accepted. The team's note explains why."
+    },
+    "code": "View code",
+    "codeSur": "Code on {{hebergeur}}",
+    "demo": "Demo",
+    "avec": "With {{auteurs}}",
+    "donneesUtilisees": "Datasets used",
+    "motEquipe": "Note from the team:",
+    "annuler": "Cancel",
+    "migrationAbsente": "Reuses are not enabled yet: migration 20261220000059 must be applied.",
+    "etapes": {
+      "titre": "Submit your project",
+      "texte": "Your code stays where it is (GitHub, GitLab, Kaggle, Colab…): we only publish a card that links to it.",
+      "compte": "All you need is a free data-dz account.",
+      "0": {
+        "titre": "Publish your code",
+        "texte": "Make your project public, with a README that credits data-dz as the data source."
+      },
+      "1": {
+        "titre": "Send the link",
+        "texte": "Fill in the form: title, code link, datasets used, your school if you have one, a screenshot."
+      },
+      "2": {
+        "titre": "We review and publish",
+        "texte": "The team checks the link and content, then your project shows up here, on the dataset pages and on your profile."
+      }
+    },
+    "formulaire": {
+      "titre": "Submit my project",
+      "titreModifier": "Edit my project",
+      "sousTitre": "An open source project built with data-dz data. The team reviews it before publishing.",
+      "projet": "Your project",
+      "champTitre": "Title",
+      "exempleTitre": "E.g. Map of on-duty pharmacies in Oran",
+      "champType": "Project type",
+      "champDescription": "Description",
+      "aideDescription": "What your project does and shows. {{nombre}} / {{max}} characters.",
+      "liens": "Links",
+      "champCode": "Code link (required)",
+      "aideCode": "Public repository over https: GitHub, GitLab, Kaggle, Hugging Face, Google Colab…",
+      "hebergeurReconnu": "{{hebergeur}} recognized ✓",
+      "champDemo": "Demo link (optional)",
+      "aideDemo": "Live site, dashboard, video…",
+      "donnees": "Datasets used",
+      "aideDonnees": "Pick the data-dz datasets your project uses (up to {{max}}).",
+      "rechercheDonnee": "Search a dataset…",
+      "retirerDonnee": "Remove this dataset",
+      "donneeIndisponible": "Unavailable dataset",
+      "equipe": "School and team",
+      "champEtablissement": "School",
+      "aideEtablissement": "Only its name will be shown.",
+      "sansEtablissement": "None (personal project)",
+      "autreEtablissement": "Other…",
+      "champEtablissementAutre": "Name of your school",
+      "exempleEtablissement": "E.g. Abderrahmane Mira University of Béjaïa",
+      "champAuteurs": "Co-authors (optional)",
+      "aideAuteurs": "Your team's names, separated by commas. They will be shown publicly.",
+      "capture": "Screenshot",
+      "aideCapture": "Optional but recommended: PNG, JPEG or WebP. It will be cropped to landscape.",
+      "choisirCapture": "Choose an image",
+      "apercuCapture": "Project screenshot",
+      "retirerCapture": "Remove",
+      "relecture": "By submitting your project, you agree that it will be shown publicly once approved.",
+      "envoyer": "Submit my project",
+      "enregistrer": "Save changes",
+      "envoye": "Thank you! Your project was submitted, the team will review it 💚",
+      "modifie": "Changes saved.",
+      "introuvable": "This project cannot be found, or it isn't yours.",
+      "nonModifiable": "This project has already been reviewed: it can no longer be edited.",
+      "limite": "You already have {{max}} projects awaiting review. Wait for one to be handled before submitting a new one."
+    },
+    "erreurs": {
+      "titre": "The title must be between {{min}} and {{max}} characters.",
+      "description": "The description must be between {{min}} and {{max}} characters.",
+      "url": "Enter a full address starting with https://",
+      "etablissement": "Enter the name of your school.",
+      "auteurs": "{{max}} characters at most.",
+      "donnees": "Pick between 1 and {{max}} datasets.",
+      "image_format": "Unsupported format: PNG, JPEG or WebP.",
+      "image_taille": "Image too large.",
+      "image_illisible": "This image could not be read."
+    },
+    "mesTitre": "My reuses",
+    "mes": {
+      "sousTitre": "The projects you submitted and their review.",
+      "vide": "You haven't submitted any project yet.",
+      "videTexte": "An analysis, a map, an app built with our data? Share it with the community.",
+      "compteur": "{{nombre}} project(s) awaiting review out of {{max}} allowed.",
+      "envoyeLe": "submitted on {{date}}",
+      "modifier": "Edit",
+      "corriger": "Update",
+      "supprimer": "Delete",
+      "voirPublie": "See the page",
+      "confirmerTitre": "Delete this project?",
+      "confirmerTexte": "“{{titre}}” will be removed from data-dz. Your code stays where it is.",
+      "supprime": "Project deleted."
+    },
+    "fiche": {
+      "titre": "They reused this data",
+      "invitation": "Built a project with this data?",
+      "montrer": "Show my project"
+    },
+    "membre": {
+      "titre": "Projects"
+    },
+    "moderation": {
+      "lien": "Reuses",
+      "titre": "Reuses to review",
+      "sousTitre": "Check that the link leads to public code that uses the data, and that the content is accurate.",
+      "horsListe": "not in the list",
+      "dernierCommentaire": "Last comment:",
+      "sansCapture": "No screenshot",
+      "commentaire": "Comment for the author",
+      "aideCommentaire": "Required to request changes or decline.",
+      "commentaireObligatoire": "Write a comment explaining your decision to the author.",
+      "publier": "Publish",
+      "demanderModifications": "Request changes",
+      "refuser": "Decline",
+      "retirer": "Remove from the page",
+      "fait": {
+        "publiee": "Project published 🎉",
+        "modifications_demandees": "Request sent to the author.",
+        "refusee": "Project declined."
+      }
+    },
+    "etablissements": {
+      "titre": "Schools",
+      "sousTitre": "The list offered to students who submit a project. Only the name is shown, never a logo.",
+      "ajouter": "Add a school",
+      "modifier": "Edit school",
+      "supprimer": "Delete school",
+      "aide": "A hidden school is no longer offered, but stays on projects already published.",
+      "nom": "Full name",
+      "sigle": "Acronym",
+      "ville": "City",
+      "actif": "Offered in the form",
+      "masque": "hidden",
+      "enregistrer": "Save",
+      "enregistre": "School saved.",
+      "supprime": "School deleted.",
+      "nomTropCourt": "The name must be at least 2 characters.",
+      "confirmerSuppression": "Delete “{{nom}}”? Projects that mention it will no longer have a school."
+    },
+    "menu": "Reuses"
   }
 }

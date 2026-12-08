@@ -479,7 +479,9 @@
     "reponseImpossible": "On ne peut répondre qu'à un commentaire principal de cette donnée.",
     "reserveAdmins": "Action réservée aux administrateurs.",
     "roleAdminProtege": "Le rôle d'un administrateur ne peut pas être changé depuis le site.",
-    "roleAdminInterdit": "Le rôle administrateur ne peut pas être donné depuis le site."
+    "roleAdminInterdit": "Le rôle administrateur ne peut pas être donné depuis le site.",
+    "propreProjet": "Tu ne peux pas valider ton propre projet : un autre modérateur doit s'en charger.",
+    "tropDeProjets": "Tu as déjà 5 projets en attente de relecture."
   },
   "legal": {
     "miseAJour": "Dernière mise à jour : {{date}}",
@@ -507,7 +509,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
         },
         {
           "id": "purpose",
@@ -517,7 +519,7 @@
         {
           "id": "public",
           "titre": "Ce qui est public",
-          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**"
+          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord."
         },
         {
           "id": "providers",
@@ -542,7 +544,7 @@
         {
           "id": "retention",
           "titre": "Combien de temps ?",
-          "texte": "Vos données de compte sont conservées tant que votre compte existe. Les recherches sans résultat sont gardées 12 mois.\n\nQuand vous supprimez votre compte : votre profil, votre avatar, vos votes, favoris, notifications et propositions (avec leurs fichiers) sont supprimés. Vos commentaires et vos idées restent visibles **sans votre nom**, pour que les discussions gardent leur sens, et vos téléchargements ne sont plus rattachés à vous dans les statistiques."
+          "texte": "Vos données de compte sont conservées tant que votre compte existe. Les recherches sans résultat sont gardées 12 mois.\n\nQuand vous supprimez votre compte : votre profil, votre avatar, vos votes, favoris, notifications et propositions (avec leurs fichiers) sont supprimés. Vos commentaires et vos idées restent visibles **sans votre nom**, pour que les discussions gardent leur sens, et vos téléchargements ne sont plus rattachés à vous dans les statistiques.\n\nVos projets (réutilisations) et leurs captures sont supprimés avec votre compte ; vous pouvez aussi supprimer un projet à tout moment depuis [Mes réutilisations](/my-reuses)."
         },
         {
           "id": "rights",
@@ -927,7 +929,13 @@
       "reponse": "Nouvelle réponse à votre commentaire sur « {{titre}} »",
       "nouvelle_version": "Nouvelle version {{version}} de « {{titre}} »",
       "autre": "Nouvelle notification",
-      "role_attribue": "Un rôle spécial vous a été attribué : {{role}}."
+      "role_attribue": "Un rôle spécial vous a été attribué : {{role}}.",
+      "nouvelle_reutilisation": "Nouveau projet à relire : « {{titre}} ».",
+      "reutilisation": {
+        "publiee": "Ton projet « {{titre}} » est publié 🎉",
+        "modifications_demandees": "L'équipe demande des modifications sur ton projet « {{titre}} ».",
+        "refusee": "Ton projet « {{titre}} » n'a pas été retenu."
+      }
     }
   },
   "roles": {
@@ -2013,5 +2021,200 @@
       "continuer": "Non merci, télécharger",
       "note": "Ton téléchargement démarre dans tous les cas 💚"
     }
+  },
+  "reutilisations": {
+    "metaTitre": "Réutilisations : projets faits avec les données - data-dz",
+    "metaDescription": "Analyses, cartes, applications et notebooks open source réalisés avec les données ouvertes de data-dz, par des étudiants, des chercheurs et des développeurs.",
+    "surtitre": "Réutilisations",
+    "titre": "Ils ont construit avec data-dz",
+    "texte": "Analyses, cartes, applications, notebooks… Des projets open source faits avec les données de data-dz. Tu as réalisé quelque chose ? Montre-le ici.",
+    "proposer": "Proposer mon projet",
+    "commentCaMarche": "Comment ça marche ?",
+    "projets": "Projets",
+    "chiffres": {
+      "projets_one": "projet",
+      "projets_other": "projets",
+      "etablissements_one": "établissement",
+      "etablissements_other": "établissements",
+      "donnees_one": "donnée réutilisée",
+      "donnees_other": "données réutilisées"
+    },
+    "filtres": {
+      "type": "Type de projet",
+      "tousTypes": "Tous les types",
+      "etablissement": "Établissement",
+      "tousEtablissements": "Tous les établissements",
+      "donnee": "Donnée utilisée",
+      "toutesDonnees": "Toutes les données",
+      "effacer": "Effacer les filtres"
+    },
+    "aucunResultat": "Aucun projet ne correspond à ces filtres.",
+    "vide": {
+      "titre": "Le premier projet, c'est peut-être le tien 🚀",
+      "texte": "Aucun projet n'est encore publié. Tu as fait une analyse, une carte ou une appli avec nos données ? Partage le lien de ton code et on le met en avant ici."
+    },
+    "types": {
+      "analyse": "Analyse",
+      "visualisation": "Visualisation",
+      "carte": "Carte",
+      "application": "Application",
+      "notebook": "Notebook",
+      "article": "Article ou mémoire",
+      "autre": "Autre"
+    },
+    "statuts": {
+      "en_attente": "En attente de relecture",
+      "modifications_demandees": "Modifications demandées",
+      "publiee": "Publié",
+      "refusee": "Refusé"
+    },
+    "explications": {
+      "en_attente": "L'équipe va relire ton projet. Tu peux encore le modifier.",
+      "modifications_demandees": "L'équipe te demande quelques changements : corrige ton projet, il repartira en relecture.",
+      "publiee": "Ton projet est en ligne sur la page Réutilisations 🎉",
+      "refusee": "Ton projet n'a pas été retenu. Le mot de l'équipe t'explique pourquoi."
+    },
+    "code": "Voir le code",
+    "codeSur": "Code sur {{hebergeur}}",
+    "demo": "Démo",
+    "avec": "Avec {{auteurs}}",
+    "donneesUtilisees": "Données utilisées",
+    "motEquipe": "Le mot de l'équipe :",
+    "annuler": "Annuler",
+    "migrationAbsente": "Les réutilisations ne sont pas encore activées : la migration 20261220000059 doit être appliquée.",
+    "etapes": {
+      "titre": "Proposer ton projet",
+      "texte": "Ton code reste chez toi (GitHub, GitLab, Kaggle, Colab…) : on publie juste une fiche qui pointe vers lui.",
+      "compte": "Il suffit d'un compte data-dz, gratuit.",
+      "0": {
+        "titre": "Publie ton code",
+        "texte": "Mets ton projet en accès public, avec un README qui cite data-dz comme source des données."
+      },
+      "1": {
+        "titre": "Envoie le lien",
+        "texte": "Remplis le formulaire : titre, lien du code, données utilisées, ton école si tu en as une, une capture."
+      },
+      "2": {
+        "titre": "On relit et on publie",
+        "texte": "L'équipe vérifie le lien et le contenu, puis ton projet apparaît ici, sur la fiche des données et sur ton profil."
+      }
+    },
+    "formulaire": {
+      "titre": "Proposer mon projet",
+      "titreModifier": "Modifier mon projet",
+      "sousTitre": "Un projet open source fait avec les données de data-dz. L'équipe le relit avant de le publier.",
+      "projet": "Ton projet",
+      "champTitre": "Titre",
+      "exempleTitre": "Ex. : Carte des pharmacies de garde à Oran",
+      "champType": "Type de projet",
+      "champDescription": "Description",
+      "aideDescription": "Ce que fait ton projet et ce qu'il montre. {{nombre}} / {{max}} caractères.",
+      "liens": "Liens",
+      "champCode": "Lien du code (obligatoire)",
+      "aideCode": "Dépôt public en https : GitHub, GitLab, Kaggle, Hugging Face, Google Colab…",
+      "hebergeurReconnu": "{{hebergeur}} reconnu ✓",
+      "champDemo": "Lien de la démo (facultatif)",
+      "aideDemo": "Site en ligne, tableau de bord, vidéo…",
+      "donnees": "Données utilisées",
+      "aideDonnees": "Choisis les données de data-dz que ton projet utilise (jusqu'à {{max}}).",
+      "rechercheDonnee": "Rechercher une donnée…",
+      "retirerDonnee": "Retirer cette donnée",
+      "donneeIndisponible": "Donnée indisponible",
+      "equipe": "École et équipe",
+      "champEtablissement": "Établissement",
+      "aideEtablissement": "Seul son nom sera affiché.",
+      "sansEtablissement": "Aucun (projet personnel)",
+      "autreEtablissement": "Autre…",
+      "champEtablissementAutre": "Nom de ton établissement",
+      "exempleEtablissement": "Ex. : Université Abderrahmane Mira de Béjaïa",
+      "champAuteurs": "Coauteurs (facultatif)",
+      "aideAuteurs": "Les noms de ton équipe, séparés par des virgules. Ils seront affichés publiquement.",
+      "capture": "Capture d'écran",
+      "aideCapture": "Facultative mais conseillée : PNG, JPEG ou WebP. Elle sera recadrée au format paysage.",
+      "choisirCapture": "Choisir une image",
+      "apercuCapture": "Capture du projet",
+      "retirerCapture": "Retirer",
+      "relecture": "En envoyant ton projet, tu acceptes qu'il soit affiché publiquement une fois validé.",
+      "envoyer": "Envoyer mon projet",
+      "enregistrer": "Enregistrer les modifications",
+      "envoye": "Merci ! Ton projet a bien été envoyé, l'équipe va le relire 💚",
+      "modifie": "Modifications enregistrées.",
+      "introuvable": "Ce projet est introuvable, ou il n'est pas à toi.",
+      "nonModifiable": "Ce projet a déjà été relu : il ne peut plus être modifié.",
+      "limite": "Tu as déjà {{max}} projets en attente de relecture. Attends qu'un soit traité avant d'en envoyer un nouveau."
+    },
+    "erreurs": {
+      "titre": "Le titre doit faire entre {{min}} et {{max}} caractères.",
+      "description": "La description doit faire entre {{min}} et {{max}} caractères.",
+      "url": "Indique une adresse complète en https://",
+      "etablissement": "Indique le nom de ton établissement.",
+      "auteurs": "{{max}} caractères au maximum.",
+      "donnees": "Choisis entre 1 et {{max}} données.",
+      "image_format": "Format non accepté : PNG, JPEG ou WebP.",
+      "image_taille": "Image trop lourde.",
+      "image_illisible": "Cette image n'a pas pu être lue."
+    },
+    "mesTitre": "Mes réutilisations",
+    "mes": {
+      "sousTitre": "Les projets que tu as proposés et leur relecture.",
+      "vide": "Tu n'as encore proposé aucun projet.",
+      "videTexte": "Une analyse, une carte, une appli faite avec nos données ? Partage-la avec la communauté.",
+      "compteur": "{{nombre}} projet(s) en attente sur {{max}} autorisés.",
+      "envoyeLe": "envoyé le {{date}}",
+      "modifier": "Modifier",
+      "corriger": "Corriger",
+      "supprimer": "Supprimer",
+      "voirPublie": "Voir la page",
+      "confirmerTitre": "Supprimer ce projet ?",
+      "confirmerTexte": "« {{titre}} » sera retiré de data-dz. Ton code, lui, reste où il est.",
+      "supprime": "Projet supprimé."
+    },
+    "fiche": {
+      "titre": "Ils ont réutilisé ces données",
+      "invitation": "Tu as fait un projet avec ces données ?",
+      "montrer": "Montrer mon projet"
+    },
+    "membre": {
+      "titre": "Projets réalisés"
+    },
+    "moderation": {
+      "lien": "Réutilisations",
+      "titre": "Réutilisations à relire",
+      "sousTitre": "Vérifie que le lien mène bien à un code public qui utilise les données, et que le contenu est correct.",
+      "horsListe": "hors liste",
+      "dernierCommentaire": "Dernier commentaire :",
+      "sansCapture": "Pas de capture",
+      "commentaire": "Commentaire pour l'auteur",
+      "aideCommentaire": "Obligatoire pour demander des modifications ou refuser.",
+      "commentaireObligatoire": "Écris un commentaire pour expliquer ta décision à l'auteur.",
+      "publier": "Publier",
+      "demanderModifications": "Demander des modifications",
+      "refuser": "Refuser",
+      "retirer": "Retirer de la page",
+      "fait": {
+        "publiee": "Projet publié 🎉",
+        "modifications_demandees": "Demande envoyée à l'auteur.",
+        "refusee": "Projet refusé."
+      }
+    },
+    "etablissements": {
+      "titre": "Établissements",
+      "sousTitre": "La liste proposée aux étudiants qui envoient un projet. Seul le nom est affiché, jamais de logo.",
+      "ajouter": "Ajouter un établissement",
+      "modifier": "Modifier l'établissement",
+      "supprimer": "Supprimer l'établissement",
+      "aide": "Un établissement masqué n'est plus proposé, mais reste sur les projets déjà publiés.",
+      "nom": "Nom complet",
+      "sigle": "Sigle",
+      "ville": "Ville",
+      "actif": "Proposé dans le formulaire",
+      "masque": "masqué",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Établissement enregistré.",
+      "supprime": "Établissement supprimé.",
+      "nomTropCourt": "Le nom doit faire au moins 2 caractères.",
+      "confirmerSuppression": "Supprimer « {{nom}} » ? Les projets qui le citent n'auront plus d'établissement."
+    },
+    "menu": "Réutilisations"
   }
 }
