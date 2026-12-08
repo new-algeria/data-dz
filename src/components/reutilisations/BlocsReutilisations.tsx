@@ -17,8 +17,6 @@ const sansErreur = async (lire: () => Promise<Reutilisation[]>) => {
   }
 };
 
-/** Lien « Proposer un projet » qui précoche la donnée (?dataset=<slug>). */
-const lienProposer = (slug: string) => `${routes.proposerReutilisation}?dataset=${encodeURIComponent(slug)}`;
 
 /**
  * Sur la fiche d'une donnée : « Ils ont réutilisé ces données » (projets publiés qui la citent), toujours suivi d'une
@@ -38,7 +36,7 @@ export const ReutilisationsDonnee = ({ datasetId, slug }: { datasetId: string; s
           {t("reutilisations.fiche.invitation")}
         </p>
         <Button asChild size="sm" variant="outline" className="shrink-0 gap-1.5">
-          <Link to={lienProposer(slug)}>
+          <Link to={routes.proposerReutilisationAvec(slug)}>
             <Plus className="h-4 w-4" aria-hidden />
             {t("reutilisations.fiche.montrer")}
           </Link>
@@ -55,7 +53,7 @@ export const ReutilisationsDonnee = ({ datasetId, slug }: { datasetId: string; s
           {t("reutilisations.fiche.titre")}
           <span className="rounded-full bg-emerald-100 px-2 text-sm font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">{projets.length}</span>
         </h2>
-        <Link to={lienProposer(slug)} className="text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+        <Link to={routes.proposerReutilisationAvec(slug)} className="text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
           {t("reutilisations.fiche.montrer")}
         </Link>
       </div>

@@ -1,12 +1,15 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Code2, FolderGit2, Link2, Plus, Rocket, SearchX, ShieldCheck } from "lucide-react";
+import { Code2, FolderGit2, Link2, Plus, SearchX, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
+import { MiniatureDonnee } from "@/components/MiniatureDonnee";
 import { CarteReutilisation } from "@/components/reutilisations/CarteReutilisation";
+import { IdeesProjets } from "@/components/reutilisations/IdeesProjets";
+import { PremierProjet } from "@/components/reutilisations/PremierProjet";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -26,6 +29,8 @@ import {
 } from "@/lib/reutilisations";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
+import { animationsReduites } from "@/lib/confettis";
+import { cn } from "@/lib/utils";
 
 const TOUS = "tous";
 const ETAPES = [FolderGit2, Link2, ShieldCheck] as const;
@@ -70,11 +75,29 @@ const PageReutilisations = () => {
     return [...ids]
       .map((id) => catalogue.parId.get(id))
       .filter((d) => d !== undefined)
-      .map((d) => ({ id: d.id, titre: texteTraduit(d.titre, langue) }))
+      .map((d) => ({ id: d.id, slug: d.slug, illustration_url: d.illustration_url, titre: texteTraduit(d.titre, langue) }))
       .sort((a, b) => a.titre.localeCompare(b.titre, langue));
   }, [liste, catalogue.parId, langue]);
   const formatNombre = new Intl.NumberFormat(localeNombres(langue));
   const filtreActif = Boolean(filtres.type || filtres.etablissement || filtres.donnee);
+
+  // « Comment ça marche ? » : défilement doux vers les étapes, puis halo vert quelques instants pour les repérer.
+  const sectionEtapes = useRef<HTMLElement>(null);
+  const [etapesEnAvant, setEtapesEnAvant] = useState(false);
+  useEffect(() => {
+    if (!etapesEnAvant) return;
+    const minuteur = window.setTimeout(() => setEtapesEnAvant(false), 1800);
+    return () => window.clearTimeout(minuteur);
+  }, [etapesEnAvant]);
+  const allerAuxEtapes = (evenement: MouseEvent<HTMLAnchorElement>) => {
+    const section = sectionEtapes.current;
+    if (!section) return;
+    evenement.preventDefault();
+    section.scrollIntoView({ behavior: animationsReduites() ? "auto" : "smooth", block: "start" });
+    section.focus({ preventScroll: true });
+    window.history.replaceState(null, "", "#proposer");
+    setEtapesEnAvant(true);
+  };
 
   const changerFiltre = (cle: keyof typeof PARAMETRES, valeur: string) => {
     const suivants = new URLSearchParams(parametres);
@@ -105,7 +128,9 @@ const PageReutilisations = () => {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-xl">
-                <a href="#proposer">{t("reutilisations.commentCaMarche")}</a>
+                <a href="#proposer" onClick={allerAuxEtapes}>
+                  {t("reutilisations.commentCaMarche")}
+                </a>
               </Button>
             </div>
             {chiffres.projets > 0 && (
@@ -164,7 +189,10 @@ const PageReutilisations = () => {
                     <SelectItem value={TOUS}>{t("reutilisations.filtres.toutesDonnees")}</SelectItem>
                     {donneesPresentes.map((d) => (
                       <SelectItem key={d.id} value={d.id}>
-                        {d.titre}
+                        <span className="flex min-w-0 items-center gap-2">
+                          <MiniatureDonnee donnee={d} className="h-6 w-10" />
+                          <span className="truncate">{d.titre}</span>
+                        </span>
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -181,14 +209,7 @@ const PageReutilisations = () => {
             ) : requete.isError ? (
               <MessageAuth type="erreur">{t(cleErreur(requete.error))}</MessageAuth>
             ) : liste.length === 0 ? (
-              <div className="mx-auto flex max-w-xl flex-col items-center gap-3 rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-14 text-center dark:border-white/15 dark:bg-gray-800">
-                <Rocket className="h-10 w-10 text-emerald-700 dark:text-emerald-400" aria-hidden />
-                <p className="text-lg font-semibold">{t("reutilisations.vide.titre")}</p>
-                <p className="text-sm text-muted-foreground">{t("reutilisations.vide.texte")}</p>
-                <Button asChild className="mt-2 bg-emerald-700 text-white hover:bg-emerald-800">
-                  <Link to={routes.proposerReutilisation}>{t("reutilisations.proposer")}</Link>
-                </Button>
-              </div>
+              <PremierProjet />
             ) : resultats.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-12 text-center">
                 <SearchX className="h-9 w-9 text-muted-foreground" aria-hidden />
@@ -209,22 +230,32 @@ const PageReutilisations = () => {
           </div>
         </section>
 
+        <IdeesProjets catalogue={catalogue.parId} />
+
         {/* Comment proposer */}
-        <section id="proposer" className="scroll-mt-24 px-4 pb-20" aria-labelledby="reutilisations-etapes">
-          <div className="mx-auto max-w-5xl rounded-3xl border border-gray-200/80 bg-white p-6 shadow-sm md:p-10 dark:border-white/10 dark:bg-gray-800">
+        <section id="proposer" ref={sectionEtapes} tabIndex={-1} className="scroll-mt-24 px-4 pb-20 outline-none" aria-labelledby="reutilisations-etapes">
+          <div
+            className={cn(
+              "mx-auto max-w-5xl rounded-3xl border border-gray-200/80 bg-white p-6 shadow-sm ring-emerald-400/70 transition-[box-shadow] duration-500 md:p-10 dark:border-white/10 dark:bg-gray-800",
+              etapesEnAvant && "shadow-lg ring-4"
+            )}
+          >
             <h2 id="reutilisations-etapes" className="text-center text-2xl font-bold tracking-tight">
               {t("reutilisations.etapes.titre")}
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-center text-muted-foreground">{t("reutilisations.etapes.texte")}</p>
-            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+            {/* Téléphone : liste compacte (numéro à côté du texte, sans icône) ; à partir de md : trois colonnes. */}
+            <ol className="mt-6 grid gap-2.5 md:mt-8 md:grid-cols-3 md:gap-4">
               {ETAPES.map((Icone, i) => (
-                <li key={i} className="rounded-2xl bg-gray-50 p-5 dark:bg-gray-900/60">
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white">{i + 1}</span>
-                    <Icone className="h-5 w-5 text-emerald-700 dark:text-emerald-400" aria-hidden />
+                <li key={i} className="flex gap-3 rounded-2xl bg-gray-50 p-3.5 md:block md:p-5 dark:bg-gray-900/60">
+                  <div className="flex shrink-0 items-center gap-3 md:mb-3">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-sm font-bold text-white md:h-9 md:w-9">{i + 1}</span>
+                    <Icone className="hidden h-5 w-5 text-emerald-700 md:block dark:text-emerald-400" aria-hidden />
                   </div>
-                  <p className="font-semibold">{t(`reutilisations.etapes.${i}.titre`)}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{t(`reutilisations.etapes.${i}.texte`)}</p>
+                  <div className="min-w-0">
+                    <p className="font-semibold leading-snug">{t(`reutilisations.etapes.${i}.titre`)}</p>
+                    <p className="mt-0.5 text-sm leading-snug text-muted-foreground md:mt-1">{t(`reutilisations.etapes.${i}.texte`)}</p>
+                  </div>
                 </li>
               ))}
             </ol>

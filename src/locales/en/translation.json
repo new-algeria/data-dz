@@ -2057,7 +2057,15 @@
     "aucunResultat": "No project matches these filters.",
     "vide": {
       "titre": "The first project could be yours 🚀",
-      "texte": "No project has been published yet. Built an analysis, a map or an app with our data? Share the link to your code and we'll feature it here."
+      "texte": "No project has been published yet: now's the time. An analysis, a map, an app… Share the link to your code and yours will be the first one featured here.",
+      "badge": "Be the first",
+      "apercu": "Preview: this is what your project will look like",
+      "exemple": {
+        "titre": "Your project here",
+        "texte": "An analysis, a map or an app built with data-dz data.",
+        "ecole": "Your school",
+        "auteurs": "You and your team"
+      }
     },
     "types": {
       "analyse": "Analysis",
@@ -2143,7 +2151,6 @@
       "relecture": "By submitting your project, you agree that it will be shown publicly once approved.",
       "envoyer": "Submit my project",
       "enregistrer": "Save changes",
-      "envoye": "Thank you! Your project was submitted, the team will review it 💚",
       "modifie": "Changes saved.",
       "introuvable": "This project cannot be found, or it isn't yours.",
       "nonModifiable": "This project has already been reviewed: it can no longer be edited.",
@@ -2221,6 +2228,59 @@
       "nomTropCourt": "The name must be at least 2 characters.",
       "confirmerSuppression": "Delete “{{nom}}”? Projects that mention it will no longer have a school."
     },
-    "menu": "Reuses"
+    "menu": "Reuses",
+    "idees": {
+      "titre": "Need an idea?",
+      "texte": "A few topics for a class project, a final-year project or just for fun. Each idea relies on data that is already available.",
+      "lance": "Let's go",
+      "liste": {
+        "orientationBac": {
+          "titre": "A post-bac orientation simulator",
+          "texte": "Using the minimum orientation averages, help a new graduate see which programmes their average opens up."
+        },
+        "pharmacies": {
+          "titre": "Pharmacies, wilaya by wilaya",
+          "texte": "Compare the (estimated) number of pharmacies with the population of each wilaya and show where they are most lacking."
+        },
+        "barrages": {
+          "titre": "Tracking water in the large dams",
+          "texte": "Plot how the water surface of the large dams changes over time and compare it with drought episodes."
+        },
+        "chaleur": {
+          "titre": "Heat, yesterday and tomorrow",
+          "texte": "Compare estimated temperatures since 1981 with projections for 2050 and 2090 in your wilaya."
+        },
+        "barrageVert": {
+          "titre": "Is the Green Dam getting greener?",
+          "texte": "Analyse the greenness of the steppe since 2001, taking rainfall into account, as it explains much of it."
+        },
+        "solaire": {
+          "titre": "Where to install solar panels?",
+          "texte": "Map the solar and wind potential of the 69 wilayas and spot the most promising areas."
+        },
+        "lumieres": {
+          "titre": "Algeria by night",
+          "texte": "Follow night-time lights since 2012, an indicator of urbanisation, and compare them with population growth."
+        },
+        "recherche": {
+          "titre": "Algerian research at a glance",
+          "texte": "Visualise scientific publications, their fields and co-publishing countries since 2000."
+        },
+        "medailles": {
+          "titre": "An Olympic medals timeline",
+          "texte": "Tell the story of every Algerian medal at the Olympic and Paralympic Games in an interactive app."
+        },
+        "emissions": {
+          "titre": "Where do emissions come from?",
+          "texte": "Explore estimated greenhouse gas emissions by sector since 2015 in a commented notebook."
+        }
+      }
+    },
+    "merci": {
+      "titre": "Thank you, your project has been sent! 💚",
+      "texte": "The team will review it in the coming days. You'll get a notification in the bell 🔔 as soon as it's published, or if we need more details.",
+      "suivre": "Track my project",
+      "retour": "See all reuses"
+    }
   }
 }

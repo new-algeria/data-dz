@@ -2051,7 +2051,15 @@
     "aucunResultat": "Aucun projet ne correspond à ces filtres.",
     "vide": {
       "titre": "Le premier projet, c'est peut-être le tien 🚀",
-      "texte": "Aucun projet n'est encore publié. Tu as fait une analyse, une carte ou une appli avec nos données ? Partage le lien de ton code et on le met en avant ici."
+      "texte": "Aucun projet n'est encore publié : c'est le moment de te lancer. Une analyse, une carte, une appli… Partage le lien de ton code, et ton projet sera le premier mis en avant ici.",
+      "badge": "Sois le premier",
+      "apercu": "Aperçu : voilà à quoi ressemblera ton projet",
+      "exemple": {
+        "titre": "Ton projet ici",
+        "texte": "Une analyse, une carte ou une appli faite avec les données de data-dz.",
+        "ecole": "Ton école",
+        "auteurs": "Toi et ton équipe"
+      }
     },
     "types": {
       "analyse": "Analyse",
@@ -2137,7 +2145,6 @@
       "relecture": "En envoyant ton projet, tu acceptes qu'il soit affiché publiquement une fois validé.",
       "envoyer": "Envoyer mon projet",
       "enregistrer": "Enregistrer les modifications",
-      "envoye": "Merci ! Ton projet a bien été envoyé, l'équipe va le relire 💚",
       "modifie": "Modifications enregistrées.",
       "introuvable": "Ce projet est introuvable, ou il n'est pas à toi.",
       "nonModifiable": "Ce projet a déjà été relu : il ne peut plus être modifié.",
@@ -2215,6 +2222,59 @@
       "nomTropCourt": "Le nom doit faire au moins 2 caractères.",
       "confirmerSuppression": "Supprimer « {{nom}} » ? Les projets qui le citent n'auront plus d'établissement."
     },
-    "menu": "Réutilisations"
+    "menu": "Réutilisations",
+    "idees": {
+      "titre": "Besoin d'une idée ?",
+      "texte": "Quelques sujets pour un projet de cours, un PFE ou juste pour le plaisir. Chaque idée s'appuie sur des données déjà disponibles.",
+      "lance": "Je me lance",
+      "liste": {
+        "orientationBac": {
+          "titre": "Un simulateur d'orientation après le bac",
+          "texte": "À partir des moyennes minimales d'orientation, aide un bachelier à voir les filières accessibles avec sa moyenne."
+        },
+        "pharmacies": {
+          "titre": "Les pharmacies, wilaya par wilaya",
+          "texte": "Rapporte le nombre de pharmacies (estimé) à la population de chaque wilaya et montre où il en manque le plus."
+        },
+        "barrages": {
+          "titre": "Suivre l'eau des grands barrages",
+          "texte": "Trace l'évolution de la surface en eau des grands barrages et compare-la aux épisodes de sécheresse."
+        },
+        "chaleur": {
+          "titre": "La chaleur, hier et demain",
+          "texte": "Compare les températures estimées depuis 1981 et les projections pour 2050 et 2090 dans ta wilaya."
+        },
+        "barrageVert": {
+          "titre": "Le Barrage vert verdit-il ?",
+          "texte": "Analyse la verdure de la steppe depuis 2001 en tenant compte de la pluie, qui l'explique en grande partie."
+        },
+        "solaire": {
+          "titre": "Où installer des panneaux solaires ?",
+          "texte": "Cartographie le potentiel solaire et éolien des 69 wilayas et repère les zones les plus prometteuses."
+        },
+        "lumieres": {
+          "titre": "L'Algérie vue de nuit",
+          "texte": "Suis la lumière nocturne depuis 2012, un indice de l'urbanisation, et compare-la à la croissance de la population."
+        },
+        "recherche": {
+          "titre": "La recherche algérienne en un coup d’œil",
+          "texte": "Visualise les publications scientifiques, leurs domaines et les pays de copublication depuis 2000."
+        },
+        "medailles": {
+          "titre": "Une frise des médailles olympiques",
+          "texte": "Raconte dans une appli interactive chaque médaille de l'Algérie aux Jeux olympiques et paralympiques."
+        },
+        "emissions": {
+          "titre": "D'où viennent les émissions ?",
+          "texte": "Explore les émissions estimées de gaz à effet de serre par secteur depuis 2015 dans un notebook commenté."
+        }
+      }
+    },
+    "merci": {
+      "titre": "Merci, ton projet est envoyé ! 💚",
+      "texte": "L'équipe va le relire dans les prochains jours. Tu seras prévenu dans la cloche 🔔 dès qu'il sera publié, ou si on a besoin d'une précision.",
+      "suivre": "Suivre mon projet",
+      "retour": "Voir les réutilisations"
+    }
   }
 }

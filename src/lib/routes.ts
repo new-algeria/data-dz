@@ -39,6 +39,8 @@ export const routes = {
   /** Réutilisations : projets open source faits avec les données. */
   reutilisations: "/reuses",
   proposerReutilisation: "/reuses/submit",
+  /** Formulaire avec une donnée déjà cochée (?dataset=<slug>). */
+  proposerReutilisationAvec: (slug: string) => `/reuses/submit?dataset=${encodeURIComponent(slug)}`,
   modifierReutilisation: (id: string) => `/reuses/submit?edit=${encodeURIComponent(id)}`,
   mesReutilisations: "/my-reuses",
   moderationReutilisations: "/moderation/reuses",
