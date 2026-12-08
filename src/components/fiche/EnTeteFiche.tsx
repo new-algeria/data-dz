@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BadgeCheck, CalendarDays, ChartLine, ChevronRight, Download, Eye, Loader2, Map as IconeCarte, Share2 } from "lucide-react";
@@ -73,7 +73,7 @@ const BoutonTelecharger = ({ ressources, slug }: { ressources: Ressource[]; slug
         apercu
         rouvrirApresConnexion
         declencheur={
-          <Button size="lg" className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
+          <Button data-telecharger-principal size="lg" className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
             <Download className="h-5 w-5" aria-hidden />
             {t("fiche.telecharger")}
           </Button>
@@ -123,12 +123,54 @@ const BoutonTelechargementDirect = ({ slug, nom, format, etiquette }: { slug: st
         )}
       </DialogContent>
     </Dialog>
-    <Button size="lg" onClick={demander} disabled={enCours} className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
+    <Button data-telecharger-principal size="lg" onClick={demander} disabled={enCours} className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
       {enCours ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Download className="h-5 w-5" aria-hidden />}
       {t("fiche.telecharger")}
       <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs font-semibold" dir="ltr">{etiquette}</span>
     </Button>
     </>
+  );
+};
+
+/**
+ * Téléphone seulement : le bouton « Télécharger » de l'en-tête est sous la photo, le titre et le résumé.
+ * Un bouton flottant en bas de l'écran (à la place de la bulle DjazAI, masquée sur la fiche par l'attribut
+ * `data-telecharger-flottant` de <html>) déclenche le vrai bouton : même parcours (connexion, choix du format,
+ * invitation au soutien, confettis). Il s'efface tant que le bouton de l'en-tête est à l'écran.
+ */
+const TelechargerFlottant = ({ zone }: { zone: RefObject<HTMLDivElement> }) => {
+  const { t } = useTranslation();
+  const [principalVisible, setPrincipalVisible] = useState(true);
+  useEffect(() => {
+    document.documentElement.setAttribute("data-telecharger-flottant", "");
+    const bouton = zone.current?.querySelector("[data-telecharger-principal]");
+    let observateur: IntersectionObserver | undefined;
+    if (bouton && "IntersectionObserver" in window) {
+      observateur = new IntersectionObserver(([entree]) => setPrincipalVisible(entree.isIntersecting));
+      observateur.observe(bouton);
+    } else setPrincipalVisible(false);
+    return () => {
+      observateur?.disconnect();
+      document.documentElement.removeAttribute("data-telecharger-flottant");
+    };
+  }, [zone]);
+  return (
+    <div
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-40 transition-all duration-200 motion-reduce:transition-none sm:hidden ${
+        principalVisible ? "pointer-events-none translate-y-4 opacity-0" : "opacity-100"
+      }`}
+      aria-hidden={principalVisible}
+    >
+      <button
+        type="button"
+        tabIndex={principalVisible ? -1 : 0}
+        onClick={() => zone.current?.querySelector<HTMLButtonElement>("[data-telecharger-principal]")?.click()}
+        className="flex h-12 items-center gap-2 rounded-full bg-emerald-700 pe-5 ps-4 text-base font-semibold text-white shadow-lg shadow-emerald-900/30 transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+      >
+        <Download className="h-5 w-5" aria-hidden />
+        {t("fiche.telecharger")}
+      </button>
+    </div>
   );
 };
 
@@ -188,6 +230,8 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
   const fraicheur = ilYACourt(donnee.mis_a_jour_le ?? donnee.versions?.publie_le ?? undefined, langue);
   const action = actionVisuelle(donnee);
   const restreinte = estRestreinte(donnee);
+  const zoneActions = useRef<HTMLDivElement>(null);
+  const telechargeable = !restreinte && donnee.ressources.length > 0;
 
   return (
     <section className="border-b border-emerald-900/5 bg-gradient-to-b from-emerald-50 via-white to-gray-50 pt-16 dark:border-white/5 dark:from-[#03140f] dark:via-gray-900 dark:to-gray-900">
@@ -284,7 +328,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
             </div>
 
             {/* Actions */}
-            <div className="mt-6 flex flex-wrap items-center gap-2">
+            <div ref={zoneActions} className="mt-6 flex flex-wrap items-center gap-2">
               {restreinte ? (
                 <ObtenirPaquet lien={donnee.lien_paquet} explication={false} />
               ) : (
@@ -305,6 +349,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
               </div>
             </div>
             {restreinte && <p className="mt-3 max-w-xl text-sm text-muted-foreground">{t("fiche.restreinte.explication")}</p>}
+            {telechargeable && <TelechargerFlottant zone={zoneActions} />}
           </motion.div>
         </div>
       </div>
