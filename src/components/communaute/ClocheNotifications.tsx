@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Bell, CheckCheck, ClipboardCheck, Inbox, Loader2, RefreshCw, Reply, Rocket, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Bell, CheckCheck, ClipboardCheck, Inbox, Lightbulb, Loader2, RefreshCw, Reply, Rocket, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth } from "@/contexte/ContexteAuth";
@@ -11,6 +11,7 @@ import { dateComplete, ilYa } from "@/lib/dates";
 import { cleErreur } from "@/lib/erreurs";
 import {
   chargerNotifications,
+  inviterAMontrerProjets,
   lienInterne,
   marquerLue,
   texteNotification,
@@ -27,6 +28,7 @@ const icones: Record<string, LucideIcon> = {
   reponse: Reply,
   nouvelle_version: RefreshCw,
   role_attribue: ShieldCheck,
+  invitation_reutilisation: Lightbulb,
 };
 
 const INTERVALLE_RAFRAICHISSEMENT = 60 * 1000;
@@ -50,6 +52,15 @@ export const ClocheNotifications = () => {
     staleTime: 0,
   });
   const nonLues = requete.data?.nonLues ?? 0;
+
+  // Une fois par visite : invitation « Montre ton projet » si un téléchargement récent s'y prête.
+  const idUtilisateur = utilisateur?.id;
+  useEffect(() => {
+    if (!idUtilisateur) return;
+    inviterAMontrerProjets(idUtilisateur).then((nb) => {
+      if (nb > 0) clientRequetes.invalidateQueries({ queryKey: ["notifications", idUtilisateur] });
+    });
+  }, [idUtilisateur, clientRequetes]);
 
   const marquerDansLeCache = (id: string | null) =>
     clientRequetes.setQueryData<BoiteNotifications>(cle, (boite) =>
