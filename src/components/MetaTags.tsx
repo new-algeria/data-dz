@@ -12,12 +12,14 @@ interface MetaTagsProps {
   image?: string;
   /** Données structurées schema.org (JSON-LD), ex. le bloc `Dataset` d'une fiche. */
   donneesStructurees?: Record<string, unknown>;
+  /** `false` : la page reste visible mais les moteurs ne l'indexent pas (contenu trop maigre). */
+  indexable?: boolean;
 }
 
 export const URL_SITE_PUBLIC = URL_SITE;
 const urlSite = URL_SITE_PUBLIC;
 
-export const CustomMetaTags = ({ title, description, path = "", image, donneesStructurees }: MetaTagsProps) => {
+export const CustomMetaTags = ({ title, description, path = "", image, donneesStructurees, indexable = true }: MetaTagsProps) => {
   const { search } = useLocation();
   const langue = useLangue();
   // Chaque langue a sa propre adresse (?lng=fr|en|ar) : canonique de la version affichée et liens hreflang.
@@ -29,6 +31,7 @@ export const CustomMetaTags = ({ title, description, path = "", image, donneesSt
       <title>{title}</title>
       <link rel="canonical" href={urlComplete} />
       <meta name="description" content={description} />
+      {!indexable && <meta name="robots" content="noindex, follow" />}
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:site_name" content="data-dz" />

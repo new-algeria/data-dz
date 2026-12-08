@@ -2492,5 +2492,105 @@
       "suivre": "متابعة مشروعي",
       "retour": "عرض المشاريع"
     }
+  },
+  "themesWilaya": {
+    "themes": {
+      "pharmacies": {
+        "titre": "الصيدليات في ولاية {{wilaya}}",
+        "nom": "الصيدليات",
+        "unite_zero": "صيدلية",
+        "unite_one": "صيدلية",
+        "unite_two": "صيدليتان",
+        "unite_few": "صيدليات",
+        "unite_many": "صيدلية",
+        "unite_other": "صيدلية"
+      },
+      "schools": {
+        "titre": "المدارس في ولاية {{wilaya}}",
+        "nom": "المدارس",
+        "unite_zero": "مدرسة",
+        "unite_one": "مدرسة",
+        "unite_two": "مدرستان",
+        "unite_few": "مدارس",
+        "unite_many": "مدرسة",
+        "unite_other": "مدرسة"
+      },
+      "hospitals": {
+        "titre": "المستشفيات والصحة العمومية في ولاية {{wilaya}}",
+        "nom": "المستشفيات والصحة العمومية",
+        "unite_zero": "مؤسسة صحة عمومية",
+        "unite_one": "مؤسسة صحة عمومية",
+        "unite_two": "مؤسستا صحة عمومية",
+        "unite_few": "مؤسسات صحة عمومية",
+        "unite_many": "مؤسسة صحة عمومية",
+        "unite_other": "مؤسسة صحة عمومية"
+      },
+      "mosques": {
+        "titre": "المساجد في ولاية {{wilaya}}",
+        "nom": "المساجد",
+        "unite_zero": "مسجد",
+        "unite_one": "مسجد",
+        "unite_two": "مسجدان",
+        "unite_few": "مساجد",
+        "unite_many": "مسجدًا",
+        "unite_other": "مسجد"
+      },
+      "gas-stations": {
+        "titre": "محطات الوقود في ولاية {{wilaya}}",
+        "nom": "محطات الوقود",
+        "unite_zero": "محطة وقود",
+        "unite_one": "محطة وقود",
+        "unite_two": "محطتا وقود",
+        "unite_few": "محطات وقود",
+        "unite_many": "محطة وقود",
+        "unite_other": "محطة وقود"
+      }
+    },
+    "metaTitre": "{{titre}}: {{nombre}} {{unite}} | data-dz",
+    "metaDescription": "{{nombre}} {{unite}} في الولاية {{code}} ({{wilaya}}): المرتبة {{rang}}، و{{pour100k}} لكل 100 ألف نسمة. خريطة وتوزيع حسب البلديات وبيانات للتحميل مجانًا.",
+    "surTitre": "الولاية {{code}} · {{wilaya}}",
+    "intro": "تضم الولاية {{code}} ({{wilaya}}) {{nombre}} {{unite}}، أي {{part}}٪ من المجموع الوطني.",
+    "introEstimee": "تضم الولاية {{code}} ({{wilaya}}) نحو {{nombre}} {{unite}} حسب OpenStreetMap، أي {{part}}٪ من المجموع الوطني.",
+    "aucun": "لم يُسجَّل بعد أي مكان في هذه الولاية لهذا الموضوع.",
+    "rang": "الترتيب بين الولايات الـ69",
+    "pour100k": "لكل 100 ألف نسمة",
+    "moyenne": "المعدل الوطني: {{valeur}}",
+    "plusQueMoyenne": "أعلى من المعدل الوطني",
+    "moinsQueMoyenne": "أقل من المعدل الوطني",
+    "habitantsParLieu": "مكان واحد لكل",
+    "habitants": "{{valeur}} نسمة",
+    "voirCarte": "عرض على الخريطة",
+    "telecharger": "تحميل البيانات",
+    "communes": {
+      "titre": "حسب البلدية",
+      "aide_zero": "لا بلدية",
+      "aide_one": "بلدية واحدة",
+      "aide_two": "بلديتان",
+      "aide_few": "{{count}} بلديات",
+      "aide_many": "{{count}} بلدية",
+      "aide_other": "{{count}} بلدية",
+      "toutAfficher_zero": "عرض البلديات",
+      "toutAfficher_one": "عرض البلدية",
+      "toutAfficher_two": "عرض البلديتين",
+      "toutAfficher_few": "عرض البلديات الـ{{count}}",
+      "toutAfficher_many": "عرض البلديات الـ{{count}}",
+      "toutAfficher_other": "عرض البلديات الـ{{count}}",
+      "erreur": "تعذّر تحميل التوزيع حسب البلديات."
+    },
+    "classement": {
+      "titre": "أين تقع {{wilaya}}؟",
+      "aide": "الولايات المحيطة بها في الترتيب، حسب عدد الأماكن.",
+      "top": "الأكثر تجهيزًا",
+      "colWilaya": "الولاية",
+      "colNombre": "العدد",
+      "colPour100k": "لكل 100 ألف نسمة"
+    },
+    "autresThemes": "أرقام أخرى عن {{wilaya}}",
+    "toutesWilayas": "{{theme}} في الولايات الـ69",
+    "methode": "أماكن الملف «{{fichier}}» من بيانات «{{titre}}»، مرتّبة حسب الولاية. السكان: تقدير {{annee}}.",
+    "voirWilaya": "كل أرقام {{wilaya}}",
+    "filAriane": "مسار التنقل",
+    "autresWilayas": "{{theme}}: الولايات الأخرى",
+    "pour100kCourt": "لكل 100 ألف"
   }
 }

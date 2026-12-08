@@ -1,0 +1,27 @@
+[
+  {
+    "id": "pharmacies",
+    "slug": "pharmacies",
+    "communes": true
+  },
+  {
+    "id": "schools",
+    "slug": "ecoles",
+    "communes": true
+  },
+  {
+    "id": "hospitals",
+    "slug": "sante",
+    "communes": true
+  },
+  {
+    "id": "mosques",
+    "slug": "mosquees",
+    "communes": true
+  },
+  {
+    "id": "gas-stations",
+    "slug": "gas-stations",
+    "communes": false
+  }
+]

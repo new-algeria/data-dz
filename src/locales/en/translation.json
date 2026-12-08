@@ -2345,5 +2345,76 @@
       "suivre": "Track my project",
       "retour": "See all reuses"
     }
+  },
+  "themesWilaya": {
+    "themes": {
+      "pharmacies": {
+        "titre": "Pharmacies in {{wilaya}}",
+        "nom": "Pharmacies",
+        "unite_one": "pharmacy",
+        "unite_other": "pharmacies"
+      },
+      "schools": {
+        "titre": "Schools in {{wilaya}}",
+        "nom": "Schools",
+        "unite_one": "school",
+        "unite_other": "schools"
+      },
+      "hospitals": {
+        "titre": "Hospitals and public health in {{wilaya}}",
+        "nom": "Hospitals and public health",
+        "unite_one": "public health facility",
+        "unite_other": "public health facilities"
+      },
+      "mosques": {
+        "titre": "Mosques in {{wilaya}}",
+        "nom": "Mosques",
+        "unite_one": "mosque",
+        "unite_other": "mosques"
+      },
+      "gas-stations": {
+        "titre": "Gas stations in {{wilaya}}",
+        "nom": "Gas stations",
+        "unite_one": "gas station",
+        "unite_other": "gas stations"
+      }
+    },
+    "metaTitre": "{{titre}}: {{nombre}} {{unite}} | data-dz",
+    "metaDescription": "{{nombre}} {{unite}} in wilaya {{code}} ({{wilaya}}): ranked {{rang}}, {{pour100k}} per 100,000 people. Map, breakdown by commune and free data to download.",
+    "surTitre": "Wilaya {{code}} · {{wilaya}}",
+    "intro": "Wilaya {{code}} ({{wilaya}}) has {{nombre}} {{unite}}, {{part}}% of the national total.",
+    "introEstimee": "Wilaya {{code}} ({{wilaya}}) has about {{nombre}} {{unite}} according to OpenStreetMap, {{part}}% of the national total.",
+    "aucun": "No place has been recorded in this wilaya for this topic yet.",
+    "rang": "Rank among the 69 wilayas",
+    "pour100k": "Per 100,000 people",
+    "moyenne": "National average: {{valeur}}",
+    "plusQueMoyenne": "Above the national average",
+    "moinsQueMoyenne": "Below the national average",
+    "habitantsParLieu": "One place for",
+    "habitants": "{{valeur}} people",
+    "voirCarte": "See on the map",
+    "telecharger": "Download the data",
+    "communes": {
+      "titre": "By commune",
+      "aide_one": "{{count}} commune",
+      "aide_other": "{{count}} communes",
+      "toutAfficher": "Show all {{count}} communes",
+      "erreur": "The breakdown by commune could not be loaded."
+    },
+    "classement": {
+      "titre": "Where does {{wilaya}} stand?",
+      "aide": "The wilayas around it in the ranking, by number of places.",
+      "top": "Best equipped",
+      "colWilaya": "Wilaya",
+      "colNombre": "Number",
+      "colPour100k": "Per 100,000"
+    },
+    "autresThemes": "More numbers for {{wilaya}}",
+    "toutesWilayas": "{{theme}} in all 69 wilayas",
+    "methode": "Places from the “{{fichier}}” file of the “{{titre}}” dataset, grouped by wilaya. Population: {{annee}} estimate.",
+    "voirWilaya": "All numbers for {{wilaya}}",
+    "filAriane": "Breadcrumb",
+    "autresWilayas": "{{theme}}: other wilayas",
+    "pour100kCourt": "per 100,000"
   }
 }

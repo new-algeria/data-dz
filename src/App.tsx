@@ -44,6 +44,7 @@ const PageThematiques = lazyAvecRechargement(() => import("./pages/PageThematiqu
 const PageDjazAI = lazyAvecRechargement(() => import("./pages/PageDjazAI"));
 const PageWilayas = lazyAvecRechargement(() => import("./pages/PageWilayas"));
 const PageWilaya = lazyAvecRechargement(() => import("./pages/PageWilaya"));
+const PageThemeWilaya = lazyAvecRechargement(() => import("./pages/PageThemeWilaya"));
 const PageBalade = lazyAvecRechargement(() => import("./pages/PageBalade"));
 const PageSoutien = lazyAvecRechargement(() => import("./pages/PageSoutien"));
 const PageReutilisations = lazyAvecRechargement(() => import("./pages/reutilisations/PageReutilisations"));
@@ -180,6 +181,7 @@ function App() {
             <Route path={routes.djazai} element={<PageDjazAI />} />
             <Route path={routes.wilayas} element={<PageWilayas />} />
             <Route path="/wilayas/:wilaya" element={<PageWilaya />} />
+            <Route path="/wilayas/:wilaya/:theme" element={<PageThemeWilaya />} />
             <Route path={routes.balade} element={<PageBalade />} />
             <Route path={routes.soutien} element={<PageSoutien />} />
             <Route path={routes.reutilisations} element={<PageReutilisations />} />
