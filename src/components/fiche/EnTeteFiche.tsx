@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { BoutonFavori } from "@/components/communaute/BoutonFavori";
 import { actionVisuelle, chiffreCarte, estRestreinte } from "@/lib/carte-catalogue";
-import { aSourceConvertible, deuxPhrases, ressourcePrincipale, telechargementsRessource, wilayasCouvertes } from "@/lib/fiche";
+import { aSourceConvertible, deuxPhrases, fraicheurCourte, ressourcePrincipale, telechargementsRessource, wilayasCouvertes } from "@/lib/fiche";
 import { formaterNombre } from "@/lib/fichiers";
 import { urlIllustration } from "@/lib/illustrations";
 import { texteTraduit } from "@/lib/traduction";
@@ -26,21 +26,6 @@ import { DialogueTelechargement } from "./DialogueTelechargement";
 import { ObtenirPaquet } from "./ObtenirPaquet";
 import { ProposePar } from "./ProposePar";
 import { BoutonModifierDonnee } from "./BoutonModifierDonnee";
-
-/** « il y a 2 j » : forme courte, pour le chiffre clé de fraîcheur. */
-function ilYACourt(date: string | undefined, langue: string): string | null {
-  const instant = date ? Date.parse(date) : Number.NaN;
-  if (Number.isNaN(instant)) return null;
-  const age = Math.max(0, Date.now() - instant);
-  // Arabe en forme longue : la forme courte donne « خلال » (futur) pour certains mois passés.
-  const format = new Intl.RelativeTimeFormat(langue, { numeric: "always", style: langue === "ar" ? "long" : "short" });
-  if (age < 60 * 60_000) return format.format(-Math.max(1, Math.floor(age / 60_000)), "minute");
-  if (age < 24 * 60 * 60_000) return format.format(-Math.floor(age / 3_600_000), "hour");
-  const jours = Math.floor(age / 86_400_000);
-  if (jours < 30) return format.format(-jours, "day");
-  if (jours < 365) return format.format(-Math.floor(jours / 30), "month");
-  return format.format(-Math.floor(jours / 365), "year");
-}
 
 const ChiffreCle = ({ valeur, libelle }: { valeur: string; libelle: string }) => (
   <div className="min-w-0">
@@ -227,7 +212,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
         }
     : chiffreBase;
   const wilayas = wilayasCouvertes(donnee);
-  const fraicheur = ilYACourt(donnee.mis_a_jour_le ?? donnee.versions?.publie_le ?? undefined, langue);
+  const fraicheur = fraicheurCourte(donnee.mis_a_jour_le ?? donnee.versions?.publie_le);
   const action = actionVisuelle(donnee);
   const restreinte = estRestreinte(donnee);
   const zoneActions = useRef<HTMLDivElement>(null);
@@ -303,29 +288,29 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
                 />
               )}
               {wilayas !== null && <ChiffreCle valeur={formaterNombre(wilayas, langue)} libelle={t("fiche.entete.wilayas", { count: wilayas })} />}
-              {fraicheur && <ChiffreCle valeur={fraicheur} libelle={t("fiche.entete.miseAJour")} />}
+              {fraicheur && (
+                <ChiffreCle
+                  valeur={t(`fiche.entete.fraicheur.${fraicheur.cle}`, { count: fraicheur.nombre })}
+                  // « 3 jours » se lit « depuis la mise à jour » ; « Hier » reste « dernière mise à jour ».
+                  libelle={t(fraicheur.cle === "aujourdhui" || fraicheur.cle === "hier" ? "fiche.entete.miseAJour" : "fiche.entete.depuisMiseAJour")}
+                />
+              )}
             </div>
 
-            <div className="mt-4 grid max-w-xl grid-cols-2 gap-3">
-              <div className="flex min-w-0 items-center gap-3 rounded-xl border border-emerald-900/10 bg-white/70 px-3.5 py-3 shadow-sm dark:border-white/10 dark:bg-white/5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
-                  <Eye className="h-4 w-4" aria-hidden />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-base font-bold tabular-nums text-gray-900 dark:text-white">{formaterNombre(nombreVues ?? donnee.nb_vues ?? 0, langue)}</span>
-                  <span className="block text-xs text-muted-foreground">{t("fiche.entete.vues", { count: nombreVues ?? donnee.nb_vues ?? 0 })}</span>
-                </span>
-              </div>
-              <div className="flex min-w-0 items-center gap-3 rounded-xl border border-emerald-900/10 bg-white/70 px-3.5 py-3 shadow-sm dark:border-white/10 dark:bg-white/5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
-                  <Download className="h-4 w-4" aria-hidden />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-base font-bold tabular-nums text-gray-900 dark:text-white">{formaterNombre(donnee.nb_telechargements ?? 0, langue)}</span>
-                  <span className="block text-xs text-muted-foreground">{t("fiche.entete.telechargements", { count: donnee.nb_telechargements ?? 0 })}</span>
-                </span>
-              </div>
-            </div>
+            {/* Vues et téléchargements : une ligne discrète sous les chiffres clés. */}
+            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <Eye className="h-4 w-4" aria-hidden />
+                <span className="font-semibold tabular-nums text-foreground">{formaterNombre(nombreVues ?? donnee.nb_vues ?? 0, langue)}</span>
+                {t("fiche.entete.vues", { count: nombreVues ?? donnee.nb_vues ?? 0 })}
+              </span>
+              <span aria-hidden>·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Download className="h-4 w-4" aria-hidden />
+                <span className="font-semibold tabular-nums text-foreground">{formaterNombre(donnee.nb_telechargements ?? 0, langue)}</span>
+                {t("fiche.entete.telechargements", { count: donnee.nb_telechargements ?? 0 })}
+              </span>
+            </p>
 
             {/* Actions */}
             <div ref={zoneActions} className="mt-6 flex flex-wrap items-center gap-2">

@@ -91,3 +91,15 @@ export function construireFils(commentaires: Commentaire[]): FilCommentaire[] {
 
 /** Nombre de commentaires lisibles (ni supprimés, ni masqués). */
 export const compterVisibles = (commentaires: Commentaire[]) => commentaires.filter((c) => !c.supprime && !c.masque).length;
+
+/** Nombre de commentaires visibles d'un membre (badges de contribution) : compte seul, aucune ligne lue. */
+export async function compterCommentairesMembre(auteurId: string): Promise<number> {
+  const { count, error } = await supabase
+    .from("commentaires")
+    .select("id", { count: "exact", head: true })
+    .eq("auteur_id", auteurId)
+    .eq("supprime", false)
+    .eq("masque", false);
+  if (error) throw error;
+  return count ?? 0;
+}

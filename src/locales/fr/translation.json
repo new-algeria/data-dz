@@ -27,7 +27,9 @@
     "groupeMembres": "Membres",
     "groupeWilayas": "Wilayas",
     "voirWilaya": "Ma wilaya en chiffres",
-    "surLaCarte": "Sur la carte : {{wilaya}}"
+    "surLaCarte": "Sur la carte : {{wilaya}}",
+    "recentes": "Récemment consultées",
+    "effacerRecentes": "Effacer"
   },
   "langue": {
     "choisir": "Choisir la langue"
@@ -192,7 +194,18 @@
       "vues_one": "vue",
       "vues_other": "vues",
       "telechargements_one": "téléchargement",
-      "telechargements_other": "téléchargements"
+      "telechargements_other": "téléchargements",
+      "fraicheur": {
+        "aujourdhui": "Aujourd'hui",
+        "hier": "Hier",
+        "jours_one": "{{count}} jour",
+        "jours_other": "{{count}} jours",
+        "mois_one": "{{count}} mois",
+        "mois_other": "{{count}} mois",
+        "ans_one": "{{count}} an",
+        "ans_other": "{{count}} ans"
+      },
+      "depuisMiseAJour": "depuis la mise à jour"
     },
     "developpeurs": {
       "titre": "Pour les développeurs",
@@ -292,6 +305,17 @@
       "colonne": "Photo",
       "sans": "Pas de photo",
       "agrandir": "Agrandir la photo de {{nom}}"
+    },
+    "navigation": {
+      "titre": "Sections de la fiche",
+      "carte": "Carte",
+      "graphique": "Graphique",
+      "calendrier": "Calendrier",
+      "apercu": "Aperçu",
+      "colonnes": "Colonnes",
+      "documentation": "Documentation",
+      "fichiers": "Fichiers",
+      "commentaires": "Commentaires"
     }
   },
   "attribution": {
@@ -414,7 +438,45 @@
       "admin": "Administrateur"
     },
     "donneesProposees": "Données proposées",
-    "aucuneDonneeProposee": "Aucune de tes propositions n'est encore publiée. Partage une donnée utile : elle apparaîtra ici une fois en ligne."
+    "aucuneDonneeProposee": "Aucune de tes propositions n'est encore publiée. Partage une donnée utile : elle apparaîtra ici une fois en ligne.",
+    "badges": {
+      "titre": "Badges",
+      "texteSoi": "Ce que tu as déjà apporté à data-dz, et les prochains badges à gagner.",
+      "obtenu": "Badge obtenu",
+      "aGagner": "Badge à gagner",
+      "liste": {
+        "premiereDonnee": {
+          "nom": "Première donnée",
+          "texte": "A proposé une donnée publiée sur data-dz",
+          "objectif": "Propose une donnée et fais-la publier"
+        },
+        "cinqDonnees": {
+          "nom": "Pilier du catalogue",
+          "texte": "5 données proposées et publiées",
+          "objectif": "Fais publier 5 données"
+        },
+        "premierProjet": {
+          "nom": "Premier projet",
+          "texte": "A publié un projet fait avec les données",
+          "objectif": "Montre un projet fait avec les données"
+        },
+        "premierCommentaire": {
+          "nom": "Premier commentaire",
+          "texte": "A pris part à la discussion",
+          "objectif": "Laisse un commentaire sur une donnée"
+        },
+        "dixCommentaires": {
+          "nom": "Voix de la communauté",
+          "texte": "10 commentaires sur les données",
+          "objectif": "Atteins 10 commentaires"
+        },
+        "unAn": {
+          "nom": "Un an sur data-dz",
+          "texte": "Membre depuis plus d'un an",
+          "objectif": "Reste avec nous un an"
+        }
+      }
+    }
   },
   "introuvable": {
     "retourAccueil": "Retour à l'accueil"
@@ -539,7 +601,7 @@
         {
           "id": "cookies",
           "titre": "Cookies et stockage local",
-          "texte": "**Pas de cookies publicitaires ni de suivi.**\n\nLe site garde seulement dans votre navigateur (stockage local) ce qui est nécessaire à son fonctionnement : votre session de connexion, la langue et le thème choisis, l'historique de vos conversations DjazAI et quelques préférences d'affichage. Vous pouvez tout effacer depuis les réglages de votre navigateur."
+          "texte": "**Pas de cookies publicitaires ni de suivi.**\n\nLe site garde seulement dans votre navigateur (stockage local) ce qui est nécessaire à son fonctionnement : votre session de connexion, la langue et le thème choisis, l'historique de vos conversations DjazAI, les dernières fiches que vous avez consultées (pour la recherche) et quelques préférences d'affichage. Vous pouvez tout effacer depuis les réglages de votre navigateur."
         },
         {
           "id": "retention",

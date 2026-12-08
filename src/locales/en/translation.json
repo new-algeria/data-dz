@@ -27,7 +27,9 @@
     "groupeMembres": "Members",
     "groupeWilayas": "Wilayas",
     "voirWilaya": "Wilaya in numbers",
-    "surLaCarte": "On the map: {{wilaya}}"
+    "surLaCarte": "On the map: {{wilaya}}",
+    "recentes": "Recently viewed",
+    "effacerRecentes": "Clear"
   },
   "langue": {
     "choisir": "Choose language"
@@ -192,7 +194,18 @@
       "vues_one": "view",
       "vues_other": "views",
       "telechargements_one": "download",
-      "telechargements_other": "downloads"
+      "telechargements_other": "downloads",
+      "fraicheur": {
+        "aujourdhui": "Today",
+        "hier": "Yesterday",
+        "jours_one": "{{count}} day",
+        "jours_other": "{{count}} days",
+        "mois_one": "{{count}} month",
+        "mois_other": "{{count}} months",
+        "ans_one": "{{count}} year",
+        "ans_other": "{{count}} years"
+      },
+      "depuisMiseAJour": "since last update"
     },
     "developpeurs": {
       "titre": "For developers",
@@ -292,6 +305,17 @@
       "colonne": "Photo",
       "sans": "No photo",
       "agrandir": "Enlarge the photo of {{nom}}"
+    },
+    "navigation": {
+      "titre": "Page sections",
+      "carte": "Map",
+      "graphique": "Chart",
+      "calendrier": "Calendar",
+      "apercu": "Preview",
+      "colonnes": "Columns",
+      "documentation": "Documentation",
+      "fichiers": "Files",
+      "commentaires": "Comments"
     }
   },
   "attribution": {
@@ -414,7 +438,45 @@
       "admin": "Administrator"
     },
     "donneesProposees": "Submitted datasets",
-    "aucuneDonneeProposee": "None of your submissions is published yet. Share a useful dataset: it will show up here once it's online."
+    "aucuneDonneeProposee": "None of your submissions is published yet. Share a useful dataset: it will show up here once it's online.",
+    "badges": {
+      "titre": "Badges",
+      "texteSoi": "What you have already brought to data-dz, and the next badges to earn.",
+      "obtenu": "Badge earned",
+      "aGagner": "Badge to earn",
+      "liste": {
+        "premiereDonnee": {
+          "nom": "First dataset",
+          "texte": "Proposed a dataset published on data-dz",
+          "objectif": "Propose a dataset and get it published"
+        },
+        "cinqDonnees": {
+          "nom": "Catalogue pillar",
+          "texte": "5 datasets proposed and published",
+          "objectif": "Get 5 datasets published"
+        },
+        "premierProjet": {
+          "nom": "First project",
+          "texte": "Published a project built with the data",
+          "objectif": "Show a project built with the data"
+        },
+        "premierCommentaire": {
+          "nom": "First comment",
+          "texte": "Joined the discussion",
+          "objectif": "Leave a comment on a dataset"
+        },
+        "dixCommentaires": {
+          "nom": "Community voice",
+          "texte": "10 comments on datasets",
+          "objectif": "Reach 10 comments"
+        },
+        "unAn": {
+          "nom": "One year on data-dz",
+          "texte": "Member for over a year",
+          "objectif": "Stay with us for a year"
+        }
+      }
+    }
   },
   "introuvable": {
     "retourAccueil": "Back to home"
@@ -539,7 +601,7 @@
         {
           "id": "cookies",
           "titre": "Cookies and local storage",
-          "texte": "**No advertising or tracking cookies.**\n\nThe site only keeps in your browser (local storage) what it needs to work: your sign-in session, your chosen language and theme, your DjazAI conversation history and a few display preferences. You can clear everything from your browser settings."
+          "texte": "**No advertising or tracking cookies.**\n\nThe site only keeps in your browser (local storage) what it needs to work: your sign-in session, your chosen language and theme, your DjazAI conversation history, the datasets you viewed recently (for search) and a few display preferences. You can clear everything from your browser settings."
         },
         {
           "id": "retention",
