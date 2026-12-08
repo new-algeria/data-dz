@@ -2,11 +2,13 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Code2, FolderGit2, Link2, Plus, Rocket, SearchX, ShieldCheck } from "lucide-react";
+import { Code2, FolderGit2, Link2, Plus, SearchX, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
 import { CarteReutilisation } from "@/components/reutilisations/CarteReutilisation";
+import { IdeesProjets } from "@/components/reutilisations/IdeesProjets";
+import { PremierProjet } from "@/components/reutilisations/PremierProjet";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -181,14 +183,7 @@ const PageReutilisations = () => {
             ) : requete.isError ? (
               <MessageAuth type="erreur">{t(cleErreur(requete.error))}</MessageAuth>
             ) : liste.length === 0 ? (
-              <div className="mx-auto flex max-w-xl flex-col items-center gap-3 rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-14 text-center dark:border-white/15 dark:bg-gray-800">
-                <Rocket className="h-10 w-10 text-emerald-700 dark:text-emerald-400" aria-hidden />
-                <p className="text-lg font-semibold">{t("reutilisations.vide.titre")}</p>
-                <p className="text-sm text-muted-foreground">{t("reutilisations.vide.texte")}</p>
-                <Button asChild className="mt-2 bg-emerald-700 text-white hover:bg-emerald-800">
-                  <Link to={routes.proposerReutilisation}>{t("reutilisations.proposer")}</Link>
-                </Button>
-              </div>
+              <PremierProjet />
             ) : resultats.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-12 text-center">
                 <SearchX className="h-9 w-9 text-muted-foreground" aria-hidden />
@@ -208,6 +203,8 @@ const PageReutilisations = () => {
             )}
           </div>
         </section>
+
+        <IdeesProjets catalogue={catalogue.parId} />
 
         {/* Comment proposer */}
         <section id="proposer" className="scroll-mt-24 px-4 pb-20" aria-labelledby="reutilisations-etapes">

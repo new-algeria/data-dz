@@ -20,3 +20,6 @@ export async function feterTelechargement(): Promise<void> {
     // Module introuvable (ancien onglet après un déploiement) : pas de fête, le téléchargement continue.
   }
 }
+
+/** Mêmes confettis pour fêter l'envoi d'un projet (réutilisations). */
+export const feterEnvoi = feterTelechargement;

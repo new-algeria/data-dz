@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ArrowLeft, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
+import { ArrowLeft, Heart, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
 import { Carte, MiseEnPage } from "@/components/MiseEnPage";
 import { MessageAuth } from "@/components/auth/MessageAuth";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ import { useAuth } from "@/contexte/ContexteAuth";
 import { useCatalogueParId, useEtablissements } from "@/hooks/use-reutilisations";
 import { useLangue } from "@/hooks/use-langue";
 import { preparerIllustration } from "@/lib/admin-donnees";
+import { feterEnvoi } from "@/lib/confettis";
 import { cleErreur } from "@/lib/erreurs";
 import {
   AUTEURS_MAX,
@@ -79,6 +80,7 @@ const Champ = ({ id, label, aide, erreur, children }: { id: string; label: React
 const ProposerReutilisation = () => {
   const { t } = useTranslation();
   const langue = useLangue();
+  const [envoye, setEnvoye] = useState(false);
   const navigate = useNavigate();
   const client = useQueryClient();
   const { utilisateur } = useAuth();
@@ -194,8 +196,15 @@ const ProposerReutilisation = () => {
         client.invalidateQueries({ queryKey: ["reutilisation"] }),
         client.invalidateQueries({ queryKey: ["moderation"] }),
       ]);
-      toast.success(t(existant.data ? "reutilisations.formulaire.modifie" : "reutilisations.formulaire.envoye"));
-      navigate(routes.mesReutilisations);
+      if (existant.data) {
+        toast.success(t("reutilisations.formulaire.modifie"));
+        navigate(routes.mesReutilisations);
+      } else {
+        // Nouveau projet : écran de remerciement (et confettis) plutôt qu'un simple message éphémère.
+        setEnvoye(true);
+        window.scrollTo({ top: 0 });
+        void feterEnvoi();
+      }
     } catch (erreur) {
       if (nouvelleImage) await supprimerImage(nouvelleImage).catch(() => undefined);
       setErreurEnvoi(t(cleErreur(erreur)));
@@ -216,6 +225,26 @@ const ProposerReutilisation = () => {
       {contenu}
     </MiseEnPage>
   );
+
+  if (envoye) {
+    return page(
+      <div className="flex flex-col items-center rounded-3xl border border-emerald-200/70 bg-gradient-to-b from-emerald-50 to-white px-6 py-12 text-center shadow-sm dark:border-emerald-400/20 dark:from-emerald-400/10 dark:to-gray-800" role="status">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-rose-100 text-rose-500 dark:bg-rose-400/15 dark:text-rose-300">
+          <Heart className="h-8 w-8 fill-current motion-safe:animate-pulse" aria-hidden />
+        </span>
+        <h2 className="mt-5 text-2xl font-bold tracking-tight">{t("reutilisations.merci.titre")}</h2>
+        <p className="mt-2 max-w-md text-muted-foreground">{t("reutilisations.merci.texte")}</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Button asChild className="rounded-xl bg-emerald-700 text-white hover:bg-emerald-800">
+            <Link to={routes.mesReutilisations}>{t("reutilisations.merci.suivre")}</Link>
+          </Button>
+          <Button asChild variant="outline" className="rounded-xl">
+            <Link to={routes.reutilisations}>{t("reutilisations.merci.retour")}</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   if ((idModifie && existant.isPending) || mesProjets.isPending) {
     return page(<Skeleton className="h-[32rem] rounded-2xl" />);
