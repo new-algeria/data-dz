@@ -47,6 +47,8 @@ export const routes = {
   adminEtablissements: "/admin/schools",
   /** Page d'une wilaya : identifiant « 16-alger » (voir `identifiantWilaya()`). */
   wilaya: (identifiant: string) => `/wilayas/${encodeURIComponent(identifiant)}`,
+  /** Un thème dans une wilaya : « /wilayas/31-oran/pharmacies » (voir `THEMES_WILAYA`). */
+  wilayaTheme: (identifiant: string, theme: string) => `/wilayas/${encodeURIComponent(identifiant)}/${encodeURIComponent(theme)}`,
 } as const;
 
 /** Catalogue filtré sur une catégorie. */

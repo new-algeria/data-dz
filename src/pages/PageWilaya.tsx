@@ -19,6 +19,7 @@ import { URL_API } from "@/lib/api";
 import { apparenceCategorie } from "@/lib/apparence";
 import { chargerCategories } from "@/lib/catalogue";
 import { routes } from "@/lib/routes";
+import { themeDeLaDonnee } from "@/lib/themes-wilaya";
 import { texteTraduit } from "@/lib/traduction";
 import type { Categorie } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -193,7 +194,7 @@ const PageWilaya = () => {
               ))}
             </div>
           ) : (
-            <Contenu liste={liste} categories={categories ?? []} nom={nom} code={code} complet={chiffres.complet} />
+            <Contenu liste={liste} categories={categories ?? []} nom={nom} code={code} identifiant={wilaya ? identifiantWilaya(wilaya) : code} complet={chiffres.complet} />
           )}
         </div>
       </main>
@@ -202,7 +203,21 @@ const PageWilaya = () => {
   );
 };
 
-const Contenu = ({ liste, categories, nom, code, complet }: { liste: ChiffreWilaya[]; categories: Categorie[]; nom: string; code: string; complet: boolean }) => {
+const Contenu = ({
+  liste,
+  categories,
+  nom,
+  code,
+  identifiant,
+  complet,
+}: {
+  liste: ChiffreWilaya[];
+  categories: Categorie[];
+  nom: string;
+  code: string;
+  identifiant: string;
+  complet: boolean;
+}) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const essentiels = chiffresEssentiels(liste);
@@ -265,7 +280,7 @@ const Contenu = ({ liste, categories, nom, code, complet }: { liste: ChiffreWila
           </h2>
           <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
             {essentiels.map((chiffre) => (
-              <CarteChiffre key={chiffre.donnee.slug} chiffre={chiffre} categorie={categorie(chiffre.donnee.categorie_slug ?? "")} />
+              <CarteChiffre key={chiffre.donnee.slug} chiffre={chiffre} categorie={categorie(chiffre.donnee.categorie_slug ?? "")} identifiant={identifiant} />
             ))}
           </div>
         </section>
@@ -323,16 +338,18 @@ const Contenu = ({ liste, categories, nom, code, complet }: { liste: ChiffreWila
 };
 
 /** Grand chiffre d'une donnée essentielle : nombre, unité, rang, comparaison par habitant. */
-const CarteChiffre = ({ chiffre, categorie }: { chiffre: ChiffreWilaya; categorie?: Categorie }) => {
+const CarteChiffre = ({ chiffre, categorie, identifiant }: { chiffre: ChiffreWilaya; categorie?: Categorie; identifiant: string }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const { icone: Icone, couleurs } = apparenceCategorie(categorie?.icone);
   const decimal = formateur(langue, { maximumFractionDigits: 1 });
   const auDessus = chiffre.pour100k !== null && chiffre.pour100kNational !== null && chiffre.pour100k >= chiffre.pour100kNational;
+  // Les thèmes qui ont leur page (« Pharmacies à Oran ») y mènent ; les autres vont à la fiche.
+  const theme = themeDeLaDonnee(chiffre.donnee.slug);
 
   return (
     <Link
-      to={routes.donnee(chiffre.donnee.slug)}
+      to={theme ? routes.wilayaTheme(identifiant, theme.id) : routes.donnee(chiffre.donnee.slug)}
       className="group flex flex-col rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md dark:border-white/10 dark:bg-gray-800"
     >
       <div className="flex items-start justify-between gap-2">

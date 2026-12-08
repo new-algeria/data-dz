@@ -5,7 +5,7 @@ import type { TexteMultilingue } from "./types";
 // Notifications (table notifications — migration 20261019000005), créées uniquement par les triggers de la base.
 // Le lien est un chemin du site, déjà en anglais (migration 20261022000006).
 
-export const TYPES_NOTIFICATION = ["nouvelle_soumission", "revue", "publiee", "reponse", "nouvelle_version", "role_attribue", "nouvelle_reutilisation", "reutilisation"] as const;
+export const TYPES_NOTIFICATION = ["nouvelle_soumission", "revue", "publiee", "reponse", "nouvelle_version", "role_attribue", "nouvelle_reutilisation", "reutilisation", "invitation_reutilisation"] as const;
 export type TypeNotification = (typeof TYPES_NOTIFICATION)[number];
 
 export interface Notification {
@@ -63,6 +63,27 @@ export async function toutMarquerLu(): Promise<void> {
   if (error) throw error;
 }
 
+/** Mémorise, pour la visite, que l'invitation à montrer un projet a déjà été demandée pour ce compte. */
+export const CLE_INVITATION = "data-dz:invitation-reutilisation:v1";
+
+/**
+ * Demande à la base de créer, si c'est le moment, l'invitation « Montre ton projet » liée à un téléchargement récent
+ * (migration 20261221000060 : 3 à 30 jours après, une par donnée, une par semaine au plus). Une fois par visite ;
+ * sans la migration ou en cas d'erreur, rien ne se passe. Renvoie le nombre d'invitations créées.
+ */
+export async function inviterAMontrerProjets(utilisateurId: string): Promise<number> {
+  const cle = `${CLE_INVITATION}:${utilisateurId}`;
+  try {
+    if (sessionStorage.getItem(cle)) return 0;
+    sessionStorage.setItem(cle, "1");
+  } catch {
+    // Stockage bloqué : on demande quand même, la base limite à une invitation par semaine.
+  }
+  const { data, error } = await supabase.rpc("inviter_a_montrer_projets");
+  if (error) return 0;
+  return typeof data === "number" ? data : 0;
+}
+
 /** N'ouvre que des chemins internes (« /datasets/… ») : jamais d'URL externe venue de la base. */
 export const lienInterne = (lien: string | null): string | null =>
   lien && lien.startsWith("/") && !lien.startsWith("//") && !lien.includes("\\") ? lien : null;
@@ -94,6 +115,8 @@ export function texteNotification(n: Notification, langue: string): { cle: strin
       const decision = ["publiee", "modifications_demandees", "refusee"].includes(n.donnees.decision ?? "") ? n.donnees.decision : "refusee";
       return { cle: `notifications.types.reutilisation.${decision}`, valeurs: { titre } };
     }
+    case "invitation_reutilisation":
+      return { cle: "notifications.types.invitation_reutilisation", valeurs: { titre } };
     default:
       return { cle: "notifications.types.autre", valeurs: {} };
   }

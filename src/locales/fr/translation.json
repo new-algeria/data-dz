@@ -571,7 +571,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
         },
         {
           "id": "purpose",
@@ -997,7 +997,8 @@
         "publiee": "Ton projet « {{titre}} » est publié 🎉",
         "modifications_demandees": "L'équipe demande des modifications sur ton projet « {{titre}} ».",
         "refusee": "Ton projet « {{titre}} » n'a pas été retenu."
-      }
+      },
+      "invitation_reutilisation": "Merci d'avoir téléchargé « {{titre}} » ! Tu en as fait quelque chose ? Montre ton projet 💚"
     }
   },
   "roles": {
@@ -2338,5 +2339,76 @@
       "suivre": "Suivre mon projet",
       "retour": "Voir les réutilisations"
     }
+  },
+  "themesWilaya": {
+    "themes": {
+      "pharmacies": {
+        "titre": "Pharmacies à {{wilaya}}",
+        "nom": "Pharmacies",
+        "unite_one": "pharmacie",
+        "unite_other": "pharmacies"
+      },
+      "schools": {
+        "titre": "Écoles à {{wilaya}}",
+        "nom": "Écoles",
+        "unite_one": "école",
+        "unite_other": "écoles"
+      },
+      "hospitals": {
+        "titre": "Hôpitaux et santé publique à {{wilaya}}",
+        "nom": "Hôpitaux et santé publique",
+        "unite_one": "établissement de santé publique",
+        "unite_other": "établissements de santé publique"
+      },
+      "mosques": {
+        "titre": "Mosquées à {{wilaya}}",
+        "nom": "Mosquées",
+        "unite_one": "mosquée",
+        "unite_other": "mosquées"
+      },
+      "gas-stations": {
+        "titre": "Stations-service à {{wilaya}}",
+        "nom": "Stations-service",
+        "unite_one": "station-service",
+        "unite_other": "stations-service"
+      }
+    },
+    "metaTitre": "{{titre}} : {{nombre}} {{unite}} | data-dz",
+    "metaDescription": "{{nombre}} {{unite}} dans la wilaya {{code}} ({{wilaya}}) : rang {{rang}}, {{pour100k}} pour 100 000 habitants. Carte, répartition par commune et données à télécharger gratuitement.",
+    "surTitre": "Wilaya {{code}} · {{wilaya}}",
+    "intro": "La wilaya {{code}} ({{wilaya}}) compte {{nombre}} {{unite}}, soit {{part}} % du total national.",
+    "introEstimee": "La wilaya {{code}} ({{wilaya}}) compte environ {{nombre}} {{unite}} d’après OpenStreetMap, soit {{part}} % du total national.",
+    "aucun": "Aucun lieu n’est encore recensé dans cette wilaya pour ce thème.",
+    "rang": "Rang parmi les 69 wilayas",
+    "pour100k": "Pour 100 000 habitants",
+    "moyenne": "Moyenne nationale : {{valeur}}",
+    "plusQueMoyenne": "Au-dessus de la moyenne nationale",
+    "moinsQueMoyenne": "Sous la moyenne nationale",
+    "habitantsParLieu": "Un lieu pour",
+    "habitants": "{{valeur}} habitants",
+    "voirCarte": "Voir sur la carte",
+    "telecharger": "Télécharger les données",
+    "communes": {
+      "titre": "Par commune",
+      "aide_one": "{{count}} commune",
+      "aide_other": "{{count}} communes",
+      "toutAfficher": "Afficher les {{count}} communes",
+      "erreur": "La répartition par commune n’a pas pu être chargée."
+    },
+    "classement": {
+      "titre": "Où se situe {{wilaya}} ?",
+      "aide": "Les wilayas autour d’elle dans le classement, par nombre de lieux.",
+      "top": "Les mieux fournies",
+      "colWilaya": "Wilaya",
+      "colNombre": "Nombre",
+      "colPour100k": "Pour 100 000 hab."
+    },
+    "autresThemes": "Autres chiffres à {{wilaya}}",
+    "toutesWilayas": "{{theme}} dans les 69 wilayas",
+    "methode": "Lieux du fichier « {{fichier}} » de la donnée « {{titre}} », rangés par wilaya. Population : estimation {{annee}}.",
+    "voirWilaya": "Tous les chiffres de {{wilaya}}",
+    "filAriane": "Fil d’Ariane",
+    "autresWilayas": "{{theme}} : les autres wilayas",
+    "pour100kCourt": "pour 100 000 hab."
   }
 }

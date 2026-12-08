@@ -55,6 +55,31 @@ async function chargerIdentifiantsWilayas() {
   }
 }
 
+// Pages « un thème dans une wilaya » (/wilayas/31-oran/pharmacies) : liste partagée avec src/lib/themes-wilaya.ts,
+// seulement celles qui comptent au moins SEUIL_INDEXATION lieux (les autres sont en noindex sur le site).
+const THEMES_WILAYA = JSON.parse(readFileSync(new URL("../src/lib/themes-wilaya.json", import.meta.url), "utf8"));
+const SEUIL_INDEXATION = 5;
+
+async function chargerPagesThemes(identifiants) {
+  try {
+    const reponse = await fetch(`${URL_API}/v1/wilayas`, { signal: AbortSignal.timeout(30_000) });
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+    const { donnees } = await reponse.json();
+    const pages = [];
+    for (const theme of THEMES_WILAYA) {
+      const comptes = donnees.find((d) => d.slug === theme.slug)?.comptes ?? {};
+      for (const identifiant of identifiants) {
+        const code = identifiant.slice(0, 2);
+        if ((comptes[code] ?? 0) >= SEUIL_INDEXATION) pages.push(`/wilayas/${identifiant}/${theme.id}`);
+      }
+    }
+    return pages;
+  } catch (erreur) {
+    console.warn(`⚠️  sitemap : pages des thèmes par wilaya non incluses (${erreur.message})`);
+    return [];
+  }
+}
+
 const echapper = (texte) => texte.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 let donnees = [];
@@ -65,10 +90,12 @@ try {
 }
 
 const wilayas = await chargerIdentifiantsWilayas();
+const pagesThemes = await chargerPagesThemes(wilayas);
 
 const entrees = [
   ...PAGES_FIXES.map((chemin) => ({ loc: `${URL_SITE}${chemin}` })),
   ...wilayas.map((identifiant) => ({ loc: `${URL_SITE}/wilayas/${identifiant}` })),
+  ...pagesThemes.map((chemin) => ({ loc: `${URL_SITE}${chemin}` })),
   ...donnees.map((d) => ({
     loc: `${URL_SITE}/datasets/${encodeURIComponent(d.slug)}`,
     lastmod: d.mis_a_jour_le ? d.mis_a_jour_le.slice(0, 10) : undefined,
