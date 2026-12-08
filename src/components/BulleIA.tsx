@@ -162,7 +162,8 @@ export const BulleIA = () => {
   if (emplacement.pathname === routes.djazai || emplacement.pathname === routes.balade) return null;
 
   return (
-    <div className={`fixed bottom-4 end-4 z-40 sm:bottom-6 sm:end-6 ${ouverte ? "pointer-events-none opacity-0" : ""}`}>
+    // Sur téléphone, la fiche d'une donnée met son bouton « Télécharger » flottant à cette place (`TelechargerFlottant`).
+    <div className={`fixed bottom-4 end-4 z-40 sm:bottom-6 sm:end-6 max-sm:[html[data-telecharger-flottant]_&]:hidden ${ouverte ? "pointer-events-none opacity-0" : ""}`}>
       <Dialog open={ouverte} onOpenChange={setOuverte}>
         <DialogTrigger asChild>
           <button
