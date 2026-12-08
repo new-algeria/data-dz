@@ -5,8 +5,7 @@ import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { ArrowRight, MapPin, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AvatarMembre } from "@/components/AvatarMembre";
-import { IconeCategorie } from "@/components/BadgeCategorie";
-import { urlIllustration } from "@/lib/illustrations";
+import { MiniatureDonnee } from "@/components/MiniatureDonnee";
 import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
 import { LONGUEUR_MIN_RECHERCHE_MEMBRE, nettoyerRechercheMembre, rechercherMembres } from "@/lib/profils";
 import { rechercherDonnees, rechercherWilayas, type WilayaRecherche } from "@/lib/recherche-rapide";
@@ -322,13 +321,3 @@ export const RechercheNavbar = ({
   );
 };
 
-/** Miniature de l'illustration (5/3, comme les cartes du catalogue) ; l'icône de la catégorie si l'image manque. */
-function MiniatureDonnee({ donnee, icone }: { donnee: { slug: string; illustration_url?: string | null }; icone: string | null | undefined }) {
-  const [echec, setEchec] = useState(false);
-  if (echec) return <IconeCategorie icone={icone} />;
-  return (
-    <span className="h-9 w-[60px] shrink-0 overflow-hidden rounded-md border bg-white">
-      <img src={urlIllustration(donnee, "petite")} alt="" loading="lazy" decoding="async" onError={() => setEchec(true)} className="h-full w-full object-cover" />
-    </span>
-  );
-}

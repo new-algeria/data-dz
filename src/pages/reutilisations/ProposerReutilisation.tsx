@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Heart, ImagePlus, Loader2, Search, Trash2, X } from "lucide-react";
 import { Carte, MiseEnPage } from "@/components/MiseEnPage";
 import { MessageAuth } from "@/components/auth/MessageAuth";
+import { MiniatureDonnee } from "@/components/MiniatureDonnee";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexte/ContexteAuth";
+import { chargerCategories } from "@/lib/catalogue";
 import { useCatalogueParId, useEtablissements } from "@/hooks/use-reutilisations";
 import { useLangue } from "@/hooks/use-langue";
 import { preparerIllustration } from "@/lib/admin-donnees";
@@ -130,6 +132,9 @@ const ProposerReutilisation = () => {
 
   useEffect(() => () => void (image && URL.revokeObjectURL(image.apercu)), [image]);
 
+  // Icônes des catégories : repli des miniatures quand une illustration ne se charge pas (même clé que l'en-tête).
+  const categories = useQuery({ queryKey: ["categories"], queryFn: chargerCategories, staleTime: 60 * 60 * 1000 });
+  const icones = useMemo(() => new Map((categories.data ?? []).map((c) => [c.slug, c.icone])), [categories.data]);
   const suggestions = useMemo(() => {
     const terme = normaliser(recherche.trim());
     if (terme.length < 2 || !catalogue.data) return [];
@@ -358,7 +363,8 @@ const ProposerReutilisation = () => {
               {valeurs.donnees.map((id) => {
                 const donnee = catalogue.parId.get(id);
                 return (
-                  <li key={id} className="inline-flex max-w-full items-center gap-1 rounded-full bg-emerald-50 py-1 pe-1 ps-3 text-sm text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-200">
+                  <li key={id} className={cn("inline-flex max-w-full items-center gap-2 rounded-full bg-emerald-50 py-1 pe-1 text-sm text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-200", donnee ? "ps-1" : "ps-3")}>
+                    {donnee && <MiniatureDonnee donnee={donnee} icone={donnee.categorie_slug ? icones.get(donnee.categorie_slug) : null} className="h-6 w-10 rounded-full" />}
                     <span className="truncate">{donnee ? texteTraduit(donnee.titre, langue) : t("reutilisations.formulaire.donneeIndisponible")}</span>
                     <button
                       type="button"
@@ -391,13 +397,14 @@ const ProposerReutilisation = () => {
                     <li key={d.id}>
                       <button
                         type="button"
-                        className="w-full rounded-lg px-3 py-2 text-start text-sm hover:bg-accent"
+                        className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-start text-sm hover:bg-accent"
                         onClick={() => {
                           modifier("donnees", [...valeurs.donnees, d.id]);
                           setRecherche("");
                         }}
                       >
-                        {texteTraduit(d.titre, langue)}
+                        <MiniatureDonnee donnee={d} icone={d.categorie_slug ? icones.get(d.categorie_slug) : null} />
+                        <span className="line-clamp-2">{texteTraduit(d.titre, langue)}</span>
                       </button>
                     </li>
                   ))}
