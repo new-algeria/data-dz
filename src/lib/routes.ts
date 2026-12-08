@@ -36,6 +36,13 @@ export const routes = {
   balade: "/walk",
   /** Soutenir data-dz (dons sur Ko-fi). */
   soutien: "/support",
+  /** Réutilisations : projets open source faits avec les données. */
+  reutilisations: "/reuses",
+  proposerReutilisation: "/reuses/submit",
+  modifierReutilisation: (id: string) => `/reuses/submit?edit=${encodeURIComponent(id)}`,
+  mesReutilisations: "/my-reuses",
+  moderationReutilisations: "/moderation/reuses",
+  adminEtablissements: "/admin/schools",
   /** Page d'une wilaya : identifiant « 16-alger » (voir `identifiantWilaya()`). */
   wilaya: (identifiant: string) => `/wilayas/${encodeURIComponent(identifiant)}`,
 } as const;

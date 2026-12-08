@@ -5,14 +5,15 @@ import type { TexteMultilingue } from "./types";
 // Notifications (table notifications — migration 20261019000005), créées uniquement par les triggers de la base.
 // Le lien est un chemin du site, déjà en anglais (migration 20261022000006).
 
-export const TYPES_NOTIFICATION = ["nouvelle_soumission", "revue", "publiee", "reponse", "nouvelle_version", "role_attribue"] as const;
+export const TYPES_NOTIFICATION = ["nouvelle_soumission", "revue", "publiee", "reponse", "nouvelle_version", "role_attribue", "nouvelle_reutilisation", "reutilisation"] as const;
 export type TypeNotification = (typeof TYPES_NOTIFICATION)[number];
 
 export interface Notification {
   id: string;
   type: string;
   donnees: {
-    titre?: TexteMultilingue;
+    /** Texte multilingue, sauf pour les réutilisations (titre saisi par l'auteur, en texte simple). */
+    titre?: TexteMultilingue | string;
     decision?: string;
     commentaire?: string | null;
     version?: string | null;
@@ -68,7 +69,8 @@ export const lienInterne = (lien: string | null): string | null =>
 
 /** Clé i18n et paramètres du texte d'une notification. */
 export function texteNotification(n: Notification, langue: string): { cle: string; valeurs: Record<string, string> } {
-  const titre = texteTraduit(n.donnees.titre, langue) || n.donnees.dataset_slug || n.donnees.slug || "";
+  const titreBrut = n.donnees.titre;
+  const titre = (typeof titreBrut === "string" ? titreBrut : texteTraduit(titreBrut, langue)) || n.donnees.dataset_slug || n.donnees.slug || "";
   switch (n.type) {
     case "nouvelle_soumission":
       return { cle: "notifications.types.nouvelle_soumission", valeurs: { titre } };
@@ -86,6 +88,12 @@ export function texteNotification(n: Notification, langue: string): { cle: strin
       return { cle: "notifications.types.nouvelle_version", valeurs: { titre, version: n.donnees.version ?? "" } };
     case "role_attribue":
       return { cle: "notifications.types.role_attribue", valeurs: { role: texteTraduit(n.donnees.role, langue) } };
+    case "nouvelle_reutilisation":
+      return { cle: "notifications.types.nouvelle_reutilisation", valeurs: { titre } };
+    case "reutilisation": {
+      const decision = ["publiee", "modifications_demandees", "refusee"].includes(n.donnees.decision ?? "") ? n.donnees.decision : "refusee";
+      return { cle: `notifications.types.reutilisation.${decision}`, valeurs: { titre } };
+    }
     default:
       return { cle: "notifications.types.autre", valeurs: {} };
   }

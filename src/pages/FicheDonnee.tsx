@@ -28,6 +28,7 @@ import { PourDeveloppeurs } from "@/components/fiche/PourDeveloppeurs";
 import { ListeFichiers } from "@/components/fiche/ListeFichiers";
 import { DonneesSimilaires } from "@/components/fiche/DonneesSimilaires";
 import { DonneesUtiles } from "@/components/fiche/DonneesUtiles";
+import { ReutilisationsDonnee } from "@/components/reutilisations/BlocsReutilisations";
 import { SectionCommentaires } from "@/components/communaute/SectionCommentaires";
 import { VisuelDonnee } from "@/components/fiche/visuel/VisuelDonnee";
 import { choisirFichierCarte } from "@/lib/detecterVisuel";
@@ -235,6 +236,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
               </Section>
             )}
             {!restreinte && <PourDeveloppeurs donnee={donnee} />}
+            <ReutilisationsDonnee datasetId={donnee.id} slug={donnee.slug} />
             <DonneesUtiles datasetId={donnee.id} />
             <SectionCommentaires datasetId={donnee.id} slug={donnee.slug} />
           </div>

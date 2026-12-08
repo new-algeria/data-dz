@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChartColumn, ChevronDown, Database, FilePlus2, Heart, Inbox, KeyRound, LogOut, RefreshCw, ShieldCheck, Star, UserRound, UsersRound, type LucideIcon } from "lucide-react";
+import { ChartColumn, ChevronDown, Database, FilePlus2, FolderGit2, GraduationCap, Heart, Inbox, KeyRound, LogOut, RefreshCw, ShieldCheck, Star, UserRound, UsersRound, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -106,6 +106,9 @@ export const MenuUtilisateur = () => {
         <Element vers={routes.mesPropositions} icone={Inbox}>
           {t("propositions.mesTitre")}
         </Element>
+        <Element vers={routes.mesReutilisations} icone={FolderGit2}>
+          {t("reutilisations.mesTitre")}
+        </Element>
         <Element vers={routes.favoris} icone={Star}>
           {t("favoris.titre")}
         </Element>
@@ -137,6 +140,11 @@ export const MenuUtilisateur = () => {
         {admin && (
           <Element vers={routes.adminRoles} icone={KeyRound}>
             {t("roles.titre")}
+          </Element>
+        )}
+        {admin && (
+          <Element vers={routes.adminEtablissements} icone={GraduationCap}>
+            {t("reutilisations.etablissements.titre")}
           </Element>
         )}
         {a("donnees.gerer") && (
