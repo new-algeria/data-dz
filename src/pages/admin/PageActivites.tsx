@@ -1,4 +1,4 @@
-import { useMemo, useState, type ComponentType } from "react";
+import { useEffect, useMemo, useState, type ComponentType } from "react";
 import { Link } from "react-router-dom";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -30,6 +30,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLangue } from "@/hooks/use-langue";
 import { useRoles } from "@/hooks/use-roles";
+import { useAuth } from "@/contexte/ContexteAuth";
 import { useEtablissements } from "@/hooks/use-reutilisations";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
 import {
@@ -41,6 +42,9 @@ import {
   grouperParJour,
   jourAlger,
   lienActivite,
+  estNouvelle,
+  lireDerniereVisite,
+  noterVisite,
   PERIODES_ACTIVITE,
   TYPES_ACTIVITE,
   type Activite,
@@ -112,6 +116,16 @@ export default function PageActivites() {
   const terme = useValeurDifferee(saisie.trim(), 300);
   const [fiche, setFiche] = useState<MembreEtendu | null>(null);
   const [enCours, setEnCours] = useState<string | null>(null);
+  const { utilisateur } = useAuth();
+  const uid = utilisateur?.id;
+  // Visite précédente (pastilles « Nouveau »), puis la visite est notée et le compteur du menu remis à zéro.
+  const [visitePrecedente, setVisitePrecedente] = useState<string | null>(null);
+  useEffect(() => {
+    if (!uid) return;
+    setVisitePrecedente(lireDerniereVisite(uid));
+    noterVisite(uid);
+    clientRequetes.setQueryData(["admin", "activites", "nouveautes", uid], 0);
+  }, [uid, clientRequetes]);
   // Début figé au changement de période (sinon « maintenant » changerait la clé de cache à chaque rendu).
   const depuis = useMemo(() => debutPeriode(periode), [periode]);
 
@@ -284,6 +298,11 @@ export default function PageActivites() {
             </div>
           )}
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            {estNouvelle(a, visitePrecedente) && (
+              <span className="rounded-full bg-emerald-100 px-1.5 font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+                {t("activites.nouveau")}
+              </span>
+            )}
             <time dateTime={a.cree_le}>{formatHeure.format(new Date(a.cree_le))}</time>
             {masque && (
               <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400">

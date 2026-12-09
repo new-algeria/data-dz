@@ -62,3 +62,28 @@ describe("lienActivite", () => {
     expect(lienActivite(activite({ type: "equipe", titre: "role" }))).toBeNull();
   });
 });
+
+describe("nouveautés", () => {
+  it("compte seulement commentaires, propositions, projets et inscriptions", async () => {
+    const { compterNouveautes } = await import("./activites");
+    expect(compterNouveautes({ commentaire: 2, proposition: 1, projet: 1, inscription: 3, telechargement: 40, vote: 9, equipe: 2 })).toBe(7);
+    expect(compterNouveautes({})).toBe(0);
+  });
+  it("dernière visite : 24 h par défaut, puis la date notée", async () => {
+    const { lireDerniereVisite, noterVisite } = await import("./activites");
+    const memoire = new Map<string, string>();
+    vi.stubGlobal("localStorage", { getItem: (k: string) => memoire.get(k) ?? null, setItem: (k: string, v: string) => void memoire.set(k, v) });
+    const maintenant = new Date("2026-12-09T12:00:00Z");
+    expect(lireDerniereVisite("u1", maintenant)).toBe("2026-12-08T12:00:00.000Z");
+    noterVisite("u1", maintenant);
+    expect(lireDerniereVisite("u1")).toBe("2026-12-09T12:00:00.000Z");
+    vi.unstubAllGlobals();
+  });
+  it("estNouvelle", async () => {
+    const { estNouvelle } = await import("./activites");
+    expect(estNouvelle(activite({ cree_le: "2026-12-09T10:00:00Z" }), "2026-12-09T09:00:00Z")).toBe(true);
+    expect(estNouvelle(activite({ type: "vote", cree_le: "2026-12-09T10:00:00Z" }), "2026-12-09T09:00:00Z")).toBe(false);
+    expect(estNouvelle(activite({ cree_le: "2026-12-09T08:00:00Z" }), "2026-12-09T09:00:00Z")).toBe(false);
+    expect(estNouvelle(activite({}), null)).toBe(false);
+  });
+});

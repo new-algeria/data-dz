@@ -120,3 +120,37 @@ export function lienActivite(a: Activite): string | null {
       return null;
   }
 }
+
+// Compteur « nouveautés » du lien Activités (menus) : ce qui demande un coup d'œil depuis la dernière visite de la page,
+// mémorisée dans ce navigateur (localStorage, jamais envoyée au serveur). Téléchargements, votes, favoris et équipe
+// ne comptent pas : ils feraient grimper le chiffre sans rien à regarder.
+export const TYPES_NOUVEAUTES: TypeActivite[] = ["commentaire", "proposition", "projet", "inscription"];
+const cleVisite = (uid: string) => `data-dz:activites:vu:v1:${uid}`;
+const HEURES_PREMIERE_VISITE = 24;
+
+/** Dernière visite de /admin/activity ; jamais venu (ou stockage bloqué) : il y a 24 h. */
+export function lireDerniereVisite(uid: string, maintenant = new Date()): string {
+  try {
+    const valeur = localStorage.getItem(cleVisite(uid));
+    if (valeur && !Number.isNaN(Date.parse(valeur))) return valeur;
+  } catch {
+    // stockage bloqué
+  }
+  return new Date(maintenant.getTime() - HEURES_PREMIERE_VISITE * 3_600_000).toISOString();
+}
+
+export function noterVisite(uid: string, maintenant = new Date()): void {
+  try {
+    localStorage.setItem(cleVisite(uid), maintenant.toISOString());
+  } catch {
+    // stockage bloqué : le compteur repartira de 24 h
+  }
+}
+
+/** Somme des types qui comptent comme nouveautés. */
+export const compterNouveautes = (resume: Partial<Record<TypeActivite, number>>) =>
+  TYPES_NOUVEAUTES.reduce((total, type) => total + (resume[type] ?? 0), 0);
+
+/** Une activité est-elle arrivée après la visite précédente ? (pastille « Nouveau » du fil) */
+export const estNouvelle = (a: Activite, visitePrecedente: string | null) =>
+  visitePrecedente !== null && TYPES_NOUVEAUTES.includes(a.type) && a.cree_le > visitePrecedente;

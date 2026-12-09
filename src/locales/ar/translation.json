@@ -2801,6 +2801,13 @@
       "acceptee": "مقبول",
       "commentaire": "تعليق",
       "modification": "تم استكمال المحتوى"
-    }
+    },
+    "nouveau": "جديد",
+    "nouveautes_one": "{{count}} جديد منذ آخر زيارة",
+    "nouveautes_other": "{{count}} جديدًا منذ آخر زيارة",
+    "nouveautes_zero": "{{count}} جديدًا منذ آخر زيارة",
+    "nouveautes_two": "{{count}} جديدًا منذ آخر زيارة",
+    "nouveautes_few": "{{count}} جديدًا منذ آخر زيارة",
+    "nouveautes_many": "{{count}} جديدًا منذ آخر زيارة"
   }
 }

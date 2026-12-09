@@ -2618,6 +2618,9 @@
       "acceptee": "accepted",
       "commentaire": "comment",
       "modification": "content completed"
-    }
+    },
+    "nouveau": "New",
+    "nouveautes_one": "{{count}} new item since your last visit",
+    "nouveautes_other": "{{count}} new items since your last visit"
   }
 }
