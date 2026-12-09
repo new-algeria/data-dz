@@ -47,4 +47,11 @@ describe("lireLigneMembre", () => {
     expect(membre.blocage).toEqual({ motif: "abus", bloque_le: ilYa(1) });
     expect(lireLigneMembre({ id: "b", bloque_le: null, fournisseurs: ["google"] } as never).blocage).toBeNull();
   });
+
+  it("garde la source de l'école, « email » par défaut avant la migration 20261228000067", () => {
+    const ligne = { id: "c", bloque_le: null, fournisseurs: [], etablissement_id: "e1" };
+    expect(lireLigneMembre({ ...ligne, ecole_source: "declaree" } as never).ecole_source).toBe("declaree");
+    expect(lireLigneMembre(ligne as never).ecole_source).toBe("email");
+    expect(lireLigneMembre({ ...ligne, etablissement_id: null } as never).ecole_source).toBeNull();
+  });
 });

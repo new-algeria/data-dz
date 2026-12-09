@@ -48,6 +48,7 @@ import {
   etatActivite,
   FOURNISSEURS_FILTRE,
   SANS_ECOLE,
+  PARAMETRE_ECOLE,
   TOUTES_ECOLES,
   triSuivant,
   type ActiviteFiltre,
@@ -151,7 +152,8 @@ const GestionMembres = () => {
   const [blocage, setBlocage] = useState<MembreAdmin | null>(null);
   const [motif, setMotif] = useState("");
   const [fournisseur, setFournisseur] = useState<string>(TOUS);
-  const [ecole, setEcole] = useState<string>(TOUS);
+  // ?school=<id> : filtre école préchoisi (lien « Voir les membres » de /admin/schools).
+  const [ecole, setEcole] = useState<string>(() => parametres.get(PARAMETRE_ECOLE) || TOUS);
   const [activite, setActivite] = useState<string>(TOUS);
   const [tri, setTri] = useState<{ tri: TriMembres; croissant: boolean }>({ tri: "inscription", croissant: false });
   const [fiche, setFiche] = useState<MembreEtendu | null>(null);
@@ -207,7 +209,8 @@ const GestionMembres = () => {
     setPeriode("tout");
   };
   const formatDateHeure = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "short", timeStyle: "short" });
-  const ecolesFiltre = (etablissements.data ?? []).filter((e) => (e.domaines?.length ?? 0) > 0);
+  // Toutes les écoles : un membre peut avoir déclaré une école sans domaine email connu.
+  const ecolesFiltre = [...(etablissements.data ?? [])].sort((a, b) => (a.sigle || a.nom).localeCompare(b.sigle || b.nom, localeNombres(langue)));
 
   /** En-tête de colonne cliquable : trie la liste côté base (décroissant puis croissant). */
   const enTeteTri = (colonne: TriMembres, libelle: string, className: string) => {
@@ -518,7 +521,11 @@ const GestionMembres = () => {
                                 <span className="truncate font-medium" dir="auto">
                                   {nom(membre)}
                                 </span>
-                                <IndicesCompte compte={compteDe(membre)} etablissements={etablissements.data ?? []} />
+                                <IndicesCompte
+                                  compte={compteDe(membre)}
+                                  etablissements={etablissements.data ?? []}
+                                  ecoleDeclaree={membre.ecole_source === "declaree" ? membre.etablissement_id : null}
+                                />
                               </span>
                               <span className="block truncate text-xs text-muted-foreground" dir="ltr">
                                 @{membre.pseudo}

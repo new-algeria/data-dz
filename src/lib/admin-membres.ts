@@ -13,6 +13,8 @@ export const ACTIVITES_FILTRE: ActiviteFiltre[] = ["actifs", "dormants", "jamais
 export type TriMembres = "inscription" | "reputation" | "telechargements" | "connexion";
 /** Filtre école : identifiant d'un établissement, toutes les écoles connues, ou aucune. */
 export const TOUTES_ECOLES = "_ecoles";
+/** Paramètre d'adresse de /admin/users qui préchoisit le filtre école (lien depuis /admin/schools). */
+export const PARAMETRE_ECOLE = "school";
 export const SANS_ECOLE = "_sans";
 
 /** Actif : connexion ou téléchargement depuis 7 jours ; dormant : ni l'un ni l'autre depuis 90 jours (comme la base). */
@@ -36,7 +38,11 @@ export interface MembreEtendu extends MembreAdmin {
   dernier_telechargement?: string | null;
   telechargements_jour?: number;
   etablissement_id?: string | null;
+  /** D'où vient l'école (migration 20261228000067) : domaine de l'email ou école déclarée par le membre. */
+  ecole_source?: SourceEcole | null;
 }
+
+export type SourceEcole = "email" | "declaree";
 
 export interface PageMembres {
   membres: MembreEtendu[];
@@ -61,6 +67,7 @@ interface LigneAdminMembres {
   dernier_telechargement: string | null;
   telechargements_jour: number | string | null;
   etablissement_id: string | null;
+  ecole_source?: SourceEcole | null;
   bloque_motif: string | null;
   bloque_le: string | null;
   total: number | string | null;
@@ -85,6 +92,7 @@ export function lireLigneMembre(ligne: LigneAdminMembres): MembreEtendu {
     dernier_telechargement: ligne.dernier_telechargement,
     telechargements_jour: Number(ligne.telechargements_jour ?? 0),
     etablissement_id: ligne.etablissement_id,
+    ecole_source: ligne.ecole_source ?? (ligne.etablissement_id ? "email" : null),
   };
 }
 
@@ -144,6 +152,8 @@ export interface EcoleMembres {
   etablissement_id: string;
   membres: number;
   nouveaux_30j: number;
+  /** Membres dont l'école vient de leur déclaration, pas de l'email (0 sans la migration 20261228000067). */
+  declares: number;
 }
 
 export async function chargerMembresParEcole(): Promise<EcoleMembres[]> {
@@ -152,11 +162,14 @@ export async function chargerMembresParEcole(): Promise<EcoleMembres[]> {
     if (fonctionAbsente(error)) return [];
     throw error;
   }
-  return ((data ?? []) as { etablissement_id: string; membres: number | string; nouveaux_30j: number | string }[]).map((ligne) => ({
-    etablissement_id: ligne.etablissement_id,
-    membres: Number(ligne.membres),
-    nouveaux_30j: Number(ligne.nouveaux_30j),
-  }));
+  return ((data ?? []) as { etablissement_id: string; membres: number | string; nouveaux_30j: number | string; declares?: number | string | null }[]).map(
+    (ligne) => ({
+      etablissement_id: ligne.etablissement_id,
+      membres: Number(ligne.membres),
+      nouveaux_30j: Number(ligne.nouveaux_30j),
+      declares: Number(ligne.declares ?? 0),
+    })
+  );
 }
 
 export interface DetailMembre {

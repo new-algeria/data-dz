@@ -1252,7 +1252,8 @@
         "academique": "Other educational institution",
         "organisme": "Organisation or company",
         "personnel": "Personal mailbox"
-      }
+      },
+      "declaree": "Declared school: {{nom}}"
     },
     "membres": {
       "filtres": {
@@ -1294,11 +1295,13 @@
       },
       "ecoles": {
         "titre": "Schools",
-        "texte": "Members per school, based on their email domain. Click to filter the list.",
+        "texte": "Members by school, based on their email domain or the school they declared. Click to filter the list.",
         "nouveaux": "+{{nombre}} in 30 d",
         "membres_one": "{{count}} member",
         "membres_other": "{{count}} members",
-        "tout": "Show all"
+        "tout": "Show all",
+        "declares_one": "incl. {{count}} declared",
+        "declares_other": "incl. {{count}} declared"
       },
       "fiche": {
         "ouvrir": "View {{nom}}'s details",
@@ -2547,7 +2550,15 @@
       }
     },
     "domaines": "Email domains",
-    "aideDomaines": "Domains of the school's addresses (ensia.edu.dz), separated by commas; subdomains are recognised (g.enp.edu.dz). They show the school's logo next to members in /admin/users."
+    "aideDomaines": "Domains of the school's addresses (ensia.edu.dz), separated by commas; subdomains are recognised (g.enp.edu.dz). They show the school's logo next to members in /admin/users.",
+    "membres": {
+      "voir": "See these members in /admin/users"
+    },
+    "autres": {
+      "titre": "Schools typed by members",
+      "texte": "Schools typed by hand (“Other institution”) in the “Are you or were you a student?” window. Click to prepare adding one to the list; the members concerned are not linked automatically.",
+      "ajouter": "Add to the list"
+    }
   },
   "activites": {
     "titre": "Activity",

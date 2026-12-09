@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("./supabase", () => ({ supabase: {} }));
-import { aUneEcole, autreValide, pageAccueillePourEcole } from "./ecole-membre";
+import { aUneEcole, autreValide, pageAccueillePourEcole, regrouperEcolesAutres } from "./ecole-membre";
 
 describe("aUneEcole", () => {
   it("renseignée avec un établissement ou un nom", () => {
@@ -45,5 +45,14 @@ describe("saisie", () => {
     const { saisieDepuis, ECOLE_AUTRE } = await import("./ecole-membre");
     expect(saisieDepuis(null)).toEqual({ choix: "", autre: "", publique: true });
     expect(saisieDepuis({ statut: "renseignee", etablissement_id: null, etablissement_autre: "USDB", publique: false })).toEqual({ choix: ECOLE_AUTRE, autre: "USDB", publique: false });
+  });
+});
+
+describe("regrouperEcolesAutres", () => {
+  it("regroupe sans casse ni accents, garde l'écriture la plus fréquente", () => {
+    expect(regrouperEcolesAutres(["Université de Béjaïa", "universite de bejaia ", "Université  de Béjaïa", "ENS Kouba", " "])).toEqual([
+      { nom: "Université de Béjaïa", membres: 3 },
+      { nom: "ENS Kouba", membres: 1 },
+    ]);
   });
 });

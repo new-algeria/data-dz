@@ -1252,7 +1252,8 @@
         "academique": "Autre établissement d'enseignement",
         "organisme": "Organisme ou entreprise",
         "personnel": "Messagerie personnelle"
-      }
+      },
+      "declaree": "École déclarée : {{nom}}"
     },
     "membres": {
       "filtres": {
@@ -1294,11 +1295,13 @@
       },
       "ecoles": {
         "titre": "Écoles",
-        "texte": "Membres par école, d'après le domaine de leur email. Un clic filtre la liste.",
+        "texte": "Membres par école, d'après le domaine de leur email ou l'école qu'ils ont déclarée. Un clic filtre la liste.",
         "nouveaux": "+{{nombre}} en 30 j",
         "membres_one": "{{count}} membre",
         "membres_other": "{{count}} membres",
-        "tout": "Voir tout"
+        "tout": "Voir tout",
+        "declares_one": "dont {{count}} déclaré",
+        "declares_other": "dont {{count}} déclarés"
       },
       "fiche": {
         "ouvrir": "Voir la fiche de {{nom}}",
@@ -2541,7 +2544,15 @@
       }
     },
     "domaines": "Domaines email",
-    "aideDomaines": "Domaines des adresses de l'école (ensia.edu.dz), séparés par des virgules ; les sous-domaines sont reconnus (g.enp.edu.dz). Ils affichent le logo de l'école à côté des membres dans /admin/users."
+    "aideDomaines": "Domaines des adresses de l'école (ensia.edu.dz), séparés par des virgules ; les sous-domaines sont reconnus (g.enp.edu.dz). Ils affichent le logo de l'école à côté des membres dans /admin/users.",
+    "membres": {
+      "voir": "Voir ces membres dans /admin/users"
+    },
+    "autres": {
+      "titre": "Écoles tapées par les membres",
+      "texte": "Écoles saisies à la main (« Autre établissement ») dans la fenêtre « Tu fais ou as fait des études ? ». Un clic prépare leur ajout à la liste ; les membres concernés ne sont pas rattachés automatiquement.",
+      "ajouter": "Ajouter à la liste"
+    }
   },
   "activites": {
     "titre": "Activités",

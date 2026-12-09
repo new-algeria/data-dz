@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ImageUp, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
+import { ImageUp, Loader2, PenLine, Pencil, Plus, Trash2, UsersRound, X } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { EtatErreur } from "@/components/EtatErreur";
 import { MessageAuth } from "@/components/auth/MessageAuth";
@@ -25,6 +26,8 @@ import {
   type FamilleEtablissement,
 } from "@/lib/etablissements";
 import { lireDomaines } from "@/lib/comptes";
+import { chargerMembresParEcole } from "@/lib/admin-membres";
+import { chargerEcolesAutres } from "@/lib/ecole-membre";
 import { changerLogoEtablissement, enregistrerEtablissement, supprimerEtablissement, tableAbsente, type Etablissement } from "@/lib/reutilisations";
 import { routes } from "@/lib/routes";
 
@@ -74,6 +77,10 @@ const GestionEtablissements = () => {
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const champLogo = useRef<HTMLInputElement>(null);
+  // Membres par école (email ou école déclarée, rpc admin_membres_par_ecole) et écoles « Autre » tapées par les membres.
+  const parEcole = useQuery({ queryKey: ["admin", "membres", "par-ecole"], queryFn: chargerMembresParEcole, staleTime: 5 * 60 * 1000 });
+  const membresDe = new Map((parEcole.data ?? []).map((l) => [l.etablissement_id, l]));
+  const autres = useQuery({ queryKey: ["admin", "ecoles-autres"], queryFn: chargerEcolesAutres, staleTime: 5 * 60 * 1000 });
   // Colonnes de la migration 20261223000062 : sans elles, les champs logo, famille et codes sont masqués.
   const logosDisponibles = (requete.data ?? []).some((e) => "codes_mesrs" in e);
   // Migration 20261224000063 : domaines d'email (école des membres dans /admin/users).
@@ -187,6 +194,18 @@ const GestionEtablissements = () => {
                     .join(" · ")}
                 </p>
               </div>
+              {membresDe.get(e.id) && (
+                <Link
+                  to={routes.adminMembresEcole(e.id)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-1 sm:gap-1.5 sm:px-2.5 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300"
+                  title={t("etablissements.membres.voir")}
+                  aria-label={t("admin.membres.ecoles.membres", { count: membresDe.get(e.id)!.membres })}
+                >
+                  <UsersRound className="h-3.5 w-3.5" aria-hidden />
+                  <span className="tabular-nums sm:hidden">{membresDe.get(e.id)!.membres}</span>
+                  <span className="hidden tabular-nums sm:inline">{t("admin.membres.ecoles.membres", { count: membresDe.get(e.id)!.membres })}</span>
+                </Link>
+              )}
               <Button
                 size="icon"
                 variant="ghost"
@@ -201,6 +220,32 @@ const GestionEtablissements = () => {
             </li>
           ))}
         </ul>
+      )}
+
+      {(autres.data?.length ?? 0) > 0 && (
+        <section aria-labelledby="titre-ecoles-autres" className="mt-8 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-gray-800 sm:p-5">
+          <h2 id="titre-ecoles-autres" className="flex items-center gap-2 font-semibold">
+            <PenLine className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden />
+            {t("etablissements.autres.titre")}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("etablissements.autres.texte")}</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {autres.data!.map((a) => (
+              <li key={a.nom}>
+                <button
+                  type="button"
+                  onClick={() => (setErreur(null), setBrouillon({ ...vide, nom: a.nom }))}
+                  title={t("etablissements.autres.ajouter")}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1 text-sm transition-colors hover:border-emerald-300 hover:bg-emerald-50 dark:border-white/10 dark:hover:bg-white/5"
+                >
+                  <span dir="auto">{a.nom}</span>
+                  <span className="text-xs tabular-nums text-muted-foreground">· {a.membres}</span>
+                  <Plus className="h-3 w-3 text-emerald-700 dark:text-emerald-400" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <Dialog open={Boolean(brouillon)} onOpenChange={(ouvert) => !ouvert && setBrouillon(null)}>
