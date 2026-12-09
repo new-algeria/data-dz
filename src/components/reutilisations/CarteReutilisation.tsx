@@ -5,6 +5,7 @@ import { Code2, ExternalLink, GraduationCap, Users } from "lucide-react";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { useLangue } from "@/hooks/use-langue";
 import { urlIllustration } from "@/lib/illustrations";
+import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { hebergeurCode, nomEtablissement, type Reutilisation } from "@/lib/reutilisations";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
@@ -24,7 +25,7 @@ interface CarteReutilisationProps {
 
 /**
  * Carte d'un projet publié : capture (sinon l'illustration de la première donnée), type, titre, résumé, établissement
- * (nom seulement, jamais de logo), auteurs, données utilisées et liens vers le code et la démo (nouvel onglet).
+ * (logo déposé par un admin, sinon sigle), auteurs, données utilisées et liens vers le code et la démo (nouvel onglet).
  */
 export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = false, className }: CarteReutilisationProps) => {
   const { t } = useTranslation();
@@ -68,7 +69,11 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
         <div className="space-y-1.5 text-sm">
           {etablissement && (
             <p className="flex items-center gap-2 font-medium text-gray-800 dark:text-gray-200" title={etablissement.complet}>
-              <GraduationCap className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
+              {etablissement.sigle || etablissement.logo ? (
+                <LogoEtablissement etablissement={{ nom: etablissement.complet, sigle: etablissement.sigle, logo_url: etablissement.logo }} taille="xs" />
+              ) : (
+                <GraduationCap className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
+              )}
               <span className="truncate" dir="auto">
                 {etablissement.court}
               </span>

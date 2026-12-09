@@ -129,8 +129,9 @@ describe("versColonnes et valeursDepuis", () => {
 
 describe("établissements", () => {
   const ensia = { id: "e1", nom: "École nationale supérieure d'intelligence artificielle", sigle: "ENSIA" };
-  it("affiche le sigle, le nom complet en infobulle", () => {
-    expect(nomEtablissement(projet({ etablissement_id: "e1", etablissements: ensia }))).toEqual({ court: "ENSIA", complet: ensia.nom });
+  it("affiche le sigle, le nom complet en infobulle, et le logo s'il y en a un", () => {
+    expect(nomEtablissement(projet({ etablissement_id: "e1", etablissements: ensia }))).toEqual({ court: "ENSIA", complet: ensia.nom, sigle: "ENSIA", logo: null });
+    expect(nomEtablissement(projet({ etablissement_id: "e1", etablissements: { ...ensia, logo_url: "https://x/l.png" } }))?.logo).toBe("https://x/l.png");
     expect(nomEtablissement(projet({ etablissement_autre: "Univ. de Béjaïa" }))?.court).toBe("Univ. de Béjaïa");
     expect(nomEtablissement(projet({}))).toBeNull();
   });

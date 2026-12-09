@@ -2193,7 +2193,7 @@
       "donneeIndisponible": "Donnée indisponible",
       "equipe": "École et équipe",
       "champEtablissement": "Établissement",
-      "aideEtablissement": "Seul son nom sera affiché.",
+      "aideEtablissement": "Son logo et son nom seront affichés sur ton projet.",
       "sansEtablissement": "Aucun (projet personnel)",
       "autreEtablissement": "Autre…",
       "champEtablissementAutre": "Nom de ton établissement",
@@ -2269,7 +2269,7 @@
     },
     "etablissements": {
       "titre": "Établissements",
-      "sousTitre": "La liste proposée aux étudiants qui envoient un projet. Seul le nom est affiché, jamais de logo.",
+      "sousTitre": "La liste proposée aux étudiants qui envoient un projet, avec le logo de chaque école.",
       "ajouter": "Ajouter un établissement",
       "modifier": "Modifier l'établissement",
       "supprimer": "Supprimer l'établissement",
@@ -2410,5 +2410,35 @@
     "filAriane": "Fil d’Ariane",
     "autresWilayas": "{{theme}} : les autres wilayas",
     "pour100kCourt": "pour 100 000 hab."
+  },
+  "etablissements": {
+    "familles": {
+      "informatique": "Informatique",
+      "polytechnique": "Polytechnique",
+      "ingenierie": "Ingénierie",
+      "sciences": "Sciences",
+      "sante": "Santé",
+      "architecture": "Architecture",
+      "commerce": "Commerce et gestion",
+      "universite": "Universités",
+      "autre": "Autres"
+    },
+    "famille": "Famille",
+    "sansFamille": "Aucune",
+    "codesMesrs": "Codes MESRS",
+    "aideCodes": "Codes d'établissement des listes d'orientation du ministère (P04 pour l'ESI Alger), séparés par des virgules : ils relient l'école aux séries des moyennes du BAC.",
+    "suivies": "Écoles suivies",
+    "plusieursSeries": "{{nombre}} séries, cliquer à nouveau pour la suivante",
+    "logo": {
+      "titre": "Logo",
+      "ajouter": "Ajouter un logo",
+      "changer": "Changer le logo",
+      "retirer": "Retirer",
+      "aide": "PNG, JPEG ou WebP, 512 Ko au plus, de préférence carré sur fond transparent. Utilisé seulement pour reconnaître l'école.",
+      "erreur": {
+        "format": "Format refusé : PNG, JPEG ou WebP seulement.",
+        "taille": "Logo trop lourd : 512 Ko au plus."
+      }
+    }
   }
 }

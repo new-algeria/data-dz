@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import type { Profil } from "./profils";
+import type { FamilleEtablissement } from "./etablissements";
 
 // Réutilisations : projets open source faits avec les données de data-dz (migration 20261220000059).
 // Un membre propose (lien du code obligatoire), l'équipe de modération publie, demande des modifications ou refuse
@@ -34,6 +35,10 @@ export interface Etablissement {
   sigle: string | null;
   ville: string | null;
   actif: boolean;
+  /** Colonnes de la migration 20261223000062 (absentes tant qu'elle n'est pas appliquée). */
+  logo_url?: string | null;
+  famille?: FamilleEtablissement | null;
+  codes_mesrs?: string[];
 }
 
 export interface Reutilisation {
@@ -54,7 +59,7 @@ export interface Reutilisation {
   publie_le: string | null;
   cree_le: string;
   mis_a_jour_le: string;
-  etablissements: Pick<Etablissement, "id" | "nom" | "sigle"> | null;
+  etablissements: Pick<Etablissement, "id" | "nom" | "sigle" | "logo_url"> | null;
   profils: Pick<Profil, "pseudo" | "nom_affiche" | "avatar_url"> | null;
   donnees: { dataset_id: string }[];
 }
@@ -62,7 +67,7 @@ export interface Reutilisation {
 const COLONNES = `
   id, auteur_id, titre, description, type, url_code, url_demo, etablissement_id, etablissement_autre, auteurs, image_url,
   statut, commentaire_moderation, revue_le, publie_le, cree_le, mis_a_jour_le,
-  etablissements ( id, nom, sigle ),
+  etablissements ( id, nom, sigle, logo_url ),
   profils!reutilisations_auteur_id_fkey ( pseudo, nom_affiche, avatar_url ),
   donnees:reutilisation_donnees ( dataset_id )
 `;
@@ -74,59 +79,80 @@ export const tableAbsente = (erreur: unknown) => {
   return e.code === "42P01" || e.code === "PGRST205" || (/reutilisations|etablissements/.test(message) && /does not exist|schema cache/i.test(message));
 };
 
+/** Colonne inconnue de PostgREST : la migration des logos (20261223000062) n'est pas encore appliquée. */
+export const colonneLogoAbsente = (erreur: unknown) => {
+  const e = (erreur ?? {}) as { code?: string; message?: string };
+  return e.code === "42703" || (/logo_url|famille|codes_mesrs/.test(String(e.message ?? "")) && /does not exist|could not find/i.test(String(e.message ?? "")));
+};
+
+let logosEnBase = true;
+const colonnes = () => (logosEnBase ? COLONNES : COLONNES.replace("sigle, logo_url )", "sigle )"));
+
+type ReponseBase = { data: unknown; error: { code?: string; message?: string } | null };
+
+/** Lance la requête avec les colonnes des logos, puis sans elles si la migration manque (le site garde son comportement d'avant). */
+async function avecRepli<R extends ReponseBase>(requete: (colonnes: string) => PromiseLike<R>): Promise<R> {
+  const reponse = await requete(colonnes());
+  if (reponse.error && logosEnBase && colonneLogoAbsente(reponse.error)) {
+    logosEnBase = false;
+    return requete(colonnes());
+  }
+  return reponse;
+}
+
 // ---------------------------------------------------------------------------
 // Lecture
 // ---------------------------------------------------------------------------
 
 /** Projets publiés, les plus récents d'abord. */
 export async function chargerReutilisationsPubliees(): Promise<Reutilisation[]> {
-  const { data, error } = await supabase
+  const { data, error } = await avecRepli((c) => supabase
     .from("reutilisations")
-    .select(COLONNES)
+    .select(c)
     .eq("statut", "publiee")
-    .order("publie_le", { ascending: false });
+    .order("publie_le", { ascending: false }));
   if (error) throw error;
   return (data ?? []) as unknown as Reutilisation[];
 }
 
 /** Projets publiés qui utilisent une donnée (bloc de la fiche). */
 export async function chargerReutilisationsDonnee(datasetId: string): Promise<Reutilisation[]> {
-  const { data, error } = await supabase
+  const { data, error } = await avecRepli((c) => supabase
     .from("reutilisations")
-    .select(COLONNES.replace("donnees:reutilisation_donnees ( dataset_id )", "donnees:reutilisation_donnees!inner ( dataset_id )"))
+    .select(c.replace("donnees:reutilisation_donnees ( dataset_id )", "donnees:reutilisation_donnees!inner ( dataset_id )"))
     .eq("statut", "publiee")
     .eq("donnees.dataset_id", datasetId)
-    .order("publie_le", { ascending: false });
+    .order("publie_le", { ascending: false }));
   if (error) throw error;
   return (data ?? []) as unknown as Reutilisation[];
 }
 
 /** Projets publiés d'un membre (sa page publique). */
 export async function chargerReutilisationsMembre(auteurId: string): Promise<Reutilisation[]> {
-  const { data, error } = await supabase
+  const { data, error } = await avecRepli((c) => supabase
     .from("reutilisations")
-    .select(COLONNES)
+    .select(c)
     .eq("statut", "publiee")
     .eq("auteur_id", auteurId)
-    .order("publie_le", { ascending: false });
+    .order("publie_le", { ascending: false }));
   if (error) throw error;
   return (data ?? []) as unknown as Reutilisation[];
 }
 
 /** Tous les projets du membre connecté, quel que soit leur statut. */
 export async function chargerMesReutilisations(idUtilisateur: string): Promise<Reutilisation[]> {
-  const { data, error } = await supabase
+  const { data, error } = await avecRepli((c) => supabase
     .from("reutilisations")
-    .select(COLONNES)
+    .select(c)
     .eq("auteur_id", idUtilisateur)
-    .order("cree_le", { ascending: false });
+    .order("cree_le", { ascending: false }));
   if (error) throw error;
   return (data ?? []) as unknown as Reutilisation[];
 }
 
 /** Un projet visible (publié, à soi, ou pour l'équipe) ; null s'il n'existe pas. */
 export async function chargerReutilisation(id: string): Promise<Reutilisation | null> {
-  const { data, error } = await supabase.from("reutilisations").select(COLONNES).eq("id", id).maybeSingle();
+  const { data, error } = await avecRepli((c) => supabase.from("reutilisations").select(c).eq("id", id).maybeSingle());
   if (error) {
     if (error.code === "22P02") return null;
     throw error;
@@ -136,11 +162,11 @@ export async function chargerReutilisation(id: string): Promise<Reutilisation | 
 
 /** File de modération : projets d'un statut, les plus anciens d'abord. */
 export async function chargerFileReutilisations(statut: StatutReutilisation): Promise<Reutilisation[]> {
-  const { data, error } = await supabase
+  const { data, error } = await avecRepli((c) => supabase
     .from("reutilisations")
-    .select(COLONNES)
+    .select(c)
     .eq("statut", statut)
-    .order("cree_le", { ascending: statut !== "publiee" });
+    .order("cree_le", { ascending: statut !== "publiee" }));
   if (error) throw error;
   return (data ?? []) as unknown as Reutilisation[];
 }
@@ -154,11 +180,14 @@ export async function compterReutilisationsEnAttente(): Promise<number> {
 
 /** Établissements, actifs seulement sauf pour l'admin. */
 export async function chargerEtablissements(tous = false): Promise<Etablissement[]> {
-  let requete = supabase.from("etablissements").select("id, nom, sigle, ville, actif").order("nom");
-  if (!tous) requete = requete.eq("actif", true);
-  const { data, error } = await requete;
+  const lire = (colonnesLues: string) => {
+    const requete = supabase.from("etablissements").select(colonnesLues).order("nom");
+    return tous ? requete : requete.eq("actif", true);
+  };
+  let { data, error } = await lire("id, nom, sigle, ville, actif, logo_url, famille, codes_mesrs");
+  if (error && colonneLogoAbsente(error)) ({ data, error } = await lire("id, nom, sigle, ville, actif"));
   if (error) throw error;
-  return (data ?? []) as Etablissement[];
+  return (data ?? []) as unknown as Etablissement[];
 }
 
 // ---------------------------------------------------------------------------
@@ -271,10 +300,13 @@ export function versColonnes(v: ValeursReutilisation, imageUrl: string | null) {
   };
 }
 
-/** Nom de l'établissement affiché sous un projet (sigle d'abord, nom en infobulle). */
-export function nomEtablissement(r: Pick<Reutilisation, "etablissements" | "etablissement_autre">): { court: string; complet: string } | null {
-  if (r.etablissements) return { court: r.etablissements.sigle || r.etablissements.nom, complet: r.etablissements.nom };
-  if (r.etablissement_autre) return { court: r.etablissement_autre, complet: r.etablissement_autre };
+/** Nom de l'établissement affiché sous un projet (sigle d'abord, nom en infobulle), avec son logo s'il en a un. */
+export function nomEtablissement(
+  r: Pick<Reutilisation, "etablissements" | "etablissement_autre">
+): { court: string; complet: string; sigle: string | null; logo: string | null } | null {
+  if (r.etablissements)
+    return { court: r.etablissements.sigle || r.etablissements.nom, complet: r.etablissements.nom, sigle: r.etablissements.sigle, logo: r.etablissements.logo_url ?? null };
+  if (r.etablissement_autre) return { court: r.etablissement_autre, complet: r.etablissement_autre, sigle: null, logo: null };
   return null;
 }
 
@@ -366,11 +398,34 @@ export async function deciderReutilisation(id: string, decision: DecisionReutili
 // Établissements (admin)
 // ---------------------------------------------------------------------------
 
-export async function enregistrerEtablissement(e: { id?: string; nom: string; sigle: string; ville: string; actif: boolean }): Promise<void> {
-  const ligne = { nom: e.nom.trim(), sigle: e.sigle.trim() || null, ville: e.ville.trim() || null, actif: e.actif };
-  const { error } = e.id
-    ? await supabase.from("etablissements").update(ligne).eq("id", e.id)
-    : await supabase.from("etablissements").insert(ligne);
+export interface EtablissementAEnregistrer {
+  id?: string;
+  nom: string;
+  sigle: string;
+  ville: string;
+  actif: boolean;
+  /** Colonnes de la migration 20261223000062 : laissées de côté si `undefined`. */
+  famille?: FamilleEtablissement | null;
+  codes_mesrs?: string[];
+  logo_url?: string | null;
+}
+
+/** Crée ou modifie un établissement et renvoie son identifiant. */
+export async function enregistrerEtablissement(e: EtablissementAEnregistrer): Promise<string> {
+  const ligne: Record<string, unknown> = { nom: e.nom.trim(), sigle: e.sigle.trim() || null, ville: e.ville.trim() || null, actif: e.actif };
+  if (e.famille !== undefined) ligne.famille = e.famille;
+  if (e.codes_mesrs !== undefined) ligne.codes_mesrs = e.codes_mesrs;
+  if (e.logo_url !== undefined) ligne.logo_url = e.logo_url;
+  const { data, error } = e.id
+    ? await supabase.from("etablissements").update(ligne).eq("id", e.id).select("id").single()
+    : await supabase.from("etablissements").insert(ligne).select("id").single();
+  if (error) throw error;
+  return (data as { id: string }).id;
+}
+
+/** Change seulement le logo (après l'envoi du fichier, ou null pour le retirer). */
+export async function changerLogoEtablissement(id: string, logoUrl: string | null): Promise<void> {
+  const { error } = await supabase.from("etablissements").update({ logo_url: logoUrl }).eq("id", id);
   if (error) throw error;
 }
 
@@ -400,13 +455,13 @@ export function filtrerReutilisations(liste: Reutilisation[], f: FiltresReutilis
 }
 
 /** Établissements présents dans la liste (pour le filtre), triés par nom court. */
-export function etablissementsPresents(liste: Reutilisation[]): { valeur: string; nom: string; complet: string }[] {
-  const vus = new Map<string, { valeur: string; nom: string; complet: string }>();
+export function etablissementsPresents(liste: Reutilisation[]): { valeur: string; nom: string; complet: string; sigle: string | null; logo: string | null }[] {
+  const vus = new Map<string, { valeur: string; nom: string; complet: string; sigle: string | null; logo: string | null }>();
   for (const r of liste) {
     const nom = nomEtablissement(r);
     if (!nom) continue;
     const valeur = r.etablissement_id ?? nom.court;
-    if (!vus.has(valeur)) vus.set(valeur, { valeur, nom: nom.court, complet: nom.complet });
+    if (!vus.has(valeur)) vus.set(valeur, { valeur, nom: nom.court, complet: nom.complet, sigle: nom.sigle, logo: nom.logo });
   }
   return [...vus.values()].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
 }
