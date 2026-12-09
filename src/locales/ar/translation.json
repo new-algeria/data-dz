@@ -1380,6 +1380,92 @@
         "organisme": "هيئة أو شركة",
         "personnel": "بريد شخصي"
       }
+    },
+    "membres": {
+      "filtres": {
+        "mode": "طريقة تسجيل الدخول",
+        "tousModes": "كل الطرق",
+        "modes": {
+          "google": "Google",
+          "github": "GitHub",
+          "facebook": "Facebook",
+          "email": "البريد الإلكتروني فقط"
+        },
+        "ecole": "المؤسسة",
+        "toutesEcolesFiltre": "بمؤسسة أو بدونها",
+        "ecolesConnues": "مؤسسة معروفة",
+        "sansEcole": "بدون مؤسسة",
+        "activite": "النشاط",
+        "touteActivite": "كل الحالات",
+        "activites": {
+          "actifs": "نشطون هذا الأسبوع",
+          "dormants": "غير نشطين (90 يومًا)",
+          "jamais": "لم يحمّلوا شيئًا"
+        },
+        "effacer": "مسح عوامل التصفية"
+      },
+      "tri": {
+        "trierPar": "ترتيب حسب {{colonne}}",
+        "croissant": "تصاعدي",
+        "decroissant": "تنازلي"
+      },
+      "colonnesPlus": {
+        "telechargements": "التحميلات",
+        "connexion": "آخر دخول"
+      },
+      "jamaisConnecte": "أبدًا",
+      "aujourdhuiSur": "{{nombre}} اليوم",
+      "activite": {
+        "actif": "نشط هذا الأسبوع",
+        "dormant": "غير نشط منذ 90 يومًا"
+      },
+      "ecoles": {
+        "titre": "المؤسسات",
+        "texte": "عدد الأعضاء في كل مؤسسة حسب نطاق بريدهم الإلكتروني. انقر لتصفية القائمة.",
+        "nouveaux": "+{{nombre}} في 30 يومًا",
+        "membres_zero": "{{count}} عضو",
+        "membres_one": "عضو واحد",
+        "membres_two": "عضوان",
+        "membres_few": "{{count}} أعضاء",
+        "membres_many": "{{count}} عضوًا",
+        "membres_other": "{{count}} عضو",
+        "tout": "عرض الكل"
+      },
+      "fiche": {
+        "ouvrir": "عرض بطاقة {{nom}}",
+        "titre": "بطاقة العضو",
+        "pagePublique": "الصفحة العامة",
+        "compte": "الحساب",
+        "inscription": "التسجيل",
+        "mode": "الطريقة",
+        "email": "البريد الإلكتروني",
+        "emailConfirme": "مؤكَّد",
+        "emailNonConfirme": "غير مؤكَّد",
+        "ecole": "المؤسسة",
+        "aucuneEcole": "لا توجد مؤسسة معروفة",
+        "derniereConnexion": "آخر دخول",
+        "telechargements": "التحميلات",
+        "total": "المجموع",
+        "jour": "اليوم",
+        "limite": "من {{limite}}",
+        "trenteJours": "آخر 30 يومًا",
+        "dernier": "الأخير",
+        "aucunTelechargement": "لا توجد تحميلات من الموقع.",
+        "donneesPreferees": "البيانات الأكثر تحميلًا",
+        "contributions": "المساهمات",
+        "propositions": "الاقتراحات",
+        "projets": "المشاريع",
+        "commentaires": "التعليقات",
+        "favoris": "المفضلة",
+        "dontPubliees": "منها {{nombre}} منشورة",
+        "actions": "الإجراءات",
+        "role": "الدور",
+        "bloquePar": "محظور منذ {{date}} من طرف @{{pseudo}}",
+        "bloqueLe": "محظور منذ {{date}}",
+        "erreur": "تعذّر تحميل البطاقة.",
+        "confidentiel": "مرئية للمشرفين فقط، ولا تظهر أبدًا في الصفحة العامة.",
+        "fermer": "إغلاق البطاقة"
+      }
     }
   },
   "drapeau": "علم الجزائر",

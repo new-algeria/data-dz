@@ -1253,6 +1253,93 @@
         "organisme": "Organisation or company",
         "personnel": "Personal mailbox"
       }
+    },
+    "membres": {
+      "filtres": {
+        "mode": "Sign-in method",
+        "tousModes": "All methods",
+        "modes": {
+          "google": "Google",
+          "github": "GitHub",
+          "facebook": "Facebook",
+          "email": "Email only"
+        },
+        "ecole": "School",
+        "toutesEcolesFiltre": "Any school or none",
+        "ecolesConnues": "A known school",
+        "sansEcole": "No school",
+        "activite": "Activity",
+        "touteActivite": "Any activity",
+        "activites": {
+          "actifs": "Active this week",
+          "dormants": "Dormant (90 d)",
+          "jamais": "Never downloaded"
+        },
+        "effacer": "Clear filters"
+      },
+      "tri": {
+        "trierPar": "Sort by {{colonne}}",
+        "croissant": "ascending",
+        "decroissant": "descending"
+      },
+      "colonnesPlus": {
+        "telechargements": "Downloads",
+        "connexion": "Last sign-in"
+      },
+      "jamaisConnecte": "Never",
+      "aujourdhuiSur": "{{nombre}} today",
+      "activite": {
+        "actif": "Active this week",
+        "dormant": "Inactive for 90 days"
+      },
+      "ecoles": {
+        "titre": "Schools",
+        "texte": "Members per school, based on their email domain. Click to filter the list.",
+        "nouveaux": "+{{nombre}} in 30 d",
+        "membres_one": "{{count}} member",
+        "membres_other": "{{count}} members",
+        "tout": "Show all"
+      },
+      "fiche": {
+        "ouvrir": "View {{nom}}'s details",
+        "titre": "Member details",
+        "pagePublique": "Public page",
+        "compte": "Account",
+        "inscription": "Joined",
+        "mode": "Method",
+        "email": "Email",
+        "emailConfirme": "confirmed",
+        "emailNonConfirme": "not confirmed",
+        "ecole": "School",
+        "aucuneEcole": "No recognised school",
+        "derniereConnexion": "Last sign-in",
+        "telechargements": "Downloads",
+        "total": "Total",
+        "jour": "Today",
+        "limite": "of {{limite}}",
+        "trenteJours": "Last 30 days",
+        "dernier": "Latest",
+        "aucunTelechargement": "No downloads from the site.",
+        "donneesPreferees": "Most downloaded datasets",
+        "contributions": "Contributions",
+        "actions": "Actions",
+        "role": "Role",
+        "bloquePar": "Blocked on {{date}} by @{{pseudo}}",
+        "bloqueLe": "Blocked on {{date}}",
+        "erreur": "Could not load the details.",
+        "confidentiel": "Visible to administrators only, never on the public page.",
+        "fermer": "Close details",
+        "dontPubliees_one": "{{nombre}} published",
+        "dontPubliees_other": "{{nombre}} published",
+        "propositions_one": "submission",
+        "propositions_other": "submissions",
+        "projets_one": "project",
+        "projets_other": "projects",
+        "commentaires_one": "comment",
+        "commentaires_other": "comments",
+        "favoris_one": "favourite",
+        "favoris_other": "favourites"
+      }
     }
   },
   "drapeau": "Flag of Algeria",

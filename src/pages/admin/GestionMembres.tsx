@@ -3,10 +3,13 @@ import { Link } from "react-router-dom";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Ban, CalendarDays, ChevronLeft, ChevronRight, KeyRound, Loader2, Lock, Search, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Ban, CalendarDays, ChevronLeft, ChevronRight, KeyRound, Loader2, Lock, Search, ShieldCheck, UsersRound, X } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { IndicesCompte } from "@/components/admin/IndicesCompte";
+import { BandeauEcoles } from "@/components/admin/BandeauEcoles";
+import { FicheMembreAdmin } from "@/components/admin/FicheMembreAdmin";
+import { PastilleActivite } from "@/components/admin/PastilleActivite";
 import { EtatErreur } from "@/components/EtatErreur";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,7 +35,6 @@ import {
   bloquerMembre,
   bornesInscription,
   changerRole,
-  chargerMembres,
   compterMembres,
   MEMBRES_PAR_PAGE,
   PERIODES_INSCRIPTION,
@@ -40,7 +42,20 @@ import {
   type PeriodeInscription,
   type StatutMembres,
 } from "@/lib/admin";
-import { chargerComptesMembres } from "@/lib/comptes";
+import {
+  ACTIVITES_FILTRE,
+  chargerMembresAvances,
+  etatActivite,
+  FOURNISSEURS_FILTRE,
+  SANS_ECOLE,
+  TOUTES_ECOLES,
+  triSuivant,
+  type ActiviteFiltre,
+  type FournisseurFiltre,
+  type MembreEtendu,
+  type TriMembres,
+} from "@/lib/admin-membres";
+import { chargerComptesMembres, type CompteMembre } from "@/lib/comptes";
 import { useEtablissements } from "@/hooks/use-reutilisations";
 import { cleErreur } from "@/lib/erreurs";
 import { formaterNombre, localeNombres } from "@/lib/fichiers";
@@ -133,18 +148,38 @@ const GestionMembres = () => {
   const [statut, setStatut] = useState<StatutMembres>("tous");
   const [blocage, setBlocage] = useState<MembreAdmin | null>(null);
   const [motif, setMotif] = useState("");
+  const [fournisseur, setFournisseur] = useState<string>(TOUS);
+  const [ecole, setEcole] = useState<string>(TOUS);
+  const [activite, setActivite] = useState<string>(TOUS);
+  const [tri, setTri] = useState<{ tri: TriMembres; croissant: boolean }>({ tri: "inscription", croissant: false });
+  const [fiche, setFiche] = useState<MembreEtendu | null>(null);
   // Bornes recalculées seulement quand le filtre change (pas à chaque rendu : « maintenant » bougerait la clé de cache).
   const { depuis, avant } = useMemo(() => bornesInscription(periode, du, au), [periode, du, au]);
 
-  useEffect(() => setPage(0), [terme, filtreRole, depuis, avant, statut]);
+  useEffect(() => setPage(0), [terme, filtreRole, depuis, avant, statut, fournisseur, ecole, activite, tri]);
 
   const requete = useQuery({
-    queryKey: ["admin", "membres", terme, filtreRole, page, statut, depuis, avant],
-    queryFn: () => chargerMembres({ terme, role: filtreRole === TOUS ? null : filtreRole, page, statut, depuis, avant }),
+    queryKey: ["admin", "membres", terme, filtreRole, page, statut, depuis, avant, fournisseur, ecole, activite, tri.tri, tri.croissant],
+    queryFn: () =>
+      chargerMembresAvances({
+        terme,
+        role: filtreRole === TOUS ? null : filtreRole,
+        page,
+        statut,
+        depuis,
+        avant,
+        fournisseur: fournisseur === TOUS ? null : (fournisseur as FournisseurFiltre),
+        ecole: ecole === TOUS ? null : ecole,
+        activite: activite === TOUS ? null : (activite as ActiviteFiltre),
+        tri: tri.tri,
+        croissant: tri.croissant,
+      }),
     placeholderData: keepPreviousData,
   });
-  // Email et mode d'inscription des membres de la page (rpc réservée aux admins et à membres.gerer).
-  const ids = (requete.data?.membres ?? []).map((m) => m.id);
+  // Filtres avancés, tri, colonnes et fiche : seulement avec la migration 20261225000064 (rpc admin_membres).
+  const avance = requete.data?.avance ?? false;
+  // Sans elle, email et mode d'inscription viennent de la rpc comptes_membres (migration 20261224000063).
+  const ids = avance ? [] : (requete.data?.membres ?? []).map((m) => m.id);
   const comptes = useQuery({
     queryKey: ["admin", "membres", "comptes", ids],
     queryFn: () => chargerComptesMembres(ids),
@@ -152,6 +187,44 @@ const GestionMembres = () => {
     staleTime: 5 * 60 * 1000,
   });
   const etablissements = useEtablissements(true);
+  // La fiche suit la ligne rechargée (après un changement de rôle ou un blocage).
+  const ficheActuelle = fiche ? (requete.data?.membres.find((m) => m.id === fiche.id) ?? fiche) : null;
+  const compteDe = (m: MembreEtendu): CompteMembre | undefined =>
+    avance ? { id: m.id, email: m.email ?? null, fournisseurs: m.fournisseurs ?? [] } : comptes.data?.get(m.id);
+  const filtresActifs = fournisseur !== TOUS || ecole !== TOUS || activite !== TOUS || statut !== "tous" || filtreRole !== TOUS || periode !== "tout";
+  const effacerFiltres = () => {
+    setFournisseur(TOUS);
+    setEcole(TOUS);
+    setActivite(TOUS);
+    setStatut("tous");
+    setFiltreRole(TOUS);
+    setPeriode("tout");
+  };
+  const formatDateHeure = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "short", timeStyle: "short" });
+  const ecolesFiltre = (etablissements.data ?? []).filter((e) => (e.domaines?.length ?? 0) > 0);
+
+  /** En-tête de colonne cliquable : trie la liste côté base (décroissant puis croissant). */
+  const enTeteTri = (colonne: TriMembres, libelle: string, className: string) => {
+    const actif = tri.tri === colonne;
+    const Icone = !actif ? ArrowUpDown : tri.croissant ? ArrowUp : ArrowDown;
+    return (
+      <th scope="col" className={className} aria-sort={actif ? (tri.croissant ? "ascending" : "descending") : "none"}>
+        {avance ? (
+          <button
+            type="button"
+            onClick={() => setTri((actuel) => triSuivant(actuel, colonne))}
+            className={cn("inline-flex items-center gap-1 uppercase hover:text-foreground", actif && "text-foreground")}
+            title={t("admin.membres.tri.trierPar", { colonne: libelle })}
+          >
+            {libelle}
+            <Icone className={cn("h-3.5 w-3.5", !actif && "opacity-50")} aria-hidden />
+          </button>
+        ) : (
+          libelle
+        )}
+      </th>
+    );
+  };
   const total = requete.data?.total ?? 0;
   const nbPages = Math.max(1, Math.ceil(total / MEMBRES_PAR_PAGE));
   const formatDate = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "medium" });
@@ -184,6 +257,43 @@ const GestionMembres = () => {
         {!compact && t(membre.blocage ? "admin.debloquer" : "admin.bloquer")}
       </Button>
     );
+
+  const selecteurRole = (membre: MembreAdmin) => {
+    const code = codeRole(membre);
+    return !modifiable(membre) ? (
+                            <span
+                              className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold", couleur(code))}
+                              title={membre.role === "admin" ? t("admin.adminProtege") : t("roles.reserveAdmin")}
+                            >
+                              <Lock className="h-3.5 w-3.5" aria-hidden />
+                              {libelle(code)}
+                              <span className="sr-only">({membre.role === "admin" ? t("admin.adminProtege") : t("roles.reserveAdmin")})</span>
+                            </span>
+                          ) : (
+                            <div className="flex items-center gap-2">
+                              <Select
+                                value={code}
+                                onValueChange={(valeur) => valeur !== code && setChangement({ membre, nouveau: valeur })}
+                                disabled={enCours !== null}
+                              >
+                                <SelectTrigger
+                                  className={cn("h-8 w-[7.5rem] rounded-full border-0 text-xs font-semibold sm:w-44", couleur(code))}
+                                  aria-label={t("admin.changerRole", { nom: nom(membre) })}
+                                >
+                                  <SelectValue>{libelle(code)}</SelectValue>
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {attribuables.map((role) => (
+                                    <SelectItem key={role.code} value={role.code}>
+                                      {libelle(role.code)}
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              {enCours === membre.id && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-hidden />}
+                            </div>
+                          );
+  };
 
   const ouvrirBlocage = (membre: MembreAdmin) => {
     setMotif("");
@@ -228,6 +338,9 @@ const GestionMembres = () => {
   return (
     <MiseEnPage titre={t("admin.titre")} sousTitre={t("admin.sousTitre")} chemin={routes.adminMembres} largeur="large">
       <CompteurMembres />
+      {avance && (
+        <BandeauEcoles etablissements={etablissements.data ?? []} ecoleChoisie={ecole === TOUS ? null : ecole} onChoisir={(id) => setEcole(id ?? TOUS)} />
+      )}
       <div className="mb-4 flex flex-wrap gap-3">
         <div className="relative min-w-[14rem] flex-1">
           <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -290,6 +403,58 @@ const GestionMembres = () => {
         )}
       </div>
 
+      {avance && (
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <Select value={fournisseur} onValueChange={setFournisseur}>
+            <SelectTrigger className="w-[calc(50%-0.375rem)] bg-white dark:bg-gray-900 sm:w-48" aria-label={t("admin.membres.filtres.mode")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={TOUS}>{t("admin.membres.filtres.tousModes")}</SelectItem>
+              {FOURNISSEURS_FILTRE.map((valeur) => (
+                <SelectItem key={valeur} value={valeur}>
+                  {t(`admin.membres.filtres.modes.${valeur}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={ecole} onValueChange={setEcole}>
+            <SelectTrigger className="w-[calc(50%-0.375rem)] bg-white dark:bg-gray-900 sm:w-56" aria-label={t("admin.membres.filtres.ecole")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={TOUS}>{t("admin.membres.filtres.toutesEcolesFiltre")}</SelectItem>
+              <SelectItem value={TOUTES_ECOLES}>{t("admin.membres.filtres.ecolesConnues")}</SelectItem>
+              <SelectItem value={SANS_ECOLE}>{t("admin.membres.filtres.sansEcole")}</SelectItem>
+              {ecolesFiltre.map((e) => (
+                <SelectItem key={e.id} value={e.id}>
+                  {e.sigle ? `${e.sigle} · ${e.nom}` : e.nom}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={activite} onValueChange={setActivite}>
+            <SelectTrigger className="w-[calc(50%-0.375rem)] bg-white dark:bg-gray-900 sm:w-52" aria-label={t("admin.membres.filtres.activite")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={TOUS}>{t("admin.membres.filtres.touteActivite")}</SelectItem>
+              {ACTIVITES_FILTRE.map((valeur) => (
+                <SelectItem key={valeur} value={valeur}>
+                  {t(`admin.membres.filtres.activites.${valeur}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {filtresActifs && (
+            <Button variant="ghost" size="sm" onClick={effacerFiltres} className="gap-1.5 text-muted-foreground">
+              <X className="h-4 w-4" aria-hidden />
+              {t("admin.membres.filtres.effacer")}
+            </Button>
+          )}
+        </div>
+      )}
+
       {periode === "perso" && (
         <div className="mb-4 grid grid-cols-2 gap-3 sm:flex sm:items-end">
           <label className="grid gap-1 text-sm text-muted-foreground">
@@ -321,8 +486,10 @@ const GestionMembres = () => {
               <thead className="border-b bg-gray-50 text-xs uppercase tracking-wide text-muted-foreground dark:bg-white/5">
                 <tr>
                   <th scope="col" className="px-3 py-3 text-start font-semibold sm:px-4">{t("admin.colonnes.membre")}</th>
-                  <th scope="col" className="hidden px-4 py-3 text-end font-semibold sm:table-cell">{t("admin.colonnes.reputation")}</th>
-                  <th scope="col" className="hidden px-4 py-3 text-start font-semibold md:table-cell">{t("admin.colonnes.inscription")}</th>
+                  {enTeteTri("reputation", t("admin.colonnes.reputation"), "hidden px-4 py-3 text-end font-semibold sm:table-cell")}
+                  {avance && enTeteTri("telechargements", t("admin.membres.colonnesPlus.telechargements"), "hidden px-4 py-3 text-end font-semibold lg:table-cell")}
+                  {avance && enTeteTri("connexion", t("admin.membres.colonnesPlus.connexion"), "hidden px-4 py-3 text-start font-semibold xl:table-cell")}
+                  {enTeteTri("inscription", t("admin.colonnes.inscription"), "hidden px-4 py-3 text-start font-semibold md:table-cell")}
                   <th scope="col" className="px-3 py-3 text-start font-semibold sm:px-4">{t("admin.colonnes.role")}</th>
                   <th scope="col" className="hidden px-4 py-3 text-end font-semibold sm:table-cell">{t("admin.colonnes.actions")}</th>
                 </tr>
@@ -330,25 +497,22 @@ const GestionMembres = () => {
               <tbody className="divide-y">
                 {requete.data.membres.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-12 text-center text-muted-foreground">
+                    <td colSpan={avance ? 7 : 5} className="px-4 py-12 text-center text-muted-foreground">
                       <UsersRound className="mx-auto mb-2 h-8 w-8 opacity-50" aria-hidden />
                       {t("admin.aucun")}
                     </td>
                   </tr>
                 ) : (
                   requete.data.membres.map((membre) => {
-                    const code = codeRole(membre);
-                    return (
-                      <tr key={membre.id} className="align-middle">
-                        <td className="px-3 py-3 sm:px-4">
-                          <Link to={routes.membre(membre.pseudo)} className="flex min-w-0 items-center gap-3 hover:underline">
+                    const contenuNom = (
+                      <>
                             <AvatarMembre profil={membre} className="h-9 w-9 text-xs" />
                             <span className="min-w-0">
                               <span className="flex min-w-0 items-center gap-1.5">
                                 <span className="truncate font-medium" dir="auto">
                                   {nom(membre)}
                                 </span>
-                                <IndicesCompte compte={comptes.data?.get(membre.id)} etablissements={etablissements.data ?? []} />
+                                <IndicesCompte compte={compteDe(membre)} etablissements={etablissements.data ?? []} />
                               </span>
                               <span className="block truncate text-xs text-muted-foreground" dir="ltr">
                                 @{membre.pseudo}
@@ -358,7 +522,27 @@ const GestionMembres = () => {
                                 <time dateTime={membre.cree_le}>{t("admin.inscritLe", { date: formatDate.format(new Date(membre.cree_le)) })}</time>
                               </span>
                             </span>
-                          </Link>
+                      </>
+                    );
+                    const etat = avance ? etatActivite(membre) : null;
+                    return (
+                      <tr key={membre.id} className="align-middle">
+                        <td className="px-3 py-3 sm:px-4">
+                          {avance ? (
+                            <button
+                              type="button"
+                              onClick={() => setFiche(membre)}
+                              className="flex min-w-0 items-center gap-3 text-start hover:underline"
+                              aria-label={t("admin.membres.fiche.ouvrir", { nom: nom(membre) })}
+                            >
+                              {contenuNom}
+                            </button>
+                          ) : (
+                            <Link to={routes.membre(membre.pseudo)} className="flex min-w-0 items-center gap-3 hover:underline">
+                              {contenuNom}
+                            </Link>
+                          )}
+                          {etat && <PastilleActivite etat={etat} className="mt-1.5 me-1.5" />}
                           {membre.blocage && (
                             <span
                               className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-500/15 dark:text-red-300"
@@ -370,50 +554,39 @@ const GestionMembres = () => {
                           )}
                         </td>
                         <td className="hidden px-4 py-3 text-end tabular-nums sm:table-cell">{formaterNombre(membre.reputation ?? 0, langue)}</td>
+                        {avance && (
+                          <td className="hidden px-4 py-3 text-end tabular-nums lg:table-cell">
+                            {formaterNombre(membre.nb_telechargements ?? 0, langue)}
+                            {(membre.telechargements_jour ?? 0) > 0 && (
+                              <span className="block text-xs text-emerald-700 dark:text-emerald-400">
+                                {t("admin.membres.aujourdhuiSur", { nombre: formaterNombre(membre.telechargements_jour ?? 0, langue) })}
+                              </span>
+                            )}
+                          </td>
+                        )}
+                        {avance && (
+                          <td className="hidden px-4 py-3 text-muted-foreground xl:table-cell">
+                            {membre.derniere_connexion ? (
+                              <time dateTime={membre.derniere_connexion} title={formatDateHeure.format(new Date(membre.derniere_connexion))}>
+                                {formatDate.format(new Date(membre.derniere_connexion))}
+                              </time>
+                            ) : (
+                              t("admin.membres.jamaisConnecte")
+                            )}
+                          </td>
+                        )}
                         <td className="hidden px-4 py-3 text-muted-foreground md:table-cell">
                           <time dateTime={membre.cree_le}>{formatDate.format(new Date(membre.cree_le))}</time>
                         </td>
                         <td className="px-3 py-3 sm:px-4">
                           <div className="flex items-center gap-2">
-                          {!modifiable(membre) ? (
-                            <span
-                              className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold", couleur(code))}
-                              title={membre.role === "admin" ? t("admin.adminProtege") : t("roles.reserveAdmin")}
-                            >
-                              <Lock className="h-3.5 w-3.5" aria-hidden />
-                              {libelle(code)}
-                              <span className="sr-only">({membre.role === "admin" ? t("admin.adminProtege") : t("roles.reserveAdmin")})</span>
-                            </span>
-                          ) : (
-                            <div className="flex items-center gap-2">
-                              <Select
-                                value={code}
-                                onValueChange={(valeur) => valeur !== code && setChangement({ membre, nouveau: valeur })}
-                                disabled={enCours !== null}
-                              >
-                                <SelectTrigger
-                                  className={cn("h-8 w-[7.5rem] rounded-full border-0 text-xs font-semibold sm:w-44", couleur(code))}
-                                  aria-label={t("admin.changerRole", { nom: nom(membre) })}
-                                >
-                                  <SelectValue>{libelle(code)}</SelectValue>
-                                </SelectTrigger>
-                                <SelectContent>
-                                  {attribuables.map((role) => (
-                                    <SelectItem key={role.code} value={role.code}>
-                                      {libelle(role.code)}
-                                    </SelectItem>
-                                  ))}
-                                </SelectContent>
-                              </Select>
-                              {enCours === membre.id && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-hidden />}
-                            </div>
-                          )}
+                          {selecteurRole(membre)}
                           {/* Sur téléphone, pas de colonne « Actions » : le bouton suit le rôle. */}
                           <span className="sm:hidden">{boutonBlocage(membre, true)}</span>
                           </div>
                         </td>
                         <td className="hidden px-4 py-3 text-end sm:table-cell">
-                          {boutonBlocage(membre)}
+                          {boutonBlocage(membre, avance)}
                         </td>
                       </tr>
                     );
@@ -498,6 +671,20 @@ const GestionMembres = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <FicheMembreAdmin
+        membre={ficheActuelle}
+        onFermer={() => setFiche(null)}
+        etablissements={etablissements.data ?? []}
+        actions={
+          ficheActuelle && (
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm text-muted-foreground">{t("admin.membres.fiche.role")}</span>
+              {selecteurRole(ficheActuelle)}
+              {boutonBlocage(ficheActuelle)}
+            </div>
+          )
+        }
+      />
     </MiseEnPage>
   );
 };

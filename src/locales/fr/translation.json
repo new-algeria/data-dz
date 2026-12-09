@@ -1253,6 +1253,93 @@
         "organisme": "Organisme ou entreprise",
         "personnel": "Messagerie personnelle"
       }
+    },
+    "membres": {
+      "filtres": {
+        "mode": "Mode de connexion",
+        "tousModes": "Tous les modes",
+        "modes": {
+          "google": "Google",
+          "github": "GitHub",
+          "facebook": "Facebook",
+          "email": "Email seulement"
+        },
+        "ecole": "École",
+        "toutesEcolesFiltre": "Toutes les écoles ou non",
+        "ecolesConnues": "Une école connue",
+        "sansEcole": "Aucune école",
+        "activite": "Activité",
+        "touteActivite": "Toute activité",
+        "activites": {
+          "actifs": "Actifs cette semaine",
+          "dormants": "Dormants (90 j)",
+          "jamais": "Jamais téléchargé"
+        },
+        "effacer": "Effacer les filtres"
+      },
+      "tri": {
+        "trierPar": "Trier par {{colonne}}",
+        "croissant": "croissant",
+        "decroissant": "décroissant"
+      },
+      "colonnesPlus": {
+        "telechargements": "Téléchargements",
+        "connexion": "Dernière connexion"
+      },
+      "jamaisConnecte": "Jamais",
+      "aujourdhuiSur": "{{nombre}} aujourd'hui",
+      "activite": {
+        "actif": "Actif cette semaine",
+        "dormant": "Inactif depuis 90 j"
+      },
+      "ecoles": {
+        "titre": "Écoles",
+        "texte": "Membres par école, d'après le domaine de leur email. Un clic filtre la liste.",
+        "nouveaux": "+{{nombre}} en 30 j",
+        "membres_one": "{{count}} membre",
+        "membres_other": "{{count}} membres",
+        "tout": "Voir tout"
+      },
+      "fiche": {
+        "ouvrir": "Voir la fiche de {{nom}}",
+        "titre": "Fiche du membre",
+        "pagePublique": "Page publique",
+        "compte": "Compte",
+        "inscription": "Inscription",
+        "mode": "Mode",
+        "email": "Email",
+        "emailConfirme": "confirmé",
+        "emailNonConfirme": "non confirmé",
+        "ecole": "École",
+        "aucuneEcole": "Aucune école reconnue",
+        "derniereConnexion": "Dernière connexion",
+        "telechargements": "Téléchargements",
+        "total": "Au total",
+        "jour": "Aujourd'hui",
+        "limite": "sur {{limite}}",
+        "trenteJours": "30 derniers jours",
+        "dernier": "Dernier",
+        "aucunTelechargement": "Aucun téléchargement depuis le site.",
+        "donneesPreferees": "Données les plus téléchargées",
+        "contributions": "Contributions",
+        "actions": "Actions",
+        "role": "Rôle",
+        "bloquePar": "Bloqué le {{date}} par @{{pseudo}}",
+        "bloqueLe": "Bloqué le {{date}}",
+        "erreur": "Impossible de charger la fiche.",
+        "confidentiel": "Visible des administrateurs seulement, jamais sur la page publique.",
+        "fermer": "Fermer la fiche",
+        "dontPubliees_one": "dont {{nombre}} publiée",
+        "dontPubliees_other": "dont {{nombre}} publiées",
+        "propositions_one": "proposition",
+        "propositions_other": "propositions",
+        "projets_one": "projet",
+        "projets_other": "projets",
+        "commentaires_one": "commentaire",
+        "commentaires_other": "commentaires",
+        "favoris_one": "favori",
+        "favoris_other": "favoris"
+      }
     }
   },
   "drapeau": "Drapeau de l'Algérie",
