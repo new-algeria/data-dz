@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BadgeEcole } from "@/components/ecole/BadgeEcole";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { CalendarDays, Globe, ShieldCheck } from "lucide-react";
@@ -61,9 +62,12 @@ export const EnTeteMembre = ({ membre, action }: { membre: Profil; action?: Reac
             </h1>
             <BadgeRole membre={membre} />
           </div>
-          <p className="font-mono text-sm text-muted-foreground" dir="ltr">
-            @{membre.pseudo}
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <p className="font-mono text-sm text-muted-foreground" dir="ltr">
+              @{membre.pseudo}
+            </p>
+            <BadgeEcole idMembre={membre.id} />
+          </div>
         </div>
         {action}
       </motion.div>

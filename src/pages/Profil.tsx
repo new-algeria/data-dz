@@ -13,6 +13,7 @@ import { DonneesProposees } from "@/components/membres/DonneesProposees";
 import { BadgesMembre } from "@/components/membres/BadgesMembre";
 import { ReutilisationsMembre } from "@/components/reutilisations/BlocsReutilisations";
 import { SuppressionCompte } from "@/components/compte/SuppressionCompte";
+import { MonEcole } from "@/components/ecole/MonEcole";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -403,6 +404,7 @@ const Profil = () => {
                   </div>
                 </Carte>
               )}
+              <MonEcole idMembre={profil.id} carte={(titre, contenu) => <Carte titre={titre}>{contenu}</Carte>} />
               <Carte titre={t("profil.compte")}>
                 <dl className="space-y-1 text-sm">
                   <dt className="text-muted-foreground">{t("auth.email")}</dt>
