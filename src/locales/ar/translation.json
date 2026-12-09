@@ -1466,7 +1466,9 @@
         "confidentiel": "مرئية للمشرفين فقط، ولا تظهر أبدًا في الصفحة العامة.",
         "fermer": "إغلاق البطاقة"
       }
-    }
+    },
+    "premiere": "الصفحة الأولى",
+    "derniere": "الصفحة الأخيرة"
   },
   "drapeau": "علم الجزائر",
   "telechargement": {
@@ -2720,5 +2722,85 @@
     },
     "domaines": "نطاقات البريد",
     "aideDomaines": "نطاقات عناوين المدرسة (ensia.edu.dz)، مفصولة بفواصل؛ يتم التعرف على النطاقات الفرعية (g.enp.edu.dz). تُظهر شعار المدرسة بجانب الأعضاء في /admin/users."
+  },
+  "activites": {
+    "titre": "النشاطات",
+    "sousTitre": "كل ما يقوم به الأعضاء والفريق، من الأحدث إلى الأقدم.",
+    "rechercher": "تصفية حسب العضو (الاسم المستعار أو الاسم أو البريد)…",
+    "periode": "الفترة",
+    "effacer": "مسح عوامل التصفية",
+    "periodes": {
+      "24h": "آخر 24 ساعة",
+      "7j": "آخر 7 أيام",
+      "30j": "آخر 30 يومًا",
+      "tout": "منذ البداية"
+    },
+    "types": {
+      "commentaire": "التعليقات",
+      "proposition": "اقتراحات البيانات",
+      "projet": "المشاريع",
+      "inscription": "التسجيلات",
+      "telechargement": "التنزيلات",
+      "vote": "الأصوات",
+      "favori": "المفضلة",
+      "equipe": "الفريق"
+    },
+    "aujourdhui": "اليوم",
+    "hier": "أمس",
+    "ouvrir": "فتح",
+    "masquer": "إخفاء",
+    "afficher": "إظهار من جديد",
+    "estMasque": "مخفي",
+    "masque": "تم إخفاء التعليق",
+    "affiche": "تم إظهار التعليق من جديد",
+    "erreurModeration": "تعذّر الإجراء، أعد المحاولة.",
+    "chargerPlus": "تحميل المزيد",
+    "vide": "لا نشاط لعوامل التصفية هذه.",
+    "erreur": "تعذّر تحميل النشاطات.",
+    "migration": "طبّق الترحيل 20261226000065 لعرض النشاطات.",
+    "voirMembres": "عرض في قائمة الأعضاء",
+    "membreSupprime": "حساب محذوف",
+    "donneeInconnue": "بيانات",
+    "commentaireSupprime": "تعليق حذفه صاحبه",
+    "phrases": {
+      "commentaire": "علّق على «{{donnee}}»",
+      "reponse": "ردّ على تعليق في «{{donnee}}»",
+      "proposition": "اقترح بيانات جديدة: «{{titre}}»",
+      "propositionMaj": "اقترح تحديثًا لـ«{{donnee}}»: «{{titre}}»",
+      "projet": "اقترح مشروعًا: «{{titre}}»",
+      "inscription": "أنشأ حسابه",
+      "telechargementUne_one": "نزّل «{{donnee}}»",
+      "telechargementUne_other": "نزّل «{{donnee}}» ({{count}} مرات)",
+      "telechargementPlusieurs_one": "قام بتنزيل واحد ({{donnees}} بيانات)",
+      "telechargementPlusieurs_other": "قام بـ{{count}} تنزيلات ({{donnees}} بيانات)",
+      "votePour": "وجد «{{donnee}}» مفيدة",
+      "voteContre": "صوّت ضد «{{donnee}}»",
+      "favori": "يتابع «{{donnee}}»",
+      "telechargementUne_zero": "نزّل «{{donnee}}» ({{count}} مرات)",
+      "telechargementUne_two": "نزّل «{{donnee}}» ({{count}} مرات)",
+      "telechargementUne_few": "نزّل «{{donnee}}» ({{count}} مرات)",
+      "telechargementUne_many": "نزّل «{{donnee}}» ({{count}} مرات)",
+      "telechargementPlusieurs_zero": "قام بـ{{count}} تنزيلات ({{donnees}} بيانات)",
+      "telechargementPlusieurs_two": "قام بـ{{count}} تنزيلات ({{donnees}} بيانات)",
+      "telechargementPlusieurs_few": "قام بـ{{count}} تنزيلات ({{donnees}} بيانات)",
+      "telechargementPlusieurs_many": "قام بـ{{count}} تنزيلات ({{donnees}} بيانات)"
+    },
+    "equipe": {
+      "role": "غيّر دور {{cible}}: {{ancien}} ← {{nouveau}}",
+      "blocage": "منع التنزيلات عن {{cible}}",
+      "deblocage": "رفع منع التنزيلات عن {{cible}}",
+      "commentaireMasque": "أخفى تعليقًا لـ{{cible}} في «{{donnee}}»",
+      "commentaireAffiche": "أظهر من جديد تعليقًا لـ{{cible}} في «{{donnee}}»",
+      "projet": "مشروع «{{titre}}» لـ{{cible}}: {{decision}}",
+      "proposition": "اقتراح «{{titre}}» لـ{{cible}}: {{decision}}"
+    },
+    "decisions": {
+      "publiee": "منشور",
+      "refusee": "مرفوض",
+      "modifications_demandees": "طُلبت تعديلات",
+      "acceptee": "مقبول",
+      "commentaire": "تعليق",
+      "modification": "تم استكمال المحتوى"
+    }
   }
 }

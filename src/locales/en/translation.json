@@ -1340,7 +1340,9 @@
         "favoris_one": "favourite",
         "favoris_other": "favourites"
       }
-    }
+    },
+    "premiere": "First page",
+    "derniere": "Last page"
   },
   "drapeau": "Flag of Algeria",
   "telechargement": {
@@ -2545,5 +2547,77 @@
     },
     "domaines": "Email domains",
     "aideDomaines": "Domains of the school's addresses (ensia.edu.dz), separated by commas; subdomains are recognised (g.enp.edu.dz). They show the school's logo next to members in /admin/users."
+  },
+  "activites": {
+    "titre": "Activity",
+    "sousTitre": "Everything members and the team do, newest first.",
+    "rechercher": "Filter by member (username, name or email)…",
+    "periode": "Period",
+    "effacer": "Clear filters",
+    "periodes": {
+      "24h": "Last 24 hours",
+      "7j": "Last 7 days",
+      "30j": "Last 30 days",
+      "tout": "All time"
+    },
+    "types": {
+      "commentaire": "Comments",
+      "proposition": "Dataset submissions",
+      "projet": "Projects",
+      "inscription": "Sign-ups",
+      "telechargement": "Downloads",
+      "vote": "Votes",
+      "favori": "Favorites",
+      "equipe": "Team"
+    },
+    "aujourdhui": "Today",
+    "hier": "Yesterday",
+    "ouvrir": "Open",
+    "masquer": "Hide",
+    "afficher": "Show again",
+    "estMasque": "Hidden",
+    "masque": "Comment hidden",
+    "affiche": "Comment shown again",
+    "erreurModeration": "Action failed, please try again.",
+    "chargerPlus": "Load more",
+    "vide": "No activity for these filters.",
+    "erreur": "The activity feed could not be loaded.",
+    "migration": "Apply migration 20261226000065 to show activity.",
+    "voirMembres": "View in members",
+    "membreSupprime": "Deleted account",
+    "donneeInconnue": "a dataset",
+    "commentaireSupprime": "Comment deleted by its author",
+    "phrases": {
+      "commentaire": "commented on “{{donnee}}”",
+      "reponse": "replied to a comment on “{{donnee}}”",
+      "proposition": "submitted a new dataset: “{{titre}}”",
+      "propositionMaj": "submitted an update to “{{donnee}}”: “{{titre}}”",
+      "projet": "submitted a project: “{{titre}}”",
+      "inscription": "created an account",
+      "telechargementUne_one": "downloaded “{{donnee}}”",
+      "telechargementUne_other": "downloaded “{{donnee}}” ({{count}} times)",
+      "telechargementPlusieurs_one": "made {{count}} download ({{donnees}} datasets)",
+      "telechargementPlusieurs_other": "made {{count}} downloads ({{donnees}} datasets)",
+      "votePour": "found “{{donnee}}” useful",
+      "voteContre": "voted against “{{donnee}}”",
+      "favori": "follows “{{donnee}}”"
+    },
+    "equipe": {
+      "role": "changed {{cible}}'s role: {{ancien}} → {{nouveau}}",
+      "blocage": "blocked downloads for {{cible}}",
+      "deblocage": "unblocked downloads for {{cible}}",
+      "commentaireMasque": "hid a comment by {{cible}} on “{{donnee}}”",
+      "commentaireAffiche": "showed again a comment by {{cible}} on “{{donnee}}”",
+      "projet": "project “{{titre}}” by {{cible}}: {{decision}}",
+      "proposition": "submission “{{titre}}” by {{cible}}: {{decision}}"
+    },
+    "decisions": {
+      "publiee": "published",
+      "refusee": "declined",
+      "modifications_demandees": "changes requested",
+      "acceptee": "accepted",
+      "commentaire": "comment",
+      "modification": "content completed"
+    }
   }
 }

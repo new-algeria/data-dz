@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Braces, BrainCircuit, ChartColumn, Database, FilePlus2, FolderGit2, Footprints, GraduationCap, Heart, Inbox, KeyRound, Languages, LayoutGrid, LogIn, LogOut, MapPin, Menu, Moon, RefreshCw, ShieldCheck, Sparkles, Star, Sun, SunMoon, UserRoundPen, UsersRound, type LucideIcon } from "lucide-react";
+import { Braces, BrainCircuit, Activity, ChartColumn, Database, FilePlus2, FolderGit2, Footprints, GraduationCap, Heart, Inbox, KeyRound, Languages, LayoutGrid, LogIn, LogOut, MapPin, Menu, Moon, RefreshCw, ShieldCheck, Sparkles, Star, Sun, SunMoon, UserRoundPen, UsersRound, type LucideIcon } from "lucide-react";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -257,6 +257,11 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
               {admin && (
                 <Lien vers={routes.adminAnalytics} icone={ChartColumn}>
                   {t("analytics.titre")}
+                </Lien>
+              )}
+              {admin && (
+                <Lien vers={routes.adminActivites} icone={Activity}>
+                  {t("activites.titre")}
                 </Lien>
               )}
             </>

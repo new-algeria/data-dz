@@ -38,6 +38,7 @@ const GestionRoles = lazyAvecRechargement(() => import("./pages/admin/GestionRol
 const GestionDonnees = lazyAvecRechargement(() => import("./pages/admin/GestionDonnees"));
 const GestionSynchros = lazyAvecRechargement(() => import("./pages/admin/GestionSynchros"));
 const PageAnalytics = lazyAvecRechargement(() => import("./pages/admin/PageAnalytics"));
+const PageActivites = lazyAvecRechargement(() => import("./pages/admin/PageActivites"));
 const PageDonneesIA = lazyAvecRechargement(() => import("./pages/PageDonneesIA"));
 const PageApi = lazyAvecRechargement(() => import("./pages/PageApi"));
 const PageThematiques = lazyAvecRechargement(() => import("./pages/PageThematiques"));
@@ -170,6 +171,16 @@ function App() {
                 <RouteProtegee>
                   <RouteAdmin>
                     <PageAnalytics />
+                  </RouteAdmin>
+                </RouteProtegee>
+              }
+            />
+            <Route
+              path={routes.adminActivites}
+              element={
+                <RouteProtegee>
+                  <RouteAdmin>
+                    <PageActivites />
                   </RouteAdmin>
                 </RouteProtegee>
               }
