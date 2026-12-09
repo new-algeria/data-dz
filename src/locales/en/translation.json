@@ -571,7 +571,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
         },
         {
           "id": "purpose",
@@ -2626,14 +2626,14 @@
   },
   "ecoleMembre": {
     "titre": "My school",
-    "champ": "Your school",
+    "champ": "Your school (current or past)",
     "choisir": "Choose your school…",
     "autre": "Other institution",
     "champAutre": "Name of your institution",
     "exempleAutre": "E.g. Abderrahmane Mira University of Béjaïa",
     "publique": "Show my school on my public page",
     "privee": "Only visible to you (and the team)",
-    "explication": "Optional. With your school set: a badge on your profile (if you want) and {{bonus}} DjazAI questions a day instead of {{base}}. You can change or remove it at any time.",
+    "explication": "Optional: the school you attend or the one you graduated from. With your school set: a badge on your profile to show you're part of innovation (if you want) and {{bonus}} DjazAI questions a day instead of {{base}}. You can change or remove it at any time.",
     "enregistrer": "Save",
     "retirer": "Remove my school",
     "enregistree": "School saved 🎓",
@@ -2641,14 +2641,14 @@
     "merci": "Got it, thanks! 🎓",
     "erreur": "Could not save your school, please try again.",
     "invitation": {
-      "titre": "Are you a student?",
-      "texte": "Add your school in one click. It's optional, and we won't ask again.",
+      "titre": "Are you studying, or did you study?",
+      "texte": "Add your school, the one you attend or the one you graduated from. It's optional, and we won't ask again.",
       "ajouter": "Add my school",
       "nonMerci": "No thanks",
       "note": "You can change or remove it at any time in My profile."
     },
     "avantages": {
-      "badge": "Your school's badge on your profile",
+      "badge": "Show you're part of innovation: your school's badge on your profile",
       "djazai": "{{bonus}} DjazAI questions a day instead of {{base}}"
     }
   }

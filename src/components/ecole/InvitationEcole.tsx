@@ -3,12 +3,13 @@ import { useLocation } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { GraduationCap, Loader2, MessageCircle, BadgeCheck } from "lucide-react";
+import { Loader2, Sparkles } from "lucide-react";
 import { ChoixEcole } from "@/components/ecole/ChoixEcole";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useEtablissements } from "@/hooks/use-reutilisations";
+import { LOGO_DJAZAI } from "@/lib/sections";
 import { cleBienvenue, estNouveauCompte } from "@/lib/bienvenue";
 import { ecoleADemander, enregistrerEcole, noterEcoleVue, pageAccueillePourEcole, QUESTIONS_DJAZAI, QUESTIONS_DJAZAI_ECOLE, saisieDepuis, valeursEcole, type SaisieEcole } from "@/lib/ecole-membre";
 
@@ -76,18 +77,23 @@ export const InvitationEcole = () => {
   return (
     <Dialog open={ouvert} onOpenChange={setOuvert}>
       <DialogContent className="max-w-[calc(100vw-2rem)] grid-cols-[minmax(0,1fr)] rounded-3xl p-6 sm:max-w-[460px] sm:rounded-3xl sm:p-8">
-        <div className="mx-auto mb-1 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-          <GraduationCap className="h-7 w-7" aria-hidden />
-        </div>
+        <img
+          src="/mascotte/fennec-diplome.webp"
+          alt=""
+          aria-hidden
+          width={144}
+          height={160}
+          className="mx-auto -mt-2 h-32 w-auto select-none drop-shadow-sm"
+        />
         <DialogTitle className="text-center text-xl font-bold">{t("ecoleMembre.invitation.titre")}</DialogTitle>
         <DialogDescription className="text-center">{t("ecoleMembre.invitation.texte")}</DialogDescription>
         <ul className="my-2 grid gap-2 text-sm">
           <li className="flex items-center gap-2.5 rounded-xl bg-muted/60 px-3 py-2">
-            <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
+            <Sparkles className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
             {t("ecoleMembre.avantages.badge")}
           </li>
           <li className="flex items-center gap-2.5 rounded-xl bg-muted/60 px-3 py-2">
-            <MessageCircle className="h-4 w-4 shrink-0 text-blue-600" aria-hidden />
+            <img src={LOGO_DJAZAI} alt="" aria-hidden className="h-4 w-4 shrink-0 object-contain" />
             {t("ecoleMembre.avantages.djazai", { base: QUESTIONS_DJAZAI, bonus: QUESTIONS_DJAZAI_ECOLE })}
           </li>
         </ul>
