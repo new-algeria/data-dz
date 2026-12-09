@@ -45,6 +45,6 @@ describe("lireLigneMembre", () => {
     expect(membre.telechargements_jour).toBe(2);
     expect(membre.fournisseurs).toEqual([]);
     expect(membre.blocage).toEqual({ motif: "abus", bloque_le: ilYa(1) });
-    expect(lireLigneMembre({ ...({} as never), id: "b", bloque_le: null, fournisseurs: ["google"] } as never).blocage).toBeNull();
+    expect(lireLigneMembre({ id: "b", bloque_le: null, fournisseurs: ["google"] } as never).blocage).toBeNull();
   });
 });

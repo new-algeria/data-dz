@@ -79,7 +79,8 @@ const Champ = ({ id, label, aide, erreur, children }: { id: string; label: React
 
 /**
  * /reuses/submit : un membre propose un projet fait avec les données (lien du code obligatoire, en https), ou modifie
- * le sien avec ?edit=<id> tant qu'il n'est ni publié ni refusé. ?dataset=<slug> précoche une donnée (lien de la fiche).
+ * le sien avec ?edit=<id> tant qu'il n'est ni publié ni refusé. ?dataset=<slug> précoche une donnée (lien de la fiche),
+ * ?school=<id> choisit l'établissement (lien de la page d'une école).
  */
 const ProposerReutilisation = () => {
   const { t } = useTranslation();
@@ -91,6 +92,7 @@ const ProposerReutilisation = () => {
   const [parametres] = useSearchParams();
   const idModifie = parametres.get("edit");
   const slugDemande = parametres.get("dataset");
+  const ecoleDemandee = parametres.get("school");
 
   const catalogue = useCatalogueParId();
   const etablissements = useEtablissements();
@@ -131,6 +133,14 @@ const ProposerReutilisation = () => {
       initialise.current = true;
     }
   }, [idModifie, existant.data, slugDemande, catalogue.data]);
+
+  // École demandée par la page d'une école : choisie si elle est dans la liste (et si rien n'est déjà choisi).
+  const ecoleAppliquee = useRef(false);
+  useEffect(() => {
+    if (ecoleAppliquee.current || idModifie || !ecoleDemandee || !etablissements.data) return;
+    ecoleAppliquee.current = true;
+    if (etablissements.data.some((e) => e.id === ecoleDemandee)) setValeurs((v) => (v.etablissement ? v : { ...v, etablissement: ecoleDemandee }));
+  }, [ecoleDemandee, etablissements.data, idModifie]);
 
   useEffect(() => () => void (image && URL.revokeObjectURL(image.apercu)), [image]);
 
