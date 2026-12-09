@@ -998,7 +998,8 @@
         "modifications_demandees": "L'équipe demande des modifications sur ton projet « {{titre}} ».",
         "refusee": "Ton projet « {{titre}} » n'a pas été retenu."
       },
-      "invitation_reutilisation": "Merci d'avoir téléchargé « {{titre}} » ! Tu en as fait quelque chose ? Montre ton projet 💚"
+      "invitation_reutilisation": "Merci d'avoir téléchargé « {{titre}} » ! Tu en as fait quelque chose ? Montre ton projet 💚",
+      "invitation_ecole": "Tu fais ou as fait des études ? Ajoute ton école : un badge sur ton profil et {{questions}} questions DjazAI par jour 🎓"
     }
   },
   "roles": {
@@ -2650,7 +2651,8 @@
       "texte": "Ajoute ton école, celle où tu étudies ou celle où tu as étudié. C'est facultatif, et on ne te le redemandera pas.",
       "ajouter": "Ajouter mon école",
       "nonMerci": "Non merci",
-      "note": "Tu pourras la changer ou la retirer à tout moment dans Mon profil."
+      "note": "Tu pourras la changer ou la retirer à tout moment dans Mon profil.",
+      "texteRappel": "Ajoute ton école, celle où tu étudies ou celle où tu as étudié. C'est facultatif."
     },
     "avantages": {
       "badge": "Montre que tu participes à l'innovation : le badge de ton école sur ton profil",

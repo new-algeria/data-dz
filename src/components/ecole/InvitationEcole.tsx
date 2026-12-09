@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -8,10 +8,17 @@ import { ChoixEcole } from "@/components/ecole/ChoixEcole";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/contexte/ContexteAuth";
+import { useEcoleMembre } from "@/hooks/use-ecole-membre";
 import { useEtablissements } from "@/hooks/use-reutilisations";
 import { LOGO_DJAZAI } from "@/lib/sections";
 import { cleBienvenue, estNouveauCompte } from "@/lib/bienvenue";
-import { ecoleADemander, enregistrerEcole, noterEcoleVue, pageAccueillePourEcole, QUESTIONS_DJAZAI, QUESTIONS_DJAZAI_ECOLE, saisieDepuis, valeursEcole, type SaisieEcole } from "@/lib/ecole-membre";
+import {
+  ecoleADemander,
+  enregistrerEcole,
+  noterEcoleVue,
+  pageAccueillePourEcole,
+  PARAMETRE_DECLARER_ECOLE,
+  rechercheSansDeclarer, QUESTIONS_DJAZAI, QUESTIONS_DJAZAI_ECOLE, saisieDepuis, valeursEcole, type SaisieEcole } from "@/lib/ecole-membre";
 
 /** L'accueil d'un nouveau compte n'est pas encore passé dans ce navigateur : il a la priorité. */
 function accueilEnAttente(utilisateur: { id: string; created_at: string }): boolean {
@@ -26,7 +33,8 @@ function accueilEnAttente(utilisateur: { id: string; created_at: string }): bool
 /**
  * « Tu fais des études ? » : une seule fois, au premier retour d'un autre jour que l'inscription, si l'école n'est pas
  * reconnue par l'email (la base décide : rpc mon_ecole_a_demander). La fenêtre est notée dès qu'elle s'ouvre : fermée,
- * refusée ou remplie, elle ne revient jamais. En échange : badge sur le profil et 10 questions DjazAI par jour.
+ * refusée ou remplie, elle ne revient jamais d'elle-même. En échange : badge sur le profil et 10 questions DjazAI par jour.
+ * `?declare-school=1` (rappel de la cloche, migration 20261229000068) la rouvre à la demande, préremplie.
  */
 export const InvitationEcole = () => {
   const { t } = useTranslation();
@@ -48,6 +56,22 @@ export const InvitationEcole = () => {
 
   const demande = useQuery({ queryKey: ["ecole-a-demander", uid], queryFn: ecoleADemander, enabled: pageOk, staleTime: Infinity, retry: false });
   const etablissements = useEtablissements();
+
+  // Rouverte à la demande (lien du rappel de la cloche) : le paramètre est retiré de l'adresse.
+  const naviguer = useNavigate();
+  const [aLaDemande, setALaDemande] = useState(false);
+  const demandeExplicite = new URLSearchParams(search).has(PARAMETRE_DECLARER_ECOLE);
+  useEffect(() => {
+    if (!uid || chargement || !demandeExplicite) return;
+    decide.current = uid;
+    naviguer({ pathname, search: rechercheSansDeclarer(search) }, { replace: true });
+    setALaDemande(true);
+    setOuvert(true);
+  }, [uid, chargement, demandeExplicite, pathname, search, naviguer]);
+  const ecoleActuelle = useEcoleMembre(aLaDemande ? uid : undefined);
+  useEffect(() => {
+    if (aLaDemande && ecoleActuelle.data) setSaisie(saisieDepuis(ecoleActuelle.data));
+  }, [aLaDemande, ecoleActuelle.data]);
 
   useEffect(() => {
     if (!uid || !pageOk || demande.data === undefined) return;
@@ -86,7 +110,7 @@ export const InvitationEcole = () => {
           className="mx-auto -mt-2 h-32 w-auto select-none drop-shadow-sm"
         />
         <DialogTitle className="text-center text-xl font-bold">{t("ecoleMembre.invitation.titre")}</DialogTitle>
-        <DialogDescription className="text-center">{t("ecoleMembre.invitation.texte")}</DialogDescription>
+        <DialogDescription className="text-center">{t(aLaDemande ? "ecoleMembre.invitation.texteRappel" : "ecoleMembre.invitation.texte")}</DialogDescription>
         <ul className="my-2 grid gap-2 text-sm">
           <li className="flex items-center gap-2.5 rounded-xl bg-muted/60 px-3 py-2">
             <Sparkles className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />

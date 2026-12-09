@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Bell, CheckCheck, ClipboardCheck, Inbox, Lightbulb, Loader2, RefreshCw, Reply, Rocket, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Bell, CheckCheck, ClipboardCheck, GraduationCap, Inbox, Lightbulb, Loader2, RefreshCw, Reply, Rocket, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth } from "@/contexte/ContexteAuth";
@@ -12,6 +12,7 @@ import { cleErreur } from "@/lib/erreurs";
 import {
   chargerNotifications,
   inviterAMontrerProjets,
+  inviterARenseignerEcole,
   lienInterne,
   marquerLue,
   texteNotification,
@@ -29,6 +30,7 @@ const icones: Record<string, LucideIcon> = {
   nouvelle_version: RefreshCw,
   role_attribue: ShieldCheck,
   invitation_reutilisation: Lightbulb,
+  invitation_ecole: GraduationCap,
 };
 
 const INTERVALLE_RAFRAICHISSEMENT = 60 * 1000;
@@ -57,8 +59,9 @@ export const ClocheNotifications = () => {
   const idUtilisateur = utilisateur?.id;
   useEffect(() => {
     if (!idUtilisateur) return;
-    inviterAMontrerProjets(idUtilisateur).then((nb) => {
-      if (nb > 0) clientRequetes.invalidateQueries({ queryKey: ["notifications", idUtilisateur] });
+    // Et rappel « Ajoute ton école » pour qui a fermé la fenêtre sans répondre (une seule fois, jamais par email).
+    void Promise.all([inviterAMontrerProjets(idUtilisateur), inviterARenseignerEcole(idUtilisateur)]).then(([projets, ecole]) => {
+      if (projets + ecole > 0) clientRequetes.invalidateQueries({ queryKey: ["notifications", idUtilisateur] });
     });
   }, [idUtilisateur, clientRequetes]);
 
