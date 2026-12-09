@@ -75,7 +75,12 @@ on conflict (nom) do update
 -- ---------------------------------------------------------------------
 update public.etablissements e set logo_url = 'https://www.data-dz.com/etablissements/' || v.fichier
 from (values
+  ('ENSIA', 'Alger', 'ensia.webp'),
   ('ESI', 'Alger', 'esi.webp'),
+  ('ESTIN', 'Béjaïa', 'estin.webp'),
+  ('ENSTA', 'Alger', 'ensta.webp'),
+  ('ENSNN', 'Alger', 'ensnn.webp'),
+  ('UMBB', 'Boumerdès', 'umbb.webp'),
   ('ESI-SBA', 'Sidi Bel Abbès', 'esi-sba.webp'),
   ('ENP', 'Alger', 'enp.webp'),
   ('ENPO', 'Oran', 'enpo.webp'),
