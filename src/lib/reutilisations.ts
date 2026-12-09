@@ -39,6 +39,8 @@ export interface Etablissement {
   logo_url?: string | null;
   famille?: FamilleEtablissement | null;
   codes_mesrs?: string[];
+  /** Domaines d'email de l'école (migration 20261224000063). */
+  domaines?: string[];
 }
 
 export interface Reutilisation {
@@ -82,7 +84,7 @@ export const tableAbsente = (erreur: unknown) => {
 /** Colonne inconnue de PostgREST : la migration des logos (20261223000062) n'est pas encore appliquée. */
 export const colonneLogoAbsente = (erreur: unknown) => {
   const e = (erreur ?? {}) as { code?: string; message?: string };
-  return e.code === "42703" || (/logo_url|famille|codes_mesrs/.test(String(e.message ?? "")) && /does not exist|could not find/i.test(String(e.message ?? "")));
+  return e.code === "42703" || (/logo_url|famille|codes_mesrs|domaines/.test(String(e.message ?? "")) && /does not exist|could not find/i.test(String(e.message ?? "")));
 };
 
 let logosEnBase = true;
@@ -184,7 +186,8 @@ export async function chargerEtablissements(tous = false): Promise<Etablissement
     const requete = supabase.from("etablissements").select(colonnesLues).order("nom");
     return tous ? requete : requete.eq("actif", true);
   };
-  let { data, error } = await lire("id, nom, sigle, ville, actif, logo_url, famille, codes_mesrs");
+  let { data, error } = await lire("id, nom, sigle, ville, actif, logo_url, famille, codes_mesrs, domaines");
+  if (error && colonneLogoAbsente(error)) ({ data, error } = await lire("id, nom, sigle, ville, actif, logo_url, famille, codes_mesrs"));
   if (error && colonneLogoAbsente(error)) ({ data, error } = await lire("id, nom, sigle, ville, actif"));
   if (error) throw error;
   return (data ?? []) as unknown as Etablissement[];
@@ -407,6 +410,7 @@ export interface EtablissementAEnregistrer {
   /** Colonnes de la migration 20261223000062 : laissées de côté si `undefined`. */
   famille?: FamilleEtablissement | null;
   codes_mesrs?: string[];
+  domaines?: string[];
   logo_url?: string | null;
 }
 
@@ -415,6 +419,7 @@ export async function enregistrerEtablissement(e: EtablissementAEnregistrer): Pr
   const ligne: Record<string, unknown> = { nom: e.nom.trim(), sigle: e.sigle.trim() || null, ville: e.ville.trim() || null, actif: e.actif };
   if (e.famille !== undefined) ligne.famille = e.famille;
   if (e.codes_mesrs !== undefined) ligne.codes_mesrs = e.codes_mesrs;
+  if (e.domaines !== undefined) ligne.domaines = e.domaines;
   if (e.logo_url !== undefined) ligne.logo_url = e.logo_url;
   const { data, error } = e.id
     ? await supabase.from("etablissements").update(ligne).eq("id", e.id).select("id").single()
