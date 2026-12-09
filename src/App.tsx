@@ -7,6 +7,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import { LimiteErreurParPage } from "./components/LimiteErreur";
 import { BulleIA } from "./components/BulleIA";
 import { BienvenueMembre } from "./components/BienvenueMembre";
+import { InvitationEcole } from "./components/ecole/InvitationEcole";
 import { FaviconSection } from "./components/FaviconSection";
 import { RouteProtegee } from "./components/auth/RouteProtegee";
 import { RouteModerateur } from "./components/moderation/RouteModerateur";
@@ -89,6 +90,7 @@ function App() {
       <FaviconSection />
       <BulleIA />
       <BienvenueMembre />
+      <InvitationEcole />
       <Toaster position="bottom-center" richColors closeButton dir={i18n.dir()} />
       <LimiteErreurParPage>
         <Suspense fallback={<ChargementPage />}>

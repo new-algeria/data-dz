@@ -571,7 +571,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
         },
         {
           "id": "purpose",
@@ -581,7 +581,7 @@
         {
           "id": "public",
           "titre": "Ce qui est public",
-          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord."
+          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé la case « Afficher mon école » cochée.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord."
         },
         {
           "id": "providers",
@@ -1338,7 +1338,8 @@
         "commentaires_one": "commentaire",
         "commentaires_other": "commentaires",
         "favoris_one": "favori",
-        "favoris_other": "favoris"
+        "favoris_other": "favoris",
+        "ecoleDeclaree": "École déclarée"
       }
     },
     "premiere": "Première page",
@@ -1745,14 +1746,14 @@
     "erreurLimite": "DjazAI est momentanément indisponible. Réessaie dans un instant.",
     "erreurGenerique": "DjazAI n’a pas pu répondre. Réessaie dans un instant.",
     "connexionRequise": "Connecte-toi pour utiliser DjazAI",
-    "connexionExplication": "La conversation est réservée aux membres connectés. Chaque compte dispose de 5 questions par jour.",
+    "connexionExplication": "La conversation est réservée aux membres connectés. Chaque compte dispose de 5 questions par jour, 10 avec son école renseignée dans Mon profil.",
     "seConnecter": "Se connecter",
     "creerCompte": "Créer un compte",
     "verificationConnexion": "Vérification de ta connexion…",
     "verificationQuota": "Vérification de ton quota quotidien…",
     "quotaAdmin": "Accès administrateur · sans limite quotidienne",
     "quotaRestante": "Questions restantes aujourd’hui : {{count}}",
-    "quotaAtteint": "Tu as utilisé tes 5 questions pour aujourd’hui. Le quota se réinitialise à minuit, heure d’Alger.",
+    "quotaAtteint": "Tu as utilisé toutes tes questions pour aujourd’hui. Le quota se réinitialise à minuit, heure d’Alger.",
     "quotaIndisponible": "Le quota DjazAI est temporairement indisponible.",
     "quotaErreurAide": "Réessaie dans un instant. Les questions ne seront pas envoyées tant que la vérification du quota n’aura pas abouti.",
     "reessayer": "Réessayer",
@@ -2616,5 +2617,33 @@
     "nouveau": "Nouveau",
     "nouveautes_one": "{{count}} nouveauté depuis ta dernière visite",
     "nouveautes_other": "{{count}} nouveautés depuis ta dernière visite"
+  },
+  "ecoleMembre": {
+    "titre": "Mon école",
+    "champ": "Ton école (actuelle ou passée)",
+    "choisir": "Choisis ton école…",
+    "autre": "Autre établissement",
+    "champAutre": "Nom de ton établissement",
+    "exempleAutre": "Ex. : Université Abderrahmane Mira de Béjaïa",
+    "publique": "Afficher mon école sur ma page publique",
+    "privee": "Visible seulement par toi (et l'équipe)",
+    "explication": "Facultatif : l'école où tu étudies ou celle où tu as étudié. Avec ton école renseignée : un badge sur ton profil pour montrer que tu participes à l'innovation (si tu le veux) et {{bonus}} questions DjazAI par jour au lieu de {{base}}. Tu peux la changer ou la retirer à tout moment.",
+    "enregistrer": "Enregistrer",
+    "retirer": "Retirer mon école",
+    "enregistree": "École enregistrée 🎓",
+    "retiree": "École retirée",
+    "merci": "C'est noté, merci ! 🎓",
+    "erreur": "Impossible d'enregistrer ton école, réessaie.",
+    "invitation": {
+      "titre": "Tu fais ou as fait des études ?",
+      "texte": "Ajoute ton école, celle où tu étudies ou celle où tu as étudié. C'est facultatif, et on ne te le redemandera pas.",
+      "ajouter": "Ajouter mon école",
+      "nonMerci": "Non merci",
+      "note": "Tu pourras la changer ou la retirer à tout moment dans Mon profil."
+    },
+    "avantages": {
+      "badge": "Montre que tu participes à l'innovation : le badge de ton école sur ton profil",
+      "djazai": "{{bonus}} questions DjazAI par jour au lieu de {{base}}"
+    }
   }
 }

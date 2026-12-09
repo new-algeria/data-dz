@@ -8,6 +8,8 @@ import { LogoFournisseur } from "@/components/auth/LogoFournisseur";
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { BadgesMembre } from "@/components/membres/BadgesMembre";
 import { PastilleActivite } from "@/components/admin/PastilleActivite";
+import { useEcoleMembre } from "@/hooks/use-ecole-membre";
+import { aUneEcole } from "@/lib/ecole-membre";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLangue } from "@/hooks/use-langue";
@@ -57,6 +59,7 @@ export const FicheMembreAdmin = ({
     queryFn: () => chargerDetailMembre(membre!.id),
     enabled: Boolean(membre),
   });
+  const ecoleDeclaree = useEcoleMembre(membre?.id);
   const formatDate = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "medium" });
   const formatDateHeure = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "medium", timeStyle: "short" });
   const nombre = (valeur: number) => formaterNombre(valeur, langue);
@@ -132,6 +135,20 @@ export const FicheMembreAdmin = ({
                           <span className="text-muted-foreground">{t("admin.membres.fiche.aucuneEcole")}</span>
                         )}
                       </Ligne>
+                      {aUneEcole(ecoleDeclaree.data) && (
+                        <Ligne libelle={t("admin.membres.fiche.ecoleDeclaree")}>
+                          {(() => {
+                            const e = ecoleDeclaree.data.etablissement_id ? etablissements.find((x) => x.id === ecoleDeclaree.data!.etablissement_id) : undefined;
+                            return (
+                              <span className="inline-flex items-center gap-2">
+                                {e && <LogoEtablissement etablissement={e} taille="xs" />}
+                                <span dir="auto">{e ? e.sigle || e.nom : ecoleDeclaree.data.etablissement_autre}</span>
+                                {!ecoleDeclaree.data.publique && <Lock className="h-3 w-3 text-muted-foreground" aria-label={t("ecoleMembre.privee")} />}
+                              </span>
+                            );
+                          })()}
+                        </Ligne>
+                      )}
                       <Ligne libelle={t("admin.membres.fiche.derniereConnexion")}>
                         {d.derniere_connexion ? formatDateHeure.format(new Date(d.derniere_connexion)) : t("admin.membres.jamaisConnecte")}
                       </Ligne>
