@@ -41,8 +41,7 @@ const PARAMETRES = { type: "type", etablissement: "school", donnee: "dataset" } 
 
 /**
  * /reuses : projets open source faits avec les données de data-dz (analyses, cartes, applications…), proposés par
- * les membres et publiés par l'équipe de modération. L'établissement est affiché avec son logo (déposé par un admin) et
- * son nom ; une mention rappelle que les logos n'indiquent aucun partenariat.
+ * les membres et publiés par l'équipe de modération. L'établissement est affiché avec son logo et son nom.
  */
 const PageReutilisations = () => {
   const { t } = useTranslation();
@@ -228,14 +227,11 @@ const PageReutilisations = () => {
                 )}
               </div>
             ) : (
-              <>
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {resultats.map((r) => (
-                    <CarteReutilisation key={r.id} reutilisation={r} catalogue={catalogue.parId} />
-                  ))}
-                </div>
-                {resultats.some((r) => r.etablissements?.logo_url) && <p className="mt-4 text-xs text-muted-foreground">{t("etablissements.mentionLogos")}</p>}
-              </>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {resultats.map((r) => (
+                  <CarteReutilisation key={r.id} reutilisation={r} catalogue={catalogue.parId} />
+                ))}
+              </div>
             )}
           </div>
         </section>

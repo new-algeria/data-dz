@@ -34,7 +34,6 @@ export const EcolesSuivies = ({ lignes, colonneSerie, serie, onChoisir }: Ecoles
     [ecoles, langue]
   );
   if (ecoles.length === 0) return null;
-  const avecLogo = ecoles.some((ecole) => ecole.etablissement.logo_url);
 
   return (
     <section aria-labelledby="ecoles-suivies" className="space-y-2 border-t pt-3">
@@ -70,7 +69,6 @@ export const EcolesSuivies = ({ lignes, colonneSerie, serie, onChoisir }: Ecoles
           </div>
         ))}
       </div>
-      {avecLogo && <p className="text-[11px] text-muted-foreground">{t("etablissements.mentionLogos")}</p>}
     </section>
   );
 };

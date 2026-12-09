@@ -2275,7 +2275,7 @@
     },
     "etablissements": {
       "titre": "Schools",
-      "sousTitre": "The list offered to students who submit a project, with each school's logo (chosen by you, no partnership implied).",
+      "sousTitre": "The list offered to students who submit a project, with each school's logo.",
       "ajouter": "Add a school",
       "modifier": "Edit school",
       "supprimer": "Delete school",
@@ -2435,7 +2435,6 @@
     "aideCodes": "Institution codes from the ministry's orientation lists (P04 for ESI Algiers), separated by commas: they link the school to the BAC average series.",
     "suivies": "Schools tracked",
     "plusieursSeries": "{{nombre}} series, click again for the next one",
-    "mentionLogos": "Logos belong to their institutions; showing them does not imply any partnership with data-dz.",
     "logo": {
       "titre": "Logo",
       "ajouter": "Add a logo",
