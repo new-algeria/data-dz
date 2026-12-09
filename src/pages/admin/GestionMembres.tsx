@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, ArrowUpDown, Ban, CalendarDays, ChevronLeft, ChevronRight, KeyRound, Loader2, Lock, Search, ShieldCheck, UsersRound, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Ban, CalendarDays, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, KeyRound, Loader2, Lock, Search, ShieldCheck, UsersRound, X } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { IndicesCompte } from "@/components/admin/IndicesCompte";
@@ -136,7 +136,9 @@ const GestionMembres = () => {
   const { admin } = usePermissions();
   const { utilisateur } = useAuth();
   const { data: roles = [] } = useRoles();
-  const [saisie, setSaisie] = useState("");
+  const [parametres] = useSearchParams();
+  // ?q= : recherche initiale (lien « Voir dans les membres » de /admin/activity).
+  const [saisie, setSaisie] = useState(() => parametres.get("q") ?? "");
   const terme = useValeurDifferee(saisie.trim(), 300);
   const [filtreRole, setFiltreRole] = useState<string>(TOUS);
   const [page, setPage] = useState(0);
@@ -191,8 +193,12 @@ const GestionMembres = () => {
   const ficheActuelle = fiche ? (requete.data?.membres.find((m) => m.id === fiche.id) ?? fiche) : null;
   const compteDe = (m: MembreEtendu): CompteMembre | undefined =>
     avance ? { id: m.id, email: m.email ?? null, fournisseurs: m.fournisseurs ?? [] } : comptes.data?.get(m.id);
-  const filtresActifs = fournisseur !== TOUS || ecole !== TOUS || activite !== TOUS || statut !== "tous" || filtreRole !== TOUS || periode !== "tout";
+  const filtresActifs =
+    saisie.trim() !== "" || fournisseur !== TOUS || ecole !== TOUS || activite !== TOUS || statut !== "tous" || filtreRole !== TOUS || periode !== "tout";
   const effacerFiltres = () => {
+    setSaisie("");
+    setDu("");
+    setAu("");
     setFournisseur(TOUS);
     setEcole(TOUS);
     setActivite(TOUS);
@@ -393,6 +399,12 @@ const GestionMembres = () => {
             </SelectContent>
           </Select>
         )}
+        {filtresActifs && (
+          <Button variant="ghost" onClick={effacerFiltres} className="gap-1.5 text-muted-foreground">
+            <X className="h-4 w-4" aria-hidden />
+            {t("admin.membres.filtres.effacer")}
+          </Button>
+        )}
         {admin && (
           <Button asChild variant="outline" className="gap-2">
             <Link to={routes.adminRoles}>
@@ -446,12 +458,6 @@ const GestionMembres = () => {
               ))}
             </SelectContent>
           </Select>
-          {filtresActifs && (
-            <Button variant="ghost" size="sm" onClick={effacerFiltres} className="gap-1.5 text-muted-foreground">
-              <X className="h-4 w-4" aria-hidden />
-              {t("admin.membres.filtres.effacer")}
-            </Button>
-          )}
         </div>
       )}
 
@@ -600,12 +606,18 @@ const GestionMembres = () => {
             <span>{t("admin.compteur", { count: total, nombre: formaterNombre(total, langue) })}</span>
             {nbPages > 1 && (
               <div className="flex items-center gap-2">
+                <Button variant="outline" size="sm" onClick={() => setPage(0)} disabled={page === 0} aria-label={t("admin.premiere")} title={t("admin.premiere")}>
+                  <ChevronsLeft className="h-4 w-4 rtl:rotate-180" />
+                </Button>
                 <Button variant="outline" size="sm" onClick={() => setPage((p) => p - 1)} disabled={page === 0} aria-label={t("admin.precedente")}>
                   <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
                 </Button>
                 <span className="tabular-nums">{t("admin.page", { page: page + 1, total: nbPages })}</span>
                 <Button variant="outline" size="sm" onClick={() => setPage((p) => p + 1)} disabled={page + 1 >= nbPages} aria-label={t("admin.suivante")}>
                   <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+                </Button>
+                <Button variant="outline" size="sm" onClick={() => setPage(nbPages - 1)} disabled={page + 1 >= nbPages} aria-label={t("admin.derniere")} title={t("admin.derniere")}>
+                  <ChevronsRight className="h-4 w-4 rtl:rotate-180" />
                 </Button>
               </div>
             )}

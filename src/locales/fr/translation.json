@@ -1340,7 +1340,9 @@
         "favoris_one": "favori",
         "favoris_other": "favoris"
       }
-    }
+    },
+    "premiere": "Première page",
+    "derniere": "Dernière page"
   },
   "drapeau": "Drapeau de l'Algérie",
   "telechargement": {
@@ -2539,5 +2541,77 @@
     },
     "domaines": "Domaines email",
     "aideDomaines": "Domaines des adresses de l'école (ensia.edu.dz), séparés par des virgules ; les sous-domaines sont reconnus (g.enp.edu.dz). Ils affichent le logo de l'école à côté des membres dans /admin/users."
+  },
+  "activites": {
+    "titre": "Activités",
+    "sousTitre": "Tout ce que font les membres et l'équipe, du plus récent au plus ancien.",
+    "rechercher": "Filtrer par membre (pseudo, nom ou email)…",
+    "periode": "Période",
+    "effacer": "Effacer les filtres",
+    "periodes": {
+      "24h": "Dernières 24 heures",
+      "7j": "7 derniers jours",
+      "30j": "30 derniers jours",
+      "tout": "Depuis le début"
+    },
+    "types": {
+      "commentaire": "Commentaires",
+      "proposition": "Propositions de données",
+      "projet": "Projets",
+      "inscription": "Inscriptions",
+      "telechargement": "Téléchargements",
+      "vote": "Votes",
+      "favori": "Favoris",
+      "equipe": "Équipe"
+    },
+    "aujourdhui": "Aujourd'hui",
+    "hier": "Hier",
+    "ouvrir": "Ouvrir",
+    "masquer": "Masquer",
+    "afficher": "Réafficher",
+    "estMasque": "Masqué",
+    "masque": "Commentaire masqué",
+    "affiche": "Commentaire réaffiché",
+    "erreurModeration": "Action impossible, réessaie.",
+    "chargerPlus": "Charger plus",
+    "vide": "Aucune activité pour ces filtres.",
+    "erreur": "Le fil des activités n'a pas pu être chargé.",
+    "migration": "Appliquez la migration 20261226000065 pour afficher les activités.",
+    "voirMembres": "Voir dans les membres",
+    "membreSupprime": "Compte supprimé",
+    "donneeInconnue": "une donnée",
+    "commentaireSupprime": "Commentaire supprimé par son auteur",
+    "phrases": {
+      "commentaire": "a commenté « {{donnee}} »",
+      "reponse": "a répondu à un commentaire sur « {{donnee}} »",
+      "proposition": "a proposé une nouvelle donnée : « {{titre}} »",
+      "propositionMaj": "a proposé une mise à jour de « {{donnee}} » : « {{titre}} »",
+      "projet": "a proposé un projet : « {{titre}} »",
+      "inscription": "a créé son compte",
+      "telechargementUne_one": "a téléchargé « {{donnee}} »",
+      "telechargementUne_other": "a téléchargé « {{donnee}} » ({{count}} fois)",
+      "telechargementPlusieurs_one": "a fait {{count}} téléchargement ({{donnees}} données)",
+      "telechargementPlusieurs_other": "a fait {{count}} téléchargements ({{donnees}} données)",
+      "votePour": "a trouvé « {{donnee}} » utile",
+      "voteContre": "a voté contre « {{donnee}} »",
+      "favori": "suit « {{donnee}} »"
+    },
+    "equipe": {
+      "role": "a changé le rôle de {{cible}} : {{ancien}} → {{nouveau}}",
+      "blocage": "a bloqué les téléchargements de {{cible}}",
+      "deblocage": "a débloqué les téléchargements de {{cible}}",
+      "commentaireMasque": "a masqué un commentaire de {{cible}} sur « {{donnee}} »",
+      "commentaireAffiche": "a réaffiché un commentaire de {{cible}} sur « {{donnee}} »",
+      "projet": "projet « {{titre}} » de {{cible}} : {{decision}}",
+      "proposition": "proposition « {{titre}} » de {{cible}} : {{decision}}"
+    },
+    "decisions": {
+      "publiee": "publié",
+      "refusee": "refusé",
+      "modifications_demandees": "modifications demandées",
+      "acceptee": "acceptée",
+      "commentaire": "commentaire",
+      "modification": "contenu complété"
+    }
   }
 }

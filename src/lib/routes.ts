@@ -27,6 +27,7 @@ export const routes = {
   adminDonnees: "/admin/datasets",
   adminSynchros: "/admin/sync",
   adminAnalytics: "/admin/analytics",
+  adminActivites: "/admin/activity",
   api: "/api",
   donneesIA: "/ai-datasets",
   thematiques: "/themes",
