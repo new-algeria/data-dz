@@ -6,6 +6,7 @@ import { AvatarMembre } from "@/components/AvatarMembre";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/contexte/ContexteAuth";
+import { useNouveautesActivites } from "@/hooks/use-nouveautes-activites";
 import { useLangue } from "@/hooks/use-langue";
 import { useEstModerateur, useNbEnAttente } from "@/hooks/use-moderateur";
 import { usePermissions } from "@/hooks/use-roles";
@@ -67,6 +68,7 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
   const { data: moderateur } = useEstModerateur();
   const { data: enAttente = 0 } = useNbEnAttente(Boolean(moderateur));
   const { admin, a, gestion } = usePermissions();
+  const { data: nouveautes = 0 } = useNouveautesActivites(admin);
   const [ouvert, setOuvert] = useState(false);
 
   // Le panneau se referme dès qu'on change de page (ou d'ancre).
@@ -260,7 +262,17 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
                 </Lien>
               )}
               {admin && (
-                <Lien vers={routes.adminActivites} icone={Activity}>
+                <Lien
+                  vers={routes.adminActivites}
+                  icone={Activity}
+                  fin={
+                    nouveautes > 0 && (
+                      <span className="rounded-full bg-emerald-600 px-2 text-xs font-bold leading-5 text-white tabular-nums" title={t("activites.nouveautes", { count: nouveautes })}>
+                        {nouveautes > 99 ? "99+" : nouveautes}
+                      </span>
+                    )
+                  }
+                >
                   {t("activites.titre")}
                 </Lien>
               )}

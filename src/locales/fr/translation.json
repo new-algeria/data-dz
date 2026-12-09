@@ -2612,6 +2612,9 @@
       "acceptee": "acceptée",
       "commentaire": "commentaire",
       "modification": "contenu complété"
-    }
+    },
+    "nouveau": "Nouveau",
+    "nouveautes_one": "{{count}} nouveauté depuis ta dernière visite",
+    "nouveautes_other": "{{count}} nouveautés depuis ta dernière visite"
   }
 }

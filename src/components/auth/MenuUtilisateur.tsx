@@ -14,6 +14,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { useAuth } from "@/contexte/ContexteAuth";
+import { useNouveautesActivites } from "@/hooks/use-nouveautes-activites";
 import { useEstModerateur, useNbEnAttente } from "@/hooks/use-moderateur";
 import { useLangue } from "@/hooks/use-langue";
 import { usePermissions, useRoles } from "@/hooks/use-roles";
@@ -39,6 +40,7 @@ export const MenuUtilisateur = () => {
   const { data: moderateur } = useEstModerateur();
   const { data: enAttente = 0 } = useNbEnAttente(Boolean(moderateur));
   const { admin, a, gestion } = usePermissions();
+  const { data: nouveautes = 0 } = useNouveautesActivites(admin);
   const { data: roles } = useRoles();
   const langue = useLangue();
   const emplacement = useLocation();
@@ -163,7 +165,17 @@ export const MenuUtilisateur = () => {
           </Element>
         )}
         {admin && (
-          <Element vers={routes.adminActivites} icone={Activity}>
+          <Element
+            vers={routes.adminActivites}
+            icone={Activity}
+            fin={
+              nouveautes > 0 && (
+                <span className="rounded-full bg-emerald-600 px-1.5 text-[11px] font-bold leading-5 text-white tabular-nums" title={t("activites.nouveautes", { count: nouveautes })}>
+                  {nouveautes > 99 ? "99+" : nouveautes}
+                </span>
+              )
+            }
+          >
             {t("activites.titre")}
           </Element>
         )}
