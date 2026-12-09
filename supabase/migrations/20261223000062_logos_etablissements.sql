@@ -8,6 +8,8 @@
 -- 3. etablissements.codes_mesrs : codes d'établissement des listes d'orientation du MESRS (P04 = ESI Alger…),
 --    pour relier les séries de moyennes-min-orientation-bac-2026 (colonne code_etablissement) aux établissements.
 -- 4. Les écoles des « séries phares » du BAC ajoutées à la liste.
+-- 5. Premiers logos (choisis par le responsable, fichiers dans public/etablissements/ du site), posés seulement
+--    là où aucun logo n'a encore été déposé dans /admin/schools.
 -- Relançable sans erreur.
 
 alter table public.etablissements
@@ -66,6 +68,23 @@ on conflict (nom) do update
   set famille = coalesce(public.etablissements.famille, excluded.famille),
       codes_mesrs = case when cardinality(public.etablissements.codes_mesrs) = 0 then excluded.codes_mesrs
                          else public.etablissements.codes_mesrs end;
+
+
+-- ---------------------------------------------------------------------
+-- Premiers logos (servis par le site)
+-- ---------------------------------------------------------------------
+update public.etablissements e set logo_url = 'https://www.data-dz.com/etablissements/' || v.fichier
+from (values
+  ('ESI', 'Alger', 'esi.webp'),
+  ('ESI-SBA', 'Sidi Bel Abbès', 'esi-sba.webp'),
+  ('ENP', 'Alger', 'enp.webp'),
+  ('ENPO', 'Oran', 'enpo.webp'),
+  ('ENSPC', 'Constantine', 'enspc.webp'),
+  ('EPAU', 'Alger', 'epau.webp'),
+  ('EHEC', 'Koléa', 'ehec.webp'),
+  ('USTHB', 'Alger', 'usthb.webp')
+) as v (sigle, ville, fichier)
+where e.sigle = v.sigle and coalesce(e.ville, v.ville) = v.ville and e.logo_url is null;
 
 
 -- ---------------------------------------------------------------------
