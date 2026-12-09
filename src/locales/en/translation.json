@@ -998,7 +998,8 @@
         "modifications_demandees": "The team requests changes on your project “{{titre}}”.",
         "refusee": "Your project “{{titre}}” was not accepted."
       },
-      "invitation_reutilisation": "Thanks for downloading “{{titre}}”! Did you build something with it? Show your project 💚"
+      "invitation_reutilisation": "Thanks for downloading “{{titre}}”! Did you build something with it? Show your project 💚",
+      "invitation_ecole": "Are you or were you a student? Add your school: a badge on your profile and {{questions}} DjazAI questions a day 🎓"
     }
   },
   "roles": {
@@ -2656,7 +2657,8 @@
       "texte": "Add your school, the one you attend or the one you graduated from. It's optional, and we won't ask again.",
       "ajouter": "Add my school",
       "nonMerci": "No thanks",
-      "note": "You can change or remove it at any time in My profile."
+      "note": "You can change or remove it at any time in My profile.",
+      "texteRappel": "Add your school, where you study or where you studied. It's optional."
     },
     "avantages": {
       "badge": "Show you're part of innovation: your school's badge on your profile",

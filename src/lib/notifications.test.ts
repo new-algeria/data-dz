@@ -26,6 +26,11 @@ describe("texteNotification", () => {
     expect(texteNotification(notification("invitation_reutilisation", { slug: "ecoles" }), "fr").valeurs.titre).toBe("ecoles");
   });
 
+  it("rappelle d'ajouter son école, avec le nombre de questions DjazAI", () => {
+    expect(texteNotification(notification("invitation_ecole"), "fr")).toEqual({ cle: "notifications.types.invitation_ecole", valeurs: { questions: "10" } });
+    for (const langue of [fr, en, ar]) expect(langue.notifications.types.invitation_ecole).toContain("{{questions}}");
+  });
+
   it("a son texte dans les trois langues", () => {
     for (const langue of [fr, en, ar]) {
       expect(langue.notifications.types.invitation_reutilisation).toContain("{{titre}}");

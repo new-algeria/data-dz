@@ -9,6 +9,17 @@ import { modeBienvenue } from "./bienvenue";
 // par jour au lieu de 5. Modifiable et supprimable à tout moment depuis /profile (loi 18-07).
 
 export const QUESTIONS_DJAZAI = 5;
+/** Paramètre d'adresse qui rouvre la fenêtre « Tu fais ou as fait des études ? » (lien du rappel de la cloche). */
+export const PARAMETRE_DECLARER_ECOLE = "declare-school";
+
+/** Retire le paramètre de la recherche d'une adresse (« ?declare-school=1&x=2 » → « ?x=2 »). */
+export function rechercheSansDeclarer(recherche: string): string {
+  const parametres = new URLSearchParams(recherche);
+  parametres.delete(PARAMETRE_DECLARER_ECOLE);
+  const reste = parametres.toString();
+  return reste ? `?${reste}` : "";
+}
+
 export const QUESTIONS_DJAZAI_ECOLE = 10;
 export const LONGUEUR_AUTRE = { min: 2, max: 120 } as const;
 

@@ -56,3 +56,18 @@ describe("regrouperEcolesAutres", () => {
     ]);
   });
 });
+
+describe("rappel de la cloche", () => {
+  it("retire seulement le paramètre qui rouvre la fenêtre", async () => {
+    const { rechercheSansDeclarer } = await import("./ecole-membre");
+    expect(rechercheSansDeclarer("?declare-school=1")).toBe("");
+    expect(rechercheSansDeclarer("?declare-school=1&lng=ar")).toBe("?lng=ar");
+    expect(rechercheSansDeclarer("?lng=en")).toBe("?lng=en");
+  });
+
+  it("le lien de la notification (migration 20261229000068) est celui de routes.declarerEcole", async () => {
+    const { routes } = await import("./routes");
+    const { PARAMETRE_DECLARER_ECOLE } = await import("./ecole-membre");
+    expect(routes.declarerEcole).toBe(`/profile?${PARAMETRE_DECLARER_ECOLE}=1`);
+  });
+});

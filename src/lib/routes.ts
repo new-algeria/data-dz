@@ -8,6 +8,8 @@ export const routes = {
   donnee: (slug: string, zone?: string | null) => `/datasets/${encodeURIComponent(slug)}${zone ? `?zone=${encodeURIComponent(zone)}` : ""}`,
   membre: (pseudo: string) => `/members/${encodeURIComponent(pseudo)}`,
   profil: "/profile",
+  /** Mon profil avec la fenêtre « Tu fais ou as fait des études ? » ouverte (rappel de la cloche). */
+  declarerEcole: "/profile?declare-school=1",
   connexion: "/login",
   inscription: "/signup",
   motDePasseOublie: "/forgot-password",
