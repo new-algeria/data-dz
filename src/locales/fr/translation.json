@@ -2539,5 +2539,35 @@
     },
     "domaines": "Domaines email",
     "aideDomaines": "Domaines des adresses de l'école (ensia.edu.dz), séparés par des virgules ; les sous-domaines sont reconnus (g.enp.edu.dz). Ils affichent le logo de l'école à côté des membres dans /admin/users."
+  },
+  "ecoles": {
+    "surtitre": "Réutilisations",
+    "titre": "Les écoles et leurs projets",
+    "texte": "Les projets publiés par des étudiants avec les données de data-dz, école par école.",
+    "metaTitre": "Projets data par école – data-dz",
+    "metaDescription": "Analyses, cartes et applications faites avec les données ouvertes de l'Algérie par des étudiants, école par école.",
+    "projets_one": "{{count}} projet publié",
+    "projets_other": "{{count}} projets publiés",
+    "videTitre": "Aucun projet publié pour l'instant",
+    "videTexte": "Montre ce que tu as fait avec les données : ton école apparaîtra ici.",
+    "mention": "L'école d'un projet est celle que son auteur a indiquée.",
+    "lienEcoles": "Voir les écoles",
+    "page": {
+      "surtitre": "École",
+      "retour": "Toutes les écoles",
+      "introuvable": "École introuvable",
+      "voirEcoles": "Voir les écoles",
+      "metaTitre": "Projets data des étudiants de l'{{ecole}} – data-dz",
+      "metaDescription": "Projets faits avec les données ouvertes de l'Algérie par des étudiants de {{ecole}} : analyses, cartes, applications.",
+      "montrer": "Tu es à l'{{ecole}} ? Montre ton projet",
+      "projetsTitre": "Projets des étudiants",
+      "voirTous": "Voir dans les réutilisations",
+      "videTitre": "Sois le premier de l'{{ecole}} à montrer ton projet",
+      "videTexte": "Une analyse, une carte, une appli, un mémoire… fait avec les données de data-dz ? Il apparaîtra ici une fois publié.",
+      "donneesTitre": "Données utilisées",
+      "bacTitre": "Moyennes minimales du BAC : {{ecole}}",
+      "bacTexte": "La courbe des moyennes minimales d'orientation depuis le BAC 2023.",
+      "bacLien": "Voir la courbe"
+    }
   }
 }

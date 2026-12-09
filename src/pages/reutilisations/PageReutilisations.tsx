@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Code2, FolderGit2, Link2, Plus, SearchX, ShieldCheck } from "lucide-react";
+import { Code2, FolderGit2, GraduationCap, Link2, Plus, SearchX, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
@@ -15,16 +14,14 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MessageAuth } from "@/components/auth/MessageAuth";
-import { useCatalogueParId } from "@/hooks/use-reutilisations";
+import { useCatalogueParId, useReutilisationsPubliees } from "@/hooks/use-reutilisations";
 import { useLangue } from "@/hooks/use-langue";
 import { cleErreur } from "@/lib/erreurs";
 import { localeNombres } from "@/lib/fichiers";
 import {
-  chargerReutilisationsPubliees,
   chiffresReutilisations,
   etablissementsPresents,
   filtrerReutilisations,
-  tableAbsente,
   TYPES_REUTILISATION,
   type TypeReutilisation,
 } from "@/lib/reutilisations";
@@ -48,17 +45,7 @@ const PageReutilisations = () => {
   const langue = useLangue();
   const [parametres, setParametres] = useSearchParams();
   const catalogue = useCatalogueParId();
-  const requete = useQuery({
-    queryKey: ["reutilisations", "publiees"],
-    queryFn: async () => {
-      try {
-        return await chargerReutilisationsPubliees();
-      } catch (erreur) {
-        if (tableAbsente(erreur)) return [];
-        throw erreur;
-      }
-    },
-  });
+  const requete = useReutilisationsPubliees();
 
   const liste = useMemo(() => requete.data ?? [], [requete.data]);
   const typeChoisi = parametres.get(PARAMETRES.type);
@@ -132,6 +119,12 @@ const PageReutilisations = () => {
                 <a href="#proposer" onClick={allerAuxEtapes}>
                   {t("reutilisations.commentCaMarche")}
                 </a>
+              </Button>
+              <Button asChild size="lg" variant="ghost" className="gap-2 rounded-xl">
+                <Link to={routes.ecoles}>
+                  <GraduationCap className="h-5 w-5" aria-hidden />
+                  {t("ecoles.lienEcoles")}
+                </Link>
               </Button>
             </div>
             {chiffres.projets > 0 && (

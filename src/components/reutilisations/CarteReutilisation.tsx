@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Code2, ExternalLink, GraduationCap, Users } from "lucide-react";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { useLangue } from "@/hooks/use-langue";
+import { useEtablissements } from "@/hooks/use-reutilisations";
+import { identifiantsEcoles } from "@/lib/ecoles";
 import { urlIllustration } from "@/lib/illustrations";
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { hebergeurCode, nomEtablissement, type Reutilisation } from "@/lib/reutilisations";
@@ -35,6 +37,9 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
   const image = r.image_url ?? (donnees[0] ? urlIllustration(donnees[0], "petite") : null);
   const etablissement = nomEtablissement(r);
   const hebergeur = hebergeurCode(r.url_code);
+  // Établissement de la liste : lien vers la page de l'école (même requête en cache que le formulaire).
+  const ecoles = useEtablissements();
+  const adresseEcole = r.etablissement_id && ecoles.data ? identifiantsEcoles(ecoles.data).get(r.etablissement_id) : undefined;
 
   return (
     <article
@@ -67,18 +72,33 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
         </div>
 
         <div className="space-y-1.5 text-sm">
-          {etablissement && (
-            <p className="flex items-center gap-2 font-medium text-gray-800 dark:text-gray-200" title={etablissement.complet}>
-              {etablissement.sigle || etablissement.logo ? (
-                <LogoEtablissement etablissement={{ nom: etablissement.complet, sigle: etablissement.sigle, logo_url: etablissement.logo }} taille="xs" />
-              ) : (
-                <GraduationCap className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
-              )}
-              <span className="truncate" dir="auto">
-                {etablissement.court}
-              </span>
-            </p>
-          )}
+          {etablissement && (() => {
+            const contenu = (
+              <>
+                {etablissement.sigle || etablissement.logo ? (
+                  <LogoEtablissement etablissement={{ nom: etablissement.complet, sigle: etablissement.sigle, logo_url: etablissement.logo }} taille="xs" />
+                ) : (
+                  <GraduationCap className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
+                )}
+                <span className="truncate" dir="auto">
+                  {etablissement.court}
+                </span>
+              </>
+            );
+            return adresseEcole ? (
+              <Link
+                to={routes.ecole(adresseEcole)}
+                className="flex w-fit max-w-full items-center gap-2 font-medium text-gray-800 hover:underline dark:text-gray-200"
+                title={etablissement.complet}
+              >
+                {contenu}
+              </Link>
+            ) : (
+              <p className="flex items-center gap-2 font-medium text-gray-800 dark:text-gray-200" title={etablissement.complet}>
+                {contenu}
+              </p>
+            );
+          })()}
           {r.profils && (
             <Link to={routes.membre(r.profils.pseudo)} className="flex w-fit items-center gap-2 text-muted-foreground hover:text-foreground">
               <AvatarMembre profil={r.profils} className="h-6 w-6 text-[10px]" />

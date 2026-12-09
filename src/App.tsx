@@ -48,6 +48,8 @@ const PageThemeWilaya = lazyAvecRechargement(() => import("./pages/PageThemeWila
 const PageBalade = lazyAvecRechargement(() => import("./pages/PageBalade"));
 const PageSoutien = lazyAvecRechargement(() => import("./pages/PageSoutien"));
 const PageReutilisations = lazyAvecRechargement(() => import("./pages/reutilisations/PageReutilisations"));
+const PageEcoles = lazyAvecRechargement(() => import("./pages/ecoles/PageEcoles"));
+const PageEcole = lazyAvecRechargement(() => import("./pages/ecoles/PageEcole"));
 const ProposerReutilisation = lazyAvecRechargement(() => import("./pages/reutilisations/ProposerReutilisation"));
 const MesReutilisations = lazyAvecRechargement(() => import("./pages/reutilisations/MesReutilisations"));
 const ModerationReutilisations = lazyAvecRechargement(() => import("./pages/moderation/ModerationReutilisations"));
@@ -185,6 +187,8 @@ function App() {
             <Route path={routes.balade} element={<PageBalade />} />
             <Route path={routes.soutien} element={<PageSoutien />} />
             <Route path={routes.reutilisations} element={<PageReutilisations />} />
+            <Route path={routes.ecoles} element={<PageEcoles />} />
+            <Route path="/schools/:ecole" element={<PageEcole />} />
             <Route path={routes.proposerReutilisation} element={protegee(<ProposerReutilisation />)} />
             <Route path={routes.mesReutilisations} element={protegee(<MesReutilisations />)} />
             <Route path={routes.confidentialite} element={<Confidentialite />} />

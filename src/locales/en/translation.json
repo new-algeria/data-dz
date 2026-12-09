@@ -2545,5 +2545,35 @@
     },
     "domaines": "Email domains",
     "aideDomaines": "Domains of the school's addresses (ensia.edu.dz), separated by commas; subdomains are recognised (g.enp.edu.dz). They show the school's logo next to members in /admin/users."
+  },
+  "ecoles": {
+    "surtitre": "Reuses",
+    "titre": "Schools and their projects",
+    "texte": "Projects published by students with data-dz data, school by school.",
+    "metaTitre": "Data projects by school – data-dz",
+    "metaDescription": "Analyses, maps and apps built by students with Algeria's open data, school by school.",
+    "projets_one": "{{count}} published project",
+    "projets_other": "{{count}} published projects",
+    "videTitre": "No published projects yet",
+    "videTexte": "Show what you built with the data: your school will appear here.",
+    "mention": "A project's school is the one its author entered.",
+    "lienEcoles": "See schools",
+    "page": {
+      "surtitre": "School",
+      "retour": "All schools",
+      "introuvable": "School not found",
+      "voirEcoles": "See schools",
+      "metaTitre": "Data projects by {{ecole}} students – data-dz",
+      "metaDescription": "Projects built with Algeria's open data by {{ecole}} students: analyses, maps, apps.",
+      "montrer": "At {{ecole}}? Show your project",
+      "projetsTitre": "Student projects",
+      "voirTous": "See in reuses",
+      "videTitre": "Be the first from {{ecole}} to show your project",
+      "videTexte": "An analysis, a map, an app, a thesis… built with data-dz data? It will appear here once published.",
+      "donneesTitre": "Datasets used",
+      "bacTitre": "Minimum BAC averages: {{ecole}}",
+      "bacTexte": "The curve of minimum admission averages since the 2023 BAC.",
+      "bacLien": "See the curve"
+    }
   }
 }

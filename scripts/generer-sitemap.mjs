@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const URL_SITE = "https://www.data-dz.com";
-const PAGES_FIXES = ["/", "/themes", "/wilayas", "/djazai", "/api", "/ai-datasets", "/walk", "/support", "/reuses", "/privacy", "/terms"];
+const PAGES_FIXES = ["/", "/themes", "/wilayas", "/djazai", "/api", "/ai-datasets", "/walk", "/support", "/reuses", "/schools", "/privacy", "/terms"];
 const URL_API = (lireVariable("VITE_URL_API") ?? "https://api.data-dz.com").replace(/\/+$/, "");
 
 /** Lit les variables VITE_* depuis l'environnement (Vercel) ou, en local, depuis .env.local / .env. */
@@ -82,6 +82,43 @@ async function chargerPagesThemes(identifiants) {
 
 const echapper = (texte) => texte.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// Pages des écoles (/schools/esi) : seulement celles qui ont au moins un projet publié (les autres sont en noindex).
+// Même adresse que identifiantsEcoles() de src/lib/ecoles.ts : sigle (sinon nom), doublon départagé par la ville.
+async function chargerPagesEcoles() {
+  const url = lireVariable("VITE_SUPABASE_URL");
+  const cle = lireVariable("VITE_SUPABASE_PUBLISHABLE_KEY");
+  if (!url || !cle) return [];
+  const lire = async (chemin) => {
+    const reponse = await fetch(`${url}/rest/v1/${chemin}`, { headers: { apikey: cle, Authorization: `Bearer ${cle}` }, signal: AbortSignal.timeout(10_000) });
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+    return reponse.json();
+  };
+  try {
+    const [ecoles, projets] = await Promise.all([
+      lire("etablissements?select=id,nom,sigle,ville&actif=eq.true"),
+      lire("reutilisations?select=etablissement_id&statut=eq.publiee&etablissement_id=not.is.null"),
+    ]);
+    const avecProjet = new Set(projets.map((p) => p.etablissement_id));
+    const base = (e) => slugTexte(e.sigle || e.nom) || e.id;
+    const compte = new Map();
+    for (const e of ecoles) compte.set(base(e), (compte.get(base(e)) ?? 0) + 1);
+    const pris = new Set();
+    const pages = [];
+    for (const e of [...ecoles].sort((a, b) => base(a).localeCompare(base(b)) || a.id.localeCompare(b.id))) {
+      let identifiant = base(e);
+      if (compte.get(identifiant) > 1 && e.ville) identifiant = `${identifiant}-${slugTexte(e.ville)}`;
+      let candidat = identifiant;
+      for (let n = 2; pris.has(candidat); n++) candidat = `${identifiant}-${n}`;
+      pris.add(candidat);
+      if (avecProjet.has(e.id)) pages.push(`/schools/${candidat}`);
+    }
+    return pages;
+  } catch (erreur) {
+    console.warn(`⚠️  sitemap : pages des écoles non incluses (${erreur.message})`);
+    return [];
+  }
+}
+
 let donnees = [];
 try {
   donnees = await chargerDonneesPubliees();
@@ -91,11 +128,13 @@ try {
 
 const wilayas = await chargerIdentifiantsWilayas();
 const pagesThemes = await chargerPagesThemes(wilayas);
+const pagesEcoles = await chargerPagesEcoles();
 
 const entrees = [
   ...PAGES_FIXES.map((chemin) => ({ loc: `${URL_SITE}${chemin}` })),
   ...wilayas.map((identifiant) => ({ loc: `${URL_SITE}/wilayas/${identifiant}` })),
   ...pagesThemes.map((chemin) => ({ loc: `${URL_SITE}${chemin}` })),
+  ...pagesEcoles.map((chemin) => ({ loc: `${URL_SITE}${chemin}` })),
   ...donnees.map((d) => ({
     loc: `${URL_SITE}/datasets/${encodeURIComponent(d.slug)}`,
     lastmod: d.mis_a_jour_le ? d.mis_a_jour_le.slice(0, 10) : undefined,

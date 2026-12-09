@@ -45,6 +45,11 @@ export const routes = {
   mesReutilisations: "/my-reuses",
   moderationReutilisations: "/moderation/reuses",
   adminEtablissements: "/admin/schools",
+  /** Écoles qui ont des projets publiés, puis la page d'une école (identifiant tiré du sigle, voir `identifiantsEcoles()`). */
+  ecoles: "/schools",
+  ecole: (identifiant: string) => `/schools/${encodeURIComponent(identifiant)}`,
+  /** Formulaire avec l'établissement déjà choisi (?school=<id>). */
+  proposerReutilisationEcole: (etablissementId: string) => `/reuses/submit?school=${encodeURIComponent(etablissementId)}`,
   /** Page d'une wilaya : identifiant « 16-alger » (voir `identifiantWilaya()`). */
   wilaya: (identifiant: string) => `/wilayas/${encodeURIComponent(identifiant)}`,
   /** Un thème dans une wilaya : « /wilayas/31-oran/pharmacies » (voir `THEMES_WILAYA`). */
