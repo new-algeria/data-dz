@@ -1243,6 +1243,16 @@
       "semaine": "last 7 days",
       "mois": "last 30 days",
       "titre": "New members"
+    },
+    "comptes": {
+      "avec": "Signed up with {{fournisseur}}",
+      "parEmail": "Signed up with an email and password",
+      "genres": {
+        "etablissement": "School",
+        "academique": "Other educational institution",
+        "organisme": "Organisation or company",
+        "personnel": "Personal mailbox"
+      }
     }
   },
   "drapeau": "Flag of Algeria",
@@ -2445,6 +2455,8 @@
         "format": "Format not accepted: PNG, JPEG or WebP only.",
         "taille": "Logo too large: 512 KB max."
       }
-    }
+    },
+    "domaines": "Email domains",
+    "aideDomaines": "Domains of the school's addresses (ensia.edu.dz), separated by commas; subdomains are recognised (g.enp.edu.dz). They show the school's logo next to members in /admin/users."
   }
 }

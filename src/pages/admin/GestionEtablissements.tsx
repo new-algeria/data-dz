@@ -24,6 +24,7 @@ import {
   supprimerLogo,
   type FamilleEtablissement,
 } from "@/lib/etablissements";
+import { lireDomaines } from "@/lib/comptes";
 import { changerLogoEtablissement, enregistrerEtablissement, supprimerEtablissement, tableAbsente, type Etablissement } from "@/lib/reutilisations";
 import { routes } from "@/lib/routes";
 
@@ -35,13 +36,14 @@ interface Brouillon {
   actif: boolean;
   famille: FamilleEtablissement | null;
   codes: string;
+  domaines: string;
   /** Logo en base ; `fichier` le remplace à l'enregistrement, `retirerLogo` le supprime. */
   logo: string | null;
   fichier: File | null;
   retirerLogo: boolean;
 }
 
-const vide: Brouillon = { nom: "", sigle: "", ville: "", actif: true, famille: null, codes: "", logo: null, fichier: null, retirerLogo: false };
+const vide: Brouillon = { nom: "", sigle: "", ville: "", actif: true, famille: null, codes: "", domaines: "", logo: null, fichier: null, retirerLogo: false };
 const SANS_FAMILLE = "_aucune";
 
 const versBrouillon = (e: Etablissement): Brouillon => ({
@@ -52,6 +54,7 @@ const versBrouillon = (e: Etablissement): Brouillon => ({
   actif: e.actif,
   famille: e.famille ?? null,
   codes: (e.codes_mesrs ?? []).join(", "),
+  domaines: (e.domaines ?? []).join(", "),
   logo: e.logo_url ?? null,
   fichier: null,
   retirerLogo: false,
@@ -73,6 +76,8 @@ const GestionEtablissements = () => {
   const champLogo = useRef<HTMLInputElement>(null);
   // Colonnes de la migration 20261223000062 : sans elles, les champs logo, famille et codes sont masqués.
   const logosDisponibles = (requete.data ?? []).some((e) => "codes_mesrs" in e);
+  // Migration 20261224000063 : domaines d'email (école des membres dans /admin/users).
+  const domainesDisponibles = (requete.data ?? []).some((e) => "domaines" in e);
 
   const choisirLogo = (evenement: ChangeEvent<HTMLInputElement>) => {
     const fichier = evenement.target.files?.[0];
@@ -107,6 +112,7 @@ const GestionEtablissements = () => {
         ville: brouillon.ville.trim(),
         actif: brouillon.actif,
         ...(logosDisponibles ? { famille: brouillon.famille, codes_mesrs: lireCodesMesrs(brouillon.codes) } : {}),
+        ...(domainesDisponibles ? { domaines: lireDomaines(brouillon.domaines) } : {}),
       });
       // Logo : nouveau fichier déposé puis l'ancien supprimé ; retrait : colonne vidée puis fichier supprimé.
       if (logosDisponibles && brouillon.fichier) {
@@ -174,6 +180,7 @@ const GestionEtablissements = () => {
                     e.ville,
                     e.famille ? t(`etablissements.familles.${e.famille}`) : null,
                     e.codes_mesrs?.length ? `MESRS ${e.codes_mesrs.join(", ")}` : null,
+                    e.domaines?.length ? e.domaines.map((d) => `@${d}`).join(", ") : null,
                     e.actif ? null : t("reutilisations.etablissements.masque"),
                   ]
                     .filter(Boolean)
@@ -253,6 +260,20 @@ const GestionEtablissements = () => {
                     </div>
                   </div>
                   <p className="-mt-2 text-xs text-muted-foreground">{t("etablissements.aideCodes")}</p>
+                  {domainesDisponibles && (
+                    <div className="space-y-1.5">
+                      <Label htmlFor="etablissement-domaines">{t("etablissements.domaines")}</Label>
+                      <Input
+                        id="etablissement-domaines"
+                        value={brouillon.domaines}
+                        maxLength={200}
+                        placeholder="ensia.edu.dz"
+                        onChange={(e) => setBrouillon({ ...brouillon, domaines: e.target.value })}
+                        dir="ltr"
+                      />
+                      <p className="text-xs text-muted-foreground">{t("etablissements.aideDomaines")}</p>
+                    </div>
+                  )}
 
                   <div className="space-y-2">
                     <Label>{t("etablissements.logo.titre")}</Label>

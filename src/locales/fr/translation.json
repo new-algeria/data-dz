@@ -1243,6 +1243,16 @@
       "semaine": "sur 7 jours",
       "mois": "sur 30 jours",
       "titre": "Nouveaux inscrits"
+    },
+    "comptes": {
+      "avec": "Inscrit avec {{fournisseur}}",
+      "parEmail": "Inscrit avec un email et un mot de passe",
+      "genres": {
+        "etablissement": "École",
+        "academique": "Autre établissement d'enseignement",
+        "organisme": "Organisme ou entreprise",
+        "personnel": "Messagerie personnelle"
+      }
     }
   },
   "drapeau": "Drapeau de l'Algérie",
@@ -2439,6 +2449,8 @@
         "format": "Format refusé : PNG, JPEG ou WebP seulement.",
         "taille": "Logo trop lourd : 512 Ko au plus."
       }
-    }
+    },
+    "domaines": "Domaines email",
+    "aideDomaines": "Domaines des adresses de l'école (ensia.edu.dz), séparés par des virgules ; les sous-domaines sont reconnus (g.enp.edu.dz). Ils affichent le logo de l'école à côté des membres dans /admin/users."
   }
 }

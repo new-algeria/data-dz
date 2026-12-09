@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Ban, CalendarDays, ChevronLeft, ChevronRight, KeyRound, Loader2, Lock, Search, ShieldCheck, UsersRound } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { AvatarMembre } from "@/components/AvatarMembre";
+import { IndicesCompte } from "@/components/admin/IndicesCompte";
 import { EtatErreur } from "@/components/EtatErreur";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,8 @@ import {
   type PeriodeInscription,
   type StatutMembres,
 } from "@/lib/admin";
+import { chargerComptesMembres } from "@/lib/comptes";
+import { useEtablissements } from "@/hooks/use-reutilisations";
 import { cleErreur } from "@/lib/erreurs";
 import { formaterNombre, localeNombres } from "@/lib/fichiers";
 import { CLASSES_COULEUR, codeRole, descriptionRole, nomRole, trouverRole, type Role } from "@/lib/roles";
@@ -140,6 +143,15 @@ const GestionMembres = () => {
     queryFn: () => chargerMembres({ terme, role: filtreRole === TOUS ? null : filtreRole, page, statut, depuis, avant }),
     placeholderData: keepPreviousData,
   });
+  // Email et mode d'inscription des membres de la page (rpc réservée aux admins et à membres.gerer).
+  const ids = (requete.data?.membres ?? []).map((m) => m.id);
+  const comptes = useQuery({
+    queryKey: ["admin", "membres", "comptes", ids],
+    queryFn: () => chargerComptesMembres(ids),
+    enabled: ids.length > 0,
+    staleTime: 5 * 60 * 1000,
+  });
+  const etablissements = useEtablissements(true);
   const total = requete.data?.total ?? 0;
   const nbPages = Math.max(1, Math.ceil(total / MEMBRES_PAR_PAGE));
   const formatDate = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "medium" });
@@ -332,8 +344,11 @@ const GestionMembres = () => {
                           <Link to={routes.membre(membre.pseudo)} className="flex min-w-0 items-center gap-3 hover:underline">
                             <AvatarMembre profil={membre} className="h-9 w-9 text-xs" />
                             <span className="min-w-0">
-                              <span className="block truncate font-medium" dir="auto">
-                                {nom(membre)}
+                              <span className="flex min-w-0 items-center gap-1.5">
+                                <span className="truncate font-medium" dir="auto">
+                                  {nom(membre)}
+                                </span>
+                                <IndicesCompte compte={comptes.data?.get(membre.id)} etablissements={etablissements.data ?? []} />
                               </span>
                               <span className="block truncate text-xs text-muted-foreground" dir="ltr">
                                 @{membre.pseudo}
