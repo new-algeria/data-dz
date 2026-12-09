@@ -13,17 +13,32 @@ const PASTILLE = "inline-flex h-5 w-5 shrink-0 items-center justify-center round
  * 1. le mode d'inscription (G de Google, GitHub, Facebook ; enveloppe pour email + mot de passe) ;
  * 2. l'école d'après le domaine de l'email (logo, sinon sigle), une toque pour un autre établissement
  *    (.edu.dz, univ-…), un immeuble pour un organisme ; rien pour une messagerie personnelle (gmail…).
+ *    Sans école reconnue par l'email, l'école déclarée par le membre (`ecoleDeclaree`, migration 20261228000067).
  */
-export const IndicesCompte = ({ compte, etablissements }: { compte: CompteMembre | undefined; etablissements: Etablissement[] }) => {
+export const IndicesCompte = ({
+  compte,
+  etablissements,
+  ecoleDeclaree,
+}: {
+  compte: CompteMembre | undefined;
+  etablissements: Etablissement[];
+  ecoleDeclaree?: string | null;
+}) => {
   const { t } = useTranslation();
   if (!compte?.email) return null;
   const email = compte.email;
   const fournisseur = fournisseurAffiche(compte.fournisseurs);
   const domaine = domaineEmail(email);
-  const etablissement = etablissementDuDomaine(domaine, etablissements);
+  const parEmail = etablissementDuDomaine(domaine, etablissements);
+  const declaree = !parEmail && ecoleDeclaree ? etablissements.find((e) => e.id === ecoleDeclaree) : undefined;
+  const etablissement = parEmail ?? declaree;
   const genre = genreDomaine(domaine, Boolean(etablissement));
   const inscription = fournisseur ? t("admin.comptes.avec", { fournisseur: NOMS_FOURNISSEURS[fournisseur] }) : t("admin.comptes.parEmail");
-  const titreEcole = etablissement ? `${etablissement.nom} · ${email}` : `${t(`admin.comptes.genres.${genre}`)} · ${email}`;
+  const titreEcole = declaree
+    ? `${t("admin.comptes.declaree", { nom: declaree.nom })} · ${email}`
+    : etablissement
+      ? `${etablissement.nom} · ${email}`
+      : `${t(`admin.comptes.genres.${genre}`)} · ${email}`;
 
   return (
     <span className="inline-flex shrink-0 items-center gap-1">

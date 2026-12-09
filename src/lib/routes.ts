@@ -23,6 +23,8 @@ export const routes = {
   moderationDatasets: "/moderation/datasets",
   favoris: "/favorites",
   adminMembres: "/admin/users",
+  /** Membres filtrés sur une école (domaine de l'email ou école déclarée). */
+  adminMembresEcole: (id: string) => `/admin/users?school=${encodeURIComponent(id)}`,
   adminRoles: "/admin/roles",
   adminDonnees: "/admin/datasets",
   adminSynchros: "/admin/sync",

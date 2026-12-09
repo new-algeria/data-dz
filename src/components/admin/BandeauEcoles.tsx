@@ -9,7 +9,8 @@ import type { Etablissement } from "@/lib/reutilisations";
 import { cn } from "@/lib/utils";
 
 /**
- * En tête de /admin/users : membres par école (domaine de l'email, rpc admin_membres_par_ecole), logo, nombre et
+ * En tête de /admin/users : membres par école (domaine de l'email, sinon école déclarée par le membre ;
+ * rpc admin_membres_par_ecole), logo, nombre et
  * nouveaux des 30 derniers jours. Un clic filtre la liste sur l'école, un second clic retire le filtre.
  * Rien si aucune école n'a de membre (ou si la migration manque).
  */
@@ -46,7 +47,7 @@ export const BandeauEcoles = ({
         <p className="text-xs text-muted-foreground">{t("admin.membres.ecoles.texte")}</p>
       </div>
       <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {ecoles.map(({ etablissement, membres, nouveaux_30j }) => {
+        {ecoles.map(({ etablissement, membres, nouveaux_30j, declares }) => {
           const actif = ecoleChoisie === etablissement.id;
           return (
             <li key={etablissement.id} className="shrink-0">
@@ -73,6 +74,11 @@ export const BandeauEcoles = ({
                       </span>
                     )}
                   </span>
+                  {declares > 0 && (
+                    <span className="block text-[11px] leading-tight text-muted-foreground">
+                      {t("admin.membres.ecoles.declares", { count: declares })}
+                    </span>
+                  )}
                 </span>
               </button>
             </li>

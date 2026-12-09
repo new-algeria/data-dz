@@ -109,3 +109,40 @@ export async function chargerEcoleMembre(id: string): Promise<EcoleMembre | null
   }
   return (data as EcoleMembre | null) ?? null;
 }
+
+export interface EcoleAutre {
+  nom: string;
+  membres: number;
+}
+
+/** Regroupe les écoles « Autre » tapées par les membres (casse, accents et espaces ignorés), les plus citées d'abord. */
+export function regrouperEcolesAutres(noms: string[]): EcoleAutre[] {
+  const groupes = new Map<string, { noms: Map<string, number>; membres: number }>();
+  for (const brut of noms) {
+    const nom = brut.trim().replace(/\s+/g, " ");
+    if (!nom) continue;
+    const cle = nom.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const groupe = groupes.get(cle) ?? { noms: new Map(), membres: 0 };
+    groupe.membres += 1;
+    groupe.noms.set(nom, (groupe.noms.get(nom) ?? 0) + 1);
+    groupes.set(cle, groupe);
+  }
+  return [...groupes.values()]
+    .map((g) => ({ nom: [...g.noms.entries()].sort((a, b) => b[1] - a[1])[0][0], membres: g.membres }))
+    .sort((a, b) => b.membres - a.membres || a.nom.localeCompare(b.nom));
+}
+
+/** /admin/schools : écoles « Autre » déclarées (lecture réservée aux admins par la RLS), pour en ajouter au catalogue. */
+export async function chargerEcolesAutres(): Promise<EcoleAutre[]> {
+  const { data, error } = await supabase
+    .from("membres_ecoles")
+    .select("etablissement_autre")
+    .eq("statut", "renseignee")
+    .not("etablissement_autre", "is", null)
+    .limit(2000);
+  if (error) {
+    if (absente(error)) return [];
+    throw error;
+  }
+  return regrouperEcolesAutres(((data ?? []) as { etablissement_autre: string | null }[]).map((l) => l.etablissement_autre ?? ""));
+}
