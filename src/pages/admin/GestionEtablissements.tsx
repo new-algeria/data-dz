@@ -1,8 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { GraduationCap, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { ImageUp, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { EtatErreur } from "@/components/EtatErreur";
 import { MessageAuth } from "@/components/auth/MessageAuth";
@@ -11,10 +11,20 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { useEtablissements } from "@/hooks/use-reutilisations";
 import { cleErreur } from "@/lib/erreurs";
-import { enregistrerEtablissement, supprimerEtablissement, tableAbsente, type Etablissement } from "@/lib/reutilisations";
+import {
+  envoyerLogo,
+  FAMILLES_ETABLISSEMENT,
+  lireCodesMesrs,
+  problemeLogo,
+  supprimerLogo,
+  type FamilleEtablissement,
+} from "@/lib/etablissements";
+import { changerLogoEtablissement, enregistrerEtablissement, supprimerEtablissement, tableAbsente, type Etablissement } from "@/lib/reutilisations";
 import { routes } from "@/lib/routes";
 
 interface Brouillon {
@@ -23,14 +33,35 @@ interface Brouillon {
   sigle: string;
   ville: string;
   actif: boolean;
+  famille: FamilleEtablissement | null;
+  codes: string;
+  /** Logo en base ; `fichier` le remplace à l'enregistrement, `retirerLogo` le supprime. */
+  logo: string | null;
+  fichier: File | null;
+  retirerLogo: boolean;
 }
 
-const vide: Brouillon = { nom: "", sigle: "", ville: "", actif: true };
+const vide: Brouillon = { nom: "", sigle: "", ville: "", actif: true, famille: null, codes: "", logo: null, fichier: null, retirerLogo: false };
+const SANS_FAMILLE = "_aucune";
+
+const versBrouillon = (e: Etablissement): Brouillon => ({
+  id: e.id,
+  nom: e.nom,
+  sigle: e.sigle ?? "",
+  ville: e.ville ?? "",
+  actif: e.actif,
+  famille: e.famille ?? null,
+  codes: (e.codes_mesrs ?? []).join(", "),
+  logo: e.logo_url ?? null,
+  fichier: null,
+  retirerLogo: false,
+});
 
 /**
- * /admin/schools (admin) : établissements proposés dans le formulaire des réutilisations. Seul le nom est affiché sur
- * le site, jamais de logo. Un établissement masqué reste sur les projets déjà publiés ; supprimé, ses projets
- * perdent leur établissement (on delete set null).
+ * /admin/schools (admin) : établissements proposés dans le formulaire des réutilisations, avec leur logo (choisi et
+ * déposé par un admin, jamais copié automatiquement ; le site rappelle qu'il n'indique aucun partenariat), leur
+ * famille (regroupement à l'affichage) et leurs codes MESRS (lien avec les séries des moyennes du BAC).
+ * Un établissement masqué reste sur les projets déjà publiés ; supprimé, ses projets perdent leur établissement.
  */
 const GestionEtablissements = () => {
   const { t } = useTranslation();
@@ -39,6 +70,22 @@ const GestionEtablissements = () => {
   const [brouillon, setBrouillon] = useState<Brouillon | null>(null);
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
+  const champLogo = useRef<HTMLInputElement>(null);
+  // Colonnes de la migration 20261223000062 : sans elles, les champs logo, famille et codes sont masqués.
+  const logosDisponibles = (requete.data ?? []).some((e) => "codes_mesrs" in e);
+
+  const choisirLogo = (evenement: ChangeEvent<HTMLInputElement>) => {
+    const fichier = evenement.target.files?.[0];
+    evenement.target.value = "";
+    if (!fichier || !brouillon) return;
+    const probleme = problemeLogo(fichier);
+    if (probleme) {
+      setErreur(t(`etablissements.logo.erreur.${probleme}`));
+      return;
+    }
+    setErreur(null);
+    setBrouillon({ ...brouillon, fichier, retirerLogo: false });
+  };
 
   const rafraichir = () => client.invalidateQueries({ queryKey: ["etablissements"] });
 
@@ -53,7 +100,23 @@ const GestionEtablissements = () => {
     setEnCours(true);
     setErreur(null);
     try {
-      await enregistrerEtablissement({ ...brouillon, nom, sigle: brouillon.sigle.trim(), ville: brouillon.ville.trim() });
+      const id = await enregistrerEtablissement({
+        id: brouillon.id,
+        nom,
+        sigle: brouillon.sigle.trim(),
+        ville: brouillon.ville.trim(),
+        actif: brouillon.actif,
+        ...(logosDisponibles ? { famille: brouillon.famille, codes_mesrs: lireCodesMesrs(brouillon.codes) } : {}),
+      });
+      // Logo : nouveau fichier déposé puis l'ancien supprimé ; retrait : colonne vidée puis fichier supprimé.
+      if (logosDisponibles && brouillon.fichier) {
+        const url = await envoyerLogo(id, brouillon.fichier);
+        await changerLogoEtablissement(id, url);
+        if (brouillon.logo) await supprimerLogo(brouillon.logo).catch(() => undefined);
+      } else if (logosDisponibles && brouillon.retirerLogo && brouillon.logo) {
+        await changerLogoEtablissement(id, null);
+        await supprimerLogo(brouillon.logo).catch(() => undefined);
+      }
       await rafraichir();
       toast.success(t("reutilisations.etablissements.enregistre"));
       setBrouillon(null);
@@ -68,6 +131,7 @@ const GestionEtablissements = () => {
     if (!window.confirm(t("reutilisations.etablissements.confirmerSuppression", { nom: e.nom }))) return;
     try {
       await supprimerEtablissement(e.id);
+      if (e.logo_url) await supprimerLogo(e.logo_url).catch(() => undefined);
       await rafraichir();
       toast.success(t("reutilisations.etablissements.supprime"));
     } catch (err) {
@@ -99,21 +163,28 @@ const GestionEtablissements = () => {
         <ul className="divide-y overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:divide-white/10 dark:border-white/10 dark:bg-gray-800">
           {requete.data.map((e) => (
             <li key={e.id} className="flex items-center gap-3 p-4">
-              <GraduationCap className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
+              <LogoEtablissement etablissement={e} taille="md" />
               <div className="min-w-0 flex-1">
                 <p className="font-medium">
                   {e.sigle && <span className="me-2 font-bold">{e.sigle}</span>}
                   {e.nom}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {[e.ville, e.actif ? null : t("reutilisations.etablissements.masque")].filter(Boolean).join(" · ")}
+                  {[
+                    e.ville,
+                    e.famille ? t(`etablissements.familles.${e.famille}`) : null,
+                    e.codes_mesrs?.length ? `MESRS ${e.codes_mesrs.join(", ")}` : null,
+                    e.actif ? null : t("reutilisations.etablissements.masque"),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </div>
               <Button
                 size="icon"
                 variant="ghost"
                 aria-label={t("reutilisations.etablissements.modifier")}
-                onClick={() => (setErreur(null), setBrouillon({ id: e.id, nom: e.nom, sigle: e.sigle ?? "", ville: e.ville ?? "", actif: e.actif }))}
+                onClick={() => (setErreur(null), setBrouillon(versBrouillon(e)))}
               >
                 <Pencil className="h-4 w-4" aria-hidden />
               </Button>
@@ -147,6 +218,68 @@ const GestionEtablissements = () => {
                   <Input id="etablissement-ville" value={brouillon.ville} maxLength={80} onChange={(e) => setBrouillon({ ...brouillon, ville: e.target.value })} dir="auto" />
                 </div>
               </div>
+              {logosDisponibles && (
+                <>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="etablissement-famille">{t("etablissements.famille")}</Label>
+                      <Select
+                        value={brouillon.famille ?? SANS_FAMILLE}
+                        onValueChange={(v) => setBrouillon({ ...brouillon, famille: v === SANS_FAMILLE ? null : (v as FamilleEtablissement) })}
+                      >
+                        <SelectTrigger id="etablissement-famille">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value={SANS_FAMILLE}>{t("etablissements.sansFamille")}</SelectItem>
+                          {FAMILLES_ETABLISSEMENT.map((famille) => (
+                            <SelectItem key={famille} value={famille}>
+                              {t(`etablissements.familles.${famille}`)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="etablissement-codes">{t("etablissements.codesMesrs")}</Label>
+                      <Input
+                        id="etablissement-codes"
+                        value={brouillon.codes}
+                        maxLength={60}
+                        placeholder="P04"
+                        onChange={(e) => setBrouillon({ ...brouillon, codes: e.target.value })}
+                        dir="ltr"
+                      />
+                    </div>
+                  </div>
+                  <p className="-mt-2 text-xs text-muted-foreground">{t("etablissements.aideCodes")}</p>
+
+                  <div className="space-y-2">
+                    <Label>{t("etablissements.logo.titre")}</Label>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <ApercuLogo brouillon={brouillon} />
+                      <input ref={champLogo} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={choisirLogo} />
+                      <Button type="button" variant="outline" size="sm" className="gap-2" onClick={() => champLogo.current?.click()}>
+                        <ImageUp className="h-4 w-4" aria-hidden />
+                        {t(brouillon.logo || brouillon.fichier ? "etablissements.logo.changer" : "etablissements.logo.ajouter")}
+                      </Button>
+                      {(brouillon.fichier || (brouillon.logo && !brouillon.retirerLogo)) && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="gap-1 text-red-600 hover:text-red-700"
+                          onClick={() => setBrouillon({ ...brouillon, fichier: null, retirerLogo: Boolean(brouillon.logo) })}
+                        >
+                          <X className="h-4 w-4" aria-hidden />
+                          {t("etablissements.logo.retirer")}
+                        </Button>
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{t("etablissements.logo.aide")}</p>
+                  </div>
+                </>
+              )}
               <label className="flex items-center gap-3 text-sm">
                 <Switch checked={brouillon.actif} onCheckedChange={(actif) => setBrouillon({ ...brouillon, actif })} />
                 {t("reutilisations.etablissements.actif")}
@@ -167,6 +300,20 @@ const GestionEtablissements = () => {
       </Dialog>
     </MiseEnPage>
   );
+};
+
+/** Aperçu du logo dans le dialogue : fichier choisi (pas encore envoyé), logo en base, ou sigle. */
+const ApercuLogo = ({ brouillon }: { brouillon: Brouillon }) => {
+  const [url, setUrl] = useState<string | null>(null);
+  const fichier = brouillon.fichier;
+  useEffect(() => {
+    if (!fichier) return setUrl(null);
+    const lien = URL.createObjectURL(fichier);
+    setUrl(lien);
+    return () => URL.revokeObjectURL(lien);
+  }, [fichier]);
+  const logo = url ?? (brouillon.retirerLogo ? null : brouillon.logo);
+  return <LogoEtablissement key={logo ?? "sans"} etablissement={{ nom: brouillon.nom || "?", sigle: brouillon.sigle || null, logo_url: logo }} taille="lg" />;
 };
 
 export default GestionEtablissements;

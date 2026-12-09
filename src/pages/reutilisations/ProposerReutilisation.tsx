@@ -10,12 +10,14 @@ import { MiniatureDonnee } from "@/components/MiniatureDonnee";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectGroup, SelectLabel, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { chargerCategories } from "@/lib/catalogue";
 import { useCatalogueParId, useEtablissements } from "@/hooks/use-reutilisations";
+import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
+import { regrouperParFamille } from "@/lib/etablissements";
 import { useLangue } from "@/hooks/use-langue";
 import { preparerIllustration } from "@/lib/admin-donnees";
 import { feterEnvoi } from "@/lib/confettis";
@@ -432,10 +434,21 @@ const ProposerReutilisation = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={SANS_ETABLISSEMENT}>{t("reutilisations.formulaire.sansEtablissement")}</SelectItem>
-                {(etablissements.data ?? []).map((e) => (
-                  <SelectItem key={e.id} value={e.id}>
-                    {e.sigle ? `${e.sigle} · ${e.nom}` : e.nom}
-                  </SelectItem>
+                {regrouperParFamille(etablissements.data ?? [], langue).map((groupe) => (
+                  <SelectGroup key={groupe.famille ?? "aucune"}>
+                    {groupe.famille && <SelectLabel className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(`etablissements.familles.${groupe.famille}`)}</SelectLabel>}
+                    {groupe.etablissements.map((e) => (
+                      <SelectItem key={e.id} value={e.id}>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <LogoEtablissement etablissement={e} taille="xs" />
+                          <span className="truncate" dir="auto">
+                            {e.sigle ? `${e.sigle} · ${e.nom}` : e.nom}
+                            {e.ville && !e.nom.includes(e.ville) ? ` (${e.ville})` : ""}
+                          </span>
+                        </span>
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
                 ))}
                 <SelectItem value={ETABLISSEMENT_AUTRE}>{t("reutilisations.formulaire.autreEtablissement")}</SelectItem>
               </SelectContent>

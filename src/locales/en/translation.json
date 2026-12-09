@@ -2199,7 +2199,7 @@
       "donneeIndisponible": "Unavailable dataset",
       "equipe": "School and team",
       "champEtablissement": "School",
-      "aideEtablissement": "Only its name will be shown.",
+      "aideEtablissement": "Its logo and name will be shown on your project.",
       "sansEtablissement": "None (personal project)",
       "autreEtablissement": "Other…",
       "champEtablissementAutre": "Name of your school",
@@ -2275,7 +2275,7 @@
     },
     "etablissements": {
       "titre": "Schools",
-      "sousTitre": "The list offered to students who submit a project. Only the name is shown, never a logo.",
+      "sousTitre": "The list offered to students who submit a project, with each school's logo (chosen by you, no partnership implied).",
       "ajouter": "Add a school",
       "modifier": "Edit school",
       "supprimer": "Delete school",
@@ -2416,5 +2416,36 @@
     "filAriane": "Breadcrumb",
     "autresWilayas": "{{theme}}: other wilayas",
     "pour100kCourt": "per 100,000"
+  },
+  "etablissements": {
+    "familles": {
+      "informatique": "Computer science",
+      "polytechnique": "Polytechnics",
+      "ingenierie": "Engineering",
+      "sciences": "Sciences",
+      "sante": "Health",
+      "architecture": "Architecture",
+      "commerce": "Business",
+      "universite": "Universities",
+      "autre": "Others"
+    },
+    "famille": "Family",
+    "sansFamille": "None",
+    "codesMesrs": "MESRS codes",
+    "aideCodes": "Institution codes from the ministry's orientation lists (P04 for ESI Algiers), separated by commas: they link the school to the BAC average series.",
+    "suivies": "Schools tracked",
+    "plusieursSeries": "{{nombre}} series, click again for the next one",
+    "mentionLogos": "Logos belong to their institutions; showing them does not imply any partnership with data-dz.",
+    "logo": {
+      "titre": "Logo",
+      "ajouter": "Add a logo",
+      "changer": "Change the logo",
+      "retirer": "Remove",
+      "aide": "PNG, JPEG or WebP, 512 KB max, ideally square on a transparent background. Only used to recognise the school.",
+      "erreur": {
+        "format": "Format not accepted: PNG, JPEG or WebP only.",
+        "taille": "Logo too large: 512 KB max."
+      }
+    }
   }
 }

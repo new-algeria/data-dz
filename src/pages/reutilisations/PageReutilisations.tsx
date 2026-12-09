@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
 import { MiniatureDonnee } from "@/components/MiniatureDonnee";
+import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { CarteReutilisation } from "@/components/reutilisations/CarteReutilisation";
 import { IdeesProjets } from "@/components/reutilisations/IdeesProjets";
 import { PremierProjet } from "@/components/reutilisations/PremierProjet";
@@ -40,7 +41,8 @@ const PARAMETRES = { type: "type", etablissement: "school", donnee: "dataset" } 
 
 /**
  * /reuses : projets open source faits avec les données de data-dz (analyses, cartes, applications…), proposés par
- * les membres et publiés par l'équipe de modération. L'établissement est affiché par son nom, jamais par son logo.
+ * les membres et publiés par l'équipe de modération. L'établissement est affiché avec son logo (déposé par un admin) et
+ * son nom ; une mention rappelle que les logos n'indiquent aucun partenariat.
  */
 const PageReutilisations = () => {
   const { t } = useTranslation();
@@ -176,7 +178,12 @@ const PageReutilisations = () => {
                     <SelectItem value={TOUS}>{t("reutilisations.filtres.tousEtablissements")}</SelectItem>
                     {etablissements.map((e) => (
                       <SelectItem key={e.valeur} value={e.valeur} title={e.complet}>
-                        {e.nom}
+                        <span className="flex min-w-0 items-center gap-2">
+                          {(e.sigle || e.logo) && <LogoEtablissement etablissement={{ nom: e.complet, sigle: e.sigle, logo_url: e.logo }} taille="xs" />}
+                          <span className="truncate" dir="auto">
+                            {e.nom}
+                          </span>
+                        </span>
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -221,11 +228,14 @@ const PageReutilisations = () => {
                 )}
               </div>
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {resultats.map((r) => (
-                  <CarteReutilisation key={r.id} reutilisation={r} catalogue={catalogue.parId} />
-                ))}
-              </div>
+              <>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {resultats.map((r) => (
+                    <CarteReutilisation key={r.id} reutilisation={r} catalogue={catalogue.parId} />
+                  ))}
+                </div>
+                {resultats.some((r) => r.etablissements?.logo_url) && <p className="mt-4 text-xs text-muted-foreground">{t("etablissements.mentionLogos")}</p>}
+              </>
             )}
           </div>
         </section>

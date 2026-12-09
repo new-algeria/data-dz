@@ -20,6 +20,8 @@ import {
 } from "@/lib/detecterVisuel";
 import { localeNombres } from "@/lib/fichiers";
 import { cn } from "@/lib/utils";
+import { aDesEcoles } from "@/lib/etablissements";
+import { EcolesSuivies } from "./EcolesSuivies";
 
 // Couleurs des séries, lisibles en clair comme en sombre (palette Tailwind du site).
 const COULEURS = [
@@ -291,6 +293,9 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, hauteur }: GraphiqueVisuelP
         </ul>
       )}
       {unite && <p className="sr-only">{t("visuel.unite", { unite })}</p>}
+      {visuel.genre === "courbe" && visuel.dimensions.length === 1 && series.length > 1 && aDesEcoles(lignes) && (
+        <EcolesSuivies lignes={lignes} colonneSerie={visuel.dimensions[0]} serie={serie} onChoisir={setSerie} />
+      )}
     </div>
   );
 };
