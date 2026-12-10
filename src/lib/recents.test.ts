@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { estRecente, recentsEnPremier, seuilNouveautes } from "./recents";
+import { dernieresNouveautes, estRecente, recentsEnPremier, seuilNouveautes } from "./recents";
 
 const maintenant = Date.parse("2026-10-29T12:00:00Z");
 const jours = (n: number) => new Date(maintenant - n * 24 * 60 * 60 * 1000).toISOString();
@@ -50,5 +50,18 @@ describe("données récentes", () => {
     expect(recentsEnPremier(liste, ancien, maintenant).map((d) => d.slug)).toEqual(["recente-1", "recente-2", "b", "a", "c"]);
     const sansRecente = liste.filter((d) => !d.slug.startsWith("recente"));
     expect(recentsEnPremier(sansRecente, ancien, maintenant)).toBe(sansRecente);
+  });
+});
+
+describe("dernieresNouveautes", () => {
+  const d = (slug: string, publie_le: string | null) => ({ slug, publie_le, cree_le: undefined });
+  const seuil = Date.parse("2026-11-01T00:00:00Z");
+  it("garde les ajouts après le seuil, du plus récent au plus ancien", () => {
+    const liste = [d("ancien", "2026-10-01T00:00:00Z"), d("a", "2026-11-05T00:00:00Z"), d("b", "2026-12-01T00:00:00Z"), d("sans", null)];
+    expect(dernieresNouveautes(liste, seuil).map((x) => x.slug)).toEqual(["b", "a"]);
+    expect(dernieresNouveautes(liste, seuil, 1).map((x) => x.slug)).toEqual(["b"]);
+  });
+  it("rien tant que le seuil est inconnu", () => {
+    expect(dernieresNouveautes([d("a", "2026-12-01T00:00:00Z")], null)).toEqual([]);
   });
 });

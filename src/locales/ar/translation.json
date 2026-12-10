@@ -104,7 +104,12 @@
       }
     },
     "titreLiaison": "",
-    "balade": "جولة ثلاثية الأبعاد"
+    "balade": "جولة ثلاثية الأبعاد",
+    "nouveautes": {
+      "titre": "جديد على data-dz",
+      "sousTitre": "آخر البيانات المضافة إلى الفهرس.",
+      "toutLeCatalogue": "الفهرس كاملًا"
+    }
   },
   "statistiques": {
     "donnees": "مجموعات البيانات",
@@ -194,7 +199,48 @@
     "filtrerFormat": "الصيغة",
     "tousFormats": "كل الصيغ",
     "wilayaRecherche": "تم التعرّف على الولاية: {{wilaya}}. تُفتح خرائط البطاقات مباشرة على هذه الولاية.",
-    "wilayaChiffres": "{{wilaya}} بالأرقام"
+    "wilayaChiffres": "{{wilaya}} بالأرقام",
+    "navigation": {
+      "precedents": "السابق",
+      "suivants": "التالي",
+      "filtres": "التصفية",
+      "voirResultats_zero": "عرض النتائج",
+      "voirResultats_one": "عرض نتيجة واحدة",
+      "voirResultats_two": "عرض نتيجتين",
+      "voirResultats_few": "عرض {{count}} نتائج",
+      "voirResultats_many": "عرض {{count}} نتيجة",
+      "voirResultats_other": "عرض {{count}} نتيجة",
+      "position": "{{vus}} / {{total}}",
+      "resume_zero": "لا توجد مجموعات بيانات",
+      "resume_one": "مجموعة بيانات واحدة مرتبة حسب الموضوع",
+      "resume_two": "مجموعتا بيانات مرتبتان حسب الموضوع",
+      "resume_few": "{{count}} مجموعات بيانات مرتبة حسب الموضوع",
+      "resume_many": "{{count}} مجموعة بيانات مرتبة حسب الموضوع",
+      "resume_other": "{{count}} مجموعة بيانات مرتبة حسب الموضوع",
+      "voirGrille": "عرض الكل في شبكة",
+      "voirRangees": "العرض حسب الموضوع",
+      "plusTelechargees": "الأكثر تحميلًا",
+      "voirTout_zero": "عرض الكل",
+      "voirTout_one": "عرض البيانات",
+      "voirTout_two": "عرض الاثنين",
+      "voirTout_few": "عرض الـ {{count}}",
+      "voirTout_many": "عرض الـ {{count}}",
+      "voirTout_other": "عرض الـ {{count}}",
+      "autresThemes_zero": "عرض المواضيع الأخرى",
+      "autresThemes_one": "عرض موضوع آخر",
+      "autresThemes_two": "عرض موضوعين آخرين",
+      "autresThemes_few": "عرض {{count}} مواضيع أخرى",
+      "autresThemes_many": "عرض {{count}} موضوعًا آخر",
+      "autresThemes_other": "عرض {{count}} موضوع آخر",
+      "voirToutCatalogue_zero": "عرض الفهرس كاملًا",
+      "voirToutCatalogue_one": "عرض الفهرس كاملًا ({{count}})",
+      "voirToutCatalogue_two": "عرض الفهرس كاملًا ({{count}})",
+      "voirToutCatalogue_few": "عرض الفهرس كاملًا ({{count}})",
+      "voirToutCatalogue_many": "عرض الفهرس كاملًا ({{count}})",
+      "voirToutCatalogue_other": "عرض الفهرس كاملًا ({{count}})",
+      "haut": "العودة إلى أعلى الفهرس",
+      "toutesThematiques": "كل المواضيع"
+    }
   },
   "fiche": {
     "sources": {
@@ -1786,10 +1832,7 @@
   },
   "thematiques": {
     "titre": "المواضيع",
-    "titreAccueil": "استكشف حسب الموضوع",
-    "sousTitre": "الصحة، التعليم، النقل… اعثر على بيانات أي مجال بنقرة واحدة.",
     "sousTitrePage": "كل مواضيع الفهرس مع أحدث بياناتها.",
-    "voirToutes": "عرض كل المواضيع",
     "nbDonnees_zero": "لا توجد مجموعات بيانات",
     "nbDonnees_one": "مجموعة بيانات واحدة",
     "nbDonnees_two": "مجموعتا بيانات",

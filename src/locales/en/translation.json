@@ -96,7 +96,12 @@
       }
     },
     "titreLiaison": "in",
-    "balade": "Take the 3D walk"
+    "balade": "Take the 3D walk",
+    "nouveautes": {
+      "titre": "New on data-dz",
+      "sousTitre": "The latest datasets added to the catalogue.",
+      "toutLeCatalogue": "Whole catalogue"
+    }
   },
   "statistiques": {
     "donnees": "Datasets",
@@ -163,7 +168,28 @@
     "filtrerFormat": "Format",
     "tousFormats": "All formats",
     "wilayaRecherche": "Wilaya recognised: {{wilaya}}. Dataset maps open directly on this wilaya.",
-    "wilayaChiffres": "See {{wilaya}} in figures"
+    "wilayaChiffres": "See {{wilaya}} in figures",
+    "navigation": {
+      "precedents": "Previous",
+      "suivants": "Next",
+      "filtres": "Filters",
+      "voirResultats_one": "Show {{count}} result",
+      "voirResultats_other": "Show {{count}} results",
+      "position": "{{vus}} / {{total}}",
+      "resume_one": "{{count}} dataset, grouped by theme",
+      "resume_other": "{{count}} datasets, grouped by theme",
+      "voirGrille": "View all as a grid",
+      "voirRangees": "View by theme",
+      "plusTelechargees": "Most downloaded",
+      "voirTout_one": "See the dataset",
+      "voirTout_other": "See all {{count}}",
+      "autresThemes_one": "Show {{count}} more theme",
+      "autresThemes_other": "Show {{count}} more themes",
+      "voirToutCatalogue_one": "See the whole catalogue ({{count}})",
+      "voirToutCatalogue_other": "See the whole catalogue ({{count}})",
+      "haut": "Back to catalogue top",
+      "toutesThematiques": "All themes"
+    }
   },
   "fiche": {
     "sources": {
@@ -1644,10 +1670,7 @@
   },
   "thematiques": {
     "titre": "Themes",
-    "titreAccueil": "Explore by theme",
-    "sousTitre": "Health, education, transport… find a field's data in one click.",
     "sousTitrePage": "Every theme in the catalogue, with its latest datasets.",
-    "voirToutes": "See all themes",
     "nbDonnees_one": "{{count}} dataset",
     "nbDonnees_other": "{{count}} datasets",
     "voirDonnees_one": "See the dataset",

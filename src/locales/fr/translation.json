@@ -96,7 +96,12 @@
       }
     },
     "titreLiaison": "en",
-    "balade": "Se balader en 3D"
+    "balade": "Se balader en 3D",
+    "nouveautes": {
+      "titre": "Nouveau sur data-dz",
+      "sousTitre": "Les dernières données ajoutées au catalogue.",
+      "toutLeCatalogue": "Tout le catalogue"
+    }
   },
   "statistiques": {
     "donnees": "Jeux de données",
@@ -163,7 +168,28 @@
     "filtrerFormat": "Format",
     "tousFormats": "Tous les formats",
     "wilayaRecherche": "Wilaya reconnue : {{wilaya}}. Les cartes des fiches s'ouvrent directement sur cette wilaya.",
-    "wilayaChiffres": "Voir {{wilaya}} en chiffres"
+    "wilayaChiffres": "Voir {{wilaya}} en chiffres",
+    "navigation": {
+      "precedents": "Précédents",
+      "suivants": "Suivants",
+      "filtres": "Filtres",
+      "voirResultats_one": "Voir {{count}} résultat",
+      "voirResultats_other": "Voir les {{count}} résultats",
+      "position": "{{vus}} / {{total}}",
+      "resume_one": "{{count}} jeu de données, rangé par thème",
+      "resume_other": "{{count}} jeux de données, rangés par thème",
+      "voirGrille": "Tout voir en grille",
+      "voirRangees": "Vue par thème",
+      "plusTelechargees": "Les plus téléchargées",
+      "voirTout_one": "Voir la donnée",
+      "voirTout_other": "Voir les {{count}}",
+      "autresThemes_one": "Afficher {{count}} autre thème",
+      "autresThemes_other": "Afficher les {{count}} autres thèmes",
+      "voirToutCatalogue_one": "Voir tout le catalogue ({{count}})",
+      "voirToutCatalogue_other": "Voir tout le catalogue ({{count}})",
+      "haut": "Haut du catalogue",
+      "toutesThematiques": "Toutes les thématiques"
+    }
   },
   "fiche": {
     "sources": {
@@ -1644,10 +1670,7 @@
   },
   "thematiques": {
     "titre": "Thématiques",
-    "titreAccueil": "Explorer par thématique",
-    "sousTitre": "Santé, éducation, transport… trouvez les données d'un domaine en un clic.",
     "sousTitrePage": "Toutes les thématiques du catalogue, avec leurs données les plus récentes.",
-    "voirToutes": "Voir toutes les thématiques",
     "nbDonnees_one": "{{count}} jeu de données",
     "nbDonnees_other": "{{count}} jeux de données",
     "voirDonnees_one": "Voir le jeu de données",
