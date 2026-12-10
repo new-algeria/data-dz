@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cartesVues, modeCatalogue, noterPosition, plusTelechargees, positionNotee, progression, rangeesParCategorie } from "./navigation-catalogue";
+import { cartesVues, modeCatalogue, noterPosition, plusTelechargees, positionNotee, positionSuivante, progression, rangeesParCategorie } from "./navigation-catalogue";
 
 const d = (slug: string, categorie_slug: string | null, nb_telechargements = 0, nb_vues = 0) => ({ slug, categorie_slug, nb_telechargements, nb_vues });
 
@@ -63,5 +63,19 @@ describe("position notée", () => {
     expect(positionNotee("", { getItem: () => "{abîmé" })).toBeNull();
     expect(positionNotee("", { getItem: () => { throw new Error("bloqué"); } })).toBeNull();
     expect(() => noterPosition({ recherche: "", nbVisibles: 1, defilement: 0 }, { setItem: () => { throw new Error("plein"); } })).not.toThrow();
+  });
+});
+
+describe("positionSuivante", () => {
+  it("avance d'une carte, sans dépasser la fin", () => {
+    expect(positionSuivante(0, 1000, 3000, 350)).toBe(350);
+    expect(positionSuivante(1800, 1000, 3000, 350)).toBe(2000);
+  });
+  it("revient au début une fois au bout", () => {
+    expect(positionSuivante(1999, 1000, 3000, 350)).toBe(0);
+  });
+  it("rien si tout tient à l'écran", () => {
+    expect(positionSuivante(0, 1000, 1000, 350)).toBeNull();
+    expect(positionSuivante(0, 1000, 3000, 0)).toBeNull();
   });
 });

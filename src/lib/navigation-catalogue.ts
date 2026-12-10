@@ -133,3 +133,19 @@ function stockageSession(): Storage | null {
     return null;
   }
 }
+
+/** Défilement automatique d'une rangée au centre de l'écran : une carte toutes les `INTERVALLE_DEFILEMENT_MS`. */
+export const INTERVALLE_DEFILEMENT_MS = 4000;
+/** Après un geste du visiteur (survol, toucher, molette, clavier), la rangée reste immobile au moins ce temps-là. */
+export const PAUSE_APRES_GESTE_MS = 10_000;
+
+/**
+ * Position suivante (distance au début, toujours positive, même en arabe) : une carte plus loin, ou retour au
+ * début si la fin de la rangée est atteinte. `null` si la rangée tient entièrement à l'écran.
+ */
+export function positionSuivante(position: number, largeurVisible: number, largeurTotale: number, pas: number): number | null {
+  const maximum = largeurTotale - largeurVisible;
+  if (maximum <= 1 || pas <= 0) return null;
+  if (position >= maximum - 2) return 0;
+  return Math.min(maximum, position + pas);
+}
