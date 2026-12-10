@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowDownWideNarrow, Compass, FileText, MapPin, RotateCcw, Search, SearchX } from "lucide-react";
+import { ArrowDown, ArrowDownWideNarrow, ArrowUp, Compass, FileText, LayoutGrid, MapPin, RotateCcw, Rows3, Search, SearchX, SlidersHorizontal, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,6 +14,8 @@ import { EtatErreur } from "@/components/EtatErreur";
 import { BoutonBalade } from "@/components/accueil/BoutonBalade";
 import { BandeauSources } from "@/components/accueil/BandeauSources";
 import { CarteDonnee, CarteDonneeSquelette } from "@/components/catalogue/CarteDonnee";
+import { CaseRangee, RangeeCatalogue } from "@/components/catalogue/RangeeCatalogue";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { BandeauRessourcesIA } from "@/components/ressources-ia/BandeauRessourcesIA";
 import { GlobeAccueil } from "@/components/accueil/GlobeAccueil";
 import { RechercheHero } from "@/components/accueil/RechercheHero";
@@ -44,6 +46,19 @@ import { routes } from "@/lib/routes";
 import { useLangue } from "@/hooks/use-langue";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
 import { telechargementsRessource } from "@/lib/fiche";
+import { useThematiques } from "@/hooks/use-thematiques";
+import {
+  cartesVues,
+  modeCatalogue,
+  noterPosition,
+  PARAMETRE_VUE,
+  plusTelechargees,
+  positionNotee,
+  progression,
+  RANGEES_VISIBLES,
+  rangeesParCategorie,
+  VUE_GRILLE,
+} from "@/lib/navigation-catalogue";
 
 const TOUTES_CATEGORIES = "toutes";
 const TOUTES_WILAYAS = "toutes";
@@ -66,7 +81,17 @@ const Catalogue = () => {
   const terme = useValeurDifferee(saisie.trim());
   // Wilaya citée dans la recherche (« pharmacies oran ») : l'API la retire des mots, les fiches s'ouvrent dessus.
   const wilayaRecherche = useMemo(() => analyserRecherche(terme).wilaya, [terme]);
-  const [nbVisibles, setNbVisibles] = useState(TAILLE_PAGE);
+  // Retour depuis une fiche (bouton « Précédent ») : même nombre de cartes et même défilement qu'au départ.
+  const typeNavigation = useNavigationType();
+  const [positionRetour] = useState(() => (typeNavigation === "POP" ? positionNotee(window.location.search) : null));
+  const [nbVisibles, setNbVisibles] = useState(() => Math.max(TAILLE_PAGE, positionRetour?.nbVisibles ?? 0));
+  const vue = parametres.get(PARAMETRE_VUE);
+  const [toutesRangees, setToutesRangees] = useState(false);
+  const [filtresOuverts, setFiltresOuverts] = useState(false);
+  /** Grille affichée : sert à compter les cartes déjà passées (indicateur de position). */
+  const grille = useRef<HTMLDivElement>(null);
+  const [nbVues, setNbVues] = useState(0);
+  const [hautVisible, setHautVisible] = useState(false);
   /** Repère sous la grille : quand il approche de l'écran, la page suivante s'affiche toute seule. */
   const sentinelle = useRef<HTMLDivElement>(null);
 
@@ -82,9 +107,14 @@ const Catalogue = () => {
     );
   }, [terme, setParametres]);
 
+  // Nouveaux filtres : on repart des 12 premières cartes. Au premier rendu, on garde celles retrouvées au retour d'une fiche.
+  const cleFiltres = JSON.stringify([terme, categorie, wilaya, format, vue]);
+  const filtresPrecedents = useRef(cleFiltres);
   useEffect(() => {
+    if (filtresPrecedents.current === cleFiltres) return;
+    filtresPrecedents.current = cleFiltres;
     setNbVisibles(TAILLE_PAGE);
-  }, [terme, categorie, wilaya, format]);
+  }, [cleFiltres]);
 
   const requeteCategories = useQuery({
     queryKey: ["categories"],
@@ -130,7 +160,8 @@ const Catalogue = () => {
   // Lien vers « /…#catalog » (thématique, recherche depuis une autre page) : on descend jusqu'au catalogue.
   const emplacement = useLocation();
   useEffect(() => {
-    if (emplacement.hash !== "#catalog") return;
+    // Au retour d'une fiche, la position notée l'emporte sur l'ancre.
+    if (emplacement.hash !== "#catalog" || positionRetour) return;
     const minuteur = window.setTimeout(
       () =>
         document.getElementById("catalog")?.scrollIntoView({
@@ -140,7 +171,7 @@ const Catalogue = () => {
       50
     );
     return () => window.clearTimeout(minuteur);
-  }, [emplacement.key, emplacement.hash]);
+  }, [emplacement.key, emplacement.hash, positionRetour]);
 
   const categoriesParSlug = useMemo(
     () => new Map((requeteCategories.data ?? []).map((cat) => [cat.slug, cat])),
@@ -219,6 +250,81 @@ const Catalogue = () => {
     return recentsEnPremier(trierDonnees(filtrees, tri, langue), seuil);
   }, [requeteCatalogue.data, wilaya, format, tri, langue, seuil]);
   const filtresActifs = Boolean(saisie.trim() || categorie || wilaya || format);
+  const nbFiltres = [categorie, wilaya, format].filter(Boolean).length + (tri === TRI_PAR_DEFAUT ? 0 : 1);
+  const mode = modeCatalogue({ filtresActifs, triChoisi: tri !== TRI_PAR_DEFAUT, vue });
+  const { thematiques } = useThematiques(0);
+  const rangees = useMemo(
+    () => (mode === "rangees" ? rangeesParCategorie(listeDonnees, requeteCategories.data ?? []) : []),
+    [mode, listeDonnees, requeteCategories.data]
+  );
+  const populaires = useMemo(() => (mode === "rangees" ? plusTelechargees(listeDonnees) : []), [mode, listeDonnees]);
+
+  const voirGrille = () => {
+    setParametres(
+      (precedents) => {
+        const suivants = new URLSearchParams(precedents);
+        suivants.set(PARAMETRE_VUE, VUE_GRILLE);
+        return suivants;
+      },
+      { replace: true }
+    );
+    defilerAuCatalogue();
+  };
+  const voirRangees = () => {
+    setParametres(
+      (precedents) => {
+        const suivants = new URLSearchParams(precedents);
+        suivants.delete(PARAMETRE_VUE);
+        return suivants;
+      },
+      { replace: true }
+    );
+    defilerAuCatalogue();
+  };
+  const voirCategorie = (slug: string) => {
+    choisirCategorie(slug);
+    defilerAuCatalogue();
+  };
+
+  // Position notée juste avant d'ouvrir une fiche depuis une carte du catalogue.
+  const noterAvantFiche = (evenement: { target: EventTarget }) => {
+    if (!(evenement.target as HTMLElement).closest("[data-carte-catalogue] a")) return;
+    noterPosition({ recherche: window.location.search, nbVisibles, defilement: window.scrollY });
+  };
+
+  // Retour d'une fiche : une fois le catalogue affiché, on redescend où l'on était (après le ScrollToTop du routeur).
+  const positionRestauree = useRef(false);
+  useEffect(() => {
+    if (!positionRetour || positionRestauree.current || !requeteCatalogue.isSuccess) return;
+    positionRestauree.current = true;
+    const minuteurs = [0, 120, 400].map((delai) =>
+      window.setTimeout(() => window.scrollTo({ top: positionRetour.defilement, behavior: "auto" }), delai)
+    );
+    return () => minuteurs.forEach((minuteur) => window.clearTimeout(minuteur));
+  }, [positionRetour, requeteCatalogue.isSuccess]);
+
+  // Indicateur de position (« 36 / 210 ») et bouton « Haut du catalogue » : recalculés au défilement, une fois par image.
+  useEffect(() => {
+    let image = 0;
+    const mesurer = () => {
+      image = 0;
+      const catalogue = document.getElementById("catalog");
+      setHautVisible(Boolean(catalogue && catalogue.getBoundingClientRect().top < -1.5 * window.innerHeight));
+      const cartes = grille.current?.querySelectorAll<HTMLElement>("[data-carte-catalogue]");
+      setNbVues(cartes ? cartesVues([...cartes].map((carte) => carte.getBoundingClientRect().top), window.innerHeight) : 0);
+    };
+    const demander = () => {
+      if (!image) image = window.requestAnimationFrame(mesurer);
+    };
+    mesurer();
+    window.addEventListener("scroll", demander, { passive: true });
+    window.addEventListener("resize", demander);
+    return () => {
+      window.removeEventListener("scroll", demander);
+      window.removeEventListener("resize", demander);
+      if (image) window.cancelAnimationFrame(image);
+    };
+  }, [mode, nbVisibles, listeDonnees]);
   // Recherche seule (sans autre filtre), réponse reçue et vide : le terme est noté, anonymement, pour /admin/analytics.
   useRechercheSansResultat(
     terme,
@@ -254,6 +360,92 @@ const Catalogue = () => {
     observateur.observe(element);
     return () => observateur.disconnect();
   }, [resteAAfficher, nbVisibles]);
+
+  // Thème, wilaya, format et tri : en ligne à partir de « xl », dans le panneau « Filtres » en dessous.
+  const selecteurs = (
+    <>
+            <Select value={categorie ?? TOUTES_CATEGORIES} onValueChange={choisirCategorie}>
+              <SelectTrigger className="min-w-0 w-full bg-white text-start dark:bg-gray-900 xl:w-44" aria-label={t("catalogue.categorie")}>
+                <div className="flex min-w-0 items-center gap-2">
+                  <IconeCategorie icone={categorie ? categoriesParSlug.get(categorie)?.icone ?? null : null} />
+                  <SelectValue className="min-w-0 truncate">
+                    {categorie
+                      ? texteTraduit(categoriesParSlug.get(categorie)?.nom, langue) || categorie
+                      : t("catalogue.categorie")}
+                  </SelectValue>
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={TOUTES_CATEGORIES}>
+                  <span className="flex min-w-0 items-center gap-2">
+                    <IconeCategorie icone={null} />
+                    <span className="truncate">{t("catalogue.toutesCategories")}</span>
+                  </span>
+                </SelectItem>
+                {requeteCategories.data?.map((cat) => (
+                  <SelectItem key={cat.slug} value={cat.slug}>
+                    <span className="flex min-w-0 items-center gap-2">
+                      <IconeCategorie icone={cat.icone} />
+                      <span className="truncate">{texteTraduit(cat.nom, langue)}</span>
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={wilaya ?? TOUTES_WILAYAS} onValueChange={(valeur) => choisirFiltre("wilaya", valeur, TOUTES_WILAYAS)}>
+              <SelectTrigger className="min-w-0 w-full bg-white text-start dark:bg-gray-900 xl:w-40" aria-label={t("catalogue.filtrerWilaya")}>
+                <div className="flex min-w-0 items-center gap-2">
+                  <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <SelectValue className="min-w-0 truncate">
+                    {wilaya
+                      ? texteTraduit(requeteWilayas.data?.find((item) => item.code === wilaya)?.nom, langue) || wilaya
+                      : t("catalogue.filtrerWilaya")}
+                  </SelectValue>
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={TOUTES_WILAYAS}>{t("catalogue.toutesWilayas")}</SelectItem>
+                {requeteWilayas.data?.map((item) => (
+                  <SelectItem key={item.code} value={item.code}>
+                    {texteTraduit(item.nom, langue) || item.code}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={format ?? TOUS_FORMATS} onValueChange={(valeur) => choisirFiltre("format", valeur, TOUS_FORMATS)}>
+              <SelectTrigger className="min-w-0 w-full bg-white text-start dark:bg-gray-900 xl:w-32" aria-label={t("catalogue.filtrerFormat")}>
+                <div className="flex min-w-0 items-center gap-2">
+                  <FileText className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <SelectValue className="min-w-0 truncate">{format ? format.toUpperCase() : t("catalogue.filtrerFormat")}</SelectValue>
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={TOUS_FORMATS}>{t("catalogue.tousFormats")}</SelectItem>
+                {formatsDisponibles.map((valeur) => (
+                  <SelectItem key={valeur} value={valeur}>{valeur.toUpperCase()}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={tri} onValueChange={choisirTri}>
+              <SelectTrigger className="min-w-0 w-full bg-white dark:bg-gray-900 xl:w-36" aria-label={t("catalogue.tri.libelle")}>
+                {/* div et non span : le déclencheur force ses span directs sur une seule ligne (line-clamp). */}
+                <div className="flex min-w-0 items-center gap-2 text-start">
+                  <ArrowDownWideNarrow className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <span className="truncate">
+                    <SelectValue>{t(`catalogue.tri.court.${tri}`)}</SelectValue>
+                  </span>
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                {TRIS.map((valeur) => (
+                  <SelectItem key={valeur} value={valeur}>
+                    {t(`catalogue.tri.${valeur}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+    </>
+  );
 
   return (
     <div className="min-h-screen flex flex-col dark:bg-[#020817]">
@@ -364,7 +556,7 @@ const Catalogue = () => {
         <EncartMaWilaya />
       </div>
 
-      <section id="catalog" className="scroll-mt-16 py-14 px-4 bg-accent dark:bg-inherit flex-1">
+      <section id="catalog" onClickCapture={noterAvantFiche} className="scroll-mt-16 py-14 px-4 bg-accent dark:bg-inherit flex-1">
         <div className="max-w-7xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
@@ -376,111 +568,98 @@ const Catalogue = () => {
             {t("catalogue.titre")}
           </motion.h2>
 
-          {/* Filtres visibles : recherche, thème, wilaya, formats disponibles et tri. */}
-          <div className="mb-6 grid grid-cols-2 gap-3 xl:flex xl:items-center">
-            <div className="relative col-span-2 xl:w-80 xl:flex-none">
-              <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden />
-              <Input
-                type="search"
-                value={saisie}
-                onChange={(event) => setSaisie(event.target.value)}
-                placeholder={t("navbar.rechercher")}
-                aria-label={t("catalogue.rechercheLabel")}
-                className="ps-9 bg-white dark:bg-gray-900"
-              />
+          {/* Barre collante sous l'en-tête : recherche et filtres toujours à portée, avec la position dans la grille.
+              Sous « xl » : recherche, bouton « Filtres » (panneau par le bas) et pastilles des thématiques. */}
+          <div className="sticky top-16 z-30 -mx-4 mb-6 bg-accent/95 px-4 pb-3 pt-3 backdrop-blur supports-[backdrop-filter]:bg-accent/80 dark:bg-[#020817]/90">
+            <div className="flex items-center gap-3">
+              <div className="relative min-w-0 flex-1 xl:w-80 xl:flex-none">
+                <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden />
+                <Input
+                  type="search"
+                  value={saisie}
+                  onChange={(event) => setSaisie(event.target.value)}
+                  placeholder={t("navbar.rechercher")}
+                  aria-label={t("catalogue.rechercheLabel")}
+                  className="ps-9 bg-white dark:bg-gray-900"
+                />
+              </div>
+              <div className="hidden xl:contents">
+                {selecteurs}
+                {filtresActifs && (
+                  <Button type="button" variant="outline" size="icon" onClick={reinitialiser} title={t("catalogue.reinitialiser")} aria-label={t("catalogue.reinitialiser")}>
+                    <RotateCcw className="h-4 w-4" aria-hidden />
+                  </Button>
+                )}
+              </div>
+              <Sheet open={filtresOuverts} onOpenChange={setFiltresOuverts}>
+                <SheetTrigger asChild>
+                  <Button type="button" variant="outline" className="relative shrink-0 bg-white dark:bg-gray-900 xl:hidden">
+                    <SlidersHorizontal className="h-4 w-4" aria-hidden />
+                    <span className="max-[380px]:sr-only">{t("catalogue.navigation.filtres")}</span>
+                    {nbFiltres > 0 && (
+                      <span className="absolute -top-2 -end-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1 text-xs font-bold text-white">
+                        {nbFiltres}
+                      </span>
+                    )}
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="bottom" className="max-h-[85svh] overflow-y-auto rounded-t-2xl">
+                  <SheetHeader className="text-start">
+                    <SheetTitle>{t("catalogue.navigation.filtres")}</SheetTitle>
+                    <SheetDescription>{t("catalogue.resultats", { count: listeDonnees.length })}</SheetDescription>
+                  </SheetHeader>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">{selecteurs}</div>
+                  <div className="mt-6 flex gap-3">
+                    {filtresActifs && (
+                      <Button type="button" variant="outline" onClick={reinitialiser} className="flex-1">
+                        <RotateCcw className="h-4 w-4" aria-hidden />
+                        {t("catalogue.reinitialiser")}
+                      </Button>
+                    )}
+                    <Button type="button" onClick={() => setFiltresOuverts(false)} className="flex-1 bg-emerald-700 text-white hover:bg-emerald-800">
+                      {t("catalogue.navigation.voirResultats", { count: listeDonnees.length })}
+                    </Button>
+                  </div>
+                </SheetContent>
+              </Sheet>
+              {mode === "grille" && listeDonnees.length > 0 && (
+                <span className="shrink-0 whitespace-nowrap text-sm font-medium tabular-nums text-muted-foreground xl:ms-auto" aria-hidden>
+                  {t("catalogue.navigation.position", { vus: Math.min(nbVues, listeDonnees.length), total: listeDonnees.length })}
+                </span>
+              )}
             </div>
-            <Select value={categorie ?? TOUTES_CATEGORIES} onValueChange={choisirCategorie}>
-              <SelectTrigger className="min-w-0 w-full bg-white text-start dark:bg-gray-900 xl:w-44" aria-label={t("catalogue.categorie")}>
-                <div className="flex min-w-0 items-center gap-2">
-                  <IconeCategorie icone={categorie ? categoriesParSlug.get(categorie)?.icone ?? null : null} />
-                  <SelectValue className="min-w-0 truncate">
-                    {categorie
-                      ? texteTraduit(categoriesParSlug.get(categorie)?.nom, langue) || categorie
-                      : t("catalogue.categorie")}
-                  </SelectValue>
-                </div>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={TOUTES_CATEGORIES}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <IconeCategorie icone={null} />
-                    <span className="truncate">{t("catalogue.toutesCategories")}</span>
-                  </span>
-                </SelectItem>
-                {requeteCategories.data?.map((cat) => (
-                  <SelectItem key={cat.slug} value={cat.slug}>
-                    <span className="flex min-w-0 items-center gap-2">
-                      <IconeCategorie icone={cat.icone} />
-                      <span className="truncate">{texteTraduit(cat.nom, langue)}</span>
-                    </span>
-                  </SelectItem>
+            {thematiques.length > 0 && (
+              <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] xl:hidden">
+                <button
+                  type="button"
+                  onClick={() => choisirCategorie(TOUTES_CATEGORIES)}
+                  className={`shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium ${!categorie ? "border-emerald-600 bg-emerald-600 text-white" : "bg-white dark:bg-gray-900"}`}
+                  aria-pressed={!categorie}
+                >
+                  {t("catalogue.toutesCategories")}
+                </button>
+                {thematiques.map(({ categorie: cat, nb }) => (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    onClick={() => choisirCategorie(cat.slug)}
+                    className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium ${categorie === cat.slug ? "border-emerald-600 bg-emerald-600 text-white" : "bg-white dark:bg-gray-900"}`}
+                    aria-pressed={categorie === cat.slug}
+                  >
+                    <IconeCategorie icone={cat.icone} />
+                    {texteTraduit(cat.nom, langue)}
+                    <span className="opacity-70 tabular-nums">{nb}</span>
+                  </button>
                 ))}
-              </SelectContent>
-            </Select>
-            <Select value={wilaya ?? TOUTES_WILAYAS} onValueChange={(valeur) => choisirFiltre("wilaya", valeur, TOUTES_WILAYAS)}>
-              <SelectTrigger className="min-w-0 w-full bg-white text-start dark:bg-gray-900 xl:w-40" aria-label={t("catalogue.filtrerWilaya")}>
-                <div className="flex min-w-0 items-center gap-2">
-                  <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <SelectValue className="min-w-0 truncate">
-                    {wilaya
-                      ? texteTraduit(requeteWilayas.data?.find((item) => item.code === wilaya)?.nom, langue) || wilaya
-                      : t("catalogue.filtrerWilaya")}
-                  </SelectValue>
-                </div>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={TOUTES_WILAYAS}>{t("catalogue.toutesWilayas")}</SelectItem>
-                {requeteWilayas.data?.map((item) => (
-                  <SelectItem key={item.code} value={item.code}>
-                    {texteTraduit(item.nom, langue) || item.code}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select value={format ?? TOUS_FORMATS} onValueChange={(valeur) => choisirFiltre("format", valeur, TOUS_FORMATS)}>
-              <SelectTrigger className="min-w-0 w-full bg-white text-start dark:bg-gray-900 xl:w-32" aria-label={t("catalogue.filtrerFormat")}>
-                <div className="flex min-w-0 items-center gap-2">
-                  <FileText className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <SelectValue className="min-w-0 truncate">{format ? format.toUpperCase() : t("catalogue.filtrerFormat")}</SelectValue>
-                </div>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={TOUS_FORMATS}>{t("catalogue.tousFormats")}</SelectItem>
-                {formatsDisponibles.map((valeur) => (
-                  <SelectItem key={valeur} value={valeur}>{valeur.toUpperCase()}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select value={tri} onValueChange={choisirTri}>
-              <SelectTrigger className="min-w-0 w-full bg-white dark:bg-gray-900 xl:w-36" aria-label={t("catalogue.tri.libelle")}>
-                {/* div et non span : le déclencheur force ses span directs sur une seule ligne (line-clamp). */}
-                <div className="flex min-w-0 items-center gap-2 text-start">
-                  <ArrowDownWideNarrow className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <span className="truncate">
-                    <SelectValue>{t(`catalogue.tri.court.${tri}`)}</SelectValue>
-                  </span>
-                </div>
-              </SelectTrigger>
-              <SelectContent>
-                {TRIS.map((valeur) => (
-                  <SelectItem key={valeur} value={valeur}>
-                    {t(`catalogue.tri.${valeur}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {filtresActifs && (
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                onClick={reinitialiser}
-                className="col-span-2 justify-self-end xl:col-span-1 xl:justify-self-auto"
-                title={t("catalogue.reinitialiser")}
-                aria-label={t("catalogue.reinitialiser")}
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden />
-              </Button>
+              </div>
+            )}
+            {mode === "grille" && listeDonnees.length > 0 && (
+              <div className="absolute inset-x-0 bottom-0 h-0.5 bg-emerald-600/10" aria-hidden>
+                <div
+                  className="h-full bg-emerald-600 transition-[width] duration-200 ease-out"
+                  style={{ width: `${progression(nbVues, listeDonnees.length) * 100}%` }}
+                />
+              </div>
             )}
           </div>
 
@@ -494,9 +673,27 @@ const Catalogue = () => {
             </div>
           ) : (
             <>
-              <p className="text-gray-600 dark:text-gray-400 mb-4" aria-live="polite">
-                {t("catalogue.resultats", { count: listeDonnees.length })}
-              </p>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <p className="text-gray-600 dark:text-gray-400" aria-live="polite">
+                  {mode === "rangees"
+                    ? t("catalogue.navigation.resume", { count: listeDonnees.length, themes: rangees.length })
+                    : t("catalogue.resultats", { count: listeDonnees.length })}
+                </p>
+                {mode === "rangees" ? (
+                  <Button type="button" variant="outline" size="sm" onClick={voirGrille} className="bg-white dark:bg-gray-900">
+                    <LayoutGrid className="h-4 w-4" aria-hidden />
+                    {t("catalogue.navigation.voirGrille")}
+                  </Button>
+                ) : (
+                  !filtresActifs &&
+                  vue === VUE_GRILLE && (
+                    <Button type="button" variant="outline" size="sm" onClick={voirRangees} className="bg-white dark:bg-gray-900">
+                      <Rows3 className="h-4 w-4" aria-hidden />
+                      {t("catalogue.navigation.voirRangees")}
+                    </Button>
+                  )
+                )}
+              </div>
 
               {wilayaRecherche && (
                 <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border bg-card px-4 py-3 text-sm">
@@ -515,7 +712,58 @@ const Catalogue = () => {
 
               {ressourcesIA.length > 0 && <BandeauRessourcesIA ressources={ressourcesIA} recherche={terme} />}
 
-              {listeDonnees.length === 0 ? (
+              {mode === "rangees" && listeDonnees.length > 0 ? (
+                // Sans filtre : une rangée par thématique (les plus téléchargées d'abord) au lieu d'une grille sans fin.
+                <div ref={grille}>
+                  {populaires.length > 0 && (
+                    <RangeeCatalogue
+                      titre={t("catalogue.navigation.plusTelechargees")}
+                      icone={<Star className="h-5 w-5 shrink-0 text-amber-500" aria-hidden />}
+                      voirTout={t("catalogue.navigation.voirTout", { count: listeDonnees.length })}
+                      onVoirTout={voirGrille}
+                    >
+                      {populaires.map((donnee) => (
+                        <CaseRangee key={donnee.slug}>
+                          <div data-carte-catalogue className="h-full">
+                            <CarteDonnee donnee={donnee} categorie={donnee.categorie_slug ? categoriesParSlug.get(donnee.categorie_slug) : undefined} />
+                          </div>
+                        </CaseRangee>
+                      ))}
+                    </RangeeCatalogue>
+                  )}
+                  {(toutesRangees ? rangees : rangees.slice(0, RANGEES_VISIBLES)).map((rangee) => {
+                    const cat = categoriesParSlug.get(rangee.categorie);
+                    return (
+                      <RangeeCatalogue
+                        key={rangee.categorie}
+                        titre={<>{texteTraduit(cat?.nom, langue) || rangee.categorie} <span className="font-normal text-muted-foreground">({rangee.total})</span></>}
+                        icone={<IconeCategorie icone={cat?.icone ?? null} />}
+                        voirTout={rangee.total > rangee.donnees.length ? t("catalogue.navigation.voirTout", { count: rangee.total }) : undefined}
+                        onVoirTout={() => voirCategorie(rangee.categorie)}
+                      >
+                        {rangee.donnees.map((donnee) => (
+                          <CaseRangee key={donnee.slug}>
+                            <div data-carte-catalogue className="h-full">
+                              <CarteDonnee donnee={donnee} categorie={cat} />
+                            </div>
+                          </CaseRangee>
+                        ))}
+                      </RangeeCatalogue>
+                    );
+                  })}
+                  <div className="flex flex-wrap justify-center gap-3">
+                    {!toutesRangees && rangees.length > RANGEES_VISIBLES && (
+                      <Button type="button" variant="outline" onClick={() => setToutesRangees(true)} className="bg-white dark:bg-gray-900">
+                        {t("catalogue.navigation.autresThemes", { count: rangees.length - RANGEES_VISIBLES })}
+                      </Button>
+                    )}
+                    <Button type="button" onClick={voirGrille} className="bg-emerald-700 text-white hover:bg-emerald-800">
+                      <LayoutGrid className="h-4 w-4" aria-hidden />
+                      {t("catalogue.navigation.voirToutCatalogue", { count: listeDonnees.length })}
+                    </Button>
+                  </div>
+                </div>
+              ) : listeDonnees.length === 0 ? (
                 <div className="flex flex-col items-center text-center gap-3 py-16">
                   <SearchX className="h-10 w-10 text-muted-foreground" aria-hidden />
                   <p className="text-lg font-medium">{t("catalogue.aucunResultat")}</p>
@@ -528,6 +776,7 @@ const Catalogue = () => {
                 </div>
               ) : (
                 <div
+                  ref={grille}
                   className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity ${
                     requeteCatalogue.isPlaceholderData ? "opacity-60" : ""
                   }`}
@@ -535,6 +784,7 @@ const Catalogue = () => {
                   {listeDonnees.slice(0, nbVisibles).map((donnee, indice) => (
                     <motion.div
                       key={donnee.slug}
+                      data-carte-catalogue
                       initial={{ opacity: 0, y: 28 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-40px" }}
@@ -550,7 +800,7 @@ const Catalogue = () => {
                 </div>
               )}
 
-              {resteAAfficher && (
+              {mode === "grille" && resteAAfficher && (
                 <div ref={sentinelle} className="flex justify-center mt-8">
                   <Button onClick={() => setNbVisibles((nombre) => nombre + TAILLE_PAGE)}>
                     {t("catalogue.afficherPlus")}
@@ -561,6 +811,20 @@ const Catalogue = () => {
           )}
         </div>
       </section>
+
+      {/* Retour en haut du catalogue après un long défilement (côté opposé à la bulle DjazAI). */}
+      <Button
+        type="button"
+        onClick={defilerAuCatalogue}
+        className={`fixed bottom-4 start-4 z-40 h-11 rounded-full bg-white px-4 text-gray-900 shadow-lg ring-1 ring-black/10 transition-all hover:bg-gray-50 dark:bg-gray-900 dark:text-white dark:ring-white/15 sm:bottom-6 sm:start-6 ${
+          hautVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+        }`}
+        aria-hidden={!hautVisible}
+        tabIndex={hautVisible ? 0 : -1}
+      >
+        <ArrowUp className="h-4 w-4" aria-hidden />
+        <span className="max-sm:sr-only">{t("catalogue.navigation.haut")}</span>
+      </Button>
 
       <Footer />
     </div>

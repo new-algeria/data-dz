@@ -163,7 +163,27 @@
     "filtrerFormat": "Format",
     "tousFormats": "Tous les formats",
     "wilayaRecherche": "Wilaya reconnue : {{wilaya}}. Les cartes des fiches s'ouvrent directement sur cette wilaya.",
-    "wilayaChiffres": "Voir {{wilaya}} en chiffres"
+    "wilayaChiffres": "Voir {{wilaya}} en chiffres",
+    "navigation": {
+      "precedents": "Précédents",
+      "suivants": "Suivants",
+      "filtres": "Filtres",
+      "voirResultats_one": "Voir {{count}} résultat",
+      "voirResultats_other": "Voir les {{count}} résultats",
+      "position": "{{vus}} / {{total}}",
+      "resume_one": "{{count}} jeu de données, rangé par thème",
+      "resume_other": "{{count}} jeux de données, rangés par thème",
+      "voirGrille": "Tout voir en grille",
+      "voirRangees": "Vue par thème",
+      "plusTelechargees": "Les plus téléchargées",
+      "voirTout_one": "Voir la donnée",
+      "voirTout_other": "Voir les {{count}}",
+      "autresThemes_one": "Afficher {{count}} autre thème",
+      "autresThemes_other": "Afficher les {{count}} autres thèmes",
+      "voirToutCatalogue_one": "Voir tout le catalogue ({{count}})",
+      "voirToutCatalogue_other": "Voir tout le catalogue ({{count}})",
+      "haut": "Haut du catalogue"
+    }
   },
   "fiche": {
     "sources": {
