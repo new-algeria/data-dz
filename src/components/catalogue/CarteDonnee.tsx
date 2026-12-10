@@ -56,6 +56,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
   const periode = periodeBrute || (anneeValide(anneeDebut) || anneeValide(anneeFin)
     ? [anneeValide(anneeDebut) ? String(anneeDebut) : null, anneeValide(anneeFin) ? String(anneeFin) : null].filter(Boolean).join("–")
     : "");
+  const montrerPeriode = Boolean(periode) && (!chiffre || chiffre.genre !== "serie" || chiffre.debut === null || chiffre.fin === null);
   const fraicheur = ilYA(donnee.mis_a_jour_le, langue);
   const seuilNouveautes = useSeuilNouveautes();
   const nouvelle = estNouvelle(donnee, seuilNouveautes);
@@ -69,7 +70,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
         <BorderBeam size={300} duration={20} colorFrom="#1a365d" colorTo="#10b981" className="opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {/* 1. Illustration en grand, badges et étoile par-dessus */}
-        <div className="relative h-[150px] w-full shrink-0 overflow-hidden bg-muted">
+        <div className="relative h-[125px] w-full shrink-0 overflow-hidden bg-muted sm:h-[150px]">
           <img
             src={urlIllustration(donnee, "petite")}
             alt=""
@@ -130,7 +131,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
                 {titre}
               </Link>
             </h3>
-            {description && <p className="line-clamp-2 text-sm text-gray-600 dark:text-gray-400">{description}</p>}
+            {description && <p className="line-clamp-1 text-sm text-gray-600 dark:text-gray-400 sm:line-clamp-2">{description}</p>}
           </div>
 
           {/* 3. Le chiffre, en vraies unités */}
@@ -158,9 +159,9 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
             </p>
           )}
 
-          {/* 4. Compteurs, période et formats disponibles */}
-          <div className="space-y-2 text-xs text-muted-foreground">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          {/* 4. Compteurs, période et formats disponibles (masqués sur téléphone : compteurs regroupés plus bas) */}
+          <div className="hidden space-y-2 text-xs text-muted-foreground sm:block">
+            <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 sm:flex">
               <span className="inline-flex items-center gap-1.5 tabular-nums">
                 <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {formaterNombre(donnee.nb_vues ?? 0, langue)} {t("catalogue.carte.vues", { count: donnee.nb_vues ?? 0 })}
@@ -170,14 +171,14 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
                 {formaterNombre(donnee.nb_telechargements ?? 0, langue)} {t("catalogue.carte.telechargements", { count: donnee.nb_telechargements ?? 0 })}
               </span>
             </div>
-            {periode && (!chiffre || chiffre.genre !== "serie" || chiffre.debut === null || chiffre.fin === null) && (
+            {montrerPeriode && (
               <p className="flex items-start gap-1.5">
                 <CalendarDays className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
                 <span className="line-clamp-1">{t("catalogue.carte.periode", { periode })}</span>
               </p>
             )}
             {formats.length > 0 && (
-              <p className="flex items-start gap-1.5">
+              <p className="hidden items-start gap-1.5 sm:flex">
                 <span className="shrink-0 font-medium">{t("catalogue.carte.formats")}:</span>
                 <span className="flex min-w-0 flex-wrap gap-1">
                   {formats.slice(0, 4).map((format) => (
@@ -199,7 +200,15 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
               )}
               {donnee.sources?.nom && <span className="truncate">{t("catalogue.carte.source", { nom: sourceCourte(donnee.sources.nom) })}</span>}
             </p>
-            {fraicheur && <p>{t("catalogue.carte.misAJour", { quand: fraicheur })}</p>}
+            {fraicheur && <p className="hidden sm:block">{t("catalogue.carte.misAJour", { quand: fraicheur })}</p>}
+            {/* Téléphone : vues, téléchargements et fraîcheur sur une seule ligne */}
+            <p className="line-clamp-1 tabular-nums sm:hidden">
+              {[
+                `${formaterNombre(donnee.nb_vues ?? 0, langue)} ${t("catalogue.carte.vues", { count: donnee.nb_vues ?? 0 })}`,
+                `${formaterNombre(donnee.nb_telechargements ?? 0, langue)} ${t("catalogue.carte.telechargements", { count: donnee.nb_telechargements ?? 0 })}`,
+                fraicheur,
+              ].filter(Boolean).join(" · ")}
+            </p>
           </div>
 
           {/* 5. Actions (données non redistribuables : lien vers le paquet de la source à la place) */}
@@ -287,7 +296,7 @@ function useApercuSurvol(disponible: boolean) {
 export function CarteDonneeSquelette() {
   return (
     <Card className="h-full overflow-hidden bg-white dark:bg-gray-800">
-      <div className="h-[150px] animate-pulse bg-muted" />
+      <div className="h-[125px] animate-pulse bg-muted sm:h-[150px]" />
       <div className="space-y-3 p-5">
         <div className="h-6 w-3/4 animate-pulse rounded bg-muted" />
         <div className="h-4 w-full animate-pulse rounded bg-muted" />
