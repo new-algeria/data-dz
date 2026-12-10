@@ -159,8 +159,8 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
             </p>
           )}
 
-          {/* 4. Compteurs, période et formats disponibles (sur téléphone : compteurs plus bas, sans les formats) */}
-          <div className={cn("space-y-2 text-xs text-muted-foreground", !montrerPeriode && "hidden sm:block")}>
+          {/* 4. Compteurs, période et formats disponibles (masqués sur téléphone : compteurs regroupés plus bas) */}
+          <div className="hidden space-y-2 text-xs text-muted-foreground sm:block">
             <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 sm:flex">
               <span className="inline-flex items-center gap-1.5 tabular-nums">
                 <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden />
