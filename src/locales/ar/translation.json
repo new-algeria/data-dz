@@ -104,7 +104,12 @@
       }
     },
     "titreLiaison": "",
-    "balade": "جولة ثلاثية الأبعاد"
+    "balade": "جولة ثلاثية الأبعاد",
+    "nouveautes": {
+      "titre": "جديد على data-dz",
+      "sousTitre": "آخر البيانات المضافة إلى الفهرس.",
+      "toutLeCatalogue": "الفهرس كاملًا"
+    }
   },
   "statistiques": {
     "donnees": "مجموعات البيانات",
@@ -233,7 +238,8 @@
       "voirToutCatalogue_few": "عرض الفهرس كاملًا ({{count}})",
       "voirToutCatalogue_many": "عرض الفهرس كاملًا ({{count}})",
       "voirToutCatalogue_other": "عرض الفهرس كاملًا ({{count}})",
-      "haut": "العودة إلى أعلى الفهرس"
+      "haut": "العودة إلى أعلى الفهرس",
+      "toutesThematiques": "كل المواضيع"
     }
   },
   "fiche": {
@@ -1826,10 +1832,7 @@
   },
   "thematiques": {
     "titre": "المواضيع",
-    "titreAccueil": "استكشف حسب الموضوع",
-    "sousTitre": "الصحة، التعليم، النقل… اعثر على بيانات أي مجال بنقرة واحدة.",
     "sousTitrePage": "كل مواضيع الفهرس مع أحدث بياناتها.",
-    "voirToutes": "عرض كل المواضيع",
     "nbDonnees_zero": "لا توجد مجموعات بيانات",
     "nbDonnees_one": "مجموعة بيانات واحدة",
     "nbDonnees_two": "مجموعتا بيانات",

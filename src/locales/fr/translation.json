@@ -96,7 +96,12 @@
       }
     },
     "titreLiaison": "en",
-    "balade": "Se balader en 3D"
+    "balade": "Se balader en 3D",
+    "nouveautes": {
+      "titre": "Nouveau sur data-dz",
+      "sousTitre": "Les dernières données ajoutées au catalogue.",
+      "toutLeCatalogue": "Tout le catalogue"
+    }
   },
   "statistiques": {
     "donnees": "Jeux de données",
@@ -182,7 +187,8 @@
       "autresThemes_other": "Afficher les {{count}} autres thèmes",
       "voirToutCatalogue_one": "Voir tout le catalogue ({{count}})",
       "voirToutCatalogue_other": "Voir tout le catalogue ({{count}})",
-      "haut": "Haut du catalogue"
+      "haut": "Haut du catalogue",
+      "toutesThematiques": "Toutes les thématiques"
     }
   },
   "fiche": {
@@ -1664,10 +1670,7 @@
   },
   "thematiques": {
     "titre": "Thématiques",
-    "titreAccueil": "Explorer par thématique",
-    "sousTitre": "Santé, éducation, transport… trouvez les données d'un domaine en un clic.",
     "sousTitrePage": "Toutes les thématiques du catalogue, avec leurs données les plus récentes.",
-    "voirToutes": "Voir toutes les thématiques",
     "nbDonnees_one": "{{count}} jeu de données",
     "nbDonnees_other": "{{count}} jeux de données",
     "voirDonnees_one": "Voir le jeu de données",

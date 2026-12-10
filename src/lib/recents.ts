@@ -51,3 +51,18 @@ export function recentsEnPremier<T extends AvecDates>(liste: T[], seuil: number 
   recentes.sort((a, b) => (dateAjout(b) ?? 0) - (dateAjout(a) ?? 0));
   return [...recentes, ...liste.filter((donnee) => !estRecente(donnee, seuil, maintenant))];
 }
+
+/** Nombre de données montrées dans « Nouveau sur data-dz » (accueil). */
+export const NB_NOUVEAUTES_ACCUEIL = 6;
+
+/**
+ * Dernières données ajoutées après l'import initial (`seuil`), la plus récente d'abord, quel que soit leur âge :
+ * l'accueil montre toujours les derniers ajouts. Vide tant que le seuil est inconnu.
+ */
+export function dernieresNouveautes<T extends AvecDates>(liste: T[], seuil: number | null, nombre = NB_NOUVEAUTES_ACCUEIL): T[] {
+  if (seuil === null) return [];
+  return liste
+    .filter((donnee) => (dateAjout(donnee) ?? -Infinity) >= seuil)
+    .sort((a, b) => (dateAjout(b) ?? 0) - (dateAjout(a) ?? 0))
+    .slice(0, nombre);
+}

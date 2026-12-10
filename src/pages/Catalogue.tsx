@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigationType, useSearchParams } from "react-rou
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowDownWideNarrow, ArrowUp, Compass, FileText, LayoutGrid, MapPin, RotateCcw, Rows3, Search, SearchX, SlidersHorizontal, Star } from "lucide-react";
+import { ArrowDown, ArrowDownWideNarrow, ArrowRight, ArrowUp, Compass, FileText, LayoutGrid, MapPin, RotateCcw, Rows3, Search, SearchX, SlidersHorizontal, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -20,7 +20,7 @@ import { BandeauRessourcesIA } from "@/components/ressources-ia/BandeauRessource
 import { GlobeAccueil } from "@/components/accueil/GlobeAccueil";
 import { RechercheHero } from "@/components/accueil/RechercheHero";
 import { EVENEMENT_RECHERCHE } from "@/components/RechercheNavbar";
-import { SectionThematiques } from "@/components/thematiques/SectionThematiques";
+import { SectionNouveautes } from "@/components/accueil/SectionNouveautes";
 import { EncartMaWilaya } from "@/components/wilayas/EncartMaWilaya";
 import { IconeCategorie } from "@/components/BadgeCategorie";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
@@ -552,7 +552,7 @@ const Catalogue = () => {
       </section>
 
       <div className="bg-accent dark:bg-inherit">
-        <SectionThematiques />
+        <SectionNouveautes />
         <EncartMaWilaya />
       </div>
 
@@ -651,6 +651,13 @@ const Catalogue = () => {
                     <span className="opacity-70 tabular-nums">{nb}</span>
                   </button>
                 ))}
+                <Link
+                  to={routes.thematiques}
+                  className="flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                >
+                  {t("catalogue.navigation.toutesThematiques")}
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
+                </Link>
               </div>
             )}
             {mode === "grille" && listeDonnees.length > 0 && (
