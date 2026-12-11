@@ -1482,7 +1482,8 @@
       "urlSource": "Page de la source",
       "motsCles": "Mots-clés",
       "numero": "Numéro de version",
-      "notes": "Notes de version"
+      "notes": "Notes de version",
+      "readme": "README (Markdown)"
     },
     "aideSlug": "Minuscules, chiffres et tirets. Il apparaît dans l'adresse de la fiche et de l'API.",
     "identifiant": {
@@ -1495,6 +1496,8 @@
       "sansRedirection": "Identifiant changé, mais la migration des anciens identifiants n'est pas appliquée : les anciens liens ne redirigent pas encore."
     },
     "aideMotsCles": "séparés par des virgules",
+    "aideReadme": "## Titre\n\nPrésentation, fichiers, méthode, source…",
+    "aideReadmeDetail": "Affiché sur la fiche, onglet « Documentation ». Markdown : titres ##, listes, **gras**, tableaux, liens.",
     "sources": {
       "nouvelle": "Nouvelle source",
       "nom": "Nom de la source",
