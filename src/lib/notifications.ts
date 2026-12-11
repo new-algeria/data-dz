@@ -6,7 +6,7 @@ import type { TexteMultilingue } from "./types";
 // Notifications (table notifications — migration 20261019000005), créées uniquement par les triggers de la base.
 // Le lien est un chemin du site, déjà en anglais (migration 20261022000006).
 
-export const TYPES_NOTIFICATION = ["nouvelle_soumission", "revue", "publiee", "reponse", "nouvelle_version", "role_attribue", "nouvelle_reutilisation", "reutilisation", "invitation_reutilisation", "invitation_ecole"] as const;
+export const TYPES_NOTIFICATION = ["nouvelle_soumission", "revue", "publiee", "reponse", "nouvelle_version", "role_attribue", "nouvelle_reutilisation", "reutilisation", "invitation_reutilisation", "invitation_ecole", "defi_prix"] as const;
 export type TypeNotification = (typeof TYPES_NOTIFICATION)[number];
 
 export interface Notification {
@@ -22,6 +22,9 @@ export interface Notification {
     slug?: string | null;
     type?: string;
     role?: TexteMultilingue;
+    /** Prix d'un défi : titre du défi et prix (« laureat » ou « mention »). */
+    defi?: TexteMultilingue;
+    prix?: string;
   };
   lien: string | null;
   lue: boolean;
@@ -138,6 +141,10 @@ export function texteNotification(n: Notification, langue: string): { cle: strin
     }
     case "invitation_reutilisation":
       return { cle: "notifications.types.invitation_reutilisation", valeurs: { titre } };
+    case "defi_prix": {
+      const prix = n.donnees.prix === "mention" ? "mention" : "laureat";
+      return { cle: `notifications.types.defi_prix.${prix}`, valeurs: { titre, defi: texteTraduit(n.donnees.defi, langue) } };
+    }
     case "invitation_ecole":
       return { cle: "notifications.types.invitation_ecole", valeurs: { questions: String(QUESTIONS_DJAZAI_ECOLE) } };
     default:

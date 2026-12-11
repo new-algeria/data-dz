@@ -50,6 +50,12 @@ export const routes = {
   mesReutilisations: "/my-reuses",
   moderationReutilisations: "/moderation/reuses",
   adminEtablissements: "/admin/schools",
+  /** Défis data-dz pour les écoles : le défi en cours (ou le prochain, ou le dernier), puis un défi précis. */
+  defis: "/challenges",
+  defi: (slug: string) => `/challenges/${encodeURIComponent(slug)}`,
+  /** Formulaire d'un projet avec un défi déjà choisi (?challenge=<slug>). */
+  participerDefi: (slug: string) => `/reuses/submit?challenge=${encodeURIComponent(slug)}`,
+  adminDefis: "/admin/challenges",
   /** Page d'une wilaya : identifiant « 16-alger » (voir `identifiantWilaya()`). */
   wilaya: (identifiant: string) => `/wilayas/${encodeURIComponent(identifiant)}`,
   /** Un thème dans une wilaya : « /wilayas/31-oran/pharmacies » (voir `THEMES_WILAYA`). */
