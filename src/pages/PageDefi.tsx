@@ -88,7 +88,7 @@ const PageDefi = () => {
     <>
       {meta}
       <Navbar />
-      <main className="min-h-screen bg-gray-50 dark:bg-gray-900">{contenu}</main>
+      <main className="min-h-screen bg-gray-50 pb-24 dark:bg-gray-900 sm:pb-28">{contenu}</main>
       <Footer />
     </>
   );
