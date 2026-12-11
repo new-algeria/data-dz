@@ -500,6 +500,16 @@
           "nom": "Un an sur data-dz",
           "texte": "Membre depuis plus d'un an",
           "objectif": "Reste avec nous un an"
+        },
+        "participantDefi": {
+          "nom": "Participant à un défi",
+          "texte": "A relevé un défi data-dz",
+          "objectif": "Participe à un défi data-dz"
+        },
+        "laureatDefi": {
+          "nom": "Lauréat d'un défi",
+          "texte": "Primé par le jury d'un défi data-dz",
+          "objectif": "Sois primé par le jury d'un défi"
         }
       }
     }
@@ -1025,7 +1035,11 @@
         "refusee": "Ton projet « {{titre}} » n'a pas été retenu."
       },
       "invitation_reutilisation": "Merci d'avoir téléchargé « {{titre}} » ! Tu en as fait quelque chose ? Montre ton projet 💚",
-      "invitation_ecole": "Tu fais ou as fait des études ? Ajoute ton école : un badge sur ton profil et {{questions}} questions DjazAI par jour 🎓"
+      "invitation_ecole": "Tu fais ou as fait des études ? Ajoute ton école : un badge sur ton profil et {{questions}} questions DjazAI par jour 🎓",
+      "defi_prix": {
+        "laureat": "Bravo ! Ton projet « {{titre}} » est lauréat du défi « {{defi}} » 🏆",
+        "mention": "Ton projet « {{titre}} » reçoit une mention du jury au défi « {{defi}} »"
+      }
     }
   },
   "roles": {
@@ -2341,7 +2355,11 @@
       "modifie": "Modifications enregistrées.",
       "introuvable": "Ce projet est introuvable, ou il n'est pas à toi.",
       "nonModifiable": "Ce projet a déjà été relu : il ne peut plus être modifié.",
-      "limite": "Tu as déjà {{max}} projets en attente de relecture. Attends qu'un soit traité avant d'en envoyer un nouveau."
+      "limite": "Tu as déjà {{max}} projets en attente de relecture. Attends qu'un soit traité avant d'en envoyer un nouveau.",
+      "champDefi": "Défi data-dz (facultatif)",
+      "sansDefi": "Aucun défi",
+      "aideDefi": "Ton projet participe à ce défi : il sera relu par le jury après la clôture.",
+      "defiFerme": "Ce défi est clos : ton projet y reste rattaché."
     },
     "erreurs": {
       "titre": "Le titre doit faire entre {{min}} et {{max}} caractères.",
@@ -2720,6 +2738,143 @@
       "illisible": "Ce fichier ne se présente pas comme un tableau : télécharge-le pour l'ouvrir.",
       "restreinte": "Cette donnée n'est pas redistribuable : ses lignes ne peuvent pas être affichées.",
       "generique": "Les lignes n'ont pas pu être chargées. Réessaie dans un instant."
+    }
+  },
+  "defis": {
+    "menu": "Défis",
+    "metaTitre": "Défis data-dz pour les écoles",
+    "metaDescription": "Des défis pour les étudiants et les écoles : crée un projet avec les données ouvertes de l'Algérie, montre ton code et gagne une place à l'honneur sur data-dz.",
+    "surtitre": "Défi pour les écoles",
+    "etats": {
+      "a_venir": "Bientôt",
+      "en_cours": "En cours",
+      "jury": "Délibération du jury",
+      "termine": "Terminé"
+    },
+    "periode": "Du {{debut}} au {{fin}}",
+    "joursRestants_one": "Plus que {{nombre}} jour",
+    "joursRestants_other": "Plus que {{nombre}} jours",
+    "resultats": "Résultats le {{date}}",
+    "participer": "Participer au défi",
+    "ouverture": "Ouverture le {{date}}",
+    "voirLaureats": "Voir les lauréats",
+    "commentParticiper": "Comment participer",
+    "laureats": "Lauréats",
+    "etapes": {
+      "titre": "En 4 étapes",
+      "0": {
+        "titre": "Choisis tes données",
+        "texte": "Pars d'une ou plusieurs données du catalogue (conseillées ou non)."
+      },
+      "1": {
+        "titre": "Construis ton projet",
+        "texte": "Analyse, carte, application, notebook… seul ou en équipe, avec le code en ligne (GitHub, GitLab, Kaggle, Colab…)."
+      },
+      "2": {
+        "titre": "Envoie-le avant la clôture",
+        "texte": "Propose ton projet sur data-dz et choisis ce défi dans le formulaire."
+      },
+      "3": {
+        "titre": "Le jury délibère",
+        "texte": "L'équipe data-dz relit les projets publiés et désigne lauréats et mentions."
+      }
+    },
+    "regles": "Règles",
+    "recompenses": {
+      "titre": "À la clé",
+      "miseEnAvant": {
+        "titre": "Mise en avant sur le site",
+        "texte": "Les projets primés sont affichés en tête de la page du défi."
+      },
+      "badge": {
+        "titre": "Badge sur ton profil",
+        "texte": "Un badge « Participant » pour chaque projet publié, « Lauréat » pour les primés."
+      },
+      "reseaux": {
+        "titre": "Post sur nos réseaux",
+        "texte": "Les lauréats sont présentés sur les réseaux de data-dz et New Algeria."
+      }
+    },
+    "donneesConseillees": "Données conseillées",
+    "toutCatalogue": "Thème libre : tout le catalogue est à toi.",
+    "voirCatalogue": "Explorer le catalogue",
+    "projets_one": "{{count}} projet",
+    "projets_other": "{{count}} projets",
+    "aucunProjet": "Aucun projet pour l'instant. Sois le premier !",
+    "aucunProjetFerme": "Aucun projet n'a été envoyé pour ce défi.",
+    "autres": "Autres défis",
+    "introuvable": "Ce défi n'existe pas",
+    "voirDefis": "Voir les défis",
+    "vide": {
+      "titre": "Pas encore de défi",
+      "texte": "Le premier défi data-dz pour les écoles arrive bientôt. En attendant, montre déjà tes projets !",
+      "reutilisations": "Voir les réutilisations"
+    },
+    "prix": {
+      "laureat": "Lauréat",
+      "mention": "Mention du jury"
+    },
+    "motJury": "Le mot du jury :",
+    "bandeau": {
+      "aria": "Défi data-dz",
+      "enCours_one": "Défi en cours · plus que {{nombre}} jour",
+      "enCours_other": "Défi en cours · plus que {{nombre}} jours",
+      "aVenir": "Prochain défi · ouverture le {{date}}",
+      "voir": "Voir le défi"
+    },
+    "admin": {
+      "titre": "Défis",
+      "sousTitre": "Défis pour les écoles : thème, période, données conseillées et jury.",
+      "nouveau": "Nouveau défi",
+      "modifier": "Modifier",
+      "supprimer": "Supprimer",
+      "voir": "Voir",
+      "jury": "Jury",
+      "publie": "Publié",
+      "brouillon": "Brouillon",
+      "vide": "Aucun défi pour l'instant. Crée le premier !",
+      "aideDialogue": "Un brouillon n'est visible que des admins. Publie-le quand tout est prêt.",
+      "langue": "Langue des textes",
+      "langues": {
+        "fr": "Français",
+        "en": "English",
+        "ar": "العربية"
+      },
+      "champTitre": "Titre",
+      "champDescription": "Description",
+      "champRegles": "Règles",
+      "aideRegles": "Une règle par ligne.",
+      "champSlug": "Identifiant",
+      "aideSlug": "Adresse de la page : {{adresse}}",
+      "champDebut": "Début",
+      "champFin": "Fin",
+      "champResultats": "Résultats (facultatif)",
+      "aideDates": "Jours entiers, heure d'Alger : du début à minuit jusqu'à la fin à 23 h 59.",
+      "champDonnees": "Données conseillées",
+      "aideDonnees": "Facultatif, {{max}} au plus. Sans donnée, le thème est libre.",
+      "rechercheDonnee": "Chercher une donnée…",
+      "retirerDonnee": "Retirer cette donnée",
+      "champPublie": "Publier le défi",
+      "aidePublie": "Visible de tous sur /challenges et dans le formulaire des projets pendant sa période.",
+      "annuler": "Annuler",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Défi enregistré",
+      "supprime": "Défi supprimé",
+      "confirmerSuppression": "Supprimer « {{titre}} » ? Les projets restent publiés mais ne sont plus rattachés au défi, et les prix sont effacés.",
+      "erreurs": {
+        "slug": "Identifiant : 3 à 60 caractères, lettres minuscules, chiffres et tirets.",
+        "titre": "Titre en français obligatoire (3 à 120 caractères).",
+        "dates": "Dates de début et de fin obligatoires, la fin après le début.",
+        "donnees": "{{max}} données au plus."
+      },
+      "juryTitre": "Jury · {{titre}}",
+      "juryTexte": "Projets publiés rattachés au défi. L'auteur d'un projet primé reçoit une notification (si le défi est publié).",
+      "aucunProjet": "Aucun projet publié pour ce défi.",
+      "prix": "Prix",
+      "sansPrix": "Pas de prix",
+      "ordre": "Ordre d'affichage (1 = premier)",
+      "motJury": "Le mot du jury (facultatif, affiché sur la carte)",
+      "prixEnregistre": "Prix enregistré"
     }
   }
 }

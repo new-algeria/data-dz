@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Bell, CheckCheck, ClipboardCheck, GraduationCap, Inbox, Lightbulb, Loader2, RefreshCw, Reply, Rocket, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Bell, CheckCheck, ClipboardCheck, GraduationCap, Inbox, Lightbulb, Loader2, RefreshCw, Reply, Rocket, ShieldCheck, Trophy, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useAuth } from "@/contexte/ContexteAuth";
@@ -31,6 +31,7 @@ const icones: Record<string, LucideIcon> = {
   role_attribue: ShieldCheck,
   invitation_reutilisation: Lightbulb,
   invitation_ecole: GraduationCap,
+  defi_prix: Trophy,
 };
 
 const INTERVALLE_RAFRAICHISSEMENT = 60 * 1000;

@@ -54,6 +54,8 @@ const ProposerReutilisation = lazyAvecRechargement(() => import("./pages/reutili
 const MesReutilisations = lazyAvecRechargement(() => import("./pages/reutilisations/MesReutilisations"));
 const ModerationReutilisations = lazyAvecRechargement(() => import("./pages/moderation/ModerationReutilisations"));
 const GestionEtablissements = lazyAvecRechargement(() => import("./pages/admin/GestionEtablissements"));
+const GestionDefis = lazyAvecRechargement(() => import("./pages/admin/GestionDefis"));
+const PageDefi = lazyAvecRechargement(() => import("./pages/PageDefi"));
 
 /**
  * Redirige une ancienne URL française vers la nouvelle, en gardant ?… et #… :
@@ -116,6 +118,16 @@ function App() {
             <Route path="/moderation/submissions/:id" element={moderateur(<RevueProposition />)} />
             <Route path={routes.moderationDatasets} element={moderateur(<ModerationDatasets />)} />
             <Route path={routes.moderationReutilisations} element={moderateur(<ModerationReutilisations />)} />
+            <Route
+              path={routes.adminDefis}
+              element={
+                <RouteProtegee>
+                  <RouteAdmin>
+                    <GestionDefis />
+                  </RouteAdmin>
+                </RouteProtegee>
+              }
+            />
             <Route
               path={routes.adminEtablissements}
               element={
@@ -198,6 +210,8 @@ function App() {
             <Route path={routes.balade} element={<PageBalade />} />
             <Route path={routes.soutien} element={<PageSoutien />} />
             <Route path={routes.reutilisations} element={<PageReutilisations />} />
+            <Route path={routes.defis} element={<PageDefi />} />
+            <Route path="/challenges/:slug" element={<PageDefi />} />
             <Route path={routes.proposerReutilisation} element={protegee(<ProposerReutilisation />)} />
             <Route path={routes.mesReutilisations} element={protegee(<MesReutilisations />)} />
             <Route path={routes.confidentialite} element={<Confidentialite />} />
