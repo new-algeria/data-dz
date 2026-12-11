@@ -229,16 +229,42 @@ export function analyserRoles(lignes: Ligne[]): RolesColonnes {
       return info.distincts.size >= 2 && info.distincts.size <= max;
     })
     .map((info) => info.nom);
+  // Le nom de wilaya passe en premier : c'est lui qu'on garde face à une traduction (`wilaya_ar`).
+  const dimensionsUtiles = sansColonnesRedondantes(lignes, nomWilaya && dimensions.includes(nomWilaya) ? [nomWilaya, ...dimensions.filter((nom) => nom !== nomWilaya)] : dimensions);
 
   // Format long (catégorie + « valeur ») : seule la colonne valeur est tracée, la catégorie choisit la série.
-  const mesures = (dimensions.length > 0 && parValeur.length > 0 ? parValeur : [...parValeur, ...numeriques.filter((info) => !parValeur.includes(info))]).map(
+  const mesures = (dimensionsUtiles.length > 0 && parValeur.length > 0 ? parValeur : [...parValeur, ...numeriques.filter((info) => !parValeur.includes(info))]).map(
     (info) => info.nom
   );
 
   const categorie =
-    nomWilaya ?? dimensions[0] ?? textes.find((info) => info.distincts.size >= 2 && info.longueurMoyenne <= 60)?.nom ?? null;
+    nomWilaya ?? dimensionsUtiles[0] ?? textes.find((info) => info.distincts.size >= 2 && info.longueurMoyenne <= 60)?.nom ?? null;
 
-  return { temps, latitude, longitude, codeWilaya, nomWilaya, unite, type, mesures, dimensions, categorie };
+  return { temps, latitude, longitude, codeWilaya, nomWilaya, unite, type, mesures, dimensions: dimensionsUtiles, categorie };
+}
+
+/**
+ * Retire les colonnes texte qui ne font que répéter une colonne précédente : une seule valeur pour chaque valeur
+ * de celle-ci (ex. `filiere`, `domaine` ou `etablissement` à côté de `indicateur`). Sans cela, chaque série
+ * porterait le nom de toutes ces colonnes collées, sans courbe de plus.
+ */
+export function sansColonnesRedondantes(lignes: Ligne[], dimensions: string[]): string[] {
+  const gardees: string[] = [];
+  for (const dimension of dimensions) {
+    const redondante = gardees.some((reference) => {
+      const valeurs = new Map<string, string>();
+      for (const ligne of lignes) {
+        const cle = String(ligne[reference] ?? "");
+        const valeur = String(ligne[dimension] ?? "");
+        const connue = valeurs.get(cle);
+        if (connue === undefined) valeurs.set(cle, valeur);
+        else if (connue !== valeur) return false;
+      }
+      return true;
+    });
+    if (!redondante) gardees.push(dimension);
+  }
+  return gardees;
 }
 
 export const estProjection = (valeur: unknown) => typeof valeur === "string" && /projection|projete|projet[ée]|prevision|prévision|forecast/i.test(valeur);
