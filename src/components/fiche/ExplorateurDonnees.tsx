@@ -69,8 +69,14 @@ export default function ExplorateurDonnees({ slug, titre, fichiers, ressources, 
   const reservee = pageReservee(page, Boolean(session));
 
   // Nouvelle recherche, nouveau tri ou autre fichier : retour à la première page.
-  useEffect(() => setPage(1), [recherche, tri, fichier]);
-  useEffect(() => corps.current?.scrollTo({ top: 0, left: 0 }), [page, fichier]);
+  useEffect(() => {
+    setPage(1);
+  }, [recherche, tri, fichier]);
+  // Accolades obligatoires : dans les Chrome récents, `scrollTo` renvoie une promesse, que React prendrait
+  // pour la fonction de nettoyage de l'effet (« destroy is not a function » au changement de page suivant).
+  useEffect(() => {
+    corps.current?.scrollTo({ top: 0, left: 0 });
+  }, [page, fichier]);
 
   const requete = useQuery({
     queryKey: ["explorateur", slug, fichier, page, recherche, tri?.colonne ?? null, tri?.ordre ?? null],
@@ -192,7 +198,7 @@ export default function ExplorateurDonnees({ slug, titre, fichiers, ressources, 
             </div>
           ) : tropGros ? (
             <Message texte={t("explorateur.erreurs.tropGros")} />
-          ) : requete.isError && !reponse ? (
+          ) : requete.isError && (!reponse || requete.isPlaceholderData) ? (
             <Message texte={t(cleErreurExplorateur(statut))} />
           ) : !reponse ? (
             <Squelette />
