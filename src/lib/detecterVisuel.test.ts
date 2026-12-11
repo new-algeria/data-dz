@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   analyserRoles,
+  sansColonnesRedondantes,
   choisirFichierCarte,
   choisirFichierGraphique,
   codeWilaya,
@@ -311,5 +312,30 @@ describe("unités", () => {
     expect(uniteDepuisMesure("humidite_sol_0_100_cm", null)).toBe("m³/m³");
     expect(uniteDepuisMesure("temperature_moyenne_c", null)).toBe("°C");
     expect(premiereValeur(fmi, "unite")).toBe("% du PIB");
+  });
+});
+
+describe("colonnes texte qui répètent la catégorie", () => {
+  const bac = [2023, 2024, 2025, 2026].flatMap((annee, i) => [
+    { annee, indicateur: "Médecine (recrutement national)", filiere: "MEDECINE", domaine: "Sciences médicales et vétérinaires", etablissement: "RECRUTEMENT NATIONAL", valeur: 16.5 + i / 10, unite: "/20", code_filiere: "P01MAL01" },
+    { annee, indicateur: "École nationale supérieure d'informatique (ESI), Alger", filiere: "INFORMATIQUE", domaine: "Mathématiques et informatique", etablissement: "ESI ALGER", valeur: 18 + i / 10, unite: "/20", code_filiere: "C00CAN01" },
+    { annee, indicateur: "USTHB : informatique", filiere: "INFORMATIQUE", domaine: "Mathématiques et informatique", etablissement: "USTHB", valeur: 15 + i / 10, unite: "/20", code_filiere: "C01TCL02" },
+  ]);
+
+  it("garde une seule catégorie quand les autres en dépendent", () => {
+    expect(analyserRoles(bac).dimensions).toEqual(["indicateur"]);
+    const { graphique } = detecterDepuisLignes(bac, "series-phares.json");
+    expect(graphique).toMatchObject({ genre: "courbe", dimensions: ["indicateur"], mesures: ["valeur"] });
+    expect(optionsSeries(bac, ["indicateur"])).toHaveLength(3);
+  });
+
+  it("garde les colonnes indépendantes et préfère le nom de wilaya", () => {
+    const lignes = [
+      { pays: "Algérie", indicateur: "PIB", wilaya_ar: "أدرار", wilaya: "Adrar" },
+      { pays: "Algérie", indicateur: "Population", wilaya_ar: "الشلف", wilaya: "Chlef" },
+      { pays: "Tunisie", indicateur: "PIB", wilaya_ar: "أدرار", wilaya: "Adrar" },
+    ];
+    expect(sansColonnesRedondantes(lignes, ["pays", "indicateur"])).toEqual(["pays", "indicateur"]);
+    expect(sansColonnesRedondantes(lignes, ["wilaya", "wilaya_ar"])).toEqual(["wilaya"]);
   });
 });
