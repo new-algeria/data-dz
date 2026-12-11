@@ -122,6 +122,20 @@ export function chiffreCarte(
   return lignes === null || lignes === undefined ? null : { genre: "compte", nombre: lignes, unite: devinerUnite(titre, langue, donnee.slug) };
 }
 
+/** Source mise en avant sur les cartes quand une donnée GeoAlgeria porte aussi des fichiers OpenStreetMap. */
+const SOURCE_CARTE_PREFEREE: Record<string, string> = { geoalgeria: "openstreetmap" };
+
+/**
+ * Source affichée sur la carte du catalogue (et le cartel de la balade). Donnée GeoAlgeria qui contient aussi des
+ * fichiers OpenStreetMap : on affiche OpenStreetMap, pour ne pas donner toute la visibilité à GeoAlgeria. La fiche,
+ * elle, garde la source de la donnée et ses mentions obligatoires.
+ */
+export function sourceCarte(donnee: Pick<ResumeDonnee, "sources" | "ressources">): { slug?: string; nom: string } | null {
+  const preferee = SOURCE_CARTE_PREFEREE[donnee.sources?.slug ?? ""];
+  const autre = preferee ? (donnee.ressources ?? []).find((ressource) => ressource.source?.slug === preferee)?.source : null;
+  return autre ?? donnee.sources ?? null;
+}
+
 /** Nom de la source, court : avant une parenthèse ou un tiret, 28 caractères au plus. */
 export function sourceCourte(nom: string): string {
   const court = nom.split(/\s*\(|\s[-–—]\s/)[0].trim();
