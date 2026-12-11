@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aDesWilayas, actionVisuelle, apercuSurvol, chiffreCarte, estLibre, estNouvelle, estRestreinte, estSerieTemporelle, ilYA, sourceCourte } from "./carte-catalogue";
+import { aDesWilayas, actionVisuelle, apercuSurvol, chiffreCarte, estLibre, estNouvelle, estRestreinte, estSerieTemporelle, ilYA, sourceCarte, sourceCourte } from "./carte-catalogue";
 import type { Ressource } from "./types";
 
 const maintenant = Date.parse("2026-10-30T12:00:00Z");
@@ -126,5 +126,20 @@ describe("cartes du catalogue", () => {
     const foot = { slug: "equipe-algerie-foot-m", versions: { nb_lignes: 64, colonnes: colonnes("annee", "matchs", "victoires") }, infos_source: { nb_enregistrements: 623 } };
     expect(chiffreCarte(foot as never, "Équipe d'Algérie de football (hommes) : tous les matchs depuis 1963", "fr")).toEqual({ genre: "compte", nombre: 623, unite: "matchs" });
     expect(chiffreCarte({ ...foot, infos_source: {} } as never, "x", "en")).toEqual({ genre: "compte", nombre: 64, unite: "matches" });
+  });
+});
+
+describe("source affichée sur la carte", () => {
+  const ressource = (slug: string, nom: string): Ressource => ({ nom: slug, principal: false, source: { slug, nom }, fichiers: [], telechargements: [] });
+  const geoalgeria = { slug: "geoalgeria", nom: "GeoAlgeria" } as never;
+
+  it("met OpenStreetMap en avant sur une donnée GeoAlgeria qui en contient", () => {
+    expect(sourceCarte({ sources: geoalgeria, ressources: [ressource("geoalgeria", "GeoAlgeria"), ressource("openstreetmap", "OpenStreetMap")] })?.nom).toBe("OpenStreetMap");
+  });
+
+  it("garde la source de la donnée sinon", () => {
+    expect(sourceCarte({ sources: geoalgeria, ressources: [ressource("geoalgeria", "GeoAlgeria")] })?.nom).toBe("GeoAlgeria");
+    expect(sourceCarte({ sources: { slug: "nasa-firms", nom: "NASA FIRMS" } as never, ressources: [ressource("geoalgeria", "GeoAlgeria")] })?.nom).toBe("NASA FIRMS");
+    expect(sourceCarte({ sources: null, ressources: [] })).toBeNull();
   });
 });

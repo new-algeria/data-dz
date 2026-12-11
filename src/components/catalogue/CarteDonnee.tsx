@@ -11,7 +11,7 @@ import { BoutonFavori } from "@/components/communaute/BoutonFavori";
 import { DialogueTelechargement } from "@/components/fiche/DialogueTelechargement";
 import { chargerLicencesApi } from "@/lib/admin-donnees";
 import { useSeuilNouveautes } from "@/hooks/use-nouveautes";
-import { actionVisuelle, apercuSurvol, chiffreCarte, DELAI_APERCU_MS, estLibre, estNouvelle, estRestreinte, ilYA, JOURS_NOUVEAU, sourceCourte } from "@/lib/carte-catalogue";
+import { actionVisuelle, apercuSurvol, chiffreCarte, DELAI_APERCU_MS, estLibre, estNouvelle, estRestreinte, ilYA, JOURS_NOUVEAU, sourceCarte, sourceCourte } from "@/lib/carte-catalogue";
 import { urlVignette } from "@/lib/api";
 import { telechargementsRessource } from "@/lib/fiche";
 import { urlIllustration } from "@/lib/illustrations";
@@ -49,6 +49,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
     telechargementsRessource(ressource).map((telechargement) => telechargement.format.toLowerCase())
   ))].sort();
   const infos = donnee.infos_source ?? {};
+  const source = sourceCarte(donnee);
   const periodeBrute = typeof infos.periode === "string" ? infos.periode.trim() : "";
   const anneeDebut = infos.premiere_annee_observee;
   const anneeFin = infos.derniere_annee_projetee ?? infos.derniere_annee_observee;
@@ -198,7 +199,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
                   {t("catalogue.carte.libre")}
                 </span>
               )}
-              {donnee.sources?.nom && <span className="truncate">{t("catalogue.carte.source", { nom: sourceCourte(donnee.sources.nom) })}</span>}
+              {source?.nom && <span className="truncate">{t("catalogue.carte.source", { nom: sourceCourte(source.nom) })}</span>}
             </p>
             {fraicheur && <p className="hidden sm:block">{t("catalogue.carte.misAJour", { quand: fraicheur })}</p>}
             {/* Téléphone : vues, téléchargements et fraîcheur sur une seule ligne */}

@@ -7,7 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
 import type { EtatBalade, SceneBalade, TableauBalade } from "@/components/balade/SceneBalade";
 import { chargerCatalogue } from "@/lib/catalogue";
-import { chiffreCarte, sourceCourte } from "@/lib/carte-catalogue";
+import { chiffreCarte, sourceCarte, sourceCourte } from "@/lib/carte-catalogue";
 import { formaterNombre } from "@/lib/fichiers";
 import { urlIllustration } from "@/lib/illustrations";
 import { ordreBalade } from "@/lib/balade";
@@ -59,7 +59,7 @@ export default function PageBalade() {
         slug: donnee.slug,
         image: urlIllustration(donnee, "petite"),
         titre,
-        source: donnee.sources?.nom ? sourceCourte(donnee.sources.nom) : "data-dz",
+        source: sourceCourte(sourceCarte(donnee)?.nom || "data-dz"),
         chiffre: texteChiffre,
       };
     });
