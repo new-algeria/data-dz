@@ -64,6 +64,7 @@ interface Formulaire {
   licenceDetails: string;
   urlSource: string;
   motsCles: string;
+  readme: string;
   statut: StatutDonnee;
   numero: string;
   notes: string;
@@ -79,6 +80,7 @@ const vide = (): Formulaire => ({
   licenceDetails: "",
   urlSource: "",
   motsCles: "",
+  readme: "",
   statut: "brouillon",
   numero: "",
   notes: "",
@@ -96,6 +98,7 @@ function depuisDonnee(donnee: DonneeAdmin): Formulaire {
     licenceDetails: donnee.licence_details ?? "",
     urlSource: donnee.url_source ?? "",
     motsCles: (donnee.mots_cles ?? []).join(", "),
+    readme: donnee.readme ?? "",
     statut: donnee.statut,
   };
 }
@@ -214,6 +217,7 @@ export const DialogueDonnee = ({ donnee, ouvert, onFermer, onEnregistre }: Dialo
       licence_details: formulaire.licenceDetails.trim() || null,
       url_source: formulaire.urlSource.trim() || null,
       mots_cles: formulaire.motsCles.split(",").map((mot) => mot.trim()).filter(Boolean),
+      readme: formulaire.readme.trim() || null,
       statut: formulaire.statut,
     };
 
@@ -444,6 +448,20 @@ export const DialogueDonnee = ({ donnee, ouvert, onFermer, onEnregistre }: Dialo
             <div className="grid gap-1.5 sm:col-span-2">
               <Label htmlFor="mots-cles">{t("adminDonnees.champs.motsCles")}</Label>
               <Input id="mots-cles" value={formulaire.motsCles} placeholder={t("adminDonnees.aideMotsCles")} onChange={(e) => modifier("motsCles", e.target.value)} />
+            </div>
+            <div className="grid gap-1.5 sm:col-span-2">
+              <Label htmlFor="readme">{t("adminDonnees.champs.readme")}</Label>
+              <Textarea
+                id="readme"
+                dir="auto"
+                rows={10}
+                maxLength={100_000}
+                value={formulaire.readme}
+                placeholder={t("adminDonnees.aideReadme")}
+                onChange={(e) => modifier("readme", e.target.value)}
+                className="font-mono text-sm"
+              />
+              <p className="text-xs text-muted-foreground">{t("adminDonnees.aideReadmeDetail")}</p>
             </div>
           </div>
 

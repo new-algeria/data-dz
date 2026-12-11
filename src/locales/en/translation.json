@@ -1482,7 +1482,8 @@
       "urlSource": "Source page",
       "motsCles": "Keywords",
       "numero": "Version number",
-      "notes": "Release notes"
+      "notes": "Release notes",
+      "readme": "README (Markdown)"
     },
     "aideSlug": "Lowercase letters, digits and hyphens. It appears in the address of the dataset page and of the API.",
     "identifiant": {
@@ -1495,6 +1496,8 @@
       "sansRedirection": "Identifier changed, but the former-identifiers migration is not applied: old links do not redirect yet."
     },
     "aideMotsCles": "comma-separated",
+    "aideReadme": "## Title\n\nOverview, files, method, source…",
+    "aideReadmeDetail": "Shown on the dataset page, « Documentation » tab. Markdown: ## headings, lists, **bold**, tables, links.",
     "sources": {
       "nouvelle": "New source",
       "nom": "Source name",
