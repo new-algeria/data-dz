@@ -2898,5 +2898,58 @@
       "badge": "أظهر أنك تشارك في الابتكار: شارة مؤسستك في ملفك الشخصي",
       "djazai": "{{bonus}} أسئلة يوميًا في DjazAI بدل {{base}}"
     }
+  },
+  "explorateur": {
+    "ouvrir": "تصفّح كل البيانات بملء الشاشة",
+    "ouvrirNombre_zero": "تصفّح الأسطر بملء الشاشة",
+    "ouvrirNombre_one": "تصفّح السطر بملء الشاشة",
+    "ouvrirNombre_two": "تصفّح السطرين بملء الشاشة",
+    "ouvrirNombre_few": "تصفّح الأسطر الـ{{nombre}} بملء الشاشة",
+    "ouvrirNombre_many": "تصفّح الأسطر الـ{{nombre}} بملء الشاشة",
+    "ouvrirNombre_other": "تصفّح الأسطر الـ{{nombre}} بملء الشاشة",
+    "description": "كل أسطر الملف، 100 في كل صفحة.",
+    "lignes_zero": "لا أسطر",
+    "lignes_one": "سطر واحد",
+    "lignes_two": "سطران",
+    "lignes_few": "{{nombre}} أسطر",
+    "lignes_many": "{{nombre}} سطرًا",
+    "lignes_other": "{{nombre}} سطر",
+    "resultats_zero": "لا نتائج من {{total}} سطر",
+    "resultats_one": "نتيجة واحدة من {{total}} سطر",
+    "resultats_two": "نتيجتان من {{total}} سطر",
+    "resultats_few": "{{nombre}} نتائج من {{total}} سطر",
+    "resultats_many": "{{nombre}} نتيجة من {{total}} سطر",
+    "resultats_other": "{{nombre}} نتيجة من {{total}} سطر",
+    "rechercher": "ابحث في الأسطر…",
+    "fichier": "الملف",
+    "trierPar": "ترتيب حسب…",
+    "ordreFichier": "ترتيب الملف",
+    "croissant": "تصاعدي (المس للعكس)",
+    "decroissant": "تنازلي (المس للعكس)",
+    "fermer": "إغلاق",
+    "position": "الأسطر {{debut}}–{{fin}} من {{total}}",
+    "page": "الصفحة {{page}} / {{pages}}",
+    "precedente": "السابقة",
+    "suivante": "التالية",
+    "aucunResultat": "لا يوجد سطر يحتوي على «{{recherche}}».",
+    "autresChamps_zero": "عرض الحقول الأخرى",
+    "autresChamps_one": "عرض الحقل الآخر",
+    "autresChamps_two": "عرض الحقلين الآخرين",
+    "autresChamps_few": "عرض الحقول الـ{{count}} الأخرى",
+    "autresChamps_many": "عرض الحقول الـ{{count}} الأخرى",
+    "autresChamps_other": "عرض الحقول الـ{{count}} الأخرى",
+    "moinsDeChamps": "عرض أقل",
+    "tropGrosCourt": "كبير جدًا",
+    "connexion": {
+      "titre": "سجّل الدخول لتصفّح كل شيء",
+      "description": "الصفحة الأولى مفتوحة للجميع. بحساب مجاني، تتصفّح الأسطر الـ{{nombre}} وتبحث وترتّب كما تشاء."
+    },
+    "erreurs": {
+      "tropGros": "هذا الملف كبير جدًا لتصفّحه على الإنترنت. نزّله لفتحه على حاسوبك.",
+      "tropDeRequetes": "طلبت صفحات كثيرة دفعة واحدة. انتظر دقيقة ثم أعد المحاولة.",
+      "illisible": "هذا الملف ليس على شكل جدول: نزّله لفتحه.",
+      "restreinte": "هذه البيانات غير قابلة لإعادة النشر: لا يمكن عرض أسطرها.",
+      "generique": "تعذّر تحميل الأسطر. أعد المحاولة بعد لحظة."
+    }
   }
 }

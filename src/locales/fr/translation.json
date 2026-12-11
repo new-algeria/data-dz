@@ -2681,5 +2681,42 @@
       "badge": "Montre que tu participes à l'innovation : le badge de ton école sur ton profil",
       "djazai": "{{bonus}} questions DjazAI par jour au lieu de {{base}}"
     }
+  },
+  "explorateur": {
+    "ouvrir": "Parcourir toutes les données en plein écran",
+    "ouvrirNombre_one": "Parcourir la ligne en plein écran",
+    "ouvrirNombre_other": "Parcourir les {{nombre}} lignes en plein écran",
+    "description": "Toutes les lignes du fichier, 100 par page.",
+    "lignes_one": "{{nombre}} ligne",
+    "lignes_other": "{{nombre}} lignes",
+    "resultats_one": "{{nombre}} résultat sur {{total}} lignes",
+    "resultats_other": "{{nombre}} résultats sur {{total}} lignes",
+    "rechercher": "Rechercher dans les lignes…",
+    "fichier": "Fichier",
+    "trierPar": "Trier par…",
+    "ordreFichier": "Ordre du fichier",
+    "croissant": "Ordre croissant (toucher pour inverser)",
+    "decroissant": "Ordre décroissant (toucher pour inverser)",
+    "fermer": "Fermer",
+    "position": "Lignes {{debut}}–{{fin}} sur {{total}}",
+    "page": "Page {{page}} / {{pages}}",
+    "precedente": "Précédente",
+    "suivante": "Suivante",
+    "aucunResultat": "Aucune ligne ne contient « {{recherche}} ».",
+    "autresChamps_one": "Afficher l'autre champ",
+    "autresChamps_other": "Afficher les {{count}} autres champs",
+    "moinsDeChamps": "Afficher moins",
+    "tropGrosCourt": "trop gros",
+    "connexion": {
+      "titre": "Connecte-toi pour tout parcourir",
+      "description": "La première page est ouverte à tous. Avec un compte gratuit, tu parcours les {{nombre}} lignes, tu cherches et tu tries comme tu veux."
+    },
+    "erreurs": {
+      "tropGros": "Ce fichier est trop gros pour être parcouru en ligne. Télécharge-le pour l'ouvrir sur ton ordinateur.",
+      "tropDeRequetes": "Trop de pages demandées d'un coup. Attends une minute puis réessaie.",
+      "illisible": "Ce fichier ne se présente pas comme un tableau : télécharge-le pour l'ouvrir.",
+      "restreinte": "Cette donnée n'est pas redistribuable : ses lignes ne peuvent pas être affichées.",
+      "generique": "Les lignes n'ont pas pu être chargées. Réessaie dans un instant."
+    }
   }
 }

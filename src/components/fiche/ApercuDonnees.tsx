@@ -22,7 +22,7 @@ function aplatirLigne(ligne: Record<string, unknown>): Record<string, unknown> {
 }
 
 /** Valeur mise en forme selon son type : on repère d'un coup d'œil nombres, booléens et valeurs vides. */
-const Cellule = ({ valeur }: { valeur: unknown }) => {
+export const Cellule = ({ valeur }: { valeur: unknown }) => {
   if (valeur === null || valeur === undefined || valeur === "") {
     return <span className="font-mono text-xs italic text-gray-400 dark:text-gray-500">null</span>;
   }

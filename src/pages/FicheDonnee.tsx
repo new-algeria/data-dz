@@ -1,10 +1,10 @@
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { lazyAvecRechargement } from "@/lib/rechargement";
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { ArrowLeft, Building2, ExternalLink, FileArchive, Globe2, Info, Loader2, MapPinned, SearchX } from "lucide-react";
+import { ArrowLeft, Building2, Maximize2, ExternalLink, FileArchive, Globe2, Info, Loader2, MapPinned, SearchX } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
@@ -42,9 +42,12 @@ import { useLangue } from "@/hooks/use-langue";
 import type { Donnee } from "@/lib/types";
 import { urlApercu } from "@/lib/api";
 import { routes } from "@/lib/routes";
+import { fichiersExplorables, PARAMETRE_EXPLORER } from "@/lib/explorateur";
 
 // MapLibre n'est chargé que sur les fiches qui affichent un globe.
 const GlobeDonnees = lazyAvecRechargement(() => import("@/components/fiche/GlobeDonnees"));
+// L'explorateur plein écran n'est chargé qu'à la première ouverture.
+const ExplorateurDonnees = lazyAvecRechargement(() => import("@/components/fiche/ExplorateurDonnees"));
 
 const Section = ({
   id,
@@ -135,6 +138,28 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
   // Données non redistribuables : aucun fichier, aucun aperçu, pas de « Pour les développeurs » (l'API ne les sert pas).
   const restreinte = estRestreinte(donnee);
   const fichiers = restreinte ? [] : trierFichiers(version?.fichiers ?? []);
+  const explorables = restreinte ? [] : fichiersExplorables(donnee.ressources);
+  // Explorateur plein écran ; `?explore=1` le rouvre au retour de la connexion, puis le paramètre est retiré.
+  const location = useLocation();
+  const naviguer = useNavigate();
+  const [explorateurOuvert, setExplorateurOuvert] = useState(false);
+  const [explorateurCharge, setExplorateurCharge] = useState(false);
+  const ouvrirExplorateur = (ouvert: boolean) => {
+    if (ouvert) setExplorateurCharge(true);
+    setExplorateurOuvert(ouvert);
+  };
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (!params.has(PARAMETRE_EXPLORER)) return;
+    params.delete(PARAMETRE_EXPLORER);
+    if (explorables.length > 0) {
+      setExplorateurCharge(true);
+      setExplorateurOuvert(true);
+    }
+    const recherche = params.toString();
+    naviguer({ pathname: location.pathname, search: recherche ? `?${recherche}` : "", hash: location.hash }, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement à l'arrivée sur la fiche
+  }, [location.search]);
   const estCalendrierICS = fichiers.some((fichier) => {
     const format = fichier.format.toLowerCase();
     const mime = fichier.type_mime?.toLowerCase() ?? "";
@@ -227,6 +252,26 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
                   <TabsContent value="apercu">
                     <p className="mb-3 text-sm text-muted-foreground">{t("fiche.apercu")}</p>
                     <ApercuDonnees apercu={version?.apercu} colonnes={colonnes} />
+                    {explorables.length > 0 && (
+                      <Button variant="outline" className="mt-4 w-full gap-2 sm:w-auto" onClick={() => ouvrirExplorateur(true)}>
+                        <Maximize2 className="h-4 w-4" aria-hidden />
+                        {version?.nb_lignes
+                          ? t("explorateur.ouvrirNombre", { count: version.nb_lignes, nombre: version.nb_lignes.toLocaleString(localeNombres(langue)) })
+                          : t("explorateur.ouvrir")}
+                      </Button>
+                    )}
+                    {explorateurCharge && (
+                      <Suspense fallback={null}>
+                        <ExplorateurDonnees
+                          slug={donnee.slug}
+                          titre={titre}
+                          fichiers={explorables}
+                          ressources={donnee.ressources ?? []}
+                          ouvert={explorateurOuvert}
+                          onOuvertChange={ouvrirExplorateur}
+                        />
+                      </Suspense>
+                    )}
                   </TabsContent>
                 )}
                 <TabsContent value="colonnes">

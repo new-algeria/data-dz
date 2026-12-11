@@ -2687,5 +2687,42 @@
       "badge": "Show you're part of innovation: your school's badge on your profile",
       "djazai": "{{bonus}} DjazAI questions a day instead of {{base}}"
     }
+  },
+  "explorateur": {
+    "ouvrir": "Browse all the data full screen",
+    "ouvrirNombre_one": "Browse the row full screen",
+    "ouvrirNombre_other": "Browse all {{nombre}} rows full screen",
+    "description": "Every row of the file, 100 per page.",
+    "lignes_one": "{{nombre}} row",
+    "lignes_other": "{{nombre}} rows",
+    "resultats_one": "{{nombre}} result out of {{total}} rows",
+    "resultats_other": "{{nombre}} results out of {{total}} rows",
+    "rechercher": "Search the rows…",
+    "fichier": "File",
+    "trierPar": "Sort by…",
+    "ordreFichier": "File order",
+    "croissant": "Ascending (tap to reverse)",
+    "decroissant": "Descending (tap to reverse)",
+    "fermer": "Close",
+    "position": "Rows {{debut}}–{{fin}} of {{total}}",
+    "page": "Page {{page}} / {{pages}}",
+    "precedente": "Previous",
+    "suivante": "Next",
+    "aucunResultat": "No row contains “{{recherche}}”.",
+    "autresChamps_one": "Show the other field",
+    "autresChamps_other": "Show the {{count}} other fields",
+    "moinsDeChamps": "Show less",
+    "tropGrosCourt": "too large",
+    "connexion": {
+      "titre": "Sign in to browse everything",
+      "description": "The first page is open to everyone. With a free account, you can browse all {{nombre}} rows, search and sort as you like."
+    },
+    "erreurs": {
+      "tropGros": "This file is too large to browse online. Download it to open it on your computer.",
+      "tropDeRequetes": "Too many pages requested at once. Wait a minute and try again.",
+      "illisible": "This file is not shaped like a table: download it to open it.",
+      "restreinte": "This dataset cannot be redistributed: its rows cannot be shown.",
+      "generique": "The rows could not be loaded. Try again in a moment."
+    }
   }
 }
