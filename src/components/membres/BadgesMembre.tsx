@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Award, CalendarHeart, Database, FolderGit2, Lock, MessageCircle, MessagesSquare, Sparkles, type LucideIcon } from "lucide-react";
+import { Award, CalendarHeart, Database, Flag, FolderGit2, Lock, MessageCircle, MessagesSquare, Sparkles, Trophy, type LucideIcon } from "lucide-react";
 import { badgesAffiches, badgesMembre, type CodeBadge } from "@/lib/badges";
 import { compterCommentairesMembre } from "@/lib/commentaires";
 import { chargerDonneesProposees } from "@/lib/contributions";
 import { chargerReutilisationsMembre } from "@/lib/reutilisations";
+import { compterPrixMembre } from "@/lib/defis";
 import type { Profil } from "@/lib/profils";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +13,8 @@ const ICONES: Record<CodeBadge, LucideIcon> = {
   premiereDonnee: Database,
   cinqDonnees: Sparkles,
   premierProjet: FolderGit2,
+  participantDefi: Flag,
+  laureatDefi: Trophy,
   premierCommentaire: MessageCircle,
   dixCommentaires: MessagesSquare,
   unAn: CalendarHeart,
@@ -30,9 +33,15 @@ export const BadgesMembre = ({ membre, soi = false }: { membre: Pick<Profil, "id
     queryKey: ["reutilisations", "membre", membre.id],
     queryFn: () => chargerReutilisationsMembre(membre.id).catch(() => []),
   });
+  // Prix du jury des défis : 0 si la migration des défis manque (ou en cas d'erreur), sans retarder les autres badges.
+  const prix = useQuery({
+    queryKey: ["defis", "prix-membre", membre.id],
+    queryFn: () => compterPrixMembre(membre.id).catch(() => 0),
+    staleTime: 5 * 60 * 1000,
+  });
   const commentaires = useQuery({ queryKey: ["commentaires-membre", membre.id], queryFn: () => compterCommentairesMembre(membre.id), staleTime: 5 * 60 * 1000 });
   // Tout doit être lu (ou en erreur) avant d'afficher : sinon des badges apparaîtraient un à un.
-  if (donnees.isPending || projets.isPending || commentaires.isPending) return null;
+  if (donnees.isPending || projets.isPending || commentaires.isPending || prix.isPending) return null;
 
   const badges = badgesAffiches(
     badgesMembre({
@@ -40,6 +49,8 @@ export const BadgesMembre = ({ membre, soi = false }: { membre: Pick<Profil, "id
       projets: projets.data?.length ?? 0,
       commentaires: commentaires.data ?? 0,
       inscription: membre.cree_le,
+      projetsDefi: projets.data?.filter((r) => r.defi_id).length ?? 0,
+      prixDefi: prix.data ?? 0,
     }),
     soi
   );

@@ -3,7 +3,15 @@
  * qui est déjà public : données proposées et publiées, projets publiés, commentaires visibles, ancienneté.
  * Pas de classement entre membres : un badge se gagne seul, il n'est jamais comparé.
  */
-export type CodeBadge = "premiereDonnee" | "cinqDonnees" | "premierProjet" | "premierCommentaire" | "dixCommentaires" | "unAn";
+export type CodeBadge =
+  | "premiereDonnee"
+  | "cinqDonnees"
+  | "premierProjet"
+  | "participantDefi"
+  | "laureatDefi"
+  | "premierCommentaire"
+  | "dixCommentaires"
+  | "unAn";
 
 export type Badge = { code: CodeBadge; obtenu: boolean };
 
@@ -12,6 +20,9 @@ export type ActiviteMembre = {
   projets: number;
   commentaires: number;
   inscription: string;
+  /** Projets publiés rattachés à un défi, et prix du jury (lauréat ou mention) : 0 sans la migration des défis. */
+  projetsDefi?: number;
+  prixDefi?: number;
 };
 
 const UN_AN = 365 * 86_400_000;
@@ -23,6 +34,8 @@ export function badgesMembre(activite: ActiviteMembre, maintenant = Date.now()):
     premiereDonnee: activite.donnees >= 1,
     cinqDonnees: activite.donnees >= 5,
     premierProjet: activite.projets >= 1,
+    participantDefi: (activite.projetsDefi ?? 0) >= 1,
+    laureatDefi: (activite.prixDefi ?? 0) >= 1,
     premierCommentaire: activite.commentaires >= 1,
     dixCommentaires: activite.commentaires >= 10,
     unAn: !Number.isNaN(inscription) && maintenant - inscription >= UN_AN,
@@ -43,6 +56,8 @@ export function badgesAffiches(badges: Badge[], soi: boolean): Badge[] {
     if (b.obtenu) return true;
     if (b.code === "cinqDonnees") return etat.get("premiereDonnee") === true;
     if (b.code === "dixCommentaires") return etat.get("premierCommentaire") === true;
+    // Le prix du jury ne s'affiche à gagner qu'après une participation.
+    if (b.code === "laureatDefi") return etat.get("participantDefi") === true;
     return true;
   });
 }

@@ -19,6 +19,8 @@ import { useCatalogueParId, useEtablissements } from "@/hooks/use-reutilisations
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { regrouperParFamille } from "@/lib/etablissements";
 import { useLangue } from "@/hooks/use-langue";
+import { useDefis } from "@/hooks/use-defis";
+import { defisOuverts } from "@/lib/defis";
 import { preparerIllustration } from "@/lib/admin-donnees";
 import { feterEnvoi } from "@/lib/confettis";
 import { cleErreur } from "@/lib/erreurs";
@@ -54,6 +56,7 @@ import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
 
 const SANS_ETABLISSEMENT = "aucun";
+const SANS_DEFI = "aucun";
 const SUGGESTIONS_MAX = 8;
 
 /** Texte sans accents ni casse, pour chercher une donnée par son titre dans les trois langues. */
@@ -91,9 +94,11 @@ const ProposerReutilisation = () => {
   const [parametres] = useSearchParams();
   const idModifie = parametres.get("edit");
   const slugDemande = parametres.get("dataset");
+  const defiDemande = parametres.get("challenge");
 
   const catalogue = useCatalogueParId();
   const etablissements = useEtablissements();
+  const defis = useDefis();
   const mesProjets = useQuery({
     queryKey: ["mes-reutilisations", utilisateur?.id],
     queryFn: () => chargerMesReutilisations(utilisateur!.id),
@@ -114,6 +119,23 @@ const ProposerReutilisation = () => {
   const [envoi, setEnvoi] = useState(false);
   const [erreurEnvoi, setErreurEnvoi] = useState<string | null>(null);
   const initialise = useRef(false);
+
+  // Défi demandé par sa page (?challenge=<slug>) : choisi dès que la liste est là, s'il est ouvert.
+  const defiInitialise = useRef(false);
+  useEffect(() => {
+    if (defiInitialise.current || idModifie || !defiDemande || !defis.data) return;
+    defiInitialise.current = true;
+    const defi = defisOuverts(defis.data).find((d) => d.slug === defiDemande);
+    if (defi) setValeurs((v) => ({ ...v, defi: defi.id }));
+  }, [defiDemande, defis.data, idModifie]);
+
+  // Défis proposés : les défis ouverts, plus celui du projet modifié même s'il est clos (il reste rattaché).
+  const choixDefis = useMemo(() => {
+    const ouverts = defisOuverts(defis.data ?? []);
+    const actuel = valeurs.defi ? defis.parId.get(valeurs.defi) : undefined;
+    return actuel && !ouverts.some((d) => d.id === actuel.id) ? [...ouverts, actuel] : ouverts;
+  }, [defis.data, defis.parId, valeurs.defi]);
+  const defiFerme = Boolean(valeurs.defi) && !defisOuverts(defis.data ?? []).some((d) => d.id === valeurs.defi);
 
   // Valeurs de départ : le projet modifié, ou la donnée demandée par la fiche.
   useEffect(() => {
@@ -464,6 +486,27 @@ const ProposerReutilisation = () => {
                 placeholder={t("reutilisations.formulaire.exempleEtablissement")}
                 dir="auto"
               />
+            </Champ>
+          )}
+          {(choixDefis.length > 0 || valeurs.defi) && (
+            <Champ
+              id="reutilisation-defi"
+              label={t("reutilisations.formulaire.champDefi")}
+              aide={t(defiFerme ? "reutilisations.formulaire.defiFerme" : "reutilisations.formulaire.aideDefi")}
+            >
+              <Select value={valeurs.defi || SANS_DEFI} onValueChange={(v) => modifier("defi", v === SANS_DEFI ? "" : v)}>
+                <SelectTrigger id="reutilisation-defi">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={SANS_DEFI}>{t("reutilisations.formulaire.sansDefi")}</SelectItem>
+                  {choixDefis.map((d) => (
+                    <SelectItem key={d.id} value={d.id}>
+                      <span dir="auto">{texteTraduit(d.titre, langue)}</span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </Champ>
           )}
           <Champ

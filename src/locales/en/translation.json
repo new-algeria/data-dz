@@ -500,6 +500,16 @@
           "nom": "One year on data-dz",
           "texte": "Member for over a year",
           "objectif": "Stay with us for a year"
+        },
+        "participantDefi": {
+          "nom": "Challenge participant",
+          "texte": "Took part in a data-dz challenge",
+          "objectif": "Take part in a data-dz challenge"
+        },
+        "laureatDefi": {
+          "nom": "Challenge winner",
+          "texte": "Awarded by the jury of a data-dz challenge",
+          "objectif": "Get awarded by a challenge jury"
         }
       }
     }
@@ -1025,7 +1035,11 @@
         "refusee": "Your project “{{titre}}” was not accepted."
       },
       "invitation_reutilisation": "Thanks for downloading “{{titre}}”! Did you build something with it? Show your project 💚",
-      "invitation_ecole": "Are you or were you a student? Add your school: a badge on your profile and {{questions}} DjazAI questions a day 🎓"
+      "invitation_ecole": "Are you or were you a student? Add your school: a badge on your profile and {{questions}} DjazAI questions a day 🎓",
+      "defi_prix": {
+        "laureat": "Congratulations! Your project \"{{titre}}\" won the \"{{defi}}\" challenge 🏆",
+        "mention": "Your project \"{{titre}}\" received a jury mention in the \"{{defi}}\" challenge"
+      }
     }
   },
   "roles": {
@@ -2347,7 +2361,11 @@
       "modifie": "Changes saved.",
       "introuvable": "This project cannot be found, or it isn't yours.",
       "nonModifiable": "This project has already been reviewed: it can no longer be edited.",
-      "limite": "You already have {{max}} projects awaiting review. Wait for one to be handled before submitting a new one."
+      "limite": "You already have {{max}} projects awaiting review. Wait for one to be handled before submitting a new one.",
+      "champDefi": "data-dz challenge (optional)",
+      "sansDefi": "No challenge",
+      "aideDefi": "Your project takes part in this challenge: the jury will review it after the deadline.",
+      "defiFerme": "This challenge is closed: your project stays linked to it."
     },
     "erreurs": {
       "titre": "The title must be between {{min}} and {{max}} characters.",
@@ -2726,6 +2744,143 @@
       "illisible": "This file is not shaped like a table: download it to open it.",
       "restreinte": "This dataset cannot be redistributed: its rows cannot be shown.",
       "generique": "The rows could not be loaded. Try again in a moment."
+    }
+  },
+  "defis": {
+    "menu": "Challenges",
+    "metaTitre": "data-dz challenges for schools",
+    "metaDescription": "Challenges for students and schools: build a project with Algeria's open data, share your code and earn a place of honour on data-dz.",
+    "surtitre": "School challenge",
+    "etats": {
+      "a_venir": "Coming soon",
+      "en_cours": "Open",
+      "jury": "Jury deliberating",
+      "termine": "Closed"
+    },
+    "periode": "From {{debut}} to {{fin}}",
+    "joursRestants_one": "{{nombre}} day left",
+    "joursRestants_other": "{{nombre}} days left",
+    "resultats": "Results on {{date}}",
+    "participer": "Take part",
+    "ouverture": "Opens on {{date}}",
+    "voirLaureats": "See the winners",
+    "commentParticiper": "How to take part",
+    "laureats": "Winners",
+    "etapes": {
+      "titre": "In 4 steps",
+      "0": {
+        "titre": "Pick your data",
+        "texte": "Start from one or more datasets in the catalogue (suggested or not)."
+      },
+      "1": {
+        "titre": "Build your project",
+        "texte": "Analysis, map, app, notebook… alone or as a team, with the code online (GitHub, GitLab, Kaggle, Colab…)."
+      },
+      "2": {
+        "titre": "Submit before the deadline",
+        "texte": "Submit your project on data-dz and pick this challenge in the form."
+      },
+      "3": {
+        "titre": "The jury decides",
+        "texte": "The data-dz team reviews published projects and names winners and honourable mentions."
+      }
+    },
+    "regles": "Rules",
+    "recompenses": {
+      "titre": "What you get",
+      "miseEnAvant": {
+        "titre": "Featured on the site",
+        "texte": "Award-winning projects are shown at the top of the challenge page."
+      },
+      "badge": {
+        "titre": "Badge on your profile",
+        "texte": "A \"Participant\" badge for each published project, \"Winner\" for awarded ones."
+      },
+      "reseaux": {
+        "titre": "Post on our social media",
+        "texte": "Winners are showcased on data-dz and New Algeria social media."
+      }
+    },
+    "donneesConseillees": "Suggested datasets",
+    "toutCatalogue": "Open theme: the whole catalogue is yours.",
+    "voirCatalogue": "Explore the catalogue",
+    "projets_one": "{{count}} project",
+    "projets_other": "{{count}} projects",
+    "aucunProjet": "No project yet. Be the first!",
+    "aucunProjetFerme": "No project was submitted to this challenge.",
+    "autres": "Other challenges",
+    "introuvable": "This challenge does not exist",
+    "voirDefis": "See the challenges",
+    "vide": {
+      "titre": "No challenge yet",
+      "texte": "The first data-dz challenge for schools is coming soon. Meanwhile, show your projects!",
+      "reutilisations": "See reuses"
+    },
+    "prix": {
+      "laureat": "Winner",
+      "mention": "Jury mention"
+    },
+    "motJury": "The jury says:",
+    "bandeau": {
+      "aria": "data-dz challenge",
+      "enCours_one": "Challenge open · {{nombre}} day left",
+      "enCours_other": "Challenge open · {{nombre}} days left",
+      "aVenir": "Next challenge · opens on {{date}}",
+      "voir": "See the challenge"
+    },
+    "admin": {
+      "titre": "Challenges",
+      "sousTitre": "Challenges for schools: theme, period, suggested datasets and jury.",
+      "nouveau": "New challenge",
+      "modifier": "Edit",
+      "supprimer": "Delete",
+      "voir": "View",
+      "jury": "Jury",
+      "publie": "Published",
+      "brouillon": "Draft",
+      "vide": "No challenge yet. Create the first one!",
+      "aideDialogue": "A draft is visible to admins only. Publish it when everything is ready.",
+      "langue": "Text language",
+      "langues": {
+        "fr": "Français",
+        "en": "English",
+        "ar": "العربية"
+      },
+      "champTitre": "Title",
+      "champDescription": "Description",
+      "champRegles": "Rules",
+      "aideRegles": "One rule per line.",
+      "champSlug": "Identifier",
+      "aideSlug": "Page address: {{adresse}}",
+      "champDebut": "Start",
+      "champFin": "End",
+      "champResultats": "Results (optional)",
+      "aideDates": "Whole days, Algiers time: from midnight on the start day to 11:59 pm on the end day.",
+      "champDonnees": "Suggested datasets",
+      "aideDonnees": "Optional, {{max}} at most. With none, the theme is open.",
+      "rechercheDonnee": "Search a dataset…",
+      "retirerDonnee": "Remove this dataset",
+      "champPublie": "Publish the challenge",
+      "aidePublie": "Visible to everyone on /challenges and in the project form during its period.",
+      "annuler": "Cancel",
+      "enregistrer": "Save",
+      "enregistre": "Challenge saved",
+      "supprime": "Challenge deleted",
+      "confirmerSuppression": "Delete \"{{titre}}\"? Projects stay published but are no longer linked to the challenge, and prizes are removed.",
+      "erreurs": {
+        "slug": "Identifier: 3 to 60 characters, lowercase letters, digits and hyphens.",
+        "titre": "French title required (3 to 120 characters).",
+        "dates": "Start and end dates required, end after start.",
+        "donnees": "{{max}} datasets at most."
+      },
+      "juryTitre": "Jury · {{titre}}",
+      "juryTexte": "Published projects linked to the challenge. The author of an awarded project gets a notification (if the challenge is published).",
+      "aucunProjet": "No published project for this challenge.",
+      "prix": "Prize",
+      "sansPrix": "No prize",
+      "ordre": "Display order (1 = first)",
+      "motJury": "The jury's word (optional, shown on the card)",
+      "prixEnregistre": "Prize saved"
     }
   }
 }

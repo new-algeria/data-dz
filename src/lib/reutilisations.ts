@@ -64,11 +64,13 @@ export interface Reutilisation {
   etablissements: Pick<Etablissement, "id" | "nom" | "sigle" | "logo_url"> | null;
   profils: Pick<Profil, "pseudo" | "nom_affiche" | "avatar_url"> | null;
   donnees: { dataset_id: string }[];
+  /** Défi auquel le projet participe (migration 20261231000070, absente tant qu'elle n'est pas appliquée). */
+  defi_id?: string | null;
 }
 
 const COLONNES = `
   id, auteur_id, titre, description, type, url_code, url_demo, etablissement_id, etablissement_autre, auteurs, image_url,
-  statut, commentaire_moderation, revue_le, publie_le, cree_le, mis_a_jour_le,
+  statut, commentaire_moderation, revue_le, publie_le, cree_le, mis_a_jour_le, defi_id,
   etablissements ( id, nom, sigle, logo_url ),
   profils!reutilisations_auteur_id_fkey ( pseudo, nom_affiche, avatar_url ),
   donnees:reutilisation_donnees ( dataset_id )
@@ -88,18 +90,44 @@ export const colonneLogoAbsente = (erreur: unknown) => {
 };
 
 let logosEnBase = true;
-const colonnes = () => (logosEnBase ? COLONNES : COLONNES.replace("sigle, logo_url )", "sigle )"));
+/** Colonne defi_id (migration 20261231000070) : retirée des lectures et des écritures tant qu'elle manque. */
+let defisEnBase = true;
+const colonnes = () => {
+  let c = logosEnBase ? COLONNES : COLONNES.replace("sigle, logo_url )", "sigle )");
+  if (!defisEnBase) c = c.replace(", defi_id,", ",");
+  return c;
+};
+const colonneDefiAbsente = (erreur: { code?: string; message?: string }) => /defi_id/.test(String(erreur.message ?? ""));
 
 type ReponseBase = { data: unknown; error: { code?: string; message?: string } | null };
 
 /** Lance la requête avec les colonnes des logos, puis sans elles si la migration manque (le site garde son comportement d'avant). */
 async function avecRepli<R extends ReponseBase>(requete: (colonnes: string) => PromiseLike<R>): Promise<R> {
-  const reponse = await requete(colonnes());
+  let reponse = await requete(colonnes());
+  if (reponse.error && defisEnBase && colonneDefiAbsente(reponse.error)) {
+    defisEnBase = false;
+    reponse = await requete(colonnes());
+  }
   if (reponse.error && logosEnBase && colonneLogoAbsente(reponse.error)) {
     logosEnBase = false;
-    return requete(colonnes());
+    reponse = await requete(colonnes());
   }
   return reponse;
+}
+
+/** Projets publiés d'un défi (page du défi, jury). */
+export async function chargerReutilisationsDefi(defiId: string): Promise<Reutilisation[]> {
+  const { data, error } = await avecRepli((c) => supabase
+    .from("reutilisations")
+    .select(c)
+    .eq("statut", "publiee")
+    .eq("defi_id", defiId)
+    .order("publie_le", { ascending: true }));
+  if (error) {
+    if (colonneDefiAbsente(error)) return [];
+    throw error;
+  }
+  return (data ?? []) as unknown as Reutilisation[];
 }
 
 // ---------------------------------------------------------------------------
@@ -208,6 +236,8 @@ export interface ValeursReutilisation {
   etablissementAutre: string;
   auteurs: string;
   donnees: string[];
+  /** Identifiant du défi choisi, ou "" (aucun). */
+  defi: string;
 }
 
 export const valeursVides = (): ValeursReutilisation => ({
@@ -220,6 +250,7 @@ export const valeursVides = (): ValeursReutilisation => ({
   etablissementAutre: "",
   auteurs: "",
   donnees: [],
+  defi: "",
 });
 
 export const valeursDepuis = (r: Reutilisation): ValeursReutilisation => ({
@@ -232,6 +263,7 @@ export const valeursDepuis = (r: Reutilisation): ValeursReutilisation => ({
   etablissementAutre: r.etablissement_autre ?? "",
   auteurs: r.auteurs ?? "",
   donnees: r.donnees.map((d) => d.dataset_id),
+  defi: r.defi_id ?? "",
 });
 
 /** Adresse https valide (comme la contrainte de la base), sans espace. */
@@ -300,6 +332,8 @@ export function versColonnes(v: ValeursReutilisation, imageUrl: string | null) {
     etablissement_autre: autre ? v.etablissementAutre.trim() || null : null,
     auteurs: v.auteurs.trim() || null,
     image_url: imageUrl,
+    // Sans la migration des défis, la colonne n'est pas envoyée (la base la refuserait).
+    ...(defisEnBase ? { defi_id: v.defi || null } : {}),
   };
 }
 

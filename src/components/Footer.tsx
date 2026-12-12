@@ -102,6 +102,7 @@ const Footer = () => {
             </li>
             <LienInterne vers={routes.proposer}>{t("navbar.proposer")}</LienInterne>
             <LienInterne vers={routes.reutilisations}>{t("reutilisations.menu")}</LienInterne>
+            <LienInterne vers={routes.defis}>{t("defis.menu")}</LienInterne>
             <li>
               <a href={URL_DEPOT} target="_blank" rel="noopener noreferrer" className={classeLien}>{t("footer.codeSource")}</a>
             </li>

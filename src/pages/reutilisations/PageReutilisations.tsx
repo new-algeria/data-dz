@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Code2, FolderGit2, Link2, Plus, SearchX, ShieldCheck } from "lucide-react";
+import { ArrowRight, Code2, Flag, FolderGit2, Link2, Plus, SearchX, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
@@ -17,6 +17,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MessageAuth } from "@/components/auth/MessageAuth";
 import { useCatalogueParId } from "@/hooks/use-reutilisations";
 import { useLangue } from "@/hooks/use-langue";
+import { useDefis } from "@/hooks/use-defis";
+import { dateDefi, defiMisEnAvant, etatDefi, joursRestants } from "@/lib/defis";
 import { cleErreur } from "@/lib/erreurs";
 import { localeNombres } from "@/lib/fichiers";
 import {
@@ -48,6 +50,13 @@ const PageReutilisations = () => {
   const langue = useLangue();
   const [parametres, setParametres] = useSearchParams();
   const catalogue = useCatalogueParId();
+  const defis = useDefis();
+  // Bandeau : défi en cours, sinon le prochain (un défi clos a sa propre page, pas de bandeau).
+  const bandeauDefi = useMemo(() => {
+    const defi = defiMisEnAvant(defis.data ?? []);
+    return defi && ["en_cours", "a_venir"].includes(etatDefi(defi, 0)) ? defi : null;
+  }, [defis.data]);
+  const etatBandeau = bandeauDefi ? etatDefi(bandeauDefi, 0) : null;
   const requete = useQuery({
     queryKey: ["reutilisations", "publiees"],
     queryFn: async () => {
@@ -147,6 +156,36 @@ const PageReutilisations = () => {
           </div>
         </section>
 
+        {/* Défi en cours ou à venir */}
+        {bandeauDefi && (
+          <section className="px-4 pb-8" aria-label={t("defis.bandeau.aria")}>
+            <Link
+              to={routes.defi(bandeauDefi.slug)}
+              className="group mx-auto flex max-w-6xl flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 transition hover:border-amber-300 hover:shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-amber-400/20 dark:bg-amber-400/10"
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-white">
+                  <Flag className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+                    {etatBandeau === "en_cours"
+                      ? t("defis.bandeau.enCours", { count: joursRestants(bandeauDefi), nombre: joursRestants(bandeauDefi) })
+                      : t("defis.bandeau.aVenir", { date: dateDefi(bandeauDefi.debut, langue) })}
+                  </span>
+                  <span className="block truncate font-semibold text-gray-900 dark:text-white" dir="auto">
+                    {texteTraduit(bandeauDefi.titre, langue)}
+                  </span>
+                </span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-amber-800 dark:text-amber-300">
+                {t("defis.bandeau.voir")}
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" aria-hidden />
+              </span>
+            </Link>
+          </section>
+        )}
+
         {/* Projets */}
         <section className="px-4 pb-16" aria-labelledby="reutilisations-projets">
           <div className="mx-auto max-w-6xl">
@@ -229,7 +268,7 @@ const PageReutilisations = () => {
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {resultats.map((r) => (
-                  <CarteReutilisation key={r.id} reutilisation={r} catalogue={catalogue.parId} />
+                  <CarteReutilisation key={r.id} reutilisation={r} catalogue={catalogue.parId} defi={r.defi_id ? defis.parId.get(r.defi_id) : null} />
                 ))}
               </div>
             )}

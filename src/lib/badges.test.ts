@@ -25,10 +25,19 @@ describe("badgesAffiches", () => {
   });
   it("son profil : obtenus d'abord, puis le palier suivant de chaque famille", () => {
     expect(badgesAffiches(badges, true).map((b) => b.code)).toEqual([
-      "premiereDonnee", "premierCommentaire", "dixCommentaires", "cinqDonnees", "premierProjet", "unAn",
+      "premiereDonnee", "premierCommentaire", "dixCommentaires", "cinqDonnees", "premierProjet", "participantDefi", "unAn",
     ]);
     const debutant = badgesMembre({ donnees: 0, projets: 0, commentaires: 0, inscription: "2026-12-01" }, maintenant);
-    expect(badgesAffiches(debutant, true).map((b) => b.code)).toEqual(["premiereDonnee", "premierProjet", "premierCommentaire", "unAn"]);
+    expect(badgesAffiches(debutant, true).map((b) => b.code)).toEqual(["premiereDonnee", "premierProjet", "participantDefi", "premierCommentaire", "unAn"]);
+  });
+  it("défis : « Lauréat » n'est proposé qu'après une participation", () => {
+    const participant = badgesMembre({ ...actif, projets: 1, projetsDefi: 1 }, maintenant);
+    const codes = badgesAffiches(participant, true).map((b) => b.code);
+    expect(codes).toContain("participantDefi");
+    expect(codes).toContain("laureatDefi");
+    expect(badgesAffiches(participant, true).find((b) => b.code === "laureatDefi")?.obtenu).toBe(false);
+    const laureat = badgesMembre({ ...actif, projets: 1, projetsDefi: 1, prixDefi: 1 }, maintenant);
+    expect(badgesAffiches(laureat, false).map((b) => b.code)).toEqual(expect.arrayContaining(["participantDefi", "laureatDefi"]));
   });
 });
 

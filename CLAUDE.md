@@ -89,10 +89,12 @@ Toutes les URL sont en anglais ; les noms de variables et de composants restent 
 | `/ai-datasets` | Données pour l'IA : par domaine (santé en premier), données algériennes du catalogue puis ressources mondiales (voir « Données pour l'IA ») | public |
 | `/walk` | La balade : galerie 3D des illustrations des données ; un clic s'approche d'un tableau, un second ouvre sa fiche (voir « La balade ») | public |
 | `/reuses` (`?type=`, `?school=`, `?dataset=`) | Réutilisations : projets open source faits avec les données (voir « Réutilisations ») | public |
-| `/reuses/submit` (`?edit=<id>`, `?dataset=<slug>`) | Proposer ou modifier son projet | connecté |
+| `/reuses/submit` (`?edit=<id>`, `?dataset=<slug>`, `?challenge=<slug>`) | Proposer ou modifier son projet | connecté |
 | `/my-reuses` | Mes réutilisations : statut, mot de l'équipe, modifier, supprimer | connecté |
 | `/moderation/reuses` (`?status=`) | File des projets à relire | modérateur / admin |
 | `/admin/schools` | Établissements proposés dans le formulaire des réutilisations | admin |
+| `/challenges`, `/challenges/:slug` | Défis pour les écoles : défi en cours ou à venir, règles, projets, lauréats (voir « Défis ») | public |
+| `/admin/challenges` | Défis : créer, publier, jury (lauréats et mentions) | admin |
 | `/support` | Soutenir data-dz : pourquoi, ce que couvre le soutien, dons sur Ko-fi, aider autrement (voir « Soutien ») | public |
 | `/api` | Page de l'API publique (thème violet) : adresse, exemples, routes, liste de toutes les données avec leur URL API | public |
 | `/privacy`, `/terms` | Pages légales | public |
@@ -381,6 +383,15 @@ Migration `20261220000059_reutilisations.sql` (**à appliquer avant de déployer
 - Sans la migration : listes vides et message « appliquez la migration » en modération et sur `/admin/schools` (`tableAbsente()`).
 - Suppression du compte : captures supprimées (`viderDossier("reutilisations", uid)`), projets en cascade. Ligne dans `/privacy` (données, public, conservation).
 - Clés React Query : `["reutilisations", …]` (publiées, par donnée, par membre), `["mes-reutilisations", uid]`, `["reutilisation", id]`, `["etablissements", tous]`, `["moderation", "reutilisations", statut]`, `["moderation", "reutilisations-en-attente"]` (lien de `/moderation`).
+
+## Défis (`/challenges`)
+Migration `20261231000070_defis.sql` (**à appliquer avant de déployer le site** ; testée sur une base simulée, relançable ; sans elle, rien ne s'affiche : `defisAbsents()`, colonne `defi_id` retirée des lectures par `avecRepli()` de `src/lib/reutilisations.ts`). Code : `src/lib/defis.ts` (testé), `src/hooks/use-defis.ts`, `src/pages/PageDefi.tsx`, `src/pages/admin/GestionDefis.tsx`. Textes `defis.*`. Choix du responsable (décembre 2026) : **jury de l'équipe**, récompenses = **mise en avant sur le site, badge, post sur les réseaux** (aucun lot), premier défi en **thème libre**.
+- `defis` : `slug`, `titre` / `description` / `regles` (jsonb fr / en / ar, une règle par ligne), `debut`, `fin` (jours entiers, heure d'Alger : `debutJournee()` / `finJournee()`), `resultats_le`, `donnees` (12 slugs conseillés au plus ; vide = thème libre), `publie`. Lecture : publiés pour tous, brouillons pour les admins ; écriture : admins (RLS `est_admin()`). Un brouillon `defi-1` (« Défi data-dz n°1 : thème libre », dates proposées à revoir) est créé par la migration, **non publié**.
+- **Participation** = rattacher son projet (réutilisation) au défi : champ « Défi data-dz (facultatif) » du formulaire (défis ouverts, `defisOuverts()` ; `?challenge=<slug>`, `routes.participerDefi()`), colonne `reutilisations.defi_id`. Trigger `controler_defi_reutilisation` : seulement un défi publié et ouvert (admin exempté) ; un projet garde son défi après la clôture. Le projet suit la modération habituelle.
+- **Jury** (`/admin/challenges`, bouton « Jury ») : prix `laureat` / `mention`, ordre, mot du jury (≤ 400) dans `defis_laureats`, seulement pour un projet publié de ce défi (trigger). Chaque prix crée une notification `defi_prix` (cloche seulement, jamais d'email), lien `/challenges/<slug>`, si le défi est publié.
+- **Affichage** : `/challenges` montre le défi mis en avant (`defiMisEnAvant()` : en cours, sinon prochain, sinon dernier clos), états `a_venir` / `en_cours` / `jury` / `termine` (`etatDefi()`), jours restants, lauréats en tête (`prixTries()`, carte avec ruban et mot du jury), étapes, règles, récompenses, données conseillées, projets publiés, autres défis. Bandeau sur `/reuses` pour un défi en cours ou à venir ; pastille du défi sur les cartes de projets. **Badges** `participantDefi` (projet publié rattaché à un défi) et `laureatDefi` (prix du jury, proposé seulement après une participation). Liens : menu mobile, pied de page, menus admin, `sitemap.xml`.
+- Aucune nouvelle donnée personnelle collectée (rien à ajouter à `/privacy`). Post des lauréats sur les réseaux : règles du dépôt social (photo fournie par le responsable).
+- Clés React Query : `["defis", "liste", tous]`, `["defis", "prix", id]`, `["defis", "prix-membre", id]`, `["reutilisations", "defi", id]` ; invalider `["defis"]` après une action de l'admin.
 
 ## Soutien (`/support`)
 Code : `src/pages/PageSoutien.tsx`, `src/lib/soutien.ts` (testé, `URL_KOFI` = https://ko-fi.com/datadz), `src/components/soutien/InvitationSoutien.tsx`. Textes `soutien.*`.
