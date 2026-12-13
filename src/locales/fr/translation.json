@@ -2876,5 +2876,14 @@
       "motJury": "Le mot du jury (facultatif, affiché sur la carte)",
       "prixEnregistre": "Prix enregistré"
     }
+  },
+  "chargement": {
+    "aria": "Chargement…",
+    "messages": {
+      "0": "On rassemble les données…",
+      "1": "On trace la carte…",
+      "2": "Presque prêt…",
+      "3": "Encore un instant…"
+    }
   }
 }
