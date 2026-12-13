@@ -3,7 +3,7 @@ import maplibregl, { type MapGeoJSONFeature } from "maplibre-gl";
 import type { Feature, FeatureCollection, GeoJsonObject, Polygon } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useTranslation } from "react-i18next";
-import { Globe2, Layers, Loader2 } from "lucide-react";
+import { Globe2, Layers } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -20,6 +20,7 @@ import { champsLisibles, COULEUR_SANS_VALEUR, DEGRADE_VERT } from "@/lib/carte";
 import { useZoneCarte } from "@/components/fiche/ZoneCarte";
 import { chargerImageObjet, estImageEntiere, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
 import type { TFunction } from "i18next";
+import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
 // Au-delà de cette taille, le globe ne se charge que si le visiteur le demande.
 const SEUIL_GROS_FICHIER = 10 * 1024 * 1024;
@@ -628,9 +629,7 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
   } else if (couches.length === 0) {
     const pourcentage = chargement.octetsTotal ? Math.min(100, Math.round((chargement.octetsCharges / chargement.octetsTotal) * 100)) : null;
     contenu = (
-      <div className={cn("flex flex-col items-center justify-center gap-3 rounded-xl border bg-muted/40 p-6", hauteur)} role="status" aria-live="polite">
-        <Loader2 className="h-8 w-8 animate-spin text-green-600" aria-hidden />
-        <p className="text-sm">{t("fiche.carteChargement")}</p>
+      <ChargementDataDz taille="bloc" className={hauteur} message={t("fiche.carteChargement")}>
         {pourcentage !== null && <Progress value={pourcentage} className="w-full max-w-sm" />}
         {chargement.octetsCharges > 0 && (
           <p className="text-xs text-muted-foreground">
@@ -639,7 +638,7 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
               : formaterTaille(chargement.octetsCharges, langue)}
           </p>
         )}
-      </div>
+      </ChargementDataDz>
     );
   } else {
     contenu = (

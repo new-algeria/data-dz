@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Loader2, ShieldAlert } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { useAuth } from "@/contexte/ContexteAuth";
 import { usePermissions } from "@/hooks/use-roles";
 import type { Permission } from "@/lib/roles";
 import { routes } from "@/lib/routes";
+import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
 /**
  * Réservé aux administrateurs, ou aux membres dont le rôle porte `permission` (à placer dans une RouteProtegee).
@@ -20,10 +21,7 @@ export const RouteAdmin = ({ children, permission }: { children: ReactNode; perm
 
   if (chargementProfil || chargement) {
     return (
-      <div className="flex min-h-screen items-center justify-center gap-2 text-muted-foreground" role="status">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-        {t("moderation.verification")}
-      </div>
+      <ChargementDataDz message={t("moderation.verification")} />
     );
   }
 

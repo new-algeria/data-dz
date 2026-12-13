@@ -1,6 +1,5 @@
 import { Suspense, type ReactNode } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams, type Params } from "react-router-dom";
-import { Loader2 } from "lucide-react";
 import { Toaster } from "sonner";
 import { useTranslation } from "react-i18next";
 import ScrollToTop from "./components/ScrollToTop";
@@ -16,6 +15,7 @@ import { lazyAvecRechargement } from "./lib/rechargement";
 import { routes } from "./lib/routes";
 import Catalogue from "./pages/Catalogue";
 import FicheDonnee from "./pages/FicheDonnee";
+import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
 // Pages chargées à la demande pour ne pas alourdir l'accueil.
 const Connexion = lazyAvecRechargement(() => import("./pages/auth/Connexion"));
@@ -71,11 +71,7 @@ const ancienneUrl = (chemin: string, vers: (parametres: Params) => string) => (
   <Route key={chemin} path={chemin} element={<RedirectionAncienne vers={vers} />} />
 );
 
-const ChargementPage = () => (
-  <div className="flex min-h-screen items-center justify-center" role="status">
-    <Loader2 className="h-6 w-6 animate-spin text-emerald-600" aria-hidden />
-  </div>
-);
+const ChargementPage = () => <ChargementDataDz />;
 
 const protegee = (page: ReactNode) => <RouteProtegee>{page}</RouteProtegee>;
 const moderateur = (page: ReactNode) => (
