@@ -2882,5 +2882,14 @@
       "motJury": "The jury's word (optional, shown on the card)",
       "prixEnregistre": "Prize saved"
     }
+  },
+  "chargement": {
+    "aria": "Loading…",
+    "messages": {
+      "0": "Gathering the data…",
+      "1": "Drawing the map…",
+      "2": "Almost ready…",
+      "3": "Just a moment…"
+    }
   }
 }

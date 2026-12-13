@@ -1,0 +1,51 @@
+/* Indicateur de chargement : le contour de l'Algérie se dessine, puis les 69 chefs-lieux s'allument d'ouest en est.
+   Cycle de 2,4 s (DUREE_CYCLE_MS de src/lib/chargement.ts). Classes préfixées cdz-. */
+.cdz-contour {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: cdz-trace 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.cdz-fond {
+  opacity: 0;
+  animation: cdz-fond 2.4s ease infinite;
+}
+.cdz-point {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cdz-allume 2.4s ease-out infinite;
+}
+.cdz-apparait {
+  animation: cdz-apparait 0.35s ease-out both;
+}
+@keyframes cdz-trace {
+  0% { stroke-dashoffset: 1000; opacity: 1; }
+  45% { stroke-dashoffset: 0; }
+  85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes cdz-fond {
+  0%, 35% { opacity: 0; }
+  60%, 80% { opacity: 0.1; }
+  100% { opacity: 0; }
+}
+@keyframes cdz-allume {
+  0%, 30% { opacity: 0; transform: scale(0.2); }
+  42% { opacity: 1; transform: scale(1.6); }
+  55%, 82% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes cdz-apparait {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+/* « Réduire les animations » : la carte complète, immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .cdz-contour { animation: none; stroke-dashoffset: 0; }
+  .cdz-fond { animation: none; opacity: 0.1; }
+  .cdz-point { animation: none; opacity: 0.9; }
+  .cdz-apparait { animation: none; }
+}

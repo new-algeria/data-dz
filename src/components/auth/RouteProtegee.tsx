@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
-import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { avecSuite, routes } from "@/lib/routes";
+import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
 /** Réservé aux membres connectés : sinon redirige vers /login en mémorisant la page demandée. */
 export const RouteProtegee = ({ children }: { children: ReactNode }) => {
@@ -13,10 +13,7 @@ export const RouteProtegee = ({ children }: { children: ReactNode }) => {
 
   if (chargement) {
     return (
-      <div className="flex min-h-screen items-center justify-center gap-2 text-muted-foreground" role="status">
-        <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
-        {t("auth.verificationSession")}
-      </div>
+      <ChargementDataDz message={t("auth.verificationSession")} />
     );
   }
 

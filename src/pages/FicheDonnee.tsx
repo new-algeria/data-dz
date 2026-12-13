@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from "react-route
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { ArrowLeft, Building2, Maximize2, ExternalLink, FileArchive, Globe2, Info, Loader2, MapPinned, SearchX } from "lucide-react";
+import { ArrowLeft, Building2, Maximize2, ExternalLink, FileArchive, Globe2, Info, MapPinned, SearchX } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
@@ -43,6 +43,7 @@ import type { Donnee } from "@/lib/types";
 import { urlApercu } from "@/lib/api";
 import { routes } from "@/lib/routes";
 import { fichiersExplorables, PARAMETRE_EXPLORER } from "@/lib/explorateur";
+import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
 // MapLibre n'est chargé que sur les fiches qui affichent un globe.
 const GlobeDonnees = lazyAvecRechargement(() => import("@/components/fiche/GlobeDonnees"));
@@ -91,12 +92,7 @@ const Information = ({ libelle, children }: { libelle: string; children: ReactNo
 
 const ChargementCarte = () => {
   const { t } = useTranslation();
-  return (
-    <div className="flex items-center justify-center gap-2 h-72 rounded-xl border bg-muted/40" role="status">
-      <Loader2 className="h-6 w-6 animate-spin text-green-600" aria-hidden />
-      <span className="text-sm">{t("fiche.carteChargement")}</span>
-    </div>
-  );
+  return <ChargementDataDz taille="bloc" className="h-72" message={t("fiche.carteChargement")} />;
 };
 
 const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {

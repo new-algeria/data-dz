@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import type { FeatureCollection } from "geojson";
-import { Loader2 } from "lucide-react";
 import { Globe, type Couche } from "@/components/fiche/GlobeDonnees";
 import { DEGRADE_VERT } from "@/lib/carte";
 import { EtatErreur } from "@/components/EtatErreur";
@@ -26,6 +25,7 @@ import { chargerWilayas } from "@/lib/referentiels";
 import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
 import { useZoneCarte } from "@/components/fiche/ZoneCarte";
+import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
 // Contours des 69 wilayas : fichier publié du jeu « Divisions administratives » (GeoAlgeria).
 const SLUG_DIVISIONS = "divisions-administratives";
@@ -133,10 +133,7 @@ const CarteWilayas = ({ visuel, lignes, hauteur }: { visuel: Extract<VisuelCarte
   if (erreur) return <EtatErreur message={t("fiche.carteErreur")} />;
   if (!contours) {
     return (
-      <div className={cn("flex items-center justify-center gap-2 rounded-xl border bg-muted/40", hauteur)} role="status">
-        <Loader2 className="h-6 w-6 animate-spin text-green-600" aria-hidden />
-        <span className="text-sm">{t("fiche.carteChargement")}</span>
-      </div>
+      <ChargementDataDz taille="bloc" className={hauteur} message={t("fiche.carteChargement")} />
     );
   }
 
