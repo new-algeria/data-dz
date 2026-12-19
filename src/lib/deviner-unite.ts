@@ -98,6 +98,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "surfaces-brulees-algerie": { fr: "hectares brûlés depuis 2001", en: "hectares burned since 2001", ar: "هكتار محروق منذ 2001" },
   "sols-wilayas": { fr: "communes", en: "municipalities", ar: "بلدية" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
+  "transports-urbains-algerie": { fr: "lignes de métro, tram et téléphérique", en: "metro, tram and cable car lines", ar: "خط مترو وترامواي وتلفريك" },
+  "education-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },
   "equipe-algerie-foot-m": { fr: "matchs", en: "matches", ar: "مباراة" },
