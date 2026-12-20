@@ -16,12 +16,15 @@ import {
   COULEURS,
   LOGOS,
   MASCOTTE,
+  VIDEOS,
   encreSur,
   formatFichier,
   listeCouleurs,
   urlMarque,
+  videoTransparenteLisible,
   type FichierMarque,
   type FondMarque,
+  type VideoMarque,
 } from "@/lib/marque";
 
 /** Damier gris clair des images à fond transparent. */
@@ -114,6 +117,64 @@ const CarteFichier = ({ fichier, large = false }: { fichier: FichierMarque; larg
   );
 };
 
+const BOUTON_TELECHARGER =
+  "inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm font-medium transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2";
+
+/** Carte du logo animé : lecture en boucle (image fixe sous WebKit ou avec « réduire les animations »), WebM et MOV. */
+const CarteVideo = ({ video }: { video: VideoMarque }) => {
+  const { t } = useTranslation();
+  const [lisible] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      videoTransparenteLisible(navigator.userAgent) &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const nom = t(`marque.fichiers.${video.id}.nom`);
+  return (
+    <figure className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+      <div className="flex h-40 items-center justify-center border-b border-border p-5 sm:h-56 sm:p-6" style={STYLE_FOND[video.fond]}>
+        {lisible ? (
+          <video
+            src={urlMarque(video.webm)}
+            poster={urlMarque(video.affiche)}
+            width={video.largeur}
+            height={video.hauteur}
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label={nom}
+            className="h-full w-full object-contain"
+          />
+        ) : (
+          <img src={urlMarque(video.affiche)} alt={nom} loading="lazy" width={video.largeur} height={video.hauteur} className="h-full w-full object-contain" />
+        )}
+      </div>
+      <figcaption className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex-1">
+          <p className="font-semibold text-foreground">{nom}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`marque.fichiers.${video.id}.usage`)}</p>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-xs tabular-nums text-muted-foreground" dir="ltr">
+            {video.largeur} × {video.hauteur} px · 3,5 s
+          </span>
+          <div className="flex flex-wrap gap-2">
+            <a href={urlMarque(video.webm)} download={video.webm} className={`${BOUTON_TELECHARGER} bg-foreground text-background`}>
+              <Download className="h-4 w-4" aria-hidden />
+              {t("marque.videos.webm")}
+            </a>
+            <a href={urlMarque(video.mov)} download={video.mov} className={`${BOUTON_TELECHARGER} border border-border bg-background text-foreground`}>
+              <Download className="h-4 w-4" aria-hidden />
+              {t("marque.videos.mov")}
+            </a>
+          </div>
+        </div>
+      </figcaption>
+    </figure>
+  );
+};
+
 const EnTeteSection = ({ id, titre, texte }: { id: string; titre: string; texte?: string }) => (
   <div className="mb-6">
     <h2 id={id} className="text-2xl font-bold tracking-tight text-foreground">{titre}</h2>
@@ -180,8 +241,8 @@ const PageMarque = () => {
           <div className="pointer-events-none absolute -top-24 start-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl rtl:translate-x-1/2" aria-hidden />
           <div className="relative mx-auto max-w-3xl text-center">
             <div className="relative mx-auto mb-6 w-fit">
-              <img src={urlMarque("data-dz-logo.png")} alt="data-dz" width={640} height={360} className="h-28 w-auto dark:hidden sm:h-32" />
-              <img src={urlMarque("data-dz-logo-clair.png")} alt="data-dz" width={640} height={360} className="hidden h-28 w-auto dark:block sm:h-32" />
+              <img src={urlMarque("data-dz-logo.png")} alt="data-dz" width={1586} height={576} className="h-20 w-auto max-w-full dark:hidden sm:h-24" />
+              <img src={urlMarque("data-dz-logo-clair.png")} alt="data-dz" width={1586} height={576} className="hidden h-20 w-auto max-w-full dark:block sm:h-24" />
               <DrapeauAlgerie className="absolute -end-2 top-4 h-5 w-8 rotate-12 rounded shadow-md rtl:-rotate-12" />
             </div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700 rtl:tracking-normal dark:text-emerald-400">{t("marque.surtitre")}</p>
@@ -234,6 +295,16 @@ const PageMarque = () => {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {LOGOS.map((fichier) => (
                 <CarteFichier key={fichier.id} fichier={fichier} />
+              ))}
+            </div>
+          </section>
+
+          {/* Logo animé */}
+          <section aria-labelledby="marque-videos">
+            <EnTeteSection id="marque-videos" titre={t("marque.videos.titre")} texte={t("marque.videos.texte")} />
+            <div className="grid gap-4 sm:grid-cols-2">
+              {VIDEOS.map((video) => (
+                <CarteVideo key={video.id} video={video} />
               ))}
             </div>
           </section>

@@ -2258,7 +2258,13 @@
     },
     "logos": {
       "titre": "Logos",
-      "texte": "Fichiers PNG à fond transparent. Sur un fond sombre ou une photo, prenez le logo pour fond sombre."
+      "texte": "PNG à fond transparent, en Inter Bold, la police de l'en-tête du site. Sur un fond sombre ou une photo, prenez le logo pour fond sombre."
+    },
+    "videos": {
+      "titre": "Logo animé",
+      "texte": "Vidéos de 3,5 s à fond transparent : l'emblème apparaît en tournant, puis le nom arrive lettre par lettre. WebM pour le web et les réseaux, MOV (ProRes 4444) pour les logiciels de montage comme Premiere, Final Cut ou DaVinci Resolve.",
+      "webm": "WebM",
+      "mov": "MOV (ProRes)"
     },
     "fichiers": {
       "logo": {
@@ -2267,7 +2273,7 @@
       },
       "logoClair": {
         "nom": "Logo pour fond sombre",
-        "usage": "Le mot « data » passe en blanc."
+        "usage": "« data » en blanc, « -dz » en vert plus clair."
       },
       "embleme": {
         "nom": "Emblème",
@@ -2312,22 +2318,32 @@
       "apercuBalade": {
         "nom": "La balade en 3D",
         "usage": "Image de partage de la galerie 3D des données."
+      },
+      "logoAnime": {
+        "nom": "Logo animé",
+        "usage": "Intro ou fin de vidéo, sur un fond clair."
+      },
+      "logoAnimeClair": {
+        "nom": "Logo animé pour fond sombre",
+        "usage": "Sur une vidéo sombre ou une photo."
       }
     },
     "couleurs": {
       "titre": "Couleurs",
       "texte": "Cliquez sur une couleur pour copier son code.",
       "toutCopier": "Copier toutes les couleurs",
-      "vertData": "Vert data-dz",
-      "vertDz": "Vert clair",
+      "encreLogo": "Encre du logo",
+      "vertDz": "Vert data-dz",
+      "vertDzSombre": "Vert « -dz » sur fond sombre",
       "vertSite": "Vert du site",
       "violetApi": "Violet de l'API",
       "bleuDjazai": "Bleu de DjazAI",
       "vertDrapeau": "Vert du drapeau",
       "rougeDrapeau": "Rouge du drapeau",
       "usages": {
-        "vertData": "Le mot « data » du logo",
+        "encreLogo": "Le mot « data » du logo",
         "vertDz": "« -dz » dans le logo",
+        "vertDzSombre": "« -dz » du logo pour fond sombre",
         "vertSite": "Boutons et liens du site",
         "violetApi": "Pages de l'API",
         "bleuDjazai": "Pages de l'assistant IA",
