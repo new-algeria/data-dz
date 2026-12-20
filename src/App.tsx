@@ -49,6 +49,7 @@ const PageWilaya = lazyAvecRechargement(() => import("./pages/PageWilaya"));
 const PageThemeWilaya = lazyAvecRechargement(() => import("./pages/PageThemeWilaya"));
 const PageBalade = lazyAvecRechargement(() => import("./pages/PageBalade"));
 const PageSoutien = lazyAvecRechargement(() => import("./pages/PageSoutien"));
+const PageMarque = lazyAvecRechargement(() => import("./pages/PageMarque"));
 const PageReutilisations = lazyAvecRechargement(() => import("./pages/reutilisations/PageReutilisations"));
 const ProposerReutilisation = lazyAvecRechargement(() => import("./pages/reutilisations/ProposerReutilisation"));
 const MesReutilisations = lazyAvecRechargement(() => import("./pages/reutilisations/MesReutilisations"));
@@ -205,6 +206,7 @@ function App() {
             <Route path="/wilayas/:wilaya/:theme" element={<PageThemeWilaya />} />
             <Route path={routes.balade} element={<PageBalade />} />
             <Route path={routes.soutien} element={<PageSoutien />} />
+            <Route path={routes.marque} element={<PageMarque />} />
             <Route path={routes.reutilisations} element={<PageReutilisations />} />
             <Route path={routes.defis} element={<PageDefi />} />
             <Route path="/challenges/:slug" element={<PageDefi />} />

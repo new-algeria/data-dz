@@ -2229,6 +2229,155 @@
       "note": "Ton téléchargement démarre dans tous les cas 💚"
     }
   },
+  "marque": {
+    "menu": "Kit média",
+    "metaTitre": "Kit média de data-dz : logos, couleurs, mascotte",
+    "metaDescription": "Logos, couleurs, mascotte et textes de présentation de data-dz, le portail des données ouvertes de l'Algérie, pour la presse et les partenaires.",
+    "surtitre": "Presse et partenaires",
+    "titre": "Kit média de data-dz",
+    "texte": "Logos, couleurs, mascotte et textes prêts à l'emploi pour parler de data-dz dans un article, une présentation ou un post.",
+    "toutTelecharger": "Télécharger tout le kit (.zip)",
+    "contenuArchive": "Logos, mascotte, images de partage et règles d'usage",
+    "contactPresse": "Contact presse",
+    "copier": "Copier",
+    "copie": "Copié",
+    "copieImpossible": "Impossible de copier : sélectionnez le texte à la main.",
+    "telecharger": "Télécharger",
+    "enBref": {
+      "titre": "data-dz en bref",
+      "texte": "Des textes de présentation à reprendre tels quels.",
+      "labelCourt": "En une phrase",
+      "labelLong": "En un paragraphe",
+      "court": "data-dz, les données ouvertes de l'Algérie en chiffres et en cartes.",
+      "long": "data-dz est le portail open source des données sur l'Algérie. Il rassemble des données publiques et ouvertes (santé, éducation, climat, transport, économie…), sourcées et téléchargeables gratuitement en CSV, Excel, JSON ou GeoJSON, en français, en anglais et en arabe. On les explore sur des cartes et des graphiques, wilaya par wilaya, et une API publique permet de les réutiliser. data-dz est porté par New Algeria et construit par des bénévoles, sans publicité et sans revente de données.",
+      "chiffres": "Chiffres au {{date}}",
+      "donnees": "jeux de données",
+      "lignes": "lignes de données",
+      "membres": "membres inscrits",
+      "noteChiffres": "Lus en direct sur le site : citez-les avec leur date."
+    },
+    "logos": {
+      "titre": "Logos",
+      "texte": "Fichiers PNG à fond transparent. Sur un fond sombre ou une photo, prenez le logo pour fond sombre."
+    },
+    "fichiers": {
+      "logo": {
+        "nom": "Logo principal",
+        "usage": "Sur un fond blanc ou clair."
+      },
+      "logoClair": {
+        "nom": "Logo pour fond sombre",
+        "usage": "Le mot « data » passe en blanc."
+      },
+      "embleme": {
+        "nom": "Emblème",
+        "usage": "Seul, quand la place manque : avatar, petite taille."
+      },
+      "emblemeFondBlanc": {
+        "nom": "Emblème sur fond blanc",
+        "usage": "Photo de profil ou icône carrée."
+      },
+      "api": {
+        "nom": "Emblème de l'API",
+        "usage": "Pour parler de l'API publique (api.data-dz.com)."
+      },
+      "djazai": {
+        "nom": "Emblème de DjazAI",
+        "usage": "Pour parler de DjazAI, l'assistant IA de data-dz."
+      },
+      "fennec": {
+        "nom": "Le fennec",
+        "usage": "La mascotte, telle qu'on la voit sur le site."
+      },
+      "fennecCodeur": {
+        "nom": "Le fennec codeur",
+        "usage": "Pour l'API, le code et les développeurs."
+      },
+      "fennecDiplome": {
+        "nom": "Le fennec diplômé",
+        "usage": "Pour les écoles, les étudiants et les défis."
+      },
+      "apercuSite": {
+        "nom": "data-dz",
+        "usage": "Image de partage du site."
+      },
+      "apercuApi": {
+        "nom": "L'API",
+        "usage": "Image de partage de la page de l'API."
+      },
+      "apercuDjazai": {
+        "nom": "DjazAI",
+        "usage": "Image de partage de l'assistant IA."
+      },
+      "apercuBalade": {
+        "nom": "La balade en 3D",
+        "usage": "Image de partage de la galerie 3D des données."
+      }
+    },
+    "couleurs": {
+      "titre": "Couleurs",
+      "texte": "Cliquez sur une couleur pour copier son code.",
+      "toutCopier": "Copier toutes les couleurs",
+      "vertData": "Vert data-dz",
+      "vertDz": "Vert clair",
+      "vertSite": "Vert du site",
+      "violetApi": "Violet de l'API",
+      "bleuDjazai": "Bleu de DjazAI",
+      "vertDrapeau": "Vert du drapeau",
+      "rougeDrapeau": "Rouge du drapeau",
+      "usages": {
+        "vertData": "Le mot « data » du logo",
+        "vertDz": "« -dz » dans le logo",
+        "vertSite": "Boutons et liens du site",
+        "violetApi": "Pages de l'API",
+        "bleuDjazai": "Pages de l'assistant IA",
+        "vertDrapeau": "Drapeau de l'Algérie",
+        "rougeDrapeau": "Drapeau de l'Algérie"
+      }
+    },
+    "regles": {
+      "titre": "Nom et règles d'usage",
+      "nom": "Écrivez toujours « data-dz », en minuscules, avec un tiret. L'assistant s'écrit « DjazAI ».",
+      "faire": {
+        "titre": "À faire",
+        "liste": [
+          "Garder les proportions du logo",
+          "Laisser de l'air autour, au moins la hauteur du « d »",
+          "Prendre le logo pour fond sombre sur un fond sombre ou une photo",
+          "Mettre un lien vers data-dz.com quand c'est possible"
+        ]
+      },
+      "eviter": {
+        "titre": "À éviter",
+        "liste": [
+          "Déformer, recolorer ou découper le logo",
+          "Ajouter une ombre, un contour ou un effet",
+          "Écrire « Data-DZ », « DataDZ » ou « data dz »",
+          "Laisser croire à un partenariat sans accord écrit"
+        ]
+      }
+    },
+    "mascotte": {
+      "titre": "La mascotte",
+      "texte": "Le fennec, animal national de l'Algérie, est la mascotte de New Algeria. Il accompagne data-dz sur le site et sur les réseaux."
+    },
+    "apercus": {
+      "titre": "Images de partage",
+      "texte": "Les images qui s'affichent quand on partage le site sur les réseaux (1200 × 630)."
+    },
+    "citer": {
+      "titre": "Citer les données",
+      "texte": "Indiquez data-dz et la source d'origine, qui figure sur la fiche de chaque donnée avec sa licence.",
+      "exemple": "Source : data-dz (data-dz.com), d'après {{source}}",
+      "sourceExemple": "OpenStreetMap",
+      "note": "Certaines sources imposent leur mention, par exemple « © contributeurs OpenStreetMap » (licence ODbL) ou « GeoAlgeria par Yasser's studio ». Elle est rappelée sur chaque fiche."
+    },
+    "contact": {
+      "titre": "Une question, une interview ?",
+      "texte": "Journalistes, écoles, partenaires : écrivez-nous.",
+      "sujet": "Presse - data-dz"
+    }
+  },
   "reutilisations": {
     "metaTitre": "Réutilisations : projets faits avec les données - data-dz",
     "metaDescription": "Analyses, cartes, applications et notebooks open source réalisés avec les données ouvertes de data-dz, par des étudiants, des chercheurs et des développeurs.",

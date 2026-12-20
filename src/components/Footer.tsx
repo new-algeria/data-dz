@@ -109,6 +109,7 @@ const Footer = () => {
             <li>
               <a href={lienContact} className={classeLien}>{t("footer.contact")}</a>
             </li>
+            <LienInterne vers={routes.marque}>{t("marque.menu")}</LienInterne>
           </ul>
         </nav>
       </div>
