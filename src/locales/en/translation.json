@@ -2264,7 +2264,13 @@
     },
     "logos": {
       "titre": "Logos",
-      "texte": "PNG files with a transparent background. On a dark background or a photo, use the dark-background logo."
+      "texte": "PNG files with a transparent background, set in Inter Bold, the typeface of the site header. On a dark background or a photo, use the dark-background logo."
+    },
+    "videos": {
+      "titre": "Animated logo",
+      "texte": "3.5-second videos with a transparent background: the emblem spins in, then the name rises letter by letter. WebM for the web and social media, MOV (ProRes 4444) for editing software such as Premiere, Final Cut or DaVinci Resolve.",
+      "webm": "WebM",
+      "mov": "MOV (ProRes)"
     },
     "fichiers": {
       "logo": {
@@ -2273,7 +2279,7 @@
       },
       "logoClair": {
         "nom": "Logo for dark backgrounds",
-        "usage": "The word “data” turns white."
+        "usage": "“data” in white, “-dz” in a lighter green."
       },
       "embleme": {
         "nom": "Emblem",
@@ -2318,22 +2324,32 @@
       "apercuBalade": {
         "nom": "The 3D walk",
         "usage": "Share image of the 3D data gallery."
+      },
+      "logoAnime": {
+        "nom": "Animated logo",
+        "usage": "Video intro or outro, on a light background."
+      },
+      "logoAnimeClair": {
+        "nom": "Animated logo for dark backgrounds",
+        "usage": "On a dark video or a photo."
       }
     },
     "couleurs": {
       "titre": "Colours",
       "texte": "Click a colour to copy its code.",
       "toutCopier": "Copy all colours",
-      "vertData": "data-dz green",
-      "vertDz": "Light green",
+      "encreLogo": "Logo ink",
+      "vertDz": "data-dz green",
+      "vertDzSombre": "“-dz” green on dark",
       "vertSite": "Site green",
       "violetApi": "API purple",
       "bleuDjazai": "DjazAI blue",
       "vertDrapeau": "Flag green",
       "rougeDrapeau": "Flag red",
       "usages": {
-        "vertData": "The word “data” in the logo",
+        "encreLogo": "The word “data” in the logo",
         "vertDz": "“-dz” in the logo",
+        "vertDzSombre": "“-dz” in the dark-background logo",
         "vertSite": "Site buttons and links",
         "violetApi": "API pages",
         "bleuDjazai": "AI assistant pages",

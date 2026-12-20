@@ -1,6 +1,7 @@
 // Kit média (page /brand) : logos, couleurs, mascotte et images de partage de data-dz, pour la presse et
-// les partenaires. Les fichiers sont dans public/media-kit/ (pas public/brand/, qui masquerait la page), préparés par `python3 scripts/kit-media.py` à partir
-// des logos du site (aucun logo dessiné pour l'occasion). Un test vérifie que chaque fichier existe.
+// les partenaires. Les fichiers sont dans public/media-kit/ (pas public/brand/, qui masquerait la page), préparés par `python3 scripts/kit-media.py` :
+// logo horizontal recomposé comme l'en-tête du site (emblème + « data-dz » en Inter Bold), autres fichiers copiés du site.
+// Un test vérifie que chaque fichier existe.
 
 /** Dossier public du kit et archive qui le contient en entier. */
 export const DOSSIER_MARQUE = "/media-kit";
@@ -20,8 +21,8 @@ export interface FichierMarque {
 
 /** Logos, du plus utile au plus particulier. */
 export const LOGOS: FichierMarque[] = [
-  { id: "logo", fichier: "data-dz-logo.png", largeur: 640, hauteur: 360, fond: "clair" },
-  { id: "logoClair", fichier: "data-dz-logo-clair.png", largeur: 640, hauteur: 360, fond: "sombre" },
+  { id: "logo", fichier: "data-dz-logo.png", largeur: 1586, hauteur: 576, fond: "clair" },
+  { id: "logoClair", fichier: "data-dz-logo-clair.png", largeur: 1586, hauteur: 576, fond: "sombre" },
   { id: "embleme", fichier: "data-dz-embleme.png", largeur: 512, hauteur: 512, fond: "damier" },
   { id: "emblemeFondBlanc", fichier: "data-dz-embleme-fond-blanc.png", largeur: 512, hauteur: 512, fond: "clair" },
   { id: "api", fichier: "data-dz-api.png", largeur: 256, hauteur: 256, fond: "damier" },
@@ -45,16 +46,43 @@ export const APERCUS: FichierMarque[] = [
 
 export const FICHIERS_MARQUE: FichierMarque[] = [...LOGOS, ...MASCOTTE, ...APERCUS];
 
+export interface VideoMarque {
+  /** Clé des textes `marque.fichiers.<id>` (nom et usage). */
+  id: string;
+  /** VP9 avec transparence : web et réseaux (dans le zip du kit). */
+  webm: string;
+  /** ProRes 4444 avec transparence : logiciels de montage (hors du zip, trop lourd). */
+  mov: string;
+  /** Image fixe montrée avant la lecture, ou à la place de la vidéo. */
+  affiche: string;
+  largeur: number;
+  hauteur: number;
+  fond: FondMarque;
+}
+
+/** Logo animé (3,5 s, fond transparent) : l'emblème apparaît en tournant, glisse à sa place, puis le nom monte lettre par lettre. */
+export const VIDEOS: VideoMarque[] = [
+  { id: "logoAnime", webm: "data-dz-logo-anime.webm", mov: "data-dz-logo-anime.mov", affiche: "data-dz-logo.png", largeur: 1586, hauteur: 576, fond: "clair" },
+  { id: "logoAnimeClair", webm: "data-dz-logo-clair-anime.webm", mov: "data-dz-logo-clair-anime.mov", affiche: "data-dz-logo-clair.png", largeur: 1586, hauteur: 576, fond: "sombre" },
+];
+
+/**
+ * Le navigateur affiche-t-il la transparence d'une vidéo WebM ? Non pour WebKit (Safari, et tous les navigateurs
+ * sur iPhone et iPad) : la page montre alors l'image fixe à la place, le téléchargement reste le même.
+ */
+export const videoTransparenteLisible = (agent: string) => !(/AppleWebKit/.test(agent) && !/Chrome\/|Chromium\//.test(agent));
+
 export interface CouleurMarque {
   /** Clé des textes `marque.couleurs.<id>`. */
   id: string;
   hex: string;
 }
 
-/** Couleurs relevées sur le logo et dans le site (`VERT_DATA_DZ`, `SECTIONS_COLOREES`), plus celles du drapeau. */
+/** Couleurs du logo (celles du nom dans l'en-tête, `Navbar.tsx`), du site (`VERT_DATA_DZ`, `SECTIONS_COLOREES`) et du drapeau. */
 export const COULEURS: CouleurMarque[] = [
-  { id: "vertData", hex: "#15684A" },
-  { id: "vertDz", hex: "#4EC271" },
+  { id: "encreLogo", hex: "#111827" },
+  { id: "vertDz", hex: "#059669" },
+  { id: "vertDzSombre", hex: "#34D399" },
   { id: "vertSite", hex: "#10B981" },
   { id: "violetApi", hex: "#8B5CF6" },
   { id: "bleuDjazai", hex: "#2F80ED" },
