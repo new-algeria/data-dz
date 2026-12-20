@@ -2235,6 +2235,155 @@
       "note": "Your download starts either way 💚"
     }
   },
+  "marque": {
+    "menu": "Media kit",
+    "metaTitre": "data-dz media kit: logos, colours, mascot",
+    "metaDescription": "Logos, colours, mascot and boilerplate text for data-dz, the open data portal on Algeria, for the press and partners.",
+    "surtitre": "Press and partners",
+    "titre": "data-dz media kit",
+    "texte": "Logos, colours, mascot and ready-to-use text to talk about data-dz in an article, a presentation or a post.",
+    "toutTelecharger": "Download the full kit (.zip)",
+    "contenuArchive": "Logos, mascot, share images and usage rules",
+    "contactPresse": "Press contact",
+    "copier": "Copy",
+    "copie": "Copied",
+    "copieImpossible": "Couldn't copy: please select the text by hand.",
+    "telecharger": "Download",
+    "enBref": {
+      "titre": "data-dz at a glance",
+      "texte": "Boilerplate text you can reuse as is.",
+      "labelCourt": "In one sentence",
+      "labelLong": "In one paragraph",
+      "court": "data-dz: Algeria's open data, in figures and maps.",
+      "long": "data-dz is the open source data portal on Algeria. It brings together public and open data (health, education, climate, transport, economy…), sourced and free to download as CSV, Excel, JSON or GeoJSON, in French, English and Arabic. The data can be explored on maps and charts, wilaya by wilaya, and a public API makes it easy to reuse. data-dz is run by New Algeria and built by volunteers, with no ads and no data resale.",
+      "chiffres": "Figures as of {{date}}",
+      "donnees": "datasets",
+      "lignes": "rows of data",
+      "membres": "registered members",
+      "noteChiffres": "Read live from the site: please quote them with their date."
+    },
+    "logos": {
+      "titre": "Logos",
+      "texte": "PNG files with a transparent background. On a dark background or a photo, use the dark-background logo."
+    },
+    "fichiers": {
+      "logo": {
+        "nom": "Main logo",
+        "usage": "On a white or light background."
+      },
+      "logoClair": {
+        "nom": "Logo for dark backgrounds",
+        "usage": "The word “data” turns white."
+      },
+      "embleme": {
+        "nom": "Emblem",
+        "usage": "On its own when space is tight: avatar, small sizes."
+      },
+      "emblemeFondBlanc": {
+        "nom": "Emblem on white",
+        "usage": "Profile picture or square icon."
+      },
+      "api": {
+        "nom": "API emblem",
+        "usage": "When talking about the public API (api.data-dz.com)."
+      },
+      "djazai": {
+        "nom": "DjazAI emblem",
+        "usage": "When talking about DjazAI, the data-dz AI assistant."
+      },
+      "fennec": {
+        "nom": "The fennec",
+        "usage": "The mascot, as seen on the site."
+      },
+      "fennecCodeur": {
+        "nom": "The coder fennec",
+        "usage": "For the API, code and developers."
+      },
+      "fennecDiplome": {
+        "nom": "The graduate fennec",
+        "usage": "For schools, students and challenges."
+      },
+      "apercuSite": {
+        "nom": "data-dz",
+        "usage": "Share image of the site."
+      },
+      "apercuApi": {
+        "nom": "The API",
+        "usage": "Share image of the API page."
+      },
+      "apercuDjazai": {
+        "nom": "DjazAI",
+        "usage": "Share image of the AI assistant."
+      },
+      "apercuBalade": {
+        "nom": "The 3D walk",
+        "usage": "Share image of the 3D data gallery."
+      }
+    },
+    "couleurs": {
+      "titre": "Colours",
+      "texte": "Click a colour to copy its code.",
+      "toutCopier": "Copy all colours",
+      "vertData": "data-dz green",
+      "vertDz": "Light green",
+      "vertSite": "Site green",
+      "violetApi": "API purple",
+      "bleuDjazai": "DjazAI blue",
+      "vertDrapeau": "Flag green",
+      "rougeDrapeau": "Flag red",
+      "usages": {
+        "vertData": "The word “data” in the logo",
+        "vertDz": "“-dz” in the logo",
+        "vertSite": "Site buttons and links",
+        "violetApi": "API pages",
+        "bleuDjazai": "AI assistant pages",
+        "vertDrapeau": "Flag of Algeria",
+        "rougeDrapeau": "Flag of Algeria"
+      }
+    },
+    "regles": {
+      "titre": "Name and usage rules",
+      "nom": "Always write “data-dz”, in lower case, with a hyphen. The assistant is spelled “DjazAI”.",
+      "faire": {
+        "titre": "Do",
+        "liste": [
+          "Keep the logo's proportions",
+          "Leave some space around it, at least the height of the “d”",
+          "Use the dark-background logo on dark backgrounds or photos",
+          "Link to data-dz.com whenever possible"
+        ]
+      },
+      "eviter": {
+        "titre": "Don't",
+        "liste": [
+          "Stretch, recolour or crop the logo",
+          "Add a shadow, outline or effect",
+          "Write “Data-DZ”, “DataDZ” or “data dz”",
+          "Suggest a partnership without a written agreement"
+        ]
+      }
+    },
+    "mascotte": {
+      "titre": "The mascot",
+      "texte": "The fennec, Algeria's national animal, is New Algeria's mascot. It goes with data-dz on the site and on social media."
+    },
+    "apercus": {
+      "titre": "Share images",
+      "texte": "The images shown when the site is shared on social media (1200 × 630)."
+    },
+    "citer": {
+      "titre": "Citing the data",
+      "texte": "Credit data-dz and the original source, shown on each dataset's page with its licence.",
+      "exemple": "Source: data-dz (data-dz.com), based on {{source}}",
+      "sourceExemple": "OpenStreetMap",
+      "note": "Some sources require their own credit, such as “© OpenStreetMap contributors” (ODbL licence) or “GeoAlgeria by Yasser's studio”. It is shown on each dataset's page."
+    },
+    "contact": {
+      "titre": "A question, an interview?",
+      "texte": "Journalists, schools, partners: write to us.",
+      "sujet": "Press - data-dz"
+    }
+  },
   "reutilisations": {
     "metaTitre": "Reuses: projects built with the data - data-dz",
     "metaDescription": "Open source analyses, maps, apps and notebooks built with data-dz open data by students, researchers and developers.",

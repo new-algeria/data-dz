@@ -41,6 +41,8 @@ export const routes = {
   balade: "/walk",
   /** Soutenir data-dz (dons sur Ko-fi). */
   soutien: "/support",
+  /** Kit média : logos, couleurs, mascotte et textes pour la presse et les partenaires. */
+  marque: "/brand",
   /** Réutilisations : projets open source faits avec les données. */
   reutilisations: "/reuses",
   proposerReutilisation: "/reuses/submit",
