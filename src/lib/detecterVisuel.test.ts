@@ -287,6 +287,10 @@ describe("unités", () => {
     expect(libelleColonne("emissions_mt_co2e")).toBe("Emissions");
     expect(uniteDepuisMesure("temps_voiture_minutes", null)).toBe("min");
     expect(libelleColonne("temps_voiture_minutes")).toBe("Temps voiture");
+    expect(uniteDepuisMesure("tendance_cm_par_an", null)).toBe("cm par an");
+    expect(libelleColonne("tendance_km3_par_an")).toBe("Tendance");
+    expect(uniteDepuisMesure("variation_depuis_2003_km3", null)).toBe("km³");
+    expect(uniteDepuisMesure("eau_stockee_ecart_cm", null)).toBe("cm");
     expect(libelleColonne("autoroutes_km")).toBe("Autoroutes");
     expect(libelleColonne("densite_km_pour_100km2")).toBe("Densite");
     expect(libelleColonne("routes_km_pour_1000_hab")).toBe("Routes");
