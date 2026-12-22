@@ -2789,7 +2789,7 @@
     },
     "accueil": {
       "ordre": "Ordre sur l'accueil",
-      "aide": "1 = premier logo de « Rejoins N membres venus de … ». Vide : l'école apparaît d'elle-même si elle compte au moins 5 membres (les plus fournies d'abord, 2 par famille au plus).",
+      "aide": "1 = premier logo de « Rejoins N membres venus de … ». Une école épinglée s'affiche toujours. Vide : l'école apparaît d'elle-même si elle compte au moins 5 membres (les plus fournies d'abord, 2 par famille au plus).",
       "masquer": "Ne jamais afficher sur l'accueil",
       "epinglee": "Accueil n° {{ordre}}",
       "jamais": "Jamais sur l'accueil"

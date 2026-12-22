@@ -2795,7 +2795,7 @@
     },
     "accueil": {
       "ordre": "Order on the home page",
-      "aide": "1 = first logo of \"Join N members from …\". Empty: the school appears on its own once it has at least 5 members (largest first, at most 2 per family).",
+      "aide": "1 = first logo of \"Join N members from …\". A pinned school is always shown. Empty: the school appears on its own once it has at least 5 members (largest first, at most 2 per family).",
       "masquer": "Never show on the home page",
       "epinglee": "Home page #{{ordre}}",
       "jamais": "Never on the home page"
