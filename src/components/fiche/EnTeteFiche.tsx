@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { BoutonFavori } from "@/components/communaute/BoutonFavori";
-import { actionVisuelle, chiffreCarte, estRestreinte } from "@/lib/carte-catalogue";
+import { actionVisuelle, chiffreCarte, compteurVisible, estRestreinte } from "@/lib/carte-catalogue";
 import { aSourceConvertible, deuxPhrases, fraicheurCourte, ressourcePrincipale, telechargementsRessource, wilayasCouvertes } from "@/lib/fiche";
 import { formaterNombre } from "@/lib/fichiers";
 import { urlIllustration } from "@/lib/illustrations";
@@ -58,7 +58,7 @@ const BoutonTelecharger = ({ ressources, slug }: { ressources: Ressource[]; slug
         apercu
         rouvrirApresConnexion
         declencheur={
-          <Button data-telecharger-principal size="lg" className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
+          <Button data-telecharger-principal size="lg" className="gap-2 rounded-lg max-sm:px-4 bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
             <Download className="h-5 w-5" aria-hidden />
             {t("fiche.telecharger")}
           </Button>
@@ -108,7 +108,7 @@ const BoutonTelechargementDirect = ({ slug, nom, format, etiquette }: { slug: st
         )}
       </DialogContent>
     </Dialog>
-    <Button data-telecharger-principal size="lg" onClick={demander} disabled={enCours} className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
+    <Button data-telecharger-principal size="lg" onClick={demander} disabled={enCours} className="gap-2 rounded-lg bg-emerald-700 max-sm:px-4 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800">
       {enCours ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Download className="h-5 w-5" aria-hidden />}
       {t("fiche.telecharger")}
       <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs font-semibold" dir="ltr">{etiquette}</span>
@@ -217,6 +217,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
   const restreinte = estRestreinte(donnee);
   const zoneActions = useRef<HTMLDivElement>(null);
   const telechargeable = !restreinte && donnee.ressources.length > 0;
+  const vues = nombreVues ?? donnee.nb_vues ?? 0;
 
   return (
     <section className="border-b border-emerald-900/5 bg-gradient-to-b from-emerald-50 via-white to-gray-50 pt-16 dark:border-white/5 dark:from-[#03140f] dark:via-gray-900 dark:to-gray-900">
@@ -237,7 +238,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
 
         {/* minmax(0,1fr) : un titre ou un lien long n'élargit jamais la grille au-delà de l'écran. */}
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12">
-          {/* Illustration : en premier sur mobile, à droite sur grand écran */}
+          {/* Illustration : en premier sur mobile (choix du responsable : on la voit dès l'arrivée), à droite sur grand écran */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -297,20 +298,26 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
               )}
             </div>
 
-            {/* Vues et téléchargements : une ligne discrète sous les chiffres clés. */}
-            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <Eye className="h-4 w-4" aria-hidden />
-                <span className="font-semibold tabular-nums text-foreground">{formaterNombre(nombreVues ?? donnee.nb_vues ?? 0, langue)}</span>
-                {t("fiche.entete.vues", { count: nombreVues ?? donnee.nb_vues ?? 0 })}
-              </span>
-              <span aria-hidden>·</span>
-              <span className="inline-flex items-center gap-1.5">
-                <Download className="h-4 w-4" aria-hidden />
-                <span className="font-semibold tabular-nums text-foreground">{formaterNombre(donnee.nb_telechargements ?? 0, langue)}</span>
-                {t("fiche.entete.telechargements", { count: donnee.nb_telechargements ?? 0 })}
-              </span>
-            </p>
+            {/* Vues et téléchargements : une ligne discrète sous les chiffres clés, à partir de 10 (`compteurVisible`). */}
+            {(compteurVisible(vues) || compteurVisible(donnee.nb_telechargements)) && (
+              <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+                {compteurVisible(vues) && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Eye className="h-4 w-4" aria-hidden />
+                    <span className="font-semibold tabular-nums text-foreground">{formaterNombre(vues, langue)}</span>
+                    {t("fiche.entete.vues", { count: vues })}
+                  </span>
+                )}
+                {compteurVisible(vues) && compteurVisible(donnee.nb_telechargements) && <span aria-hidden>·</span>}
+                {compteurVisible(donnee.nb_telechargements) && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Download className="h-4 w-4" aria-hidden />
+                    <span className="font-semibold tabular-nums text-foreground">{formaterNombre(donnee.nb_telechargements, langue)}</span>
+                    {t("fiche.entete.telechargements", { count: donnee.nb_telechargements })}
+                  </span>
+                )}
+              </p>
+            )}
 
             {/* Actions */}
             <div ref={zoneActions} className="mt-6 flex flex-wrap items-center gap-2">
@@ -320,10 +327,12 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
                 donnee.ressources.length > 0 && <BoutonTelecharger ressources={donnee.ressources} slug={donnee.slug} />
               )}
               {action && (
-                <Button asChild size="lg" variant="outline" className="gap-2 bg-white/80 dark:bg-white/5">
-                  <a href="#visuel">
+                <Button asChild size="lg" variant="outline" className="gap-2 bg-white/80 max-sm:px-4 dark:bg-white/5">
+                  <a href="#visuel" aria-label={t(action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : "fiche.entete.voirGraphique")}>
                     {action === "carte" ? <IconeCarte className="h-5 w-5" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-5 w-5" aria-hidden /> : <ChartLine className="h-5 w-5" aria-hidden />}
-                    {t(action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : "fiche.entete.voirGraphique")}
+                    {/* Téléphone : libellé court (« Carte »), pour que l'étoile et le partage tiennent sur la même ligne. */}
+                    <span className="sm:hidden">{t(`fiche.entete.actionCourte.${action}`)}</span>
+                    <span className="max-sm:hidden">{t(action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : "fiche.entete.voirGraphique")}</span>
                   </a>
                 </Button>
               )}

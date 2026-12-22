@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aDesWilayas, actionVisuelle, apercuSurvol, chiffreCarte, estLibre, estNouvelle, estRestreinte, estSerieTemporelle, ilYA, sourceCarte, sourceCourte } from "./carte-catalogue";
+import { aDesWilayas, actionVisuelle, apercuSurvol, chiffreCarte, compteurVisible, estLibre, estNouvelle, estRestreinte, estSerieTemporelle, ilYA, sourceCarte, sourceCourte } from "./carte-catalogue";
 import type { Ressource } from "./types";
 
 const maintenant = Date.parse("2026-10-30T12:00:00Z");
@@ -141,5 +141,16 @@ describe("source affichée sur la carte", () => {
     expect(sourceCarte({ sources: geoalgeria, ressources: [ressource("geoalgeria", "GeoAlgeria")] })?.nom).toBe("GeoAlgeria");
     expect(sourceCarte({ sources: { slug: "nasa-firms", nom: "NASA FIRMS" } as never, ressources: [ressource("geoalgeria", "GeoAlgeria")] })?.nom).toBe("NASA FIRMS");
     expect(sourceCarte({ sources: null, ressources: [] })).toBeNull();
+  });
+});
+
+describe("compteurVisible", () => {
+  it("cache les petits compteurs (0 téléchargement, 1 vue)", () => {
+    expect(compteurVisible(0)).toBe(false);
+    expect(compteurVisible(9)).toBe(false);
+    expect(compteurVisible(null)).toBe(false);
+    expect(compteurVisible(undefined)).toBe(false);
+    expect(compteurVisible(10)).toBe(true);
+    expect(compteurVisible(781)).toBe(true);
   });
 });
