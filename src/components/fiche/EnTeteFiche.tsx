@@ -118,7 +118,7 @@ const BoutonTelechargementDirect = ({ slug, nom, format, etiquette }: { slug: st
 };
 
 /**
- * Téléphone seulement : le bouton « Télécharger » de l'en-tête est sous le titre, le résumé et les chiffres clés.
+ * Téléphone seulement : le bouton « Télécharger » de l'en-tête est sous la photo, le titre et le résumé.
  * Un bouton flottant en bas de l'écran (à la place de la bulle DjazAI, masquée sur la fiche par l'attribut
  * `data-telecharger-flottant` de <html>) déclenche le vrai bouton : même parcours (connexion, choix du format,
  * invitation au soutien, confettis). Il s'efface tant que le bouton de l'en-tête est à l'écran.
@@ -187,7 +187,7 @@ const BoutonPartager = ({ titre }: { titre: string }) => {
 };
 
 /**
- * En-tête de la fiche, en deux colonnes (une seule sur mobile, texte d'abord) : à gauche badges, titre,
+ * En-tête de la fiche, en deux colonnes (une seule sur mobile, illustration d'abord) : à gauche badges, titre,
  * résumé, source, trois chiffres clés et actions ; à droite l'illustration, posée sans carte ni bordure.
  * Le texte ne passe jamais sur l'illustration.
  */
@@ -238,12 +238,13 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
 
         {/* minmax(0,1fr) : un titre ou un lien long n'élargit jamais la grille au-delà de l'écran. */}
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12">
-          {/* Illustration : après le texte sur téléphone (le titre et les chiffres d'abord), à droite sur grand écran */}
+          {/* Illustration : en premier sur mobile (choix du responsable : on la voit dès l'arrivée), à droite sur grand écran */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="order-last"
+            // Téléphone : toute la largeur de l'écran (on annule la marge du conteneur).
+            className="-mx-4 sm:mx-0 lg:order-last"
           >
             {/* Les illustrations ont un fond blanc (souvent en vague) : pas de carte, de bordure ni d'ombre autour.
                 En clair, « multiply » fond ce blanc dans le dégradé de l'en-tête ; en sombre, simples coins arrondis.
@@ -254,7 +255,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
                 alt=""
                 decoding="async"
                 onError={(e) => (e.currentTarget.style.display = "none")}
-                className="h-full w-full rounded-2xl object-contain mix-blend-multiply dark:mix-blend-normal"
+                className="h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal dark:sm:rounded-2xl"
               />
             </div>
           </motion.div>
