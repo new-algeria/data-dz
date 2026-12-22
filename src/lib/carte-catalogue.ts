@@ -45,6 +45,13 @@ export function aDesWilayas(donnee: Pick<ResumeDonnee, "versions">): boolean {
 
 /** Bouton d'action de la carte, à côté de « Télécharger ». */
 /** Fichiers non redistribuables par data-dz (`diffusion_restreinte`) : ni téléchargement, ni API, ni visuel. */
+/**
+ * Vues et téléchargements ne s'affichent qu'à partir de 10 (`SEUIL_COMPTEURS`) : « 0 téléchargement » sur une
+ * donnée toute neuve laisse croire que personne ne s'en sert. Le badge « Nouveau » dit déjà qu'elle vient d'arriver.
+ */
+export const SEUIL_COMPTEURS = 10;
+export const compteurVisible = (nombre: number | null | undefined): nombre is number => (nombre ?? 0) >= SEUIL_COMPTEURS;
+
 export const estRestreinte = (donnee: { diffusion_restreinte?: boolean }) => donnee.diffusion_restreinte === true;
 
 export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versions" | "diffusion_restreinte">): "carte" | "graphique" | "calendrier" | null {

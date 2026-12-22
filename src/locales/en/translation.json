@@ -241,7 +241,12 @@
         "ans_one": "{{count}} year",
         "ans_other": "{{count}} years"
       },
-      "depuisMiseAJour": "since last update"
+      "depuisMiseAJour": "since last update",
+      "actionCourte": {
+        "carte": "Map",
+        "graphique": "Chart",
+        "calendrier": "Calendar"
+      }
     },
     "developpeurs": {
       "titre": "For developers",
@@ -1787,7 +1792,8 @@
       "voirPage": "Full page for {{nom}}",
       "toutes": "All 69 wilayas",
       "note": "* estimated: OpenStreetMap data, possibly incomplete. Population: WorldPop estimate. Wilaya boundaries: GeoAlgeria, © OpenStreetMap contributors (ODbL)."
-    }
+    },
+    "creditSatellite": "Satellite image: Sentinel-2 cloudless 2016 by EOX IT Services (contains modified Copernicus Sentinel data), CC BY 4.0"
   },
   "ia": {
     "libelle": "DjazAI",
@@ -2171,7 +2177,7 @@
     "messageSansPrenom": "Welcome to data-dz! 🎉"
   },
   "zoneCarte": {
-    "placeholder": "Search a wilaya or a town…",
+    "placeholder": "Wilaya or town…",
     "wilaya": "Wilaya {{code}}",
     "commune": "Town · {{wilaya}}",
     "chargement": "Loading…",

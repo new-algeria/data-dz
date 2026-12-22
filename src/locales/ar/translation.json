@@ -324,7 +324,12 @@
         "ans_many": "{{count}} سنة",
         "ans_other": "{{count}} سنة"
       },
-      "depuisMiseAJour": "منذ آخر تحديث"
+      "depuisMiseAJour": "منذ آخر تحديث",
+      "actionCourte": {
+        "carte": "الخريطة",
+        "graphique": "المخطط",
+        "calendrier": "التقويم"
+      }
     },
     "developpeurs": {
       "titre": "للمطوّرين",
@@ -1956,7 +1961,8 @@
       "voirPage": "الصفحة الكاملة لـ {{nom}}",
       "toutes": "الولايات الـ69",
       "note": "* تقديري: بيانات OpenStreetMap، قد تكون ناقصة. السكان: تقدير WorldPop. حدود الولايات: GeoAlgeria، © مساهمو OpenStreetMap (ODbL)."
-    }
+    },
+    "creditSatellite": "صورة فضائية: Sentinel-2 cloudless 2016 من EOX IT Services (بيانات Copernicus Sentinel معدّلة)، CC BY 4.0"
   },
   "ia": {
     "libelle": "DjazAI",
@@ -2348,7 +2354,7 @@
     "messageSansPrenom": "مرحبًا بك في data-dz! 🎉"
   },
   "zoneCarte": {
-    "placeholder": "ابحث عن ولاية أو بلدية…",
+    "placeholder": "ولاية أو بلدية…",
     "wilaya": "الولاية {{code}}",
     "commune": "بلدية · {{wilaya}}",
     "chargement": "جارٍ التحميل…",

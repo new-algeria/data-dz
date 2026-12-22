@@ -11,7 +11,7 @@ import { BoutonFavori } from "@/components/communaute/BoutonFavori";
 import { DialogueTelechargement } from "@/components/fiche/DialogueTelechargement";
 import { chargerLicencesApi } from "@/lib/admin-donnees";
 import { useSeuilNouveautes } from "@/hooks/use-nouveautes";
-import { actionVisuelle, apercuSurvol, chiffreCarte, DELAI_APERCU_MS, estLibre, estNouvelle, estRestreinte, ilYA, JOURS_NOUVEAU, sourceCarte, sourceCourte } from "@/lib/carte-catalogue";
+import { actionVisuelle, apercuSurvol, chiffreCarte, compteurVisible, DELAI_APERCU_MS, estLibre, estNouvelle, estRestreinte, ilYA, JOURS_NOUVEAU, sourceCarte, sourceCourte } from "@/lib/carte-catalogue";
 import { urlVignette } from "@/lib/api";
 import { telechargementsRessource } from "@/lib/fiche";
 import { urlIllustration } from "@/lib/illustrations";
@@ -162,16 +162,22 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
 
           {/* 4. Compteurs, période et formats disponibles (masqués sur téléphone : compteurs regroupés plus bas) */}
           <div className="hidden space-y-2 text-xs text-muted-foreground sm:block">
-            <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 sm:flex">
-              <span className="inline-flex items-center gap-1.5 tabular-nums">
-                <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                {formaterNombre(donnee.nb_vues ?? 0, langue)} {t("catalogue.carte.vues", { count: donnee.nb_vues ?? 0 })}
-              </span>
-              <span className="inline-flex items-center gap-1.5 tabular-nums">
-                <Download className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                {formaterNombre(donnee.nb_telechargements ?? 0, langue)} {t("catalogue.carte.telechargements", { count: donnee.nb_telechargements ?? 0 })}
-              </span>
-            </div>
+            {(compteurVisible(donnee.nb_vues) || compteurVisible(donnee.nb_telechargements)) && (
+              <div className="hidden flex-wrap items-center gap-x-4 gap-y-1 sm:flex">
+                {compteurVisible(donnee.nb_vues) && (
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
+                    <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                    {formaterNombre(donnee.nb_vues, langue)} {t("catalogue.carte.vues", { count: donnee.nb_vues })}
+                  </span>
+                )}
+                {compteurVisible(donnee.nb_telechargements) && (
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
+                    <Download className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                    {formaterNombre(donnee.nb_telechargements, langue)} {t("catalogue.carte.telechargements", { count: donnee.nb_telechargements })}
+                  </span>
+                )}
+              </div>
+            )}
             {montrerPeriode && (
               <p className="flex items-start gap-1.5">
                 <CalendarDays className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -205,8 +211,9 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
             {/* Téléphone : vues, téléchargements et fraîcheur sur une seule ligne */}
             <p className="line-clamp-1 tabular-nums sm:hidden">
               {[
-                `${formaterNombre(donnee.nb_vues ?? 0, langue)} ${t("catalogue.carte.vues", { count: donnee.nb_vues ?? 0 })}`,
-                `${formaterNombre(donnee.nb_telechargements ?? 0, langue)} ${t("catalogue.carte.telechargements", { count: donnee.nb_telechargements ?? 0 })}`,
+                compteurVisible(donnee.nb_vues) && `${formaterNombre(donnee.nb_vues, langue)} ${t("catalogue.carte.vues", { count: donnee.nb_vues })}`,
+                compteurVisible(donnee.nb_telechargements) &&
+                  `${formaterNombre(donnee.nb_telechargements, langue)} ${t("catalogue.carte.telechargements", { count: donnee.nb_telechargements })}`,
                 fraicheur,
               ].filter(Boolean).join(" · ")}
             </p>

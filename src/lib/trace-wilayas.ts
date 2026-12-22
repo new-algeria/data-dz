@@ -56,3 +56,18 @@ export function tracerWilayas(contours: ContourGeoJson[], largeur = LARGEUR_CART
   });
   return { chemins, hauteur };
 }
+
+/**
+ * Cadre carré `[x, y, largeur, hauteur]` (unités du tracé) autour d'une petite wilaya et de ses voisines,
+ * pour le médaillon agrandi : 2,2 fois sa taille, au moins 56 unités, sans sortir de la carte.
+ */
+export function cadreZoom(chemin: Pick<CheminWilaya, "centre" | "taille">, largeur: number, hauteur: number): [number, number, number, number] {
+  const cote = Math.min(Math.max(chemin.taille * 2.2, 56), largeur, hauteur);
+  const borner = (valeur: number, max: number) => Math.min(Math.max(valeur, 0), max - cote);
+  return [borner(chemin.centre[0] - cote / 2, largeur), borner(chemin.centre[1] - cote / 2, hauteur), cote, cote].map((v) => Math.round(v * 10) / 10) as [
+    number,
+    number,
+    number,
+    number,
+  ];
+}
