@@ -14,6 +14,7 @@ import { BadgesMembre } from "@/components/membres/BadgesMembre";
 import { ReutilisationsMembre } from "@/components/reutilisations/BlocsReutilisations";
 import { SuppressionCompte } from "@/components/compte/SuppressionCompte";
 import { MonEcole } from "@/components/ecole/MonEcole";
+import { VisibiliteAccueil } from "@/components/compte/VisibiliteAccueil";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -418,6 +419,7 @@ const Profil = () => {
                     {t("profil.changerMotDePasse")}
                   </Link>
                 </Button>
+                <VisibiliteAccueil idMembre={profil.id} />
                 {utilisateur && <SuppressionCompte idUtilisateur={utilisateur.id} pseudo={profil.pseudo} />}
               </Carte>
             </div>

@@ -4,7 +4,7 @@ import { formaterNombre } from "@/lib/fichiers";
 import { useLangue } from "@/hooks/use-langue";
 
 /** Nombre qui défile de 0 à `valeur` quand il devient visible. */
-export const NombreAnime = ({ valeur }: { valeur: number }) => {
+export const NombreAnime = ({ valeur, format = formaterNombre }: { valeur: number; format?: (valeur: number, langue: string) => string }) => {
   const langue = useLangue();
   const reference = useRef<HTMLSpanElement>(null);
   const visible = useInView(reference, { once: true });
@@ -27,7 +27,7 @@ export const NombreAnime = ({ valeur }: { valeur: number }) => {
 
   return (
     <span ref={reference} className="tabular-nums">
-      {formaterNombre(affiche, langue)}
+      {format(affiche, langue)}
     </span>
   );
 };

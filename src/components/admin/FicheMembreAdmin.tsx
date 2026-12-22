@@ -7,6 +7,7 @@ import { AvatarMembre } from "@/components/AvatarMembre";
 import { LogoFournisseur } from "@/components/auth/LogoFournisseur";
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { BadgesMembre } from "@/components/membres/BadgesMembre";
+import { RetraitAccueil } from "@/components/admin/RetraitAccueil";
 import { PastilleActivite } from "@/components/admin/PastilleActivite";
 import { useEcoleMembre } from "@/hooks/use-ecole-membre";
 import { aUneEcole } from "@/lib/ecole-membre";
@@ -226,6 +227,8 @@ export const FicheMembreAdmin = ({
                   </Bloc>
 
                   <BadgesMembre membre={membre} />
+
+                  {membre.avatar_url && <RetraitAccueil idMembre={membre.id} />}
 
                   {(actions || d.blocage) && (
                     <Bloc titre={t("admin.membres.fiche.actions")}>
