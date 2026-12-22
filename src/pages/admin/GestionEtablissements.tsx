@@ -40,14 +40,22 @@ interface Brouillon {
   famille: FamilleEtablissement | null;
   codes: string;
   domaines: string;
+  /** Accueil : ordre d'épinglage (vide = selon le nombre de membres) ; jamais sur l'accueil. */
+  ordreAccueil: string;
+  masqueAccueil: boolean;
   /** Logo en base ; `fichier` le remplace à l'enregistrement, `retirerLogo` le supprime. */
   logo: string | null;
   fichier: File | null;
   retirerLogo: boolean;
 }
 
-const vide: Brouillon = { nom: "", sigle: "", ville: "", actif: true, famille: null, codes: "", domaines: "", logo: null, fichier: null, retirerLogo: false };
+const vide: Brouillon = { nom: "", sigle: "", ville: "", actif: true, famille: null, codes: "", domaines: "", ordreAccueil: "", masqueAccueil: false, logo: null, fichier: null, retirerLogo: false };
 const SANS_FAMILLE = "_aucune";
+/** « 2 » → 2 ; vide ou hors de 1 à 99 → null (école non épinglée). */
+const ordreAccueil = (texte: string) => {
+  const n = Number.parseInt(texte, 10);
+  return Number.isInteger(n) && n >= 1 && n <= 99 ? n : null;
+};
 
 const versBrouillon = (e: Etablissement): Brouillon => ({
   id: e.id,
@@ -58,6 +66,8 @@ const versBrouillon = (e: Etablissement): Brouillon => ({
   famille: e.famille ?? null,
   codes: (e.codes_mesrs ?? []).join(", "),
   domaines: (e.domaines ?? []).join(", "),
+  ordreAccueil: e.ordre_accueil ? String(e.ordre_accueil) : "",
+  masqueAccueil: e.masque_accueil ?? false,
   logo: e.logo_url ?? null,
   fichier: null,
   retirerLogo: false,
@@ -85,6 +95,8 @@ const GestionEtablissements = () => {
   const logosDisponibles = (requete.data ?? []).some((e) => "codes_mesrs" in e);
   // Migration 20261224000063 : domaines d'email (école des membres dans /admin/users).
   const domainesDisponibles = (requete.data ?? []).some((e) => "domaines" in e);
+  // Migration 20270104000074 : écoles sur l'accueil (« Rejoins N membres venus de … »).
+  const accueilDisponible = (requete.data ?? []).some((e) => "masque_accueil" in e);
 
   const choisirLogo = (evenement: ChangeEvent<HTMLInputElement>) => {
     const fichier = evenement.target.files?.[0];
@@ -120,6 +132,7 @@ const GestionEtablissements = () => {
         actif: brouillon.actif,
         ...(logosDisponibles ? { famille: brouillon.famille, codes_mesrs: lireCodesMesrs(brouillon.codes) } : {}),
         ...(domainesDisponibles ? { domaines: lireDomaines(brouillon.domaines) } : {}),
+        ...(accueilDisponible ? { ordre_accueil: ordreAccueil(brouillon.ordreAccueil), masque_accueil: brouillon.masqueAccueil } : {}),
       });
       // Logo : nouveau fichier déposé puis l'ancien supprimé ; retrait : colonne vidée puis fichier supprimé.
       if (logosDisponibles && brouillon.fichier) {
@@ -188,6 +201,8 @@ const GestionEtablissements = () => {
                     e.famille ? t(`etablissements.familles.${e.famille}`) : null,
                     e.codes_mesrs?.length ? `MESRS ${e.codes_mesrs.join(", ")}` : null,
                     e.domaines?.length ? e.domaines.map((d) => `@${d}`).join(", ") : null,
+                    e.ordre_accueil ? t("etablissements.accueil.epinglee", { ordre: e.ordre_accueil }) : null,
+                    e.masque_accueil ? t("etablissements.accueil.jamais") : null,
                     e.actif ? null : t("reutilisations.etablissements.masque"),
                   ]
                     .filter(Boolean)
@@ -345,6 +360,29 @@ const GestionEtablissements = () => {
                     <p className="text-xs text-muted-foreground">{t("etablissements.logo.aide")}</p>
                   </div>
                 </>
+              )}
+              {accueilDisponible && (
+                <div className="space-y-3 rounded-lg border p-3">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="etablissement-ordre-accueil">{t("etablissements.accueil.ordre")}</Label>
+                    <Input
+                      id="etablissement-ordre-accueil"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={99}
+                      value={brouillon.ordreAccueil}
+                      disabled={brouillon.masqueAccueil}
+                      onChange={(e) => setBrouillon({ ...brouillon, ordreAccueil: e.target.value })}
+                      className="max-w-32"
+                    />
+                    <p className="text-xs text-muted-foreground">{t("etablissements.accueil.aide")}</p>
+                  </div>
+                  <label className="flex items-center gap-3 text-sm">
+                    <Switch checked={brouillon.masqueAccueil} onCheckedChange={(masqueAccueil) => setBrouillon({ ...brouillon, masqueAccueil })} />
+                    {t("etablissements.accueil.masquer")}
+                  </label>
+                </div>
               )}
               <label className="flex items-center gap-3 text-sm">
                 <Switch checked={brouillon.actif} onCheckedChange={(actif) => setBrouillon({ ...brouillon, actif })} />

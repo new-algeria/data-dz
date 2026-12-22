@@ -101,6 +101,16 @@
       "titre": "New on data-dz",
       "sousTitre": "The latest datasets added to the catalogue.",
       "toutLeCatalogue": "Whole catalogue"
+    },
+    "communaute": {
+      "rejoins": "Join",
+      "membres_one": "member",
+      "membres_other": "members",
+      "venusDe": "from",
+      "libelle": "Join {{nombre}} members",
+      "libelleEcoles": "Join {{nombre}} members, from {{ecoles}} and more",
+      "libelleMembre": "{{nombre}} members",
+      "libelleMembreEcoles": "{{nombre}} members, from {{ecoles}} and more"
     }
   },
   "statistiques": {
@@ -450,7 +460,12 @@
     "copierLien": "Copy my profile link",
     "lienCopie": "Link copied!",
     "modifier": "Edit profile",
-    "annulerModification": "Cancel editing"
+    "annulerModification": "Cancel editing",
+    "accueil": {
+      "titre": "Appear on the home page",
+      "texte": "Your profile photo may appear, without your name, among the members on the home page.",
+      "erreur": "The setting could not be saved. Please try again."
+    }
   },
   "membre": {
     "description": "{{nom}}'s profile on data-dz.",
@@ -617,7 +632,7 @@
         {
           "id": "public",
           "titre": "What is public",
-          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour school also appears on your public page if you gave it and left “Show my school” checked.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent."
+          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour school also appears on your public page if you gave it and left “Show my school” checked.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home page (“Join N members”). You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile). On the same line, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent."
         },
         {
           "id": "providers",
@@ -1383,7 +1398,16 @@
         "commentaires_other": "comments",
         "favoris_one": "favourite",
         "favoris_other": "favourites",
-        "ecoleDeclaree": "Declared school"
+        "ecoleDeclaree": "Declared school",
+        "accueil": {
+          "etat": "Photo shown among the members on the home page (if they agree).",
+          "etatRetiree": "Photo removed from the home page by the team.",
+          "retirer": "Remove from home page",
+          "remettre": "Show on home page again",
+          "retiree": "Photo removed from the home page.",
+          "remise": "Photo back on the home page.",
+          "erreur": "The change could not be saved."
+        }
       }
     },
     "premiere": "First page",
@@ -2768,6 +2792,13 @@
       "titre": "Schools typed by members",
       "texte": "Schools typed by hand (“Other institution”) in the “Are you or were you a student?” window. Click to prepare adding one to the list; the members concerned are not linked automatically.",
       "ajouter": "Add to the list"
+    },
+    "accueil": {
+      "ordre": "Order on the home page",
+      "aide": "1 = first logo of \"Join N members from …\". Empty: the school appears on its own once it has at least 5 members (largest first, at most 2 per family).",
+      "masquer": "Never show on the home page",
+      "epinglee": "Home page #{{ordre}}",
+      "jamais": "Never on the home page"
     }
   },
   "activites": {

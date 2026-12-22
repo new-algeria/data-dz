@@ -101,6 +101,16 @@
       "titre": "Nouveau sur data-dz",
       "sousTitre": "Les dernières données ajoutées au catalogue.",
       "toutLeCatalogue": "Tout le catalogue"
+    },
+    "communaute": {
+      "rejoins": "Rejoins",
+      "membres_one": "membre",
+      "membres_other": "membres",
+      "venusDe": "venus de",
+      "libelle": "Rejoins {{nombre}} membres",
+      "libelleEcoles": "Rejoins {{nombre}} membres, venus notamment de {{ecoles}}",
+      "libelleMembre": "{{nombre}} membres",
+      "libelleMembreEcoles": "{{nombre}} membres, venus notamment de {{ecoles}}"
     }
   },
   "statistiques": {
@@ -450,7 +460,12 @@
     "copierLien": "Copier le lien de mon profil",
     "lienCopie": "Lien copié !",
     "modifier": "Modifier le profil",
-    "annulerModification": "Annuler les modifications"
+    "annulerModification": "Annuler les modifications",
+    "accueil": {
+      "titre": "Apparaître sur l'accueil",
+      "texte": "Ta photo de profil peut apparaître, sans ton nom, parmi les membres sur la page d'accueil.",
+      "erreur": "Le réglage n'a pas pu être enregistré. Réessaie."
+    }
   },
   "membre": {
     "description": "Profil de {{nom}} sur data-dz.",
@@ -617,7 +632,7 @@
         {
           "id": "public",
           "titre": "Ce qui est public",
-          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé la case « Afficher mon école » cochée.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord."
+          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé la case « Afficher mon école » cochée.\n\nVotre **avatar** peut aussi apparaître, **sans votre nom ni lien vers votre page**, parmi les photos de membres de la page d'accueil (« Rejoins N membres »). Vous pouvez l'en retirer à tout moment avec la case « Apparaître sur l'accueil » dans [Mon profil](/profile). Sur cette même ligne, les logos de quelques écoles sont choisis d'après le nombre de membres de chaque école : seul ce total est utilisé, jamais la liste des membres.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord."
         },
         {
           "id": "providers",
@@ -1383,7 +1398,16 @@
         "commentaires_other": "commentaires",
         "favoris_one": "favori",
         "favoris_other": "favoris",
-        "ecoleDeclaree": "École déclarée"
+        "ecoleDeclaree": "École déclarée",
+        "accueil": {
+          "etat": "Photo visible parmi les membres de l'accueil (s'il l'accepte).",
+          "etatRetiree": "Photo retirée de l'accueil par l'équipe.",
+          "retirer": "Retirer de l'accueil",
+          "remettre": "Remettre sur l'accueil",
+          "retiree": "Photo retirée de l'accueil.",
+          "remise": "Photo remise sur l'accueil.",
+          "erreur": "Le changement n'a pas pu être enregistré."
+        }
       }
     },
     "premiere": "Première page",
@@ -2762,6 +2786,13 @@
       "titre": "Écoles tapées par les membres",
       "texte": "Écoles saisies à la main (« Autre établissement ») dans la fenêtre « Tu fais ou as fait des études ? ». Un clic prépare leur ajout à la liste ; les membres concernés ne sont pas rattachés automatiquement.",
       "ajouter": "Ajouter à la liste"
+    },
+    "accueil": {
+      "ordre": "Ordre sur l'accueil",
+      "aide": "1 = premier logo de « Rejoins N membres venus de … ». Vide : l'école apparaît d'elle-même si elle compte au moins 5 membres (les plus fournies d'abord, 2 par famille au plus).",
+      "masquer": "Ne jamais afficher sur l'accueil",
+      "epinglee": "Accueil n° {{ordre}}",
+      "jamais": "Jamais sur l'accueil"
     }
   },
   "activites": {

@@ -12,6 +12,7 @@ import { EtatErreur } from "@/components/EtatErreur";
 // Tuiles de chiffres masquées pour l'instant (remplacées par le bandeau des sources) : à réactiver plus tard.
 // import { Statistiques } from "@/components/catalogue/Statistiques";
 import { BoutonBalade } from "@/components/accueil/BoutonBalade";
+import { LigneCommunaute } from "@/components/accueil/LigneCommunaute";
 import { BandeauSources } from "@/components/accueil/BandeauSources";
 import { CarteDonnee, CarteDonneeSquelette } from "@/components/catalogue/CarteDonnee";
 import { CaseRangee, RangeeCatalogue } from "@/components/catalogue/RangeeCatalogue";
@@ -528,6 +529,8 @@ const Catalogue = () => {
               </Button>
               <BoutonBalade />
             </motion.div>
+
+            <LigneCommunaute />
 
             {/* Tuiles de chiffres (jeux de données, catégories, lignes, membres) masquées temporairement.
             <div className="mt-6 max-w-xl mx-auto lg:mx-0 [@media(max-height:820px)]:mt-5">
