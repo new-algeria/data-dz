@@ -20,7 +20,12 @@ const Rond = ({ src, alt, retard, logo }: { src: string; alt: string; retard: nu
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.4, delay: retard }}
       title={logo ? alt : undefined}
-      className={`-ms-2.5 first:ms-0 group-hover:-ms-1 group-hover:first:ms-0 transition-[margin] duration-300 inline-grid place-items-center size-8 rounded-full overflow-hidden ring-[2.5px] ring-background ${logo ? "bg-white shadow-[0_0_0_1px] shadow-border" : "bg-muted"}`}
+      className={
+        logo
+          ? // Logos côte à côte, sans chevauchement : ils doivent rester lisibles.
+            "inline-grid place-items-center size-10 rounded-xl bg-white p-1 shadow-sm ring-1 ring-border transition-transform duration-300 group-hover:-translate-y-0.5"
+          : "-ms-2.5 first:ms-0 group-hover:-ms-1 group-hover:first:ms-0 transition-[margin] duration-300 inline-grid place-items-center size-8 rounded-full overflow-hidden ring-[2.5px] ring-background bg-muted"
+      }
     >
       <img
         src={src}
@@ -29,7 +34,7 @@ const Rond = ({ src, alt, retard, logo }: { src: string; alt: string; retard: nu
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setVisible(false)}
-        className={logo ? "size-[80%] object-contain" : "size-full object-cover"}
+        className={logo ? "size-full object-contain" : "size-full object-cover"}
       />
     </motion.span>
   );
@@ -71,7 +76,7 @@ export const LigneCommunaute = () => {
       {data.ecoles.length > 0 && (
         <span className="inline-flex items-center gap-2 text-muted-foreground">
           <span>{t("accueil.communaute.venusDe")}</span>
-          <span className="flex" aria-hidden="true">
+          <span className="flex flex-wrap gap-2" aria-hidden="true">
             {data.ecoles.map((e, i) => <Rond key={e.logo_url} src={e.logo_url} alt={e.sigle ?? e.nom} retard={debutLogos + i * pas} logo />)}
           </span>
         </span>
