@@ -25,6 +25,8 @@ import { actionVisuelle, estRestreinte } from "@/lib/carte-catalogue";
 import { EnTeteFiche } from "@/components/fiche/EnTeteFiche";
 import { NavigationFiche } from "@/components/fiche/NavigationFiche";
 import { sectionsFiche } from "@/lib/fiche";
+import { useDjazaiFerme } from "@/hooks/use-djazai";
+import { QuestionsDonnee } from "@/components/fiche/QuestionsDonnee";
 import { noterConsultee } from "@/lib/consultees";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { PourDeveloppeurs } from "@/components/fiche/PourDeveloppeurs";
@@ -132,6 +134,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
   const descriptionSeo = donnee.description?.[langue]?.trim() || complementSeo;
   const version = donnee.versions;
   // Données non redistribuables : aucun fichier, aucun aperçu, pas de « Pour les développeurs » (l'API ne les sert pas).
+  const djazaiFerme = useDjazaiFerme();
   const restreinte = estRestreinte(donnee);
   const fichiers = restreinte ? [] : trierFichiers(version?.fichiers ?? []);
   const explorables = restreinte ? [] : fichiersExplorables(donnee.ressources);
@@ -196,6 +199,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
           calendrierICS: estCalendrierICS,
           documentation: Boolean(donnee.readme),
           nbFichiers: fichiers.length,
+          djazai: !djazaiFerme,
         })}
       />
 
@@ -215,6 +219,8 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
           <div className="lg:col-span-2 space-y-6 min-w-0">
+            {!restreinte && !djazaiFerme && <QuestionsDonnee key={donnee.slug} donnee={donnee} />}
+
             {globeSepare && (
               <Section id="titre-carte" titre={t("fiche.globe")} icone={Globe2}>
                 <Suspense fallback={<ChargementCarte />}>

@@ -110,7 +110,7 @@ export const BulleIA = () => {
       if (resultat.quota) setQuota(resultat.quota);
       setMessages((courants) => [
         ...courants,
-        { id: String(Date.now()) + "-assistant", role: "assistant", ...contenuReponse(resultat) },
+        { id: String(Date.now()) + "-assistant", role: "assistant", ...contenuReponse(resultat, texte) },
       ]);
     } catch (erreur) {
       if (demandeConnexion(erreur, Boolean(session))) {

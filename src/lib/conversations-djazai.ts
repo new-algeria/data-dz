@@ -1,4 +1,4 @@
-import type { ImageDjazAI, MessageDjazAI, ModeDjazAI, SourceDjazAI } from "./djazai";
+import type { ImageDjazAI, MessageDjazAI, ModeDjazAI, SignaturePartage, SourceDjazAI } from "./djazai";
 
 /**
  * Conversations de la page DjazAI, gardées dans le navigateur (localStorage), une liste par compte
@@ -15,6 +15,8 @@ export interface MessageConversation {
   zone?: string | null;
   mode?: ModeDjazAI;
   cout?: number | null;
+  /** Question et signature nécessaires pour partager la réponse. */
+  partage?: (SignaturePartage & { question: string }) | null;
   /** Message d'erreur affiché à la place d'une réponse : jamais renvoyé à l'API. */
   erreur?: boolean;
   /** Question d'un visiteur qui demande l'IA : une invitation à se connecter remplace la réponse. */
@@ -167,19 +169,22 @@ export function stockageNavigateur(): StockageCle | null {
   }
 }
 
-export function lireQuestionEnAttente(stockage: StockageCle | null): string | null {
+/** `fiche` : question posée depuis la fiche d'une donnée, reprise sur cette même fiche. */
+const cleQuestion = (fiche?: string) => (fiche ? `${CLE_QUESTION_EN_ATTENTE}:${fiche}` : CLE_QUESTION_EN_ATTENTE);
+
+export function lireQuestionEnAttente(stockage: StockageCle | null, fiche?: string): string | null {
   try {
-    return stockage?.getItem(CLE_QUESTION_EN_ATTENTE)?.trim() || null;
+    return stockage?.getItem(cleQuestion(fiche))?.trim() || null;
   } catch {
     return null;
   }
 }
 
-export function ecrireQuestionEnAttente(stockage: StockageCle | null, question: string | null) {
+export function ecrireQuestionEnAttente(stockage: StockageCle | null, question: string | null, fiche?: string) {
   try {
     if (!stockage) return;
-    if (question?.trim()) stockage.setItem(CLE_QUESTION_EN_ATTENTE, question.trim().slice(0, 1200));
-    else stockage.removeItem(CLE_QUESTION_EN_ATTENTE);
+    if (question?.trim()) stockage.setItem(cleQuestion(fiche), question.trim().slice(0, 1200));
+    else stockage.removeItem(cleQuestion(fiche));
   } catch {
     // Stockage indisponible : la question ne sera simplement pas reprise.
   }

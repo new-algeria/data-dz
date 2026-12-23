@@ -29,7 +29,12 @@
     "voirWilaya": "Wilaya in numbers",
     "surLaCarte": "On the map: {{wilaya}}",
     "recentes": "Recently viewed",
-    "effacerRecentes": "Clear"
+    "effacerRecentes": "Clear",
+    "reponseSource": "Source: {{source}}",
+    "reponseCarte": "See on the map",
+    "reponseFiche": "See the dataset",
+    "reponseContinuer": "Continue with DjazAI",
+    "demanderDjazai": "Ask DjazAI"
   },
   "langue": {
     "choisir": "Choose language"
@@ -356,7 +361,22 @@
       "colonnes": "Columns",
       "documentation": "Documentation",
       "fichiers": "Files",
-      "commentaires": "Comments"
+      "commentaires": "Comments",
+      "djazai": "DjazAI"
+    },
+    "djazai": {
+      "titre": "Ask this dataset",
+      "texte": "DjazAI reads it for you and answers with its figures.",
+      "champ": "Ask your question…",
+      "questions": {
+        "nombre": "How many in Oran?",
+        "tete": "Which wilaya has the most?",
+        "evolution": "How has it changed since {{annee}}?",
+        "comparer": "How do the wilayas differ?",
+        "resume": "Sum up this dataset in 3 points",
+        "projet": "What can I do with it for a thesis or a project?",
+        "limites": "What are the limits of this data?"
+      }
     }
   },
   "attribution": {
@@ -627,7 +647,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers. To avoid paying twice for the same computation, the answer to a general question may be kept for 7 days and served to other members, **without your account or the text of your question** (only a hashed fingerprint). Without an account, DjazAI only answers simple questions, computed by our server: they are neither stored nor sent to an AI.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers. To avoid paying twice for the same computation, the answer to a general question may be kept for 7 days and served to other members, **without your account or the text of your question** (only a hashed fingerprint). Without an account, DjazAI only answers simple questions, computed by our server: they are neither stored nor sent to an AI. In the site search, a simple question such as “pharmacies oran” is also calculated by our server, without AI and without being stored.\n- **Shared DjazAI answers**: if you choose to share an answer, your question and the answer become a public page, **without your name or account**, that anyone with the link can read. Search engines are asked not to list it. To have it removed, write to us with the link: its text is then erased.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
         },
         {
           "id": "purpose",
@@ -637,7 +657,7 @@
         {
           "id": "public",
           "titre": "What is public",
-          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour school also appears on your public page if you gave it and left “Show my school” checked.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home page (“Join N members”). You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile). On the same line, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent."
+          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour school also appears on your public page if you gave it and left “Show my school” checked.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home page (“Join N members”). You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile). On the same line, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
         },
         {
           "id": "providers",
@@ -1917,7 +1937,24 @@
       "modele": "Written by AI"
     },
     "details": "Details",
-    "detailsSource": "Details of the source “{{titre}}”"
+    "detailsSource": "Details of the source “{{titre}}”",
+    "partage": {
+      "bouton": "Share",
+      "titre": "Share this answer",
+      "texte": "A public page will be created with your question and the answer. Your name is not on it. Check that your question contains nothing personal.",
+      "creer": "Create the link",
+      "titrePret": "All set 🎉",
+      "textePret": "Send the link, or the image made for Instagram and WhatsApp.",
+      "altImage": "Image of the answer, with its source",
+      "image": "The image",
+      "copier": "Copy link",
+      "copie": "Link copied",
+      "autre": "More…",
+      "erreur": "The link could not be created. Try again in a moment.",
+      "retiree": "This answer was removed by the team and can no longer be shared.",
+      "erreurCopie": "The link could not be copied.",
+      "erreurImage": "The image could not be prepared. Try again in a moment."
+    }
   },
   "pageDjazai": {
     "metaTitre": "DjazAI · the assistant for Algerian data | data-dz",
@@ -3157,5 +3194,23 @@
       "2": "Almost ready…",
       "3": "Just a moment…"
     }
+  },
+  "reponsePartagee": {
+    "metaTitre": "An answer from DjazAI",
+    "metaDescription": "An answer from DjazAI, data-dz's assistant for data about Algeria, with its source.",
+    "date": "Answer from {{date}}",
+    "mentionIA": "Answer written by an AI from data-dz data: it may contain a mistake. Check the source before reusing a figure. The data may have changed since.",
+    "mentionCalcul": "Figure calculated from data-dz data, without AI. The data may have changed since.",
+    "inviter": "What would you like to know about Algeria?",
+    "poser": "Ask my question",
+    "catalogue": "See the data",
+    "absenteTitre": "This answer is no longer available",
+    "absenteTexte": "The link is incomplete, or the page was removed. You can ask DjazAI the question yourself.",
+    "erreurTitre": "The answer could not be loaded",
+    "erreurTexte": "Check your connection and try again.",
+    "retirer": "Remove this page",
+    "confirmerRetrait": "Remove this page? Its text will be erased and the answer can no longer be shared.",
+    "retiree": "Page removed",
+    "erreurRetrait": "The page could not be removed."
   }
 }

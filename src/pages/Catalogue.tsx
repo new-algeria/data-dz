@@ -2,8 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
+import { CarteReponseRecherche } from "@/components/djazai/ReponseRecherche";
+import { useReponseRecherche } from "@/hooks/use-reponse-recherche";
+import { versDjazai } from "@/lib/djazai";
+import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowDownWideNarrow, ArrowRight, ArrowUp, Compass, FileText, LayoutGrid, MapPin, RotateCcw, Rows3, Search, SearchX, SlidersHorizontal, Star } from "lucide-react";
+import { ArrowDown, ArrowDownWideNarrow, ArrowRight, ArrowUp, Compass, FileText, LayoutGrid, MapPin, RotateCcw, Rows3, Search, SearchX, SlidersHorizontal, Sparkles, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -81,6 +85,9 @@ const Catalogue = () => {
   const [saisie, setSaisie] = useState(parametres.get("q") ?? "");
   const terme = useValeurDifferee(saisie.trim());
   // Wilaya citée dans la recherche (« pharmacies oran ») : l'API la retire des mots, les fiches s'ouvrent dessus.
+  /** « combien d'écoles à Sétif » : réponse calculée sans IA, au-dessus des résultats. */
+  const reponseRecherche = useReponseRecherche(terme);
+  const djazaiFerme = useDjazaiFerme();
   const wilayaRecherche = useMemo(() => analyserRecherche(terme).wilaya, [terme]);
   // Retour depuis une fiche (bouton « Précédent ») : même nombre de cartes et même défilement qu'au départ.
   const typeNavigation = useNavigationType();
@@ -329,7 +336,7 @@ const Catalogue = () => {
   // Recherche seule (sans autre filtre), réponse reçue et vide : le terme est noté, anonymement, pour /admin/analytics.
   useRechercheSansResultat(
     terme,
-    Boolean(terme) && !categorie && !wilaya && !format && requeteCatalogue.isSuccess && !requeteCatalogue.isPlaceholderData && listeDonnees.length === 0
+    Boolean(terme) && !categorie && !wilaya && !format && requeteCatalogue.isSuccess && !requeteCatalogue.isPlaceholderData && listeDonnees.length === 0 && !reponseRecherche
   );
 
   // Ressources mondiales pour l'IA : jamais dans la grille (le catalogue reste algérien), seulement un bandeau discret
@@ -720,6 +727,8 @@ const Catalogue = () => {
                 </div>
               )}
 
+              {reponseRecherche && <CarteReponseRecherche reponse={reponseRecherche} question={terme} className="mb-4 rounded-lg" />}
+
               {ressourcesIA.length > 0 && <BandeauRessourcesIA ressources={ressourcesIA} recherche={terme} />}
 
               {mode === "rangees" && listeDonnees.length > 0 ? (
@@ -778,6 +787,14 @@ const Catalogue = () => {
                   <SearchX className="h-10 w-10 text-muted-foreground" aria-hidden />
                   <p className="text-lg font-medium">{t("catalogue.aucunResultat")}</p>
                   <p className="text-muted-foreground">{t("catalogue.aucunResultatAide")}</p>
+                  {terme.length >= 3 && !djazaiFerme && !reponseRecherche && (
+                    <Button asChild className="h-11 gap-2 bg-[#1f6fd6] text-white hover:bg-[#195db5]">
+                      <Link {...versDjazai(terme)}>
+                        <Sparkles className="h-4 w-4" aria-hidden />
+                        {t("navbar.demanderDjazai")}
+                      </Link>
+                    </Button>
+                  )}
                   {filtresActifs && (
                     <Button variant="outline" onClick={reinitialiser}>
                       {t("catalogue.reinitialiser")}

@@ -113,8 +113,11 @@ export function fraicheurCourte(date: string | null | undefined, maintenant = Da
   return { cle: "ans", nombre: Math.floor(jours / 365) };
 }
 
+/** Ancre de « Demande à cette donnée ». */
+export const ANCRE_QUESTIONS = "ask";
+
 /** Une entrée de la barre de sections collante (fiche sur téléphone). `id` = ancre de la section. */
-export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrier" | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
+export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrier" | "djazai" | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
 
 /** Sections présentes sur la fiche, dans l'ordre de la page (mêmes conditions que `FicheDonnee`). */
 export function sectionsFiche(options: {
@@ -123,9 +126,12 @@ export function sectionsFiche(options: {
   calendrierICS: boolean;
   documentation: boolean;
   nbFichiers: number;
+  /** « Demande à cette donnée » affiché. */
+  djazai: boolean;
 }): SectionFiche[] {
   const sections: SectionFiche[] = [];
   if (options.visuel && !options.restreinte) sections.push({ id: "visuel", cle: options.visuel });
+  if (options.djazai && !options.restreinte) sections.push({ id: ANCRE_QUESTIONS, cle: "djazai" });
   if (!options.calendrierICS) sections.push({ id: "preview", cle: options.restreinte ? "colonnes" : "apercu" });
   else if (options.documentation) sections.push({ id: "documentation", cle: "documentation" });
   if (!options.restreinte && options.nbFichiers > 0) sections.push({ id: "files", cle: "fichiers" });

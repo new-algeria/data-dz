@@ -29,7 +29,12 @@
     "voirWilaya": "Ma wilaya en chiffres",
     "surLaCarte": "Sur la carte : {{wilaya}}",
     "recentes": "Récemment consultées",
-    "effacerRecentes": "Effacer"
+    "effacerRecentes": "Effacer",
+    "reponseSource": "Source : {{source}}",
+    "reponseCarte": "Voir sur la carte",
+    "reponseFiche": "Voir la donnée",
+    "reponseContinuer": "Continuer avec DjazAI",
+    "demanderDjazai": "Demander à DjazAI"
   },
   "langue": {
     "choisir": "Choisir la langue"
@@ -356,7 +361,22 @@
       "colonnes": "Colonnes",
       "documentation": "Documentation",
       "fichiers": "Fichiers",
-      "commentaires": "Commentaires"
+      "commentaires": "Commentaires",
+      "djazai": "DjazAI"
+    },
+    "djazai": {
+      "titre": "Demande à cette donnée",
+      "texte": "DjazAI la lit pour toi et te répond avec ses chiffres.",
+      "champ": "Pose ta question…",
+      "questions": {
+        "nombre": "Combien à Oran ?",
+        "tete": "Quelle wilaya en compte le plus ?",
+        "evolution": "Comment ça a évolué depuis {{annee}} ?",
+        "comparer": "Quelles différences entre les wilayas ?",
+        "resume": "Résume-moi cette donnée en 3 points",
+        "projet": "Que puis-je en faire pour un mémoire ou un projet ?",
+        "limites": "Quelles sont les limites de ces données ?"
+      }
     }
   },
   "attribution": {
@@ -627,7 +647,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs. Pour ne pas payer deux fois le même calcul, la réponse à une question générale peut être gardée 7 jours et resservie à d'autres membres, **sans votre compte ni le texte de votre question** (seulement une empreinte chiffrée). Sans compte, DjazAI répond seulement aux questions simples, calculées par notre serveur : elles ne sont ni enregistrées, ni envoyées à une IA.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs. Pour ne pas payer deux fois le même calcul, la réponse à une question générale peut être gardée 7 jours et resservie à d'autres membres, **sans votre compte ni le texte de votre question** (seulement une empreinte chiffrée). Sans compte, DjazAI répond seulement aux questions simples, calculées par notre serveur : elles ne sont ni enregistrées, ni envoyées à une IA. Dans la recherche du site, une question simple comme « pharmacies oran » est aussi calculée par notre serveur, sans IA et sans être enregistrée.\n- **Réponses DjazAI partagées** : si vous choisissez de partager une réponse, votre question et la réponse deviennent une page publique, **sans votre nom ni votre compte**, que toute personne ayant le lien peut lire. Les moteurs de recherche sont priés de ne pas l'afficher. Pour la faire retirer, écrivez-nous en indiquant le lien : son texte est alors effacé.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
         },
         {
           "id": "purpose",
@@ -637,7 +657,7 @@
         {
           "id": "public",
           "titre": "Ce qui est public",
-          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé la case « Afficher mon école » cochée.\n\nVotre **avatar** peut aussi apparaître, **sans votre nom ni lien vers votre page**, parmi les photos de membres de la page d'accueil (« Rejoins N membres »). Vous pouvez l'en retirer à tout moment avec la case « Apparaître sur l'accueil » dans [Mon profil](/profile). Sur cette même ligne, les logos de quelques écoles sont choisis d'après le nombre de membres de chaque école : seul ce total est utilisé, jamais la liste des membres.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord."
+          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé la case « Afficher mon école » cochée.\n\nVotre **avatar** peut aussi apparaître, **sans votre nom ni lien vers votre page**, parmi les photos de membres de la page d'accueil (« Rejoins N membres »). Vous pouvez l'en retirer à tout moment avec la case « Apparaître sur l'accueil » dans [Mon profil](/profile). Sur cette même ligne, les logos de quelques écoles sont choisis d'après le nombre de membres de chaque école : seul ce total est utilisé, jamais la liste des membres.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord.\n\nUne réponse de DjazAI que vous choisissez de partager est publique pour toute personne ayant le lien, sans votre nom."
         },
         {
           "id": "providers",
@@ -1911,7 +1931,24 @@
       "modele": "Rédigé par l’IA"
     },
     "details": "Détails",
-    "detailsSource": "Détails de la source « {{titre}} »"
+    "detailsSource": "Détails de la source « {{titre}} »",
+    "partage": {
+      "bouton": "Partager",
+      "titre": "Partager cette réponse",
+      "texte": "Une page publique sera créée avec ta question et la réponse. Ton nom n'y figure pas. Vérifie que ta question ne contient rien de personnel.",
+      "creer": "Créer le lien",
+      "titrePret": "C'est prêt 🎉",
+      "textePret": "Envoie le lien, ou l'image prête pour Instagram et WhatsApp.",
+      "altImage": "Image de la réponse, avec sa source",
+      "image": "L'image",
+      "copier": "Copier le lien",
+      "copie": "Lien copié",
+      "autre": "Autre…",
+      "erreur": "Le lien n'a pas pu être créé. Réessaie dans un instant.",
+      "retiree": "Cette réponse a été retirée par l'équipe : elle ne peut plus être partagée.",
+      "erreurCopie": "Le lien n'a pas pu être copié.",
+      "erreurImage": "L'image n'a pas pu être préparée. Réessaie dans un instant."
+    }
   },
   "pageDjazai": {
     "metaTitre": "DjazAI · l’assistant des données algériennes | data-dz",
@@ -3151,5 +3188,23 @@
       "2": "Presque prêt…",
       "3": "Encore un instant…"
     }
+  },
+  "reponsePartagee": {
+    "metaTitre": "Une réponse de DjazAI",
+    "metaDescription": "Une réponse de DjazAI, l'assistant des données sur l'Algérie de data-dz, avec sa source.",
+    "date": "Réponse du {{date}}",
+    "mentionIA": "Réponse rédigée par une IA à partir des données de data-dz : elle peut contenir une erreur. Vérifie la source avant de réutiliser un chiffre. Les données ont pu changer depuis.",
+    "mentionCalcul": "Chiffre calculé à partir des données de data-dz, sans IA. Les données ont pu changer depuis.",
+    "inviter": "Et toi, que veux-tu savoir sur l'Algérie ?",
+    "poser": "Poser ma question",
+    "catalogue": "Voir les données",
+    "absenteTitre": "Cette réponse n'est plus disponible",
+    "absenteTexte": "Le lien est incomplet, ou la page a été retirée. Tu peux poser la question toi-même à DjazAI.",
+    "erreurTitre": "La réponse n'a pas pu être chargée",
+    "erreurTexte": "Vérifie ta connexion puis réessaie.",
+    "retirer": "Retirer cette page",
+    "confirmerRetrait": "Retirer cette page ? Son texte sera effacé et la réponse ne pourra plus être partagée.",
+    "retiree": "Page retirée",
+    "erreurRetrait": "La page n'a pas pu être retirée."
   }
 }

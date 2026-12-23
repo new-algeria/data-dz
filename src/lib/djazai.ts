@@ -1,4 +1,7 @@
-import { appelerApi, ErreurApi } from "@/lib/api";
+import { appelerApi, ErreurApi, URL_API } from "@/lib/api";
+import { routes } from "@/lib/routes";
+import { supabase } from "@/lib/supabase";
+import { analyserRecherche } from "@/lib/moteur-recherche";
 
 /**
  * Interrupteur pour refermer DjazAI : à `true`, la bulle et la page /djazai affichent « en cours d'amélioration »
@@ -47,12 +50,26 @@ export interface QuotaDjazAI {
   budget?: { depense_usd: number; plafond_usd: number } | null;
 }
 
-export interface ReponseDjazAI {
+/** Ce que l'API demande en retour pour partager une réponse : sa signature prouve qu'elle n'a pas été modifiée. */
+export interface SignaturePartage {
+  /** Question à afficher : depuis une fiche, l'API y ajoute le nom de la donnée. */
+  question?: string;
+  langue: "fr" | "en" | "ar";
+  ia: boolean;
+  signature: string;
+}
+
+export interface CorpsReponseDjazAI {
   answer_markdown: string;
   sources: SourceDjazAI[];
   images?: ImageDjazAI[];
   /** Code de la wilaya citée : la carte de la fiche s'ouvre dessus. */
   zone?: string | null;
+  /** `null` : cette réponse ne se partage pas (aucune donnée citée, question avec un email ou un numéro…). */
+  partage?: SignaturePartage | null;
+}
+
+export interface ReponseDjazAI extends CorpsReponseDjazAI {
   mode?: ModeDjazAI;
   /** Coût de la réponse, renvoyé à l'équipe seulement. */
   cout_usd?: number | null;
@@ -67,7 +84,9 @@ export async function chargerQuotaDjazAI(): Promise<QuotaDjazAI> {
 export async function interrogerDjazAI(
   question: string,
   history: MessageDjazAI[],
-  datasetSlugs: string[]
+  datasetSlugs: string[],
+  /** Donnée affichée, quand la question est posée depuis sa fiche. */
+  fiche?: string
 ): Promise<ReponseDjazAI> {
   return appelerApi<ReponseDjazAI>("/v1/assistant/query", {
     method: "POST",
@@ -77,6 +96,7 @@ export async function interrogerDjazAI(
       question,
       history: history.slice(-8),
       dataset_slugs: [...new Set(datasetSlugs)].slice(-4),
+      dataset: fiche,
     }),
   });
 }
@@ -113,14 +133,79 @@ export function quotaApresLimite(courant: QuotaDjazAI | null, erreur: ErreurApi)
 export const peutPoser = (quota: QuotaDjazAI | null) => Boolean(quota && (quota.is_admin || (quota.remaining ?? 0) > 0));
 
 /** Partie d'une réponse à garder dans un message (bulle et page). */
-export const contenuReponse = (reponse: ReponseDjazAI) => ({
+export const contenuReponse = (reponse: ReponseDjazAI, question: string) => ({
   contenu: reponse.answer_markdown,
   sources: reponse.sources,
   images: reponse.images ?? [],
   zone: reponse.zone ?? null,
   mode: reponse.mode,
   cout: reponse.cout_usd ?? null,
+  partage: reponse.partage ? { question, ...reponse.partage } : null,
 });
+
+// ---------------------------------------------------------------- Réponse immédiate sous la recherche
+
+const MOTS_CHIFFRE = /\b(combien|nombre|population|habitants?|plus|how many|number|most|ch7al|chhal)\b|كم|عدد|شحال|سكان|أكثر|اكثر/i;
+
+/**
+ * La recherche ressemble-t-elle à une question simple (« pharmacies oran », « population de Sétif ») ? Évite un appel
+ * à chaque frappe : l'API reste seule juge de ce qu'elle sait calculer.
+ */
+export function peutEtreDirecte(terme: string): boolean {
+  const propre = terme.replace(/\s+/g, " ").trim();
+  if (propre.length < 6 || propre.length > 160 || !propre.includes(" ")) return false;
+  if (/@|\d{6,}/.test(propre.replace(/[\s.-]/g, ""))) return false;
+  const analyse = analyserRecherche(propre);
+  return MOTS_CHIFFRE.test(propre) || (analyse.wilaya !== null && analyse.mots.length > 0);
+}
+
+/** Réponse calculée sans IA, ou `null` si l'API ne sait pas la calculer. */
+export async function chargerReponseDirecte(terme: string, langue: string): Promise<CorpsReponseDjazAI | null> {
+  const { reponse } = await appelerApi<{ reponse: CorpsReponseDjazAI | null }>(`/v1/assistant/direct?${new URLSearchParams({ q: terme, lng: langue })}`);
+  return reponse;
+}
+
+/** Conversation de DjazAI avec une question qui part toute seule (état de navigation, jamais l'adresse). */
+export const versDjazai = (question: string) => ({ to: `${routes.djazai}#chat`, state: { question } });
+
+// ---------------------------------------------------------------- Partage
+
+export interface APartager extends SignaturePartage {
+  question: string;
+  answer_markdown: string;
+  slugs: string[];
+  zone: string | null;
+}
+
+export interface ReponsePartagee extends CorpsReponseDjazAI {
+  id: string;
+  question: string;
+  langue: "fr" | "en" | "ar";
+  ia: boolean;
+  cree_le: string;
+}
+
+/** Crée la page publique de la réponse (toujours la même pour la même réponse) et renvoie son identifiant. */
+export async function creerPartage(reponse: APartager): Promise<string> {
+  const { id } = await appelerApi<{ id: string }>("/v1/assistant/share", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(reponse),
+  });
+  return id;
+}
+
+export const chargerPartage = (id: string) => appelerApi<ReponsePartagee>(`/v1/assistant/shared/${encodeURIComponent(id)}`);
+
+/** Équipe de modération : la page disparaît et son texte est effacé de la base. */
+export async function retirerPartage(id: string): Promise<void> {
+  const { error } = await supabase.rpc("retirer_partage_djazai", { p_id: id });
+  if (error) throw error;
+}
+
+/** Image de la réponse : 1200 × 630 pour l'aperçu d'un lien, 1080 × 1350 (`post`) à publier soi-même. */
+export const urlImagePartage = (id: string, format: "lien" | "post" = "lien") =>
+  `${URL_API}/v1/assistant/shared/${encodeURIComponent(id)}/preview.png${format === "post" ? "?format=post" : ""}`;
 
 /** Chemin d'une page du site écrite en adresse complète dans une réponse (`https://data-dz.com/datasets/…`), sinon `null`. */
 export function cheminInterne(href: string | undefined): string | null {

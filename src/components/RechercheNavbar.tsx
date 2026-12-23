@@ -5,6 +5,10 @@ import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { ArrowRight, History, MapPin, Search, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AvatarMembre } from "@/components/AvatarMembre";
+import { AvatarDjazAI } from "@/components/djazai/ContenuDjazAI";
+import { CarteReponseRecherche } from "@/components/djazai/ReponseRecherche";
+import { useReponseRecherche } from "@/hooks/use-reponse-recherche";
+import { versDjazai } from "@/lib/djazai";
 import { MiniatureDonnee } from "@/components/MiniatureDonnee";
 import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
 import { LONGUEUR_MIN_RECHERCHE_MEMBRE, nettoyerRechercheMembre, rechercherMembres } from "@/lib/profils";
@@ -16,6 +20,7 @@ import { identifiantWilaya } from "@/lib/wilayas";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import { useLangue } from "@/hooks/use-langue";
+import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
 import { cn } from "@/lib/utils";
 
@@ -102,8 +107,13 @@ export const RechercheNavbar = ({
   }, [terme, catalogue, consultees]);
   const montrerRecentes = ouvert && !terme && recentes.length > 0;
   const montrer = ouvert && terme.length > 0;
+  // « pharmacies oran » : la réponse (calculée sans IA) s'affiche au-dessus des résultats.
+  const reponse = useReponseRecherche(montrer ? terme : "");
+  const djazaiFerme = useDjazaiFerme();
+  // DjazAI est proposé quand rien ne correspond, ou pour une vraie phrase que la recherche ne sait pas traiter.
+  const proposerDjazai = !djazaiFerme && !reponse && catalogue.length > 0 && terme.length >= 3 && (nbOptions === 0 || terme.split(/\s+/).length >= 3);
   // Ni donnée ni wilaya pour ce terme (catalogue chargé) : noté anonymement pour /admin/analytics.
-  useRechercheSansResultat(terme, catalogue.length > 0 && resultats.length === 0 && wilayas.length === 0);
+  useRechercheSansResultat(terme, catalogue.length > 0 && resultats.length === 0 && wilayas.length === 0 && !reponse);
 
   const fermer = () => {
     setOuvert(false);
@@ -116,6 +126,14 @@ export const RechercheNavbar = ({
     if (onRechercher) onRechercher(terme);
     else if (pathname === routes.accueil) window.dispatchEvent(new CustomEvent(EVENEMENT_RECHERCHE, { detail: terme }));
     else naviguer(`/?q=${encodeURIComponent(terme)}#catalog`);
+    setSaisie("");
+    champ.current?.blur();
+    fermer();
+  };
+
+  const demanderDjazai = () => {
+    const { to, state } = versDjazai(terme);
+    naviguer(to, { state });
     setSaisie("");
     champ.current?.blur();
     fermer();
@@ -153,7 +171,7 @@ export const RechercheNavbar = ({
     if (evenement.key === "ArrowDown") {
       evenement.preventDefault();
       setOuvert(true);
-      setActif((indice) => Math.min(indice + 1, nbOptions));
+      setActif((indice) => Math.min(indice + 1, nbOptions + (proposerDjazai ? 1 : 0)));
     } else if (evenement.key === "ArrowUp") {
       evenement.preventDefault();
       setActif((indice) => Math.max(indice - 1, -1));
@@ -162,6 +180,7 @@ export const RechercheNavbar = ({
       if (actif >= 0 && actif < debutDonnees) ouvrirWilaya(wilayas[actif]);
       else if (actif >= debutDonnees && actif < debutMembres) ouvrirDonnee(resultats[actif - debutDonnees].slug);
       else if (actif >= debutMembres && actif < nbOptions) ouvrirMembre(membresAffiches[actif - debutMembres].pseudo);
+      else if (actif === nbOptions + 1 && proposerDjazai) demanderDjazai();
       else allerAuCatalogue();
     } else if (evenement.key === "Escape") {
       fermer();
@@ -264,10 +283,16 @@ export const RechercheNavbar = ({
         <div
           id={idListe}
           role="listbox"
-          className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-gray-200 bg-popover text-popover-foreground shadow-xl dark:border-white/10"
+          className="absolute inset-x-0 top-full z-50 mt-2 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-2xl border border-gray-200 bg-popover text-popover-foreground shadow-xl dark:border-white/10"
         >
+          {/* Le clic garde le champ actif : sinon la liste se fermerait avant d'ouvrir le lien. */}
+          {reponse && (
+            <div onMouseDown={(e) => e.preventDefault()}>
+              <CarteReponseRecherche reponse={reponse} question={terme} onOuvrir={() => { setSaisie(""); fermer(); }} />
+            </div>
+          )}
           {nbOptions === 0 ? (
-            <p className="px-4 py-3 text-sm text-muted-foreground">{catalogue.length === 0 ? t("navbar.rechercheChargement") : t("navbar.aucunResultat")}</p>
+            !reponse && <p className="px-4 py-3 text-sm text-muted-foreground">{catalogue.length === 0 ? t("navbar.rechercheChargement") : t("navbar.aucunResultat")}</p>
           ) : (
             <div className="max-h-96 overflow-y-auto py-1">
               {wilayas.length > 0 && (
@@ -376,6 +401,19 @@ export const RechercheNavbar = ({
             <span className="truncate">{t("navbar.voirTousResultats", { terme })}</span>
             <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden />
           </button>
+          {proposerDjazai && (
+            <button
+              type="button"
+              id={`${idListe}-${nbOptions + 1}`}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={demanderDjazai}
+              onMouseEnter={() => setActif(nbOptions + 1)}
+              className={cn("flex w-full items-center gap-2.5 border-t px-4 py-2.5 text-start text-sm font-medium text-[#1f6fd6] dark:text-[#7db4ff]", actif === nbOptions + 1 && "bg-accent")}
+            >
+              <AvatarDjazAI className="h-6 w-6" />
+              <span className="truncate">{t("navbar.demanderDjazai")}</span>
+            </button>
+          )}
         </div>
       )}
     </div>
