@@ -9,7 +9,6 @@ import {
   LogIn,
   MessageSquarePlus,
   Send,
-  ShieldCheck,
   Trash2,
   UserPlus,
 } from "lucide-react";
@@ -20,8 +19,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { SOURCES_ACCUEIL, type SourceBandeau } from "@/components/accueil/sources-accueil";
 import { EnTravauxDjazAI } from "@/components/djazai/EnTravauxDjazAI";
 import { HeroDjazAI } from "@/components/djazai/HeroDjazAI";
-import { AvatarDjazAI, IndicateurReflexion, ReponseMarkdown, SourcesDjazAI } from "@/components/djazai/ContenuDjazAI";
+import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
 import { useAuth } from "@/contexte/ContexteAuth";
+import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { useLangue } from "@/hooks/use-langue";
 import { ErreurApi } from "@/lib/api";
 import { ilYA } from "@/lib/carte-catalogue";
@@ -38,7 +38,7 @@ import {
   type ConversationDjazAI,
   type MessageConversation,
 } from "@/lib/conversations-djazai";
-import { chargerQuotaDjazAI, cleErreurDjazAI, DJAZAI_EN_TRAVAUX, interrogerDjazAI, peutPoser, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
+import { chargerQuotaDjazAI, cleErreurDjazAI, contenuReponse, defilerVersEchange, interrogerDjazAI, peutPoser, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
 import { avecSuite, routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -99,7 +99,7 @@ const ReponseVerrouillee = ({ suite }: { suite: string }) => {
 const BulleMessage = ({ message, suite }: { message: MessageConversation; suite: string }) => {
   if (message.role === "user") {
     return (
-      <div className="flex justify-end animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
+      <div data-role="user" className="flex justify-end animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
         <p dir="auto" className="max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-ee-md bg-emerald-700 px-4 py-3 text-sm leading-relaxed text-white shadow-sm">
           {message.contenu}
         </p>
@@ -122,7 +122,7 @@ const BulleMessage = ({ message, suite }: { message: MessageConversation; suite:
               <ReponseMarkdown contenu={message.contenu} />
             </div>
           )}
-          {message.sources && message.sources.length > 0 && <SourcesDjazAI sources={message.sources} />}
+          {!message.verrouille && !message.erreur && <ComplementsReponse message={message} />}
         </div>
       </div>
     </div>
@@ -213,6 +213,7 @@ export default function PageDjazAI() {
   const { t } = useTranslation();
   const langue = useLangue();
   const { session, chargement: chargementAuth } = useAuth();
+  const ferme = useDjazaiFerme();
   const utilisateurId = session?.user.id ?? null;
 
   const [conversations, setConversations] = useState<ConversationDjazAI[]>([]);
@@ -290,16 +291,15 @@ export default function PageDjazAI() {
 
   useEffect(() => {
     // En travaux : aucun appel à l'API, pas même pour le quota.
-    if (chargementAuth || !utilisateurId || DJAZAI_EN_TRAVAUX) return;
+    if (chargementAuth || !utilisateurId || ferme) return;
     void rechargerQuota();
-  }, [chargementAuth, utilisateurId, rechargerQuota]);
+  }, [chargementAuth, utilisateurId, rechargerQuota, ferme]);
 
   useEffect(() => () => window.clearTimeout(minuteurVisiteur.current), []);
 
-  // Le fil défile jusqu'au dernier message (sans faire défiler la page).
+  // Le fil défile jusqu'à la dernière question (sans faire défiler la page).
   useEffect(() => {
-    const fil = filRef.current;
-    if (fil) fil.scrollTo({ top: fil.scrollHeight, behavior: "smooth" });
+    defilerVersEchange(filRef.current);
   }, [messages.length, envoiEnCours]);
 
   useEffect(() => {
@@ -320,7 +320,7 @@ export default function PageDjazAI() {
     setConversations((courantes) => ajouterMessage(courantes, id, message));
 
   const quotaEpuise = Boolean(session && quota && !peutPoser(quota));
-  const champBloque = DJAZAI_EN_TRAVAUX || chargementAuth || envoiEnCours || (Boolean(session) && (quotaEnCours || erreurQuota || !quota || quotaEpuise));
+  const champBloque = ferme || chargementAuth || envoiEnCours || (Boolean(session) && (quotaEnCours || erreurQuota || !quota));
 
   const envoyer = async (valeur: string) => {
     const texte = valeur.trim();
@@ -346,7 +346,7 @@ export default function PageDjazAI() {
     try {
       const resultat = await interrogerDjazAI(texte, historique, slugs);
       setQuota(resultat.quota);
-      ajouter(id, { id: nouvelIdentifiant(), role: "assistant", contenu: resultat.answer_markdown, sources: resultat.sources });
+      ajouter(id, { id: nouvelIdentifiant(), role: "assistant", ...contenuReponse(resultat) });
     } catch (erreur) {
       if (erreur instanceof ErreurApi && erreur.code === "assistant_daily_limit") setQuota((courant) => quotaApresLimite(courant, erreur));
       if (erreur instanceof ErreurApi && erreur.code === "assistant_quota_unavailable") setErreurQuota(true);
@@ -503,10 +503,10 @@ export default function PageDjazAI() {
                   className={cn(
                     "min-h-[380px] space-y-5 overflow-y-auto overscroll-contain px-3 py-5 sm:px-6",
                     // En travaux, sans conversation à relire : la zone prend la hauteur du message (rien de coupé).
-                    DJAZAI_EN_TRAVAUX && messages.length === 0 ? "" : "h-[min(62vh,620px)]"
+                    ferme && messages.length === 0 ? "" : "h-[min(62vh,620px)]"
                   )}
                 >
-                  {DJAZAI_EN_TRAVAUX && messages.length === 0 ? (
+                  {ferme && messages.length === 0 ? (
                     <div className="flex min-h-full items-center justify-center">
                       <EnTravauxDjazAI />
                     </div>
@@ -545,7 +545,7 @@ export default function PageDjazAI() {
                   ) : (
                     <>
                       {/* Ancienne conversation relue pendant les travaux : un rappel discret en haut du fil. */}
-                      {DJAZAI_EN_TRAVAUX && <EnTravauxDjazAI compact />}
+                      {ferme && <EnTravauxDjazAI compact />}
                       {messages.map((message) => <BulleMessage key={message.id} message={message} suite={suite} />)}
                     </>
                   )}
@@ -559,7 +559,7 @@ export default function PageDjazAI() {
 
                 <div className="border-t border-border bg-card/60 px-3 pb-3 pt-3 sm:px-5">
                   <div className="mb-2 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
-                    {DJAZAI_EN_TRAVAUX ? (
+                    {ferme ? (
                       <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 font-medium text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">
                         <span className="h-2 w-2 rounded-full bg-amber-500 motion-safe:animate-pulse" aria-hidden />
                         {t("ia.travaux.statut")}
@@ -570,10 +570,7 @@ export default function PageDjazAI() {
                         {t("pageDjazai.conversation.reserve")}
                       </span>
                     ) : quota ? (
-                      <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
-                        {quota.is_admin ? <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden /> : <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden />}
-                        {quota.is_admin ? t("ia.quotaAdmin") : t("ia.quotaRestante", { count: quota.remaining ?? 0 })}
-                      </span>
+                      <BadgeQuota quota={quota} />
                     ) : quotaEnCours ? (
                       <span>{t("ia.verificationQuota")}</span>
                     ) : erreurQuota ? (
@@ -589,7 +586,7 @@ export default function PageDjazAI() {
                       value={question}
                       onChange={(event) => setQuestion(event.target.value)}
                       onKeyDown={toucheQuestion}
-                      placeholder={DJAZAI_EN_TRAVAUX ? t("ia.travaux.placeholder") : t("ia.question")}
+                      placeholder={ferme ? t("ia.travaux.placeholder") : t("ia.question")}
                       aria-label={t("ia.question")}
                       maxLength={1200}
                       rows={1}

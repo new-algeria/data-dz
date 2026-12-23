@@ -1,4 +1,4 @@
-import type { MessageDjazAI, SourceDjazAI } from "./djazai";
+import type { ImageDjazAI, MessageDjazAI, ModeDjazAI, SourceDjazAI } from "./djazai";
 
 /**
  * Conversations de la page DjazAI, gardées dans le navigateur (localStorage), une liste par compte
@@ -10,6 +10,11 @@ export interface MessageConversation {
   role: "user" | "assistant";
   contenu: string;
   sources?: SourceDjazAI[];
+  images?: ImageDjazAI[];
+  /** Wilaya citée (`?zone=` des fiches). */
+  zone?: string | null;
+  mode?: ModeDjazAI;
+  cout?: number | null;
   /** Message d'erreur affiché à la place d'une réponse : jamais renvoyé à l'API. */
   erreur?: boolean;
   /** Réponse réservée aux membres (visiteur) : rien n'a été demandé à l'API. */
@@ -30,6 +35,8 @@ export type StockageCle = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 export const MAX_CONVERSATIONS = 20;
 export const MAX_MESSAGES_PAR_CONVERSATION = 40;
 export const LONGUEUR_MAX_TITRE = 60;
+/** Au-delà, un message de l'historique est coupé : il ne sert qu'à suivre le fil, et chaque mot envoyé coûte. */
+const LONGUEUR_MAX_HISTORIQUE = 1200;
 const PREFIXE = "data-dz:djazai:conversations:v1:";
 /** Question posée par un visiteur, reprise dans le champ après la connexion. */
 export const CLE_QUESTION_EN_ATTENTE = "data-dz:djazai:question-en-attente";
@@ -137,7 +144,7 @@ export function ajouterMessage(
 export function historiquePourApi(messages: MessageConversation[]): MessageDjazAI[] {
   return messages
     .filter((message) => !message.erreur && !message.verrouille)
-    .map((message) => ({ role: message.role, content: message.contenu }))
+    .map((message) => ({ role: message.role, content: message.contenu.slice(0, LONGUEUR_MAX_HISTORIQUE) }))
     .slice(-8);
 }
 
