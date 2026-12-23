@@ -1642,29 +1642,11 @@
     "noteConcentration": "La couleur indique le nombre de détections, pas une température mesurée."
   },
   "pageApi": {
-    "badge": "API publique et gratuite",
     "titre": "API data-dz",
-    "sousTitre": "Toutes les données du site en JSON, à utiliser dans vos applications, vos analyses ou vos projets d'études. Chaque jeu de données a son adresse.",
-    "base": "Adresse",
+    "sousTitre": "Toutes les données du site en JSON, à utiliser dans tes applications, tes analyses ou tes projets d'études. Chaque jeu de données a son adresse.",
     "copierBase": "Copier l'adresse de l'API",
     "docs": "Documentation interactive",
     "openapi": "Spécification OpenAPI",
-    "points": {
-      "sansCle": {
-        "titre": "Sans clé",
-        "texte": "Aucune inscription : il suffit d'appeler l'adresse."
-      },
-      "formats": {
-        "titre": "JSON, CSV, Excel, GeoJSON",
-        "texte": "Les fichiers sont convertis à la demande."
-      },
-      "limites": {
-        "titre": "Usage raisonnable",
-        "texte": "120 appels par minute, 30 pour les données détaillées."
-      }
-    },
-    "demarrer": "Démarrer en 30 secondes",
-    "demarrerTexte": "Un exemple prêt à copier, avec une vraie donnée du catalogue.",
     "langage": "Langage de l'exemple",
     "langages": {
       "curl": "curl",
@@ -1676,28 +1658,26 @@
     "routesDetail": {
       "liste": "Liste des données publiées (recherche, catégorie, tri, pagination).",
       "fiche": "Fiche d'une donnée : description, source, licence, colonnes et fichiers.",
-      "donnees": "Les enregistrements en JSON, par pages de 1 000 au plus.",
+      "donnees": "Les enregistrements en JSON, par pages de 1 000 au plus.",
       "telechargement": "Téléchargement du fichier en CSV, Excel (xlsx), JSON ou GeoJSON.",
       "categories": "Catégories du catalogue.",
       "stats": "Chiffres du site (données, lignes, membres)."
     },
     "donnees": "Toutes les données et leur API",
-    "donneesTexte": "Chaque donnée du catalogue, avec son adresse dans l'API.",
     "nbDonnees_one": "{{count}} donnée disponible dans l'API",
     "nbDonnees_other": "{{count}} données disponibles dans l'API",
     "filtrer": "Filtrer les données…",
     "aucune": "Aucune donnée ne correspond.",
     "voirJson": "Voir le JSON",
-    "voirFiche": "Fiche",
     "copie": "Copié dans le presse-papiers",
-    "licence": "Chaque donnée reste sous la licence de sa source : pensez à la citer (indiquée sur sa fiche et dans la réponse de l'API).",
+    "licence": "Chaque donnée reste sous la licence de sa source : pense à la citer (indiquée sur sa fiche et dans la réponse de l'API).",
     "nonRedistribuable": "Non redistribuable par data-dz",
     "hero": {
       "titre1": "Toute l'Algérie",
       "titre2": "dans une API",
       "sous1": "Des données ouvertes sur l'Algérie, gratuites et sans clé :",
       "sous2": "catalogue, enregistrements et fichiers en JSON, CSV, Excel",
-      "sous3": "ou GeoJSON, prêts à brancher dans vos applications.",
+      "sous3": "ou GeoJSON, prêts à brancher dans tes applications.",
       "commencer": "Commencer",
       "documentation": "Documentation",
       "nav": {
@@ -1712,7 +1692,78 @@
         "fermerMenu": "Fermer le menu",
         "langue": "Langue"
       }
-    }
+    },
+    "essai": {
+      "badge": "Essaie en direct",
+      "titre": "Pose une question, l'API répond",
+      "texte": "Choisis une question : l'appel part vraiment, et la réponse se dessine sous tes yeux.",
+      "choix": "Questions",
+      "wilaya": "Wilaya",
+      "appel": "Le même appel dans ton code",
+      "visuel": "Visuel",
+      "json": "JSON",
+      "affichage": "Affichage de la réponse",
+      "copierUrl": "Copier l'adresse de l'appel",
+      "lignes_one": "{{count}} ligne",
+      "lignes_other": "{{count}} lignes",
+      "duree": "{{ms}} ms",
+      "reste_one": "… et {{count}} autre ligne",
+      "reste_other": "… et {{count}} autres lignes",
+      "source": "Source : {{nom}}",
+      "voirFiche": "Voir la donnée",
+      "erreur": "L'API n'a pas répondu.",
+      "limite": "Trop d'appels en une minute. Attends un instant, puis réessaie.",
+      "reessayer": "Réessayer",
+      "vide": "Aucune ligne pour cette wilaya.",
+      "sansNom": "Pharmacie sans nom",
+      "questions": {
+        "pharmacies": {
+          "question": "Où sont les pharmacies ?",
+          "reponse": "pharmacies recensées à {{wilaya}}"
+        },
+        "soleil": {
+          "question": "Où le solaire produit-il le plus ?",
+          "reponse": "kWh par an pour 1 kWc de panneaux à {{wilaya}}, la wilaya où le solaire produit le plus",
+          "bulle": "{{valeur}} kWh par kWc et par an"
+        },
+        "chaleur": {
+          "question": "Fait-il plus chaud qu'avant ?",
+          "reponse": "en {{annee}} à {{wilaya}}, par rapport à la normale 1991–2020 (estimation)",
+          "bulle": "{{valeur}} °C",
+          "normale": "Normale 1991–2020"
+        },
+        "vie": {
+          "question": "Combien de temps vit-on en Algérie ?",
+          "reponse": "ans d'espérance de vie à la naissance en {{annee}}, contre {{debut}} ans en {{anneeDebut}} (estimations de l'ONU)",
+          "bulle": "{{valeur}} ans",
+          "projection": "Projection"
+        },
+        "foot": {
+          "question": "Combien de buts pour les Verts ?",
+          "reponse": "buts marqués par l'équipe d'Algérie de {{debut}} à {{fin}}",
+          "bulle": "{{valeur}} buts en {{matchs}} matchs",
+          "record": "Record en {{annee}} : {{valeur}} buts"
+        }
+      }
+    },
+    "chiffres": {
+      "titre": "L'API en chiffres",
+      "donnees": "jeux de données",
+      "lignes": "lignes de données",
+      "cle": "clé à demander",
+      "formats": "formats : JSON, CSV, Excel, GeoJSON"
+    },
+    "galerie": {
+      "tous": "Tous",
+      "plus_one": "Afficher {{count}} donnée de plus",
+      "plus_other": "Afficher {{count}} données de plus",
+      "themes": "Filtrer par thème",
+      "copier": "Copier l'URL",
+      "copierDe": "Copier l'URL de l'API : {{titre}}",
+      "resultats_one": "{{count}} résultat",
+      "resultats_other": "{{count}} résultats"
+    },
+    "limites": "120 appels par minute, 30 pour les données détaillées."
   },
   "thematiques": {
     "titre": "Thématiques",
