@@ -1870,7 +1870,6 @@
     "erreurConfiguration": "DjazAI n’est pas encore configuré. Réessaie plus tard.",
     "erreurLimite": "DjazAI est momentanément indisponible. Réessaie dans un instant.",
     "erreurGenerique": "DjazAI n’a pas pu répondre. Réessaie dans un instant.",
-    "creerCompte": "Créer un compte",
     "verificationConnexion": "Vérification de ta connexion…",
     "verificationQuota": "Vérification de ton quota quotidien…",
     "quotaAdmin": "Accès administrateur · sans limite quotidienne",
@@ -1937,8 +1936,8 @@
     },
     "verrou": {
       "titre": "Cette question demande l’IA",
-      "texte": "DjazAI doit lire et comparer les données avant de répondre. Connecte-toi, c’est gratuit : ta question t’attendra ici.",
-      "seConnecter": "Se connecter pour la poser"
+      "texte": "Connecte-toi en 2 secondes : ta question t’attendra ici.",
+      "quota": "Gratuit : {{base}} questions à l’IA par jour, {{bonus}} avec ton école."
     },
     "historique": {
       "titre": "Conversations",
