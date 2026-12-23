@@ -361,12 +361,13 @@
       "colonnes": "Colonnes",
       "documentation": "Documentation",
       "fichiers": "Fichiers",
-      "commentaires": "Commentaires",
-      "djazai": "DjazAI"
+      "commentaires": "Commentaires"
     },
     "djazai": {
       "titre": "Demande à cette donnée",
       "texte": "DjazAI la lit pour toi et te répond avec ses chiffres.",
+      "ligne": "Une question sur ces données ?",
+      "autres": "Autres questions",
       "champ": "Pose ta question…",
       "questions": {
         "nombre": "Combien à Oran ?",
