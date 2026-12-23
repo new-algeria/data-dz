@@ -448,12 +448,13 @@
       "colonnes": "الأعمدة",
       "documentation": "التوثيق",
       "fichiers": "الملفات",
-      "commentaires": "التعليقات",
-      "djazai": "DjazAI"
+      "commentaires": "التعليقات"
     },
     "djazai": {
       "titre": "اسأل هذه البيانات",
       "texte": "يقرؤها DjazAI من أجلك ويجيبك بأرقامها.",
+      "ligne": "هل لديك سؤال عن هذه البيانات؟",
+      "autres": "أسئلة أخرى",
       "champ": "اكتب سؤالك…",
       "questions": {
         "nombre": "كم يوجد في وهران؟",

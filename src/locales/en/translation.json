@@ -361,12 +361,13 @@
       "colonnes": "Columns",
       "documentation": "Documentation",
       "fichiers": "Files",
-      "commentaires": "Comments",
-      "djazai": "DjazAI"
+      "commentaires": "Comments"
     },
     "djazai": {
       "titre": "Ask this dataset",
       "texte": "DjazAI reads it for you and answers with its figures.",
+      "ligne": "A question about this data?",
+      "autres": "Other questions",
       "champ": "Ask your question…",
       "questions": {
         "nombre": "How many in Oran?",

@@ -26,7 +26,7 @@ import { EnTeteFiche } from "@/components/fiche/EnTeteFiche";
 import { NavigationFiche } from "@/components/fiche/NavigationFiche";
 import { sectionsFiche } from "@/lib/fiche";
 import { useDjazaiFerme } from "@/hooks/use-djazai";
-import { QuestionsDonnee } from "@/components/fiche/QuestionsDonnee";
+import { LigneQuestionsDonnee, QuestionsDonnee } from "@/components/fiche/QuestionsDonnee";
 import { noterConsultee } from "@/lib/consultees";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { PourDeveloppeurs } from "@/components/fiche/PourDeveloppeurs";
@@ -199,7 +199,6 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
           calendrierICS: estCalendrierICS,
           documentation: Boolean(donnee.readme),
           nbFichiers: fichiers.length,
-          djazai: !djazaiFerme,
         })}
       />
 
@@ -302,6 +301,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
                 <ListeFichiers fichiers={fichiers} ressources={donnee.ressources} slug={donnee.slug} />
               </Section>
             )}
+            {!restreinte && !djazaiFerme && <LigneQuestionsDonnee key={`ligne-${donnee.slug}`} donnee={donnee} />}
             {!restreinte && <PourDeveloppeurs donnee={donnee} />}
             <ReutilisationsDonnee datasetId={donnee.id} slug={donnee.slug} />
             <DonneesUtiles datasetId={donnee.id} />

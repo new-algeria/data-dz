@@ -54,13 +54,9 @@ describe("fraicheurCourte", () => {
 });
 
 describe("sectionsFiche", () => {
-  const base = { visuel: "carte" as const, restreinte: false, calendrierICS: false, documentation: true, nbFichiers: 2, djazai: false };
+  const base = { visuel: "carte" as const, restreinte: false, calendrierICS: false, documentation: true, nbFichiers: 2 };
   it("suit l'ordre de la page", () => {
     expect(sectionsFiche(base).map((s) => s.cle)).toEqual(["carte", "apercu", "fichiers", "commentaires"]);
-  });
-  it("« Demande à cette donnée » juste après le visuel, jamais pour une donnée non redistribuable", () => {
-    expect(sectionsFiche({ ...base, djazai: true }).map((s) => s.cle)).toEqual(["carte", "djazai", "apercu", "fichiers", "commentaires"]);
-    expect(sectionsFiche({ ...base, djazai: true, restreinte: true }).map((s) => s.cle)).not.toContain("djazai");
   });
   it("donnée non redistribuable : ni visuel, ni fichiers, colonnes à la place de l'aperçu", () => {
     expect(sectionsFiche({ ...base, restreinte: true }).map((s) => s.cle)).toEqual(["colonnes", "commentaires"]);
