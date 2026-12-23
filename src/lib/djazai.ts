@@ -1,8 +1,9 @@
 import { appelerApi, ErreurApi } from "@/lib/api";
 
 /**
- * DjazAI temporairement fermé : la bulle et la page /djazai restent, mais affichent « en cours d'amélioration »
- * (`EnTravauxDjazAI`) au lieu de la conversation, sans aucun appel à l'API. Repasser à `false` pour rouvrir.
+ * DjazAI fermé au public : la bulle et la page /djazai restent, mais affichent « en cours d'amélioration »
+ * (`EnTravauxDjazAI`) au lieu de la conversation, sans aucun appel à l'API. L'équipe (permission `djazai.illimite`)
+ * peut l'essayer : voir `useDjazaiFerme()`. Pour rouvrir à tous : `false` ici et `DJAZAI_ACCES=membres` sur l'API.
  */
 export const DJAZAI_EN_TRAVAUX = true;
 
@@ -18,6 +19,7 @@ export interface SourceDjazAI {
   titre: string;
   url: string;
   image_url?: string | null;
+  illustration_url?: string | null;
   formats?: string[];
   source_nom: string | null;
   source_url: string | null;
@@ -27,16 +29,33 @@ export interface SourceDjazAI {
   licence_url: string | null;
 }
 
+/** Donnée à montrer en image sous une réponse. */
+export interface ImageDjazAI {
+  id: string;
+  titre: string;
+  illustration_url: string | null;
+}
+
+export type ModeDjazAI = "directe" | "memoire" | "modele";
+
 export interface QuotaDjazAI {
   is_admin: boolean;
   daily_limit: number | null;
   remaining: number | null;
   resets_at: string | null;
+  /** Dépense du mois : renvoyée à l'équipe seulement. */
+  budget?: { depense_usd: number; plafond_usd: number } | null;
 }
 
 export interface ReponseDjazAI {
   answer_markdown: string;
   sources: SourceDjazAI[];
+  images?: ImageDjazAI[];
+  /** Code de la wilaya citée : la carte de la fiche s'ouvre dessus. */
+  zone?: string | null;
+  mode?: ModeDjazAI;
+  /** Coût de la réponse, renvoyé à l'équipe seulement. */
+  cout_usd?: number | null;
   quota: QuotaDjazAI;
 }
 
@@ -64,6 +83,8 @@ export async function interrogerDjazAI(
 /** Clé i18n du message à afficher pour une erreur de DjazAI (même texte dans la bulle et sur la page). */
 export function cleErreurDjazAI(erreur: unknown): string {
   if (erreur instanceof ErreurApi) {
+    if (erreur.code === "assistant_budget_reached") return "ia.budgetAtteint";
+    if (erreur.code === "assistant_closed") return "ia.travaux.court";
     if (erreur.code === "assistant_unconfigured") return "ia.erreurConfiguration";
     if (erreur.code === "assistant_daily_limit") return "ia.quotaAtteint";
     if (erreur.code === "assistant_quota_unavailable") return "ia.quotaIndisponible";
@@ -85,3 +106,37 @@ export function quotaApresLimite(courant: QuotaDjazAI | null, erreur: ErreurApi)
 
 /** Il reste au moins une question aujourd'hui (toujours vrai pour un admin). */
 export const peutPoser = (quota: QuotaDjazAI | null) => Boolean(quota && (quota.is_admin || (quota.remaining ?? 0) > 0));
+
+/** Partie d'une réponse à garder dans un message (bulle et page). */
+export const contenuReponse = (reponse: ReponseDjazAI) => ({
+  contenu: reponse.answer_markdown,
+  sources: reponse.sources,
+  images: reponse.images ?? [],
+  zone: reponse.zone ?? null,
+  mode: reponse.mode,
+  cout: reponse.cout_usd ?? null,
+});
+
+/** Chemin d'une page du site écrite en adresse complète dans une réponse (`https://data-dz.com/datasets/…`), sinon `null`. */
+export function cheminInterne(href: string | undefined): string | null {
+  if (!href) return null;
+  try {
+    const url = new URL(href);
+    return /^(www\.)?data-dz\.com$/.test(url.hostname) ? `${url.pathname}${url.search}${url.hash}` : null;
+  } catch {
+    return null;
+  }
+}
+
+/** « 0,0012 $ » : coût d'une réponse, montré à l'équipe. */
+export const montantDollars = (montant: number, langue: string, decimales = 2) =>
+  `${montant.toLocaleString(langue.startsWith("ar") ? "fr" : langue, { minimumFractionDigits: decimales, maximumFractionDigits: decimales })} $`;
+
+/** Amène la dernière question en haut du fil : la réponse se lit depuis son début, pas depuis ses sources. */
+export function defilerVersEchange(fil: HTMLElement | null) {
+  const question = fil ? [...fil.querySelectorAll<HTMLElement>('[data-role="user"]')].at(-1) : null;
+  if (!fil || !question) return;
+  const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const top = fil.scrollTop + question.getBoundingClientRect().top - fil.getBoundingClientRect().top - 12;
+  fil.scrollTo({ top, behavior: doux ? "smooth" : "auto" });
+}

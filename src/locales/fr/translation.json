@@ -627,7 +627,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs. Pour ne pas payer deux fois le même calcul, la réponse à une question générale peut être gardée 7 jours et resservie à d'autres membres, **sans votre compte ni le texte de votre question** (seulement une empreinte chiffrée).\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
         },
         {
           "id": "purpose",
@@ -662,7 +662,7 @@
         {
           "id": "retention",
           "titre": "Combien de temps ?",
-          "texte": "Vos données de compte sont conservées tant que votre compte existe. Les recherches sans résultat sont gardées 12 mois.\n\nQuand vous supprimez votre compte : votre profil, votre avatar, vos votes, favoris, notifications et propositions (avec leurs fichiers) sont supprimés. Vos commentaires et vos idées restent visibles **sans votre nom**, pour que les discussions gardent leur sens, et vos téléchargements ne sont plus rattachés à vous dans les statistiques.\n\nVos projets (réutilisations) et leurs captures sont supprimés avec votre compte ; vous pouvez aussi supprimer un projet à tout moment depuis [Mes réutilisations](/my-reuses)."
+          "texte": "Vos données de compte sont conservées tant que votre compte existe. Les recherches sans résultat sont gardées 12 mois. Les réponses de DjazAI gardées en mémoire (sans compte) sont effacées au bout de 7 jours.\n\nQuand vous supprimez votre compte : votre profil, votre avatar, vos votes, favoris, notifications et propositions (avec leurs fichiers) sont supprimés. Vos commentaires et vos idées restent visibles **sans votre nom**, pour que les discussions gardent leur sens, et vos téléchargements ne sont plus rattachés à vous dans les statistiques.\n\nVos projets (réutilisations) et leurs captures sont supprimés avec votre compte ; vous pouvez aussi supprimer un projet à tout moment depuis [Mes réutilisations](/my-reuses)."
         },
         {
           "id": "rights",
@@ -1852,9 +1852,9 @@
     "descriptionChat": "Explore le catalogue avec des réponses accompagnées de sources.",
     "bienvenue": "Salam, que veux-tu découvrir ?",
     "suggestions": [
-      "Quels jeux de données parlent des wilayas ?",
-      "Quelles données sont disponibles sur l’éducation ?",
-      "Que contient le jeu de données des jours fériés ?"
+      "Combien de pharmacies à Oran ?",
+      "Quelle wilaya a eu le plus de jours à plus de 40 °C en 2024 ?",
+      "Quelles données pour un mémoire sur l’eau ?"
     ],
     "question": "Pose ta question sur les données…",
     "envoyer": "Envoyer la question",
@@ -1866,19 +1866,19 @@
     "misAJour": "Mis à jour",
     "version": "Version",
     "licence": "Licence",
-    "avertissement": "Les réponses s'appuient sur les fiches et aperçus disponibles : vérifie les sources avant de réutiliser une donnée. N'écris pas d'informations personnelles : tes questions sont traitées par un service d'IA (OpenAI).",
+    "avertissement": "DjazAI peut se tromper : vérifie les sources avant de réutiliser un chiffre. N'écris pas d'informations personnelles : tes questions peuvent être traitées par un service d'IA (OpenAI).",
     "erreurConfiguration": "DjazAI n’est pas encore configuré. Réessaie plus tard.",
     "erreurLimite": "DjazAI est momentanément indisponible. Réessaie dans un instant.",
     "erreurGenerique": "DjazAI n’a pas pu répondre. Réessaie dans un instant.",
     "connexionRequise": "Connecte-toi pour utiliser DjazAI",
-    "connexionExplication": "La conversation est réservée aux membres connectés. Chaque compte dispose de 5 questions par jour, 10 avec son école renseignée dans Mon profil.",
+    "connexionExplication": "La conversation est réservée aux membres connectés. Chaque compte dispose de 5 questions par jour, 10 avec son école renseignée dans Mon profil. Les questions simples ne comptent pas.",
     "seConnecter": "Se connecter",
     "creerCompte": "Créer un compte",
     "verificationConnexion": "Vérification de ta connexion…",
     "verificationQuota": "Vérification de ton quota quotidien…",
     "quotaAdmin": "Accès administrateur · sans limite quotidienne",
     "quotaRestante": "Questions restantes aujourd’hui : {{count}}",
-    "quotaAtteint": "Tu as utilisé toutes tes questions pour aujourd’hui. Le quota se réinitialise à minuit, heure d’Alger.",
+    "quotaAtteint": "Tu as utilisé toutes tes questions pour aujourd’hui : elles reviennent à minuit, heure d’Alger. Les questions simples restent illimitées, comme « Combien de pharmacies à Oran ? ».",
     "quotaIndisponible": "Le quota DjazAI est temporairement indisponible.",
     "quotaErreurAide": "Réessaie dans un instant. Les questions ne seront pas envoyées tant que la vérification du quota n’aura pas abouti.",
     "reessayer": "Réessayer",
@@ -1905,6 +1905,14 @@
       "court": "Il revient très bientôt, plus utile que jamais.",
       "placeholder": "DjazAI revient très bientôt…",
       "statut": "En cours d'amélioration"
+    },
+    "budgetAtteint": "Nous avons atteint notre limite financière pour ce mois-ci 💸 DjazAI revient le 1er du mois prochain. En attendant, les questions simples marchent toujours : « Combien de pharmacies à Oran ? », « Population de Sétif ».",
+    "quotaEquipe": "Équipe · {{depense}} dépensés sur {{plafond}} ce mois-ci",
+    "ouvrirFiche": "Ouvrir la fiche",
+    "mode": {
+      "directe": "Calculé sans IA · gratuit",
+      "memoire": "Réponse déjà en mémoire · gratuit",
+      "modele": "Rédigé par l’IA"
     }
   },
   "pageDjazai": {

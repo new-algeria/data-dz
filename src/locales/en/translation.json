@@ -627,7 +627,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers. To avoid paying twice for the same computation, the answer to a general question may be kept for 7 days and served to other members, **without your account or the text of your question** (only a hashed fingerprint).\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
         },
         {
           "id": "purpose",
@@ -662,7 +662,7 @@
         {
           "id": "retention",
           "titre": "How long?",
-          "texte": "Your account data is kept as long as your account exists. Searches with no results are kept for 12 months.\n\nWhen you delete your account: your profile, avatar, votes, favourites, notifications and submissions (with their files) are deleted. Your comments and ideas stay visible **without your name**, so discussions keep their meaning, and your downloads are no longer linked to you in the statistics.\n\nYour projects (reuses) and their screenshots are deleted with your account; you can also delete a project at any time from [My reuses](/my-reuses)."
+          "texte": "Your account data is kept as long as your account exists. Searches with no results are kept for 12 months. DjazAI answers kept in memory (without any account) are deleted after 7 days.\n\nWhen you delete your account: your profile, avatar, votes, favourites, notifications and submissions (with their files) are deleted. Your comments and ideas stay visible **without your name**, so discussions keep their meaning, and your downloads are no longer linked to you in the statistics.\n\nYour projects (reuses) and their screenshots are deleted with your account; you can also delete a project at any time from [My reuses](/my-reuses)."
         },
         {
           "id": "rights",
@@ -1858,9 +1858,9 @@
     "descriptionChat": "Explore the catalogue with answers linked to their sources.",
     "bienvenue": "Salam, what would you like to discover?",
     "suggestions": [
-      "Which datasets cover the wilayas?",
-      "What datasets are available about education?",
-      "What does the public holidays dataset contain?"
+      "How many pharmacies in Oran?",
+      "Which wilaya had the most days above 40 °C in 2024?",
+      "Which datasets for a thesis on water?"
     ],
     "question": "Ask a question about the data…",
     "envoyer": "Send question",
@@ -1872,19 +1872,19 @@
     "misAJour": "Updated",
     "version": "Version",
     "licence": "Licence",
-    "avertissement": "Answers rely on the available dataset pages and previews: check the sources before reusing data. Don't write personal information: your questions are processed by an AI service (OpenAI).",
+    "avertissement": "DjazAI can make mistakes: check the sources before reusing a figure. Don't write personal information: your questions may be processed by an AI service (OpenAI).",
     "erreurConfiguration": "DjazAI is not configured yet. Please try again later.",
     "erreurLimite": "DjazAI is temporarily unavailable. Please try again shortly.",
     "erreurGenerique": "DjazAI couldn’t answer. Please try again shortly.",
     "connexionRequise": "Sign in to use DjazAI",
-    "connexionExplication": "DjazAI chat is for signed-in members. Each account gets 5 questions per day, 10 with a school set in My profile.",
+    "connexionExplication": "DjazAI chat is for signed-in members. Each account gets 5 questions per day, 10 with a school set in My profile. Simple questions don’t count.",
     "seConnecter": "Sign in",
     "creerCompte": "Create an account",
     "verificationConnexion": "Checking your sign-in…",
     "verificationQuota": "Checking your daily quota…",
     "quotaAdmin": "Administrator access · no daily quota",
     "quotaRestante": "Questions left today: {{count}}",
-    "quotaAtteint": "You’ve used all your questions for today. Your quota resets at midnight Algiers time.",
+    "quotaAtteint": "You’ve used all your questions for today: they come back at midnight, Algiers time. Simple questions stay unlimited, like “How many pharmacies in Oran?”.",
     "quotaIndisponible": "The DjazAI quota is temporarily unavailable.",
     "quotaErreurAide": "Try again shortly. Questions stay disabled until the quota check succeeds.",
     "reessayer": "Try again",
@@ -1911,6 +1911,14 @@
       "court": "It'll be back very soon, more useful than ever.",
       "placeholder": "DjazAI will be back very soon…",
       "statut": "Being improved"
+    },
+    "budgetAtteint": "We’ve reached our spending limit for this month 💸 DjazAI will be back on the 1st of next month. Meanwhile, simple questions still work: “How many pharmacies in Oran?”, “Population of Sétif”.",
+    "quotaEquipe": "Team · {{depense}} spent out of {{plafond}} this month",
+    "ouvrirFiche": "Open the dataset page",
+    "mode": {
+      "directe": "Computed without AI · free",
+      "memoire": "Answer already in memory · free",
+      "modele": "Written by AI"
     }
   },
   "pageDjazai": {

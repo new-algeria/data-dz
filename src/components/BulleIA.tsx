@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { Expand, LoaderCircle, LogIn, RotateCcw, Send, ShieldCheck, UserPlus, X } from "lucide-react";
+import { Expand, LoaderCircle, LogIn, RotateCcw, Send, UserPlus, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
-import { AvatarDjazAI, IndicateurReflexion, NomDjazAI, ReponseMarkdown, SourcesDjazAI } from "@/components/djazai/ContenuDjazAI";
+import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, NomDjazAI, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
 import { EnTravauxDjazAI } from "@/components/djazai/EnTravauxDjazAI";
 import {
   Dialog,
@@ -16,17 +16,10 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { ErreurApi } from "@/lib/api";
 import { useAuth } from "@/contexte/ContexteAuth";
-import { historiquePourApi, slugsRecents } from "@/lib/conversations-djazai";
-import { chargerQuotaDjazAI, cleErreurDjazAI, DJAZAI_EN_TRAVAUX, interrogerDjazAI, quotaApresLimite, type QuotaDjazAI, type SourceDjazAI } from "@/lib/djazai";
+import { useDjazaiFerme } from "@/hooks/use-djazai";
+import { historiquePourApi, slugsRecents, type MessageConversation } from "@/lib/conversations-djazai";
+import { chargerQuotaDjazAI, cleErreurDjazAI, contenuReponse, defilerVersEchange, interrogerDjazAI, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
 import { avecSuite, routes } from "@/lib/routes";
-
-type Message = {
-  id: string;
-  role: "user" | "assistant";
-  contenu: string;
-  sources?: SourceDjazAI[];
-  erreur?: boolean;
-};
 
 /**
  * Assistant DjazAI disponible depuis toutes les pages : le bouton flottant ouvre une conversation
@@ -35,16 +28,17 @@ type Message = {
 export const BulleIA = () => {
   const { t, i18n } = useTranslation();
   const { session, chargement: chargementAuth } = useAuth();
+  const ferme = useDjazaiFerme();
   const emplacement = useLocation();
   const [ouverte, setOuverte] = useState(false);
   const [question, setQuestion] = useState("");
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<MessageConversation[]>([]);
   const [envoiEnCours, setEnvoiEnCours] = useState(false);
   const [etapeChargement, setEtapeChargement] = useState(0);
   const [quota, setQuota] = useState<QuotaDjazAI | null>(null);
   const [quotaEnCours, setQuotaEnCours] = useState(false);
   const [erreurQuota, setErreurQuota] = useState(false);
-  const finMessagesRef = useRef<HTMLDivElement>(null);
+  const filRef = useRef<HTMLDivElement>(null);
   const champRef = useRef<HTMLTextAreaElement>(null);
   const utilisateurId = session?.user.id;
   const suggestions = t("ia.suggestions", { returnObjects: true }) as string[];
@@ -71,7 +65,7 @@ export const BulleIA = () => {
 
   useEffect(() => {
     // En travaux : aucun appel à l'API, pas même pour le quota.
-    if (!ouverte || chargementAuth || DJAZAI_EN_TRAVAUX) return;
+    if (!ouverte || chargementAuth || ferme) return;
     if (!session) {
       setQuota(null);
       setErreurQuota(false);
@@ -79,10 +73,10 @@ export const BulleIA = () => {
       return;
     }
     void rechargerQuota();
-  }, [ouverte, chargementAuth, session, rechargerQuota]);
+  }, [ouverte, chargementAuth, session, rechargerQuota, ferme]);
 
   useEffect(() => {
-    if (ouverte) finMessagesRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (ouverte) defilerVersEchange(filRef.current);
   }, [messages, envoiEnCours, ouverte]);
 
   useEffect(() => {
@@ -97,8 +91,7 @@ export const BulleIA = () => {
 
   const envoyerQuestion = async (valeur: string) => {
     const texte = valeur.trim();
-    if (DJAZAI_EN_TRAVAUX || !texte || envoiEnCours || !session || chargementAuth || quotaEnCours || erreurQuota || !quota) return;
-    if (!quota.is_admin && (quota.remaining ?? 0) < 1) return;
+    if (ferme || !texte || envoiEnCours || !session || chargementAuth || quotaEnCours || erreurQuota || !quota) return;
 
     const historique = historiquePourApi(messages);
     const slugsPrecedents = slugsRecents(messages);
@@ -113,7 +106,7 @@ export const BulleIA = () => {
       setQuota(resultat.quota);
       setMessages((courants) => [
         ...courants,
-        { id: String(Date.now()) + "-assistant", role: "assistant", contenu: resultat.answer_markdown, sources: resultat.sources },
+        { id: String(Date.now()) + "-assistant", role: "assistant", ...contenuReponse(resultat) },
       ]);
     } catch (erreur) {
       if (erreur instanceof ErreurApi && erreur.code === "assistant_daily_limit") {
@@ -195,9 +188,9 @@ export const BulleIA = () => {
                   <NomDjazAI className="truncate" />
                 </DialogTitle>
                 <DialogDescription className="flex items-center gap-1.5 text-start text-xs text-muted-foreground sm:mt-0.5 sm:text-sm">
-                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${DJAZAI_EN_TRAVAUX ? "bg-amber-500" : "bg-[#2f80ed]"}`} aria-hidden />
-                  <span className="truncate sm:hidden">{DJAZAI_EN_TRAVAUX ? t("ia.travaux.statut") : t("ia.enDeveloppement")}</span>
-                  <span className="hidden truncate sm:inline">{DJAZAI_EN_TRAVAUX ? t("ia.travaux.statut") : t("ia.descriptionChat")}</span>
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${ferme ? "bg-amber-500" : "bg-[#2f80ed]"}`} aria-hidden />
+                  <span className="truncate sm:hidden">{ferme ? t("ia.travaux.statut") : t("ia.enDeveloppement")}</span>
+                  <span className="hidden truncate sm:inline">{ferme ? t("ia.travaux.statut") : t("ia.descriptionChat")}</span>
                 </DialogDescription>
               </div>
               {/* Actions de l'en-tête : nouvelle conversation (dès qu'il y a des messages) et fermer. */}
@@ -233,12 +226,13 @@ export const BulleIA = () => {
           </DialogHeader>
 
           <div
+            ref={filRef}
             role="log"
             aria-live="polite"
             aria-relevant="additions text"
             className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-muted/30 px-3 py-4 sm:space-y-5 sm:px-7 sm:py-5"
           >
-            {DJAZAI_EN_TRAVAUX ? (
+            {ferme ? (
               <div className="flex min-h-full items-center justify-center">
                 <EnTravauxDjazAI onNaviguer={() => setOuverte(false)} />
               </div>
@@ -297,7 +291,7 @@ export const BulleIA = () => {
                       key={suggestion}
                       type="button"
                       onClick={() => void envoyerQuestion(suggestion)}
-                      disabled={envoiEnCours || quotaEnCours || !quota || (!quota.is_admin && (quota.remaining ?? 0) === 0)}
+                      disabled={envoiEnCours || quotaEnCours || !quota}
                       className="rounded-full border border-border bg-card px-3.5 py-2 text-start text-sm text-foreground shadow-sm transition-colors hover:border-emerald-600/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 disabled:opacity-50"
                     >
                       {suggestion}
@@ -307,7 +301,7 @@ export const BulleIA = () => {
               </div>
             ) : (
               messages.map((message) => (
-                <div key={message.id} className={(message.role === "user" ? "flex justify-end" : "flex justify-start") + " animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none"}>
+                <div key={message.id} data-role={message.role} className={(message.role === "user" ? "flex justify-end" : "flex justify-start") + " animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none"}>
                   <div className={message.role === "user" ? "max-w-[88%] rounded-2xl rounded-ee-md bg-emerald-700 px-4 py-3 text-white shadow-sm" : "max-w-[94%] space-y-3 sm:max-w-[88%]"}>
                     {message.role === "assistant" && (
                       <div className="flex items-start gap-2.5">
@@ -316,7 +310,7 @@ export const BulleIA = () => {
                           {message.erreur ? (
                             <p>{message.contenu}</p>
                           ) : (
-                            <ReponseMarkdown contenu={message.contenu} />
+                            <ReponseMarkdown contenu={message.contenu} onOuvrir={() => setOuverte(false)} />
                           )}
                         </div>
                       </div>
@@ -324,9 +318,9 @@ export const BulleIA = () => {
 
                     {message.role === "user" && <p dir="auto" className="whitespace-pre-wrap text-sm leading-relaxed">{message.contenu}</p>}
 
-                    {message.sources && message.sources.length > 0 && (
+                    {message.role === "assistant" && !message.erreur && (
                       <div className="ms-9">
-                        <SourcesDjazAI sources={message.sources} onOuvrir={() => setOuverte(false)} />
+                        <ComplementsReponse message={message} onOuvrir={() => setOuverte(false)} />
                       </div>
                     )}
                   </div>
@@ -334,22 +328,16 @@ export const BulleIA = () => {
               ))
             )}
 
-            {session && quota && (
-              <div role="status" className="mx-auto flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground shadow-sm">
-                {quota.is_admin ? <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" aria-hidden /> : <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden />}
-                {quota.is_admin ? t("ia.quotaAdmin") : t("ia.quotaRestante", { count: quota.remaining ?? 0 })}
-              </div>
-            )}
+            {session && quota && <BadgeQuota quota={quota} className="mx-auto" />}
             {session && quotaEnCours && messages.length > 0 && <p className="text-center text-xs text-muted-foreground">{t("ia.verificationQuota")}</p>}
             {envoiEnCours && (
               <div className="flex justify-start animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
                 <IndicateurReflexion etape={etapesChargement[etapeChargement] ?? t("ia.chargement")} />
               </div>
             )}
-            <div ref={finMessagesRef} />
           </div>
 
-          {session && !DJAZAI_EN_TRAVAUX && (
+          {session && !ferme && (
           <div className="shrink-0 border-t border-border bg-background px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-5 sm:pb-3 sm:pt-3">
             {!quotaEnCours && erreurQuota && (
               <p role="alert" className="mb-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
@@ -371,13 +359,13 @@ export const BulleIA = () => {
                 aria-label={t("ia.question")}
                 maxLength={1200}
                 rows={1}
-                disabled={envoiEnCours || chargementAuth || quotaEnCours || erreurQuota || !quota || (!quota.is_admin && (quota.remaining ?? 0) === 0)}
+                disabled={envoiEnCours || chargementAuth || quotaEnCours || erreurQuota || !quota}
                 className="min-h-[44px] max-h-32 resize-none overflow-y-auto rounded-3xl border-border bg-card px-4 py-2.5 text-base leading-6 shadow-sm focus-visible:ring-emerald-600"
               />
               <button
                 type="submit"
                 aria-label={t("ia.envoyer")}
-                disabled={envoiEnCours || !question.trim() || chargementAuth || quotaEnCours || erreurQuota || !quota || (!quota.is_admin && (quota.remaining ?? 0) === 0)}
+                disabled={envoiEnCours || !question.trim() || chargementAuth || quotaEnCours || erreurQuota || !quota}
                 className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white shadow-sm transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {envoiEnCours ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden /> : <Send className="h-5 w-5" aria-hidden />}
