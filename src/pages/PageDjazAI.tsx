@@ -6,11 +6,9 @@ import {
   ArrowLeft,
   History,
   LoaderCircle,
-  LogIn,
   MessageSquarePlus,
   Send,
   Trash2,
-  UserPlus,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -19,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { SOURCES_ACCUEIL, type SourceBandeau } from "@/components/accueil/sources-accueil";
 import { EnTravauxDjazAI } from "@/components/djazai/EnTravauxDjazAI";
 import { HeroDjazAI } from "@/components/djazai/HeroDjazAI";
-import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, NomDjazAI, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
+import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, InvitationConnexion, NomDjazAI, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { useLangue } from "@/hooks/use-langue";
@@ -41,7 +39,7 @@ import {
   type MessageConversation,
 } from "@/lib/conversations-djazai";
 import { chargerQuotaDjazAI, cleErreurDjazAI, contenuReponse, defilerVersEchange, demandeConnexion, interrogerDjazAI, peutPoser, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
-import { avecSuite, routes } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 import { BLEU_DJAZAI } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
@@ -55,35 +53,8 @@ const BOUTON_EN_TETE =
 const MOTIF_ZELLIGE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23047857' stroke-width='1'%3E%3Cpath d='M28 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E\")";
 
-/** Question d'un visiteur qui demande l'IA : on le dit franchement (rien n'a été calculé) et on l'invite à se connecter. */
-const InvitationConnexion = ({ suite }: { suite: string }) => {
-  const { t } = useTranslation();
-  return (
-    <div className="rounded-2xl rounded-ss-md border border-border bg-card px-4 py-4 shadow-sm">
-      <p className="text-base font-bold text-foreground">{t("pageDjazai.verrou.titre")}</p>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pageDjazai.verrou.texte")}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link
-          to={avecSuite(routes.connexion, suite)}
-          className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
-        >
-          <LogIn className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
-          {t("pageDjazai.verrou.seConnecter")}
-        </Link>
-        <Link
-          to={avecSuite(routes.inscription, suite)}
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-        >
-          <UserPlus className="h-4 w-4" aria-hidden />
-          {t("ia.creerCompte")}
-        </Link>
-      </div>
-    </div>
-  );
-};
-
 /** Une bulle de la conversation. */
-const BulleMessage = ({ message, suite }: { message: MessageConversation; suite: string }) => {
+const BulleMessage = ({ message }: { message: MessageConversation }) => {
   if (message.role === "user") {
     return (
       <div data-role="user" className="flex justify-end animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none">
@@ -99,7 +70,7 @@ const BulleMessage = ({ message, suite }: { message: MessageConversation; suite:
         <AvatarDjazAI className="mt-0.5 h-8 w-8" />
         <div className="min-w-0 flex-1 space-y-3">
           {message.verrouille ? (
-            <InvitationConnexion suite={suite} />
+            <InvitationConnexion />
           ) : message.erreur ? (
             <p className="rounded-2xl rounded-ss-md border border-amber-300/70 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
               {message.contenu}
@@ -229,7 +200,6 @@ export default function PageDjazAI() {
   const panneauRef = useRef<HTMLDivElement>(null);
 
   const etapes = t("ia.etapesChargement", { returnObjects: true }) as string[];
-  const suite = `${routes.djazai}#${ANCRE_CONVERSATION}`;
   const conversation = conversations.find((element) => element.id === conversationId);
   const messages = conversation?.messages ?? [];
   const visiteur = !chargementAuth && !session;
@@ -621,7 +591,7 @@ export default function PageDjazAI() {
                     <>
                       {/* Ancienne conversation relue pendant les travaux : un rappel discret en haut du fil. */}
                       {ferme && <EnTravauxDjazAI compact />}
-                      {messages.map((message) => <BulleMessage key={message.id} message={message} suite={suite} />)}
+                      {messages.map((message) => <BulleMessage key={message.id} message={message} />)}
                     </>
                   )}
                   {envoiEnCours && (

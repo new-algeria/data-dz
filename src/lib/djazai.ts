@@ -1,11 +1,11 @@
 import { appelerApi, ErreurApi } from "@/lib/api";
 
 /**
- * DjazAI fermé au public : la bulle et la page /djazai restent, mais affichent « en cours d'amélioration »
- * (`EnTravauxDjazAI`) au lieu de la conversation, sans aucun appel à l'API. L'équipe (permission `djazai.illimite`)
- * peut l'essayer : voir `useDjazaiFerme()`. Pour rouvrir à tous : `false` ici et `DJAZAI_ACCES=membres` sur l'API.
+ * Interrupteur pour refermer DjazAI : à `true`, la bulle et la page /djazai affichent « en cours d'amélioration »
+ * (`EnTravauxDjazAI`) au lieu de la conversation, sans aucun appel à l'API, sauf pour l'équipe (permission
+ * `djazai.illimite`, voir `useDjazaiFerme()`). Refermer aussi l'API : `DJAZAI_ACCES=equipe`.
  */
-export const DJAZAI_EN_TRAVAUX = true;
+export const DJAZAI_EN_TRAVAUX: boolean = false;
 
 export type RoleMessageDjazAI = "user" | "assistant";
 

@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { ArrowRight, ChevronDown, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronDown, ExternalLink, LogIn, ShieldCheck, UserPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import type { MessageConversation } from "@/lib/conversations-djazai";
 import { cheminInterne, montantDollars, type ImageDjazAI, type QuotaDjazAI, type SourceDjazAI } from "@/lib/djazai";
 import { urlIllustration } from "@/lib/illustrations";
-import { routes } from "@/lib/routes";
+import { avecSuite, routes } from "@/lib/routes";
 import { BLEU_DJAZAI, LOGO_DJAZAI } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
@@ -168,6 +168,37 @@ export const SourcesDjazAI = ({ sources, zone, onOuvrir }: { sources: SourceDjaz
       <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card text-start">
         {sources.map((source) => <LigneSource key={source.id} source={source} zone={zone} onOuvrir={onOuvrir} />)}
       </ul>
+    </div>
+  );
+};
+
+/** Question d'un visiteur qui demande l'IA : on le dit franchement (rien n'a été calculé) et on l'invite à se connecter. */
+export const InvitationConnexion = ({ onOuvrir }: { onOuvrir?: () => void }) => {
+  const { t } = useTranslation();
+  // Retour dans la conversation de la page DjazAI, où la question gardée revient dans le champ.
+  const suite = `${routes.djazai}#chat`;
+  return (
+    <div className="rounded-2xl rounded-ss-md border border-border bg-card px-4 py-4 shadow-sm">
+      <p className="text-base font-bold text-foreground">{t("pageDjazai.verrou.titre")}</p>
+      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pageDjazai.verrou.texte")}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link
+          to={avecSuite(routes.connexion, suite)}
+          onClick={onOuvrir}
+          className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+        >
+          <LogIn className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+          {t("pageDjazai.verrou.seConnecter")}
+        </Link>
+        <Link
+          to={avecSuite(routes.inscription, suite)}
+          onClick={onOuvrir}
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+        >
+          <UserPlus className="h-4 w-4" aria-hidden />
+          {t("ia.creerCompte")}
+        </Link>
+      </div>
     </div>
   );
 };

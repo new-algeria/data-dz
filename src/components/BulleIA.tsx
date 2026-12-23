@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { Expand, LoaderCircle, LogIn, RotateCcw, Send, UserPlus, X } from "lucide-react";
+import { Expand, LoaderCircle, RotateCcw, Send, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
-import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, NomDjazAI, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
+import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, InvitationConnexion, NomDjazAI, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
 import { EnTravauxDjazAI } from "@/components/djazai/EnTravauxDjazAI";
 import {
   Dialog,
@@ -17,13 +17,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { ErreurApi } from "@/lib/api";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useDjazaiFerme } from "@/hooks/use-djazai";
-import { historiquePourApi, slugsRecents, type MessageConversation } from "@/lib/conversations-djazai";
-import { chargerQuotaDjazAI, cleErreurDjazAI, contenuReponse, defilerVersEchange, interrogerDjazAI, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
-import { avecSuite, routes } from "@/lib/routes";
+import { ecrireQuestionEnAttente, historiquePourApi, slugsRecents, stockageNavigateur, type MessageConversation } from "@/lib/conversations-djazai";
+import { chargerQuotaDjazAI, cleErreurDjazAI, contenuReponse, defilerVersEchange, demandeConnexion, interrogerDjazAI, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
+import { routes } from "@/lib/routes";
 
 /**
  * Assistant DjazAI disponible depuis toutes les pages : le bouton flottant ouvre une conversation
- * éphémère avec réponses Markdown et fiches sources consultables.
+ * éphémère avec réponses Markdown et fiches sources consultables. Visiteur : réponses aux questions simples,
+ * invitation à se connecter pour les autres (comme sur la page DjazAI).
  */
 export const BulleIA = () => {
   const { t, i18n } = useTranslation();
@@ -41,7 +42,7 @@ export const BulleIA = () => {
   const filRef = useRef<HTMLDivElement>(null);
   const champRef = useRef<HTMLTextAreaElement>(null);
   const utilisateurId = session?.user.id;
-  const suggestions = t("ia.suggestions", { returnObjects: true }) as string[];
+  const suggestions = t(session ? "ia.suggestions" : "pageDjazai.suggestionsLibres", { returnObjects: true }) as string[];
   const etapesChargement = t("ia.etapesChargement", { returnObjects: true }) as string[];
 
   const rechargerQuota = useCallback(async () => {
@@ -89,9 +90,12 @@ export const BulleIA = () => {
 
   const texteErreur = (erreur: unknown) => t(cleErreurDjazAI(erreur));
 
+  // Un visiteur n'a pas de quota : son champ est prêt tout de suite.
+  const champBloque = ferme || chargementAuth || envoiEnCours || (Boolean(session) && (quotaEnCours || erreurQuota || !quota));
+
   const envoyerQuestion = async (valeur: string) => {
     const texte = valeur.trim();
-    if (ferme || !texte || envoiEnCours || !session || chargementAuth || quotaEnCours || erreurQuota || !quota) return;
+    if (!texte || champBloque) return;
 
     const historique = historiquePourApi(messages);
     const slugsPrecedents = slugsRecents(messages);
@@ -109,6 +113,11 @@ export const BulleIA = () => {
         { id: String(Date.now()) + "-assistant", role: "assistant", ...contenuReponse(resultat) },
       ]);
     } catch (erreur) {
+      if (demandeConnexion(erreur, Boolean(session))) {
+        ecrireQuestionEnAttente(stockageNavigateur(), texte);
+        setMessages((courants) => [...courants, { id: String(Date.now()) + "-connexion", role: "assistant", contenu: "", verrouille: true }]);
+        return;
+      }
       if (erreur instanceof ErreurApi && erreur.code === "assistant_daily_limit") {
         setQuota((courant) => quotaApresLimite(courant, erreur));
       }
@@ -123,7 +132,7 @@ export const BulleIA = () => {
   };
 
   // Sur ordinateur, le curseur va dans le champ dès que la conversation est prête (quota vérifié).
-  const pret = ouverte && Boolean(session) && Boolean(quota) && !quotaEnCours && !erreurQuota;
+  const pret = ouverte && !ferme && !chargementAuth && (!session || (Boolean(quota) && !quotaEnCours && !erreurQuota));
   useEffect(() => {
     if (!pret || !window.matchMedia("(min-width: 640px)").matches) return;
     const minuteur = window.setTimeout(() => champRef.current?.focus(), 50);
@@ -177,7 +186,7 @@ export const BulleIA = () => {
             // Pas de focus automatique sur la croix ; sur téléphone, pas de clavier qui cacherait les suggestions (voir `pret`).
             event.preventDefault();
           }}
-          className="flex h-[100dvh] w-screen max-w-none flex-col gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl data-[state=closed]:slide-out-to-top-0 data-[state=open]:slide-in-from-top-0 sm:h-[min(760px,calc(100dvh-3rem))] sm:w-[min(860px,calc(100vw-3rem))] sm:max-w-[860px] sm:rounded-3xl sm:border sm:border-border [&>button:last-child]:hidden"
+          className="flex h-[100dvh] w-screen max-w-none flex-col !outline-none gap-0 overflow-hidden rounded-none border-0 bg-background p-0 shadow-2xl data-[state=closed]:slide-out-to-top-0 data-[state=open]:slide-in-from-top-0 sm:h-[min(760px,calc(100dvh-3rem))] sm:w-[min(860px,calc(100vw-3rem))] sm:max-w-[860px] sm:rounded-3xl sm:border sm:border-border [&>button:last-child]:hidden"
         >
           {/* En-tête compact : une seule ligne sur téléphone (≈ 56 px), titre complet et description à partir de « sm ». */}
           <DialogHeader className="shrink-0 space-y-0 border-b border-border bg-background px-3 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] text-start text-foreground sm:px-6 sm:py-4">
@@ -241,33 +250,7 @@ export const BulleIA = () => {
                 <LoaderCircle className="h-5 w-5 animate-spin text-emerald-700" aria-hidden />
                 {t("ia.verificationConnexion")}
               </div>
-            ) : !session ? (
-              <div className="mx-auto flex min-h-full max-w-md flex-col items-center justify-center py-8 text-center">
-                <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
-                  <LogIn className="h-7 w-7" aria-hidden />
-                </span>
-                <h2 className="text-lg font-semibold text-foreground">{t("ia.connexionRequise")}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("ia.connexionExplication")}</p>
-                <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  <Link
-                    to={avecSuite(routes.connexion, `${emplacement.pathname}${emplacement.search}`)}
-                    onClick={() => setOuverte(false)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
-                  >
-                    <LogIn className="h-4 w-4" aria-hidden />
-                    {t("ia.seConnecter")}
-                  </Link>
-                  <Link
-                    to={avecSuite(routes.inscription, `${emplacement.pathname}${emplacement.search}`)}
-                    onClick={() => setOuverte(false)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-                  >
-                    <UserPlus className="h-4 w-4" aria-hidden />
-                    {t("ia.creerCompte")}
-                  </Link>
-                </div>
-              </div>
-            ) : messages.length === 0 && (quotaEnCours || (!quota && !erreurQuota)) ? (
+            ) : session && messages.length === 0 && (quotaEnCours || (!quota && !erreurQuota)) ? (
               <div className="flex min-h-full items-center justify-center gap-2 text-sm text-muted-foreground" role="status">
                 <LoaderCircle className="h-5 w-5 animate-spin text-emerald-700" aria-hidden />
                 {t("ia.verificationQuota")}
@@ -284,14 +267,14 @@ export const BulleIA = () => {
               <div className="mx-auto flex min-h-full max-w-xl flex-col items-center justify-center py-6 text-center">
                 <AvatarDjazAI className="mb-4 h-16 w-16" />
                 <h2 className="text-lg font-semibold text-foreground">{t("ia.bienvenue")}</h2>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{t("ia.premiere")}</p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{t(session ? "ia.premiere" : "pageDjazai.conversation.accueilVisiteur")}</p>
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
                   {suggestions.map((suggestion) => (
                     <button
                       key={suggestion}
                       type="button"
                       onClick={() => void envoyerQuestion(suggestion)}
-                      disabled={envoiEnCours || quotaEnCours || !quota}
+                      disabled={champBloque}
                       className="rounded-full border border-border bg-card px-3.5 py-2 text-start text-sm text-foreground shadow-sm transition-colors hover:border-emerald-600/50 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 disabled:opacity-50"
                     >
                       {suggestion}
@@ -306,19 +289,19 @@ export const BulleIA = () => {
                     {message.role === "assistant" && (
                       <div className="flex items-start gap-2.5">
                         <AvatarDjazAI className="mt-0.5 h-7 w-7" />
-                        <div className={message.erreur ? "rounded-2xl rounded-ss-md border border-amber-300/70 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100" : "min-w-0 rounded-2xl rounded-ss-md border border-border bg-card px-4 py-3 text-sm leading-relaxed text-card-foreground shadow-sm"}>
+                        {message.verrouille ? <InvitationConnexion onOuvrir={() => setOuverte(false)} /> : <div className={message.erreur ? "rounded-2xl rounded-ss-md border border-amber-300/70 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100" : "min-w-0 rounded-2xl rounded-ss-md border border-border bg-card px-4 py-3 text-sm leading-relaxed text-card-foreground shadow-sm"}>
                           {message.erreur ? (
                             <p>{message.contenu}</p>
                           ) : (
                             <ReponseMarkdown contenu={message.contenu} onOuvrir={() => setOuverte(false)} />
                           )}
-                        </div>
+                        </div>}
                       </div>
                     )}
 
                     {message.role === "user" && <p dir="auto" className="whitespace-pre-wrap text-sm leading-relaxed">{message.contenu}</p>}
 
-                    {message.role === "assistant" && !message.erreur && (
+                    {message.role === "assistant" && !message.erreur && !message.verrouille && (
                       <div className="ms-9">
                         <ComplementsReponse message={message} onOuvrir={() => setOuverte(false)} />
                       </div>
@@ -337,7 +320,7 @@ export const BulleIA = () => {
             )}
           </div>
 
-          {session && !ferme && (
+          {!chargementAuth && !ferme && (
           <div className="shrink-0 border-t border-border bg-background px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-5 sm:pb-3 sm:pt-3">
             {!quotaEnCours && erreurQuota && (
               <p role="alert" className="mb-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
@@ -355,20 +338,20 @@ export const BulleIA = () => {
                 value={question}
                 onChange={(event) => setQuestion(event.target.value)}
                 onKeyDown={toucheQuestion}
-                placeholder={t("ia.question")}
+                placeholder={t("pageDjazai.placeholder")}
                 aria-label={t("ia.question")}
                 maxLength={1200}
                 rows={1}
-                disabled={envoiEnCours || chargementAuth || quotaEnCours || erreurQuota || !quota}
+                disabled={champBloque}
                 className="min-h-[44px] max-h-32 resize-none overflow-y-auto rounded-3xl border-border bg-card px-4 py-2.5 text-base leading-6 shadow-sm focus-visible:ring-emerald-600"
               />
               <button
                 type="submit"
                 aria-label={t("ia.envoyer")}
-                disabled={envoiEnCours || !question.trim() || chargementAuth || quotaEnCours || erreurQuota || !quota}
+                disabled={champBloque || !question.trim()}
                 className="mb-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white shadow-sm transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45"
               >
-                {envoiEnCours ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden /> : <Send className="h-5 w-5" aria-hidden />}
+                {envoiEnCours ? <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden /> : <Send className="h-5 w-5 rtl:-scale-x-100" aria-hidden />}
               </button>
             </form>
             <p className="mt-1.5 px-1 text-center text-[10px] leading-snug text-muted-foreground sm:mt-2 sm:text-[11px]">{t("ia.avertissement")}</p>
