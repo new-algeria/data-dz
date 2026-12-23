@@ -1642,29 +1642,11 @@
     "noteConcentration": "Color represents the number of detections, not a measured temperature."
   },
   "pageApi": {
-    "badge": "Free public API",
     "titre": "data-dz API",
     "sousTitre": "All the site's data as JSON, ready for your apps, analyses or study projects. Every dataset has its own address.",
-    "base": "Base URL",
     "copierBase": "Copy the API address",
     "docs": "Interactive documentation",
     "openapi": "OpenAPI specification",
-    "points": {
-      "sansCle": {
-        "titre": "No key",
-        "texte": "No sign-up: just call the address."
-      },
-      "formats": {
-        "titre": "JSON, CSV, Excel, GeoJSON",
-        "texte": "Files are converted on demand."
-      },
-      "limites": {
-        "titre": "Fair use",
-        "texte": "120 calls per minute, 30 for detailed records."
-      }
-    },
-    "demarrer": "Get started in 30 seconds",
-    "demarrerTexte": "A ready-to-copy example using a real dataset from the catalogue.",
     "langage": "Example language",
     "langages": {
       "curl": "curl",
@@ -1682,13 +1664,11 @@
       "stats": "Site figures (datasets, rows, members)."
     },
     "donnees": "All datasets and their API",
-    "donneesTexte": "Every dataset in the catalogue, with its API address.",
     "nbDonnees_one": "{{count}} dataset available in the API",
     "nbDonnees_other": "{{count}} datasets available in the API",
     "filtrer": "Filter datasets…",
     "aucune": "No dataset matches.",
     "voirJson": "View JSON",
-    "voirFiche": "Page",
     "copie": "Copied to clipboard",
     "licence": "Each dataset keeps its source's licence: please credit it (shown on its page and in the API response).",
     "nonRedistribuable": "Not redistributable by data-dz",
@@ -1712,7 +1692,78 @@
         "fermerMenu": "Close menu",
         "langue": "Language"
       }
-    }
+    },
+    "essai": {
+      "badge": "Try it live",
+      "titre": "Ask a question, the API answers",
+      "texte": "Pick a question: the call is real, and the answer is drawn right in front of you.",
+      "choix": "Questions",
+      "wilaya": "Wilaya",
+      "appel": "The same call in your code",
+      "visuel": "Visual",
+      "json": "JSON",
+      "affichage": "Response view",
+      "copierUrl": "Copy the call address",
+      "lignes_one": "{{count}} row",
+      "lignes_other": "{{count}} rows",
+      "duree": "{{ms}} ms",
+      "reste_one": "… and {{count}} more row",
+      "reste_other": "… and {{count}} more rows",
+      "source": "Source: {{nom}}",
+      "voirFiche": "See the dataset",
+      "erreur": "The API did not respond.",
+      "limite": "Too many calls in one minute. Wait a moment, then try again.",
+      "reessayer": "Try again",
+      "vide": "No row for this wilaya.",
+      "sansNom": "Unnamed pharmacy",
+      "questions": {
+        "pharmacies": {
+          "question": "Where are the pharmacies?",
+          "reponse": "pharmacies listed in {{wilaya}}"
+        },
+        "soleil": {
+          "question": "Where does solar produce the most?",
+          "reponse": "kWh a year from 1 kWp of panels in {{wilaya}}, the wilaya where solar produces the most",
+          "bulle": "{{valeur}} kWh per kWp a year"
+        },
+        "chaleur": {
+          "question": "Is it hotter than before?",
+          "reponse": "in {{annee}} in {{wilaya}}, compared with the 1991–2020 average (estimate)",
+          "bulle": "{{valeur}} °C",
+          "normale": "1991–2020 average"
+        },
+        "vie": {
+          "question": "How long do people live in Algeria?",
+          "reponse": "years of life expectancy at birth in {{annee}}, up from {{debut}} in {{anneeDebut}} (UN estimates)",
+          "bulle": "{{valeur}} years",
+          "projection": "Projection"
+        },
+        "foot": {
+          "question": "How many goals for the Greens?",
+          "reponse": "goals scored by the Algerian team from {{debut}} to {{fin}}",
+          "bulle": "{{valeur}} goals in {{matchs}} matches",
+          "record": "Record in {{annee}}: {{valeur}} goals"
+        }
+      }
+    },
+    "chiffres": {
+      "titre": "The API in numbers",
+      "donnees": "datasets",
+      "lignes": "rows of data",
+      "cle": "key to request",
+      "formats": "formats: JSON, CSV, Excel, GeoJSON"
+    },
+    "galerie": {
+      "tous": "All",
+      "plus_one": "Show {{count}} more dataset",
+      "plus_other": "Show {{count}} more datasets",
+      "themes": "Filter by theme",
+      "copier": "Copy URL",
+      "copierDe": "Copy the API URL: {{titre}}",
+      "resultats_one": "{{count}} result",
+      "resultats_other": "{{count}} results"
+    },
+    "limites": "120 calls per minute, 30 for detailed records."
   },
   "thematiques": {
     "titre": "Themes",
