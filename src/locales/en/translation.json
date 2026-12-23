@@ -627,7 +627,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers. To avoid paying twice for the same computation, the answer to a general question may be kept for 7 days and served to other members, **without your account or the text of your question** (only a hashed fingerprint).\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers. To avoid paying twice for the same computation, the answer to a general question may be kept for 7 days and served to other members, **without your account or the text of your question** (only a hashed fingerprint). Without an account, DjazAI only answers simple questions, computed by our server: they are neither stored nor sent to an AI.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
         },
         {
           "id": "purpose",
@@ -1919,7 +1919,9 @@
       "directe": "Computed without AI · free",
       "memoire": "Answer already in memory · free",
       "modele": "Written by AI"
-    }
+    },
+    "details": "Details",
+    "detailsSource": "Details of the source “{{titre}}”"
   },
   "pageDjazai": {
     "metaTitre": "DjazAI · the assistant for Algerian data | data-dz",
@@ -1937,14 +1939,15 @@
     },
     "conversation": {
       "titre": "Chat with the data",
-      "texte": "Your conversations stay in this browser. 5 questions a day for each member.",
-      "accueilVisiteur": "Go ahead, ask your question. To read the answer, just sign in (it’s free).",
-      "reserve": "Answers for signed-in members · 5 questions a day"
+      "texte": "Your conversations stay in this browser.",
+      "accueilVisiteur": "Simple questions work without an account. For the others, just sign in (it’s free).",
+      "reserve": "Simple questions without an account · free sign-in for the others",
+      "ouvrir": "Open the conversation"
     },
     "verrou": {
-      "titre": "Your answer is ready",
-      "texte": "Sign in to see it with its sources. 5 free questions every day.",
-      "seConnecter": "Sign in to see the answer"
+      "titre": "This question needs the AI",
+      "texte": "DjazAI has to read and compare the data before answering. Sign in, it’s free: your question will be waiting here.",
+      "seConnecter": "Sign in to ask it"
     },
     "historique": {
       "titre": "Conversations",
@@ -1954,7 +1957,13 @@
       "toutEffacer": "Clear all history",
       "confirmerEffacer": "Delete all your conversations from this browser?",
       "local": "Saved only in this browser, never on our servers."
-    }
+    },
+    "placeholder": "Ask your question…",
+    "suggestionsLibres": [
+      "How many pharmacies in Oran?",
+      "Which wilaya has the most mosques?",
+      "What is the population of Béjaïa?"
+    ]
   },
   "analytics": {
     "titre": "Analytics",

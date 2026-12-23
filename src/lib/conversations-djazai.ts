@@ -17,7 +17,7 @@ export interface MessageConversation {
   cout?: number | null;
   /** Message d'erreur affiché à la place d'une réponse : jamais renvoyé à l'API. */
   erreur?: boolean;
-  /** Réponse réservée aux membres (visiteur) : rien n'a été demandé à l'API. */
+  /** Question d'un visiteur qui demande l'IA : une invitation à se connecter remplace la réponse. */
   verrouille?: boolean;
 }
 

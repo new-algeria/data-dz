@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef } from "react";
-import { ArrowDown, RotateCcw } from "lucide-react";
+import { useCallback, useEffect, useRef, type FormEvent } from "react";
+import { ArrowDown, ArrowUp, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
 import { BLEU_DJAZAI } from "@/lib/sections";
+import { cn } from "@/lib/utils";
 import { ScenePilule } from "./ScenePilule";
 
 /** Durée de l'ouverture de la pilule, comme dans la maquette d'origine. */
@@ -47,10 +48,22 @@ const VOILE = [
 /**
  * Hero de la page DjazAI : le mot « DJAZ AI » s'écarte sur un trait fin qui s'ouvre en pilule
  * (scène du Sahara au coucher du soleil). Fond papier avec de longues courbes blanches, bandeau du haut
- * qui descend, pied qui monte (paragraphe avec lettrine, filet, bouton noir). Une seule chronologie
+ * qui descend, champ pour poser sa question tout de suite (avec trois exemples), pied qui monte (filet, paragraphe
+ * avec lettrine). DjazAI fermé : le bouton noir remplace le champ. Une seule chronologie
  * Web Animations de 2,1 s, rejouable ; « réduire les animations » montre directement l'état final.
  */
-export const HeroDjazAI = ({ versConversation }: { versConversation: () => void }) => {
+interface ProprietesHero {
+  versConversation: () => void;
+  /** Texte partagé avec le champ de la conversation. */
+  question: string;
+  onQuestion: (question: string) => void;
+  onEnvoyer: (question: string) => void;
+  suggestions: string[];
+  /** DjazAI fermé pour ce visiteur : pas de champ. */
+  ferme: boolean;
+}
+
+export const HeroDjazAI = ({ versConversation, question, onQuestion, onEnvoyer, suggestions, ferme }: ProprietesHero) => {
   const { t } = useTranslation();
   const piluleRef = useRef<HTMLSpanElement>(null);
   const voileRef = useRef<HTMLSpanElement>(null);
@@ -99,6 +112,11 @@ export const HeroDjazAI = ({ versConversation }: { versConversation: () => void 
     }
   };
 
+  const soumettre = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (question.trim()) onEnvoyer(question);
+  };
+
   return (
     <section
       aria-labelledby="titre-djazai"
@@ -136,12 +154,12 @@ export const HeroDjazAI = ({ versConversation }: { versConversation: () => void 
       </div>
 
       {/* Le mot. Toujours de gauche à droite (c'est un nom), y compris en arabe. */}
-      <div className="flex flex-1 items-center justify-center px-4 py-8">
+      <div className="flex flex-1 flex-col items-center justify-center gap-7 px-4 py-6 sm:gap-10 sm:py-8">
         <h1
           id="titre-djazai"
           dir="ltr"
           aria-label="DjazAI"
-          className="flex select-none flex-col items-center font-extrabold leading-[0.9] [font-family:Inter,ui-sans-serif,system-ui,sans-serif] [font-size:min(19.6vh,24vw)] [letter-spacing:-0.045em] min-[721px]:flex-row min-[721px]:[font-size:min(19.6vh,13.2vw)]"
+          className="flex select-none flex-col items-center font-extrabold leading-[0.9] [font-family:Inter,ui-sans-serif,system-ui,sans-serif] [font-size:min(12.5vh,22vw)] [letter-spacing:-0.045em] min-[721px]:flex-row min-[721px]:[font-size:min(19.6vh,13.2vw)]"
         >
           <span aria-hidden>DJAZ</span>
           <span
@@ -154,12 +172,57 @@ export const HeroDjazAI = ({ versConversation }: { versConversation: () => void 
           </span>
           <span aria-hidden style={{ color: BLEU_DJAZAI }}>AI</span>
         </h1>
+
+        {!ferme && (
+          <div className="w-full max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-700 [animation-delay:250ms] [animation-fill-mode:both] motion-reduce:animate-none">
+            <form
+              onSubmit={soumettre}
+              className="flex items-center gap-2 rounded-full border border-neutral-950/10 bg-white p-1.5 ps-5 shadow-xl shadow-neutral-950/10 focus-within:ring-2 focus-within:ring-[#2f80ed] dark:border-white/15 dark:bg-neutral-900"
+            >
+              <input
+                type="text"
+                value={question}
+                onChange={(event) => onQuestion(event.target.value)}
+                placeholder={t("pageDjazai.placeholder")}
+                aria-label={t("ia.question")}
+                maxLength={1200}
+                enterKeyHint="send"
+                autoComplete="off"
+                // Champ vide : sens de la page, sinon les points de suspension passent du mauvais côté en arabe.
+                dir={question ? "auto" : undefined}
+                className="h-11 min-w-0 flex-1 !border-0 !bg-transparent !p-0 text-base text-neutral-950 !shadow-none !outline-none !ring-0 placeholder:text-neutral-500 dark:text-white dark:placeholder:text-neutral-400"
+              />
+              <button
+                type="submit"
+                disabled={!question.trim()}
+                aria-label={t("ia.envoyer")}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition-[transform,opacity] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f80ed] focus-visible:ring-offset-2 disabled:opacity-40 disabled:hover:scale-100 motion-reduce:transition-none"
+                style={{ backgroundColor: BLEU_DJAZAI }}
+              >
+                <ArrowUp className="h-5 w-5" aria-hidden />
+              </button>
+            </form>
+            <ul className="mt-3 flex flex-wrap justify-center gap-2">
+              {suggestions.map((suggestion) => (
+                <li key={suggestion}>
+                  <button
+                    type="button"
+                    onClick={() => onEnvoyer(suggestion)}
+                    className="rounded-full border border-neutral-950/15 bg-white/60 px-3.5 py-2 text-start text-[13px] text-neutral-800 transition-colors hover:border-[#2f80ed] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f80ed] dark:border-white/15 dark:bg-white/5 dark:text-neutral-200 dark:hover:bg-white/10"
+                  >
+                    {suggestion}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
-      {/* Pied, qui monte : paragraphe avec lettrine, filet, bouton noir. */}
+      {/* Pied, qui monte : filet, paragraphe avec lettrine, rejouer (et bouton noir si DjazAI est fermé). */}
       <div className="mx-auto w-full max-w-7xl px-4 pb-6 animate-in fade-in slide-in-from-bottom-6 duration-700 [animation-delay:400ms] [animation-fill-mode:both] motion-reduce:animate-none sm:px-8 sm:pb-8">
         <div className="h-px w-full bg-neutral-950/20 dark:bg-white/15" />
-        <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className={cn("mt-5 flex gap-5 md:flex-row md:items-end md:justify-between", ferme ? "flex-col" : "items-end")}>
           <p className="max-w-xl text-[15px] leading-relaxed text-neutral-700 ltr:first-letter:float-start ltr:first-letter:me-2 ltr:first-letter:mt-1 ltr:first-letter:text-5xl ltr:first-letter:font-extrabold ltr:first-letter:leading-[0.8] ltr:first-letter:text-neutral-950 dark:text-neutral-300 ltr:dark:first-letter:text-white sm:text-base">
             {t("pageDjazai.intro")}
           </p>
@@ -173,14 +236,14 @@ export const HeroDjazAI = ({ versConversation }: { versConversation: () => void 
             >
               <RotateCcw className="h-4 w-4" aria-hidden />
             </button>
-            <button
+            {ferme && <button
               type="button"
               onClick={versConversation}
               className="inline-flex h-12 items-center gap-2 rounded-full bg-neutral-950 px-6 text-sm font-semibold text-white shadow-lg shadow-neutral-950/20 transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 motion-reduce:transition-none dark:bg-white dark:text-neutral-950"
             >
               {t("pageDjazai.commencer")}
               <ArrowDown className="h-4 w-4" aria-hidden />
-            </button>
+            </button>}
           </div>
         </div>
       </div>

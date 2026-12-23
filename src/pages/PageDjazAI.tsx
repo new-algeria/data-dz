@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
+  ArrowLeft,
   History,
   LoaderCircle,
-  Lock,
   LogIn,
   MessageSquarePlus,
   Send,
@@ -19,10 +19,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { SOURCES_ACCUEIL, type SourceBandeau } from "@/components/accueil/sources-accueil";
 import { EnTravauxDjazAI } from "@/components/djazai/EnTravauxDjazAI";
 import { HeroDjazAI } from "@/components/djazai/HeroDjazAI";
-import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
+import { AvatarDjazAI, BadgeQuota, ComplementsReponse, IndicateurReflexion, NomDjazAI, ReponseMarkdown } from "@/components/djazai/ContenuDjazAI";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { useLangue } from "@/hooks/use-langue";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { usePleinEcran } from "@/hooks/use-plein-ecran";
 import { ErreurApi } from "@/lib/api";
 import { ilYA } from "@/lib/carte-catalogue";
 import {
@@ -38,58 +40,43 @@ import {
   type ConversationDjazAI,
   type MessageConversation,
 } from "@/lib/conversations-djazai";
-import { chargerQuotaDjazAI, cleErreurDjazAI, contenuReponse, defilerVersEchange, interrogerDjazAI, peutPoser, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
+import { chargerQuotaDjazAI, cleErreurDjazAI, contenuReponse, defilerVersEchange, demandeConnexion, interrogerDjazAI, peutPoser, quotaApresLimite, type QuotaDjazAI } from "@/lib/djazai";
 import { avecSuite, routes } from "@/lib/routes";
+import { BLEU_DJAZAI } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
-/** Ancre de la conversation (bouton du hero, retour après connexion). */
+/** Ancre de la conversation (retour après connexion). Sur téléphone, elle l'ouvre en plein écran : « Retour » la ferme. */
 const ANCRE_CONVERSATION = "chat";
-/** Durée de l'animation « je cherche » montrée à un visiteur avant la réponse verrouillée. */
-const DUREE_REFLEXION_VISITEUR = 2600;
+
+const BOUTON_EN_TETE =
+  "flex h-14 w-11 shrink-0 items-center justify-center text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2f80ed] disabled:opacity-50";
 
 /** Motif d'étoiles à huit branches, discret, en fond de la section conversation (clin d'œil au zellige). */
 const MOTIF_ZELLIGE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23047857' stroke-width='1'%3E%3Cpath d='M28 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E\")";
 
-/** Réponse réservée aux membres : texte flouté (simples barres, aucun faux contenu) et invitation à se connecter. */
-const ReponseVerrouillee = ({ suite }: { suite: string }) => {
+/** Question d'un visiteur qui demande l'IA : on le dit franchement (rien n'a été calculé) et on l'invite à se connecter. */
+const InvitationConnexion = ({ suite }: { suite: string }) => {
   const { t } = useTranslation();
   return (
-    <div className="relative isolate overflow-hidden rounded-2xl rounded-ss-md border border-border bg-card shadow-sm">
-      {/* Fond : fausses lignes floutées qui remplissent toute la carte, sous l'invitation. */}
-      <div className="absolute inset-0 -z-10 space-y-2.5 px-4 py-4 blur-[3px]" aria-hidden>
-        {["w-11/12", "w-full", "w-4/5", "w-10/12", "w-2/3", "w-full", "w-3/4", "w-11/12", "w-1/2"].map((largeur, index) => (
-          <div key={index} className={cn("h-3 rounded-full bg-gradient-to-r from-emerald-200 via-muted to-amber-100 dark:from-emerald-900/70 dark:via-muted dark:to-amber-900/40", largeur)} />
-        ))}
-        <div className="flex gap-2 pt-2">
-          <div className="h-14 w-20 rounded-lg bg-emerald-100 dark:bg-emerald-950" />
-          <div className="h-14 flex-1 rounded-lg bg-muted" />
-        </div>
-      </div>
-      <div className="flex justify-center bg-gradient-to-b from-card/30 via-card/75 to-card/95 px-4 py-6">
-        <div className="max-w-sm text-center animate-in fade-in zoom-in-95 duration-500 motion-reduce:animate-none">
-          <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-neutral-950 text-white shadow-lg dark:bg-white dark:text-neutral-950">
-            <Lock className="h-5 w-5" aria-hidden />
-          </span>
-          <p className="text-base font-bold text-foreground">{t("pageDjazai.verrou.titre")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t("pageDjazai.verrou.texte")}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <Link
-              to={avecSuite(routes.connexion, suite)}
-              className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
-            >
-              <LogIn className="h-4 w-4" aria-hidden />
-              {t("pageDjazai.verrou.seConnecter")}
-            </Link>
-            <Link
-              to={avecSuite(routes.inscription, suite)}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-            >
-              <UserPlus className="h-4 w-4" aria-hidden />
-              {t("ia.creerCompte")}
-            </Link>
-          </div>
-        </div>
+    <div className="rounded-2xl rounded-ss-md border border-border bg-card px-4 py-4 shadow-sm">
+      <p className="text-base font-bold text-foreground">{t("pageDjazai.verrou.titre")}</p>
+      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pageDjazai.verrou.texte")}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link
+          to={avecSuite(routes.connexion, suite)}
+          className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+        >
+          <LogIn className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
+          {t("pageDjazai.verrou.seConnecter")}
+        </Link>
+        <Link
+          to={avecSuite(routes.inscription, suite)}
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+        >
+          <UserPlus className="h-4 w-4" aria-hidden />
+          {t("ia.creerCompte")}
+        </Link>
       </div>
     </div>
   );
@@ -112,7 +99,7 @@ const BulleMessage = ({ message, suite }: { message: MessageConversation; suite:
         <AvatarDjazAI className="mt-0.5 h-8 w-8" />
         <div className="min-w-0 flex-1 space-y-3">
           {message.verrouille ? (
-            <ReponseVerrouillee suite={suite} />
+            <InvitationConnexion suite={suite} />
           ) : message.erreur ? (
             <p className="rounded-2xl rounded-ss-md border border-amber-300/70 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
               {message.contenu}
@@ -205,9 +192,10 @@ const SectionSources = () => {
 
 /**
  * Page DjazAI (`/djazai`) : hero animé, sources, puis une conversation en grand avec l'historique
- * gardé dans le navigateur. Membre connecté : vraie réponse de l'API (5 questions par jour, admin sans limite).
- * Visiteur : la question s'affiche et l'assistant « réfléchit », mais rien n'est envoyé ; la réponse
- * reste verrouillée derrière « Se connecter », et la question est reprise après la connexion.
+ * gardé dans le navigateur ; sur téléphone, la conversation s'ouvre en plein écran (`#chat`).
+ * Le champ du hero et celui de la conversation partagent le même texte.
+ * Visiteur : l'API répond aux questions simples (calculées sans IA) ; pour les autres, une invitation à se
+ * connecter, et la question est reprise après la connexion.
  */
 export default function PageDjazAI() {
   const { t } = useTranslation();
@@ -228,22 +216,46 @@ export default function PageDjazAI() {
   /** Compte dont les conversations sont chargées : on n'écrit rien avant de les avoir lues. */
   const [chargeesPour, setChargeesPour] = useState<string | null | undefined>(undefined);
 
+  const emplacement = useLocation();
+  const naviguer = useNavigate();
+  const telephone = useIsMobile();
+  /** Conversation ouverte en plein écran : téléphone seulement, jamais pendant les travaux (rien à y faire). */
+  const ouverteEnGrand = !ferme && emplacement.hash === `#${ANCRE_CONVERSATION}`;
+  const pleinEcran = telephone && ouverteEnGrand;
+
   const sectionRef = useRef<HTMLElement>(null);
   const filRef = useRef<HTMLDivElement>(null);
   const champRef = useRef<HTMLTextAreaElement>(null);
-  const minuteurVisiteur = useRef<number>();
+  const panneauRef = useRef<HTMLDivElement>(null);
 
-  const suggestions = t("ia.suggestions", { returnObjects: true }) as string[];
   const etapes = t("ia.etapesChargement", { returnObjects: true }) as string[];
   const suite = `${routes.djazai}#${ANCRE_CONVERSATION}`;
   const conversation = conversations.find((element) => element.id === conversationId);
   const messages = conversation?.messages ?? [];
   const visiteur = !chargementAuth && !session;
+  // Visiteur : seulement des questions qui marchent sans compte.
+  const suggestions = t(session ? "ia.suggestions" : "pageDjazai.suggestionsLibres", { returnObjects: true }) as string[];
+
+  const fermerPleinEcran = useCallback(() => {
+    // Ouverte depuis la page : « Retour » du navigateur ; arrivée directe sur #chat : on enlève l'ancre.
+    if ((emplacement.state as { depuisPage?: boolean } | null)?.depuisPage) naviguer(-1);
+    else naviguer({ pathname: routes.djazai, search: emplacement.search }, { replace: true });
+  }, [emplacement.state, emplacement.search, naviguer]);
+  const zoneVisible = usePleinEcran(pleinEcran, fermerPleinEcran);
+
+  useEffect(() => {
+    if (pleinEcran) panneauRef.current?.focus({ preventScroll: true });
+    else setHistoriqueOuvert(false);
+  }, [pleinEcran]);
 
   const versConversation = useCallback(() => {
+    if (telephone && !ferme) {
+      naviguer({ search: emplacement.search, hash: ANCRE_CONVERSATION }, { state: { depuisPage: true } });
+      return;
+    }
     sectionRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     window.setTimeout(() => champRef.current?.focus({ preventScroll: true }), 500);
-  }, []);
+  }, [telephone, ferme, naviguer, emplacement.search]);
 
   // Conversations du compte (ou du visiteur), relues à chaque changement de compte.
   useEffect(() => {
@@ -295,12 +307,10 @@ export default function PageDjazAI() {
     void rechargerQuota();
   }, [chargementAuth, utilisateurId, rechargerQuota, ferme]);
 
-  useEffect(() => () => window.clearTimeout(minuteurVisiteur.current), []);
-
   // Le fil défile jusqu'à la dernière question (sans faire défiler la page).
   useEffect(() => {
     defilerVersEchange(filRef.current);
-  }, [messages.length, envoiEnCours]);
+  }, [messages.length, envoiEnCours, pleinEcran]);
 
   useEffect(() => {
     if (!envoiEnCours) return;
@@ -333,27 +343,29 @@ export default function PageDjazAI() {
     setEnvoiEnCours(true);
     ajouter(id, { id: nouvelIdentifiant(), role: "user", contenu: texte });
 
-    // Visiteur : aucune requête, seulement l'animation, puis la réponse verrouillée.
-    if (!session) {
-      ecrireQuestionEnAttente(stockageNavigateur(), texte);
-      minuteurVisiteur.current = window.setTimeout(() => {
-        ajouter(id, { id: nouvelIdentifiant(), role: "assistant", contenu: "", verrouille: true });
-        setEnvoiEnCours(false);
-      }, DUREE_REFLEXION_VISITEUR);
-      return;
-    }
-
     try {
       const resultat = await interrogerDjazAI(texte, historique, slugs);
-      setQuota(resultat.quota);
+      if (resultat.quota) setQuota(resultat.quota);
       ajouter(id, { id: nouvelIdentifiant(), role: "assistant", ...contenuReponse(resultat) });
     } catch (erreur) {
+      if (demandeConnexion(erreur, Boolean(session))) {
+        ecrireQuestionEnAttente(stockageNavigateur(), texte);
+        ajouter(id, { id: nouvelIdentifiant(), role: "assistant", contenu: "", verrouille: true });
+        return;
+      }
       if (erreur instanceof ErreurApi && erreur.code === "assistant_daily_limit") setQuota((courant) => quotaApresLimite(courant, erreur));
       if (erreur instanceof ErreurApi && erreur.code === "assistant_quota_unavailable") setErreurQuota(true);
       ajouter(id, { id: nouvelIdentifiant(), role: "assistant", contenu: t(cleErreurDjazAI(erreur)), erreur: true });
     } finally {
       setEnvoiEnCours(false);
     }
+  };
+
+  /** Question posée depuis le hero : envoyée si possible, sinon gardée dans le champ de la conversation (qui dit pourquoi). */
+  const envoyerDepuisHero = (valeur: string) => {
+    if (champBloque) setQuestion(valeur);
+    else void envoyer(valeur);
+    versConversation();
   };
 
   const soumettre = (event: FormEvent<HTMLFormElement>) => {
@@ -373,7 +385,8 @@ export default function PageDjazAI() {
     setConversationId(nouvelIdentifiant());
     setQuestion("");
     setHistoriqueOuvert(false);
-    champRef.current?.focus();
+    // Sur téléphone, le clavier cacherait les exemples.
+    if (!telephone) champRef.current?.focus();
   };
 
   const ouvrirConversation = (id: string) => {
@@ -448,20 +461,30 @@ export default function PageDjazAI() {
   return (
     <>
       <CustomMetaTags title={t("pageDjazai.metaTitre")} description={t("pageDjazai.metaDescription")} path={routes.djazai} image={`${URL_SITE_PUBLIC}/og-djazai.jpg`} />
-      <Navbar />
+      <div data-fond-plein-ecran><Navbar /></div>
       <main>
-        <HeroDjazAI versConversation={versConversation} />
-        <SectionSources />
+        <div data-fond-plein-ecran>
+          <HeroDjazAI
+            versConversation={versConversation}
+            question={question}
+            onQuestion={setQuestion}
+            onEnvoyer={envoyerDepuisHero}
+            suggestions={suggestions}
+            ferme={ferme}
+          />
+          <SectionSources />
+        </div>
 
         <section
           ref={sectionRef}
           id={ANCRE_CONVERSATION}
           aria-labelledby="titre-conversation-djazai"
-          className="relative scroll-mt-16 bg-muted/40 py-10 sm:py-14"
+          // Marge basse : la hauteur du fennec du pied de page, qui dépasse sur la section.
+          className="relative scroll-mt-16 bg-muted/40 pb-36 pt-10 sm:pt-14 md:pb-48"
         >
           <div className="pointer-events-none absolute inset-0 opacity-[0.07] dark:opacity-[0.12]" style={{ backgroundImage: MOTIF_ZELLIGE }} aria-hidden />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-8">
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div data-fond-plein-ecran className="mb-5 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 id="titre-conversation-djazai" className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                   {t("pageDjazai.conversation.titre")}
@@ -472,28 +495,79 @@ export default function PageDjazAI() {
                 type="button"
                 onClick={() => setHistoriqueOuvert((ouvert) => !ouvert)}
                 aria-expanded={historiqueOuvert}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm lg:hidden"
+                className={cn("inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm lg:hidden", !ferme && "max-md:hidden")}
               >
                 <History className="h-4 w-4" aria-hidden />
                 {t("pageDjazai.historique.bouton", { count: conversations.length })}
               </button>
             </div>
 
-            <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+            {/* Téléphone : la conversation s'ouvre en plein écran depuis ce bouton (ou depuis le hero). */}
+            {!ferme && (
+              <button
+                type="button"
+                data-fond-plein-ecran
+                onClick={versConversation}
+                className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-4 text-start shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f80ed] md:hidden"
+              >
+                <AvatarDjazAI className="h-11 w-11" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold text-foreground">{t("pageDjazai.conversation.ouvrir")}</span>
+                  <span dir="auto" className="block truncate text-sm text-muted-foreground">{conversations[0]?.titre || t("ia.bienvenue")}</span>
+                </span>
+                <ArrowLeft className="h-5 w-5 shrink-0 -scale-x-100 text-muted-foreground rtl:scale-x-100" aria-hidden />
+              </button>
+            )}
+
+            <div
+              ref={panneauRef}
+              tabIndex={-1}
+              {...(pleinEcran ? { role: "dialog", "aria-modal": true, "aria-label": "DjazAI" } : {})}
+              style={pleinEcran ? zoneVisible : undefined}
+              className={cn(
+                "grid gap-4 outline-none lg:grid-cols-[260px_minmax(0,1fr)]",
+                !ferme && (ouverteEnGrand ? "max-md:fixed max-md:inset-x-0 max-md:top-0 max-md:z-50 max-md:block max-md:h-[100dvh] max-md:bg-background" : "max-md:hidden"),
+              )}
+            >
               <aside
                 aria-label={t("pageDjazai.historique.titre")}
-                className={cn("rounded-2xl border border-border bg-card p-3 shadow-sm lg:block", historiqueOuvert ? "block" : "hidden")}
+                className={cn(
+                  "rounded-2xl border border-border bg-card p-3 shadow-sm lg:block",
+                  historiqueOuvert ? "block" : "hidden",
+                  ouverteEnGrand && "max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:top-[calc(3.5rem+env(safe-area-inset-top))] max-md:z-10 max-md:overflow-y-auto max-md:rounded-none max-md:border-0 max-md:p-4",
+                )}
               >
                 {listeConversations}
               </aside>
 
-              <div className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-xl shadow-emerald-950/5">
-                {/* Liseré vert, blanc, rouge en haut du panneau. */}
-                <div className="flex h-1.5" aria-hidden>
-                  <span className="flex-1 bg-[#006233]" />
-                  <span className="flex-1 bg-white dark:bg-neutral-200" />
-                  <span className="w-10 bg-[#d21034]" />
-                </div>
+              <div className={cn(
+                "flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-background shadow-xl shadow-blue-950/5",
+                ouverteEnGrand && "max-md:h-full max-md:rounded-none max-md:border-0 max-md:shadow-none",
+              )}>
+                <div className={cn("h-1 shrink-0", ouverteEnGrand && "max-md:hidden")} style={{ backgroundColor: BLEU_DJAZAI }} aria-hidden />
+
+                {/* En-tête du plein écran (téléphone) : retour, historique, nouvelle conversation. */}
+                {ouverteEnGrand && (
+                  <div className="flex shrink-0 items-center gap-1 border-b border-border px-1.5 pt-[env(safe-area-inset-top)] md:hidden">
+                    <button type="button" onClick={fermerPleinEcran} aria-label={t("ia.fermer")} className={BOUTON_EN_TETE}>
+                      <ArrowLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden />
+                    </button>
+                    <AvatarDjazAI className="h-8 w-8" />
+                    <NomDjazAI className="ms-1 flex-1 text-start text-lg font-bold tracking-tight" />
+                    <button
+                      type="button"
+                      onClick={() => setHistoriqueOuvert((ouvert) => !ouvert)}
+                      aria-expanded={historiqueOuvert}
+                      aria-label={t("pageDjazai.historique.bouton", { count: conversations.length })}
+                      className={BOUTON_EN_TETE}
+                    >
+                      <History className="h-5 w-5" aria-hidden />
+                    </button>
+                    <button type="button" onClick={nouvelleConversation} disabled={envoiEnCours} aria-label={t("ia.nouvelle")} className={BOUTON_EN_TETE}>
+                      <MessageSquarePlus className="h-5 w-5" aria-hidden />
+                    </button>
+                  </div>
+                )}
 
                 <div
                   ref={filRef}
@@ -503,7 +577,8 @@ export default function PageDjazAI() {
                   className={cn(
                     "min-h-[380px] space-y-5 overflow-y-auto overscroll-contain px-3 py-5 sm:px-6",
                     // En travaux, sans conversation à relire : la zone prend la hauteur du message (rien de coupé).
-                    ferme && messages.length === 0 ? "" : "h-[min(62vh,620px)]"
+                    ferme && messages.length === 0 ? "" : "h-[min(62vh,620px)]",
+                    ouverteEnGrand && "max-md:h-auto max-md:min-h-0 max-md:flex-1",
                   )}
                 >
                   {ferme && messages.length === 0 ? (
@@ -516,7 +591,7 @@ export default function PageDjazAI() {
                       {t("ia.verificationConnexion")}
                     </div>
                   ) : messages.length === 0 ? (
-                    <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center text-center">
+                    <div className="mx-auto flex min-h-full max-w-xl flex-col items-center justify-center text-center">
                       <AvatarDjazAI className="mb-4 h-16 w-16" />
                       <p className="text-lg font-bold text-foreground">{t("ia.bienvenue")}</p>
                       <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -557,7 +632,7 @@ export default function PageDjazAI() {
                   )}
                 </div>
 
-                <div className="border-t border-border bg-card/60 px-3 pb-3 pt-3 sm:px-5">
+                <div className="shrink-0 border-t border-border bg-card/60 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:px-5">
                   <div className="mb-2 flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
                     {ferme ? (
                       <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 font-medium text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">
@@ -566,7 +641,6 @@ export default function PageDjazAI() {
                       </span>
                     ) : visiteur ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
-                        <Lock className="h-3.5 w-3.5" aria-hidden />
                         {t("pageDjazai.conversation.reserve")}
                       </span>
                     ) : quota ? (
@@ -586,7 +660,7 @@ export default function PageDjazAI() {
                       value={question}
                       onChange={(event) => setQuestion(event.target.value)}
                       onKeyDown={toucheQuestion}
-                      placeholder={ferme ? t("ia.travaux.placeholder") : t("ia.question")}
+                      placeholder={ferme ? t("ia.travaux.placeholder") : t("pageDjazai.placeholder")}
                       aria-label={t("ia.question")}
                       maxLength={1200}
                       rows={1}
@@ -609,7 +683,7 @@ export default function PageDjazAI() {
           </div>
         </section>
       </main>
-      <Footer />
+      <div data-fond-plein-ecran><Footer /></div>
     </>
   );
 }

@@ -4,7 +4,7 @@ import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
 import { ErreurApi } from "./api";
 import { historiquePourApi } from "./conversations-djazai";
-import { cheminInterne, cleErreurDjazAI, contenuReponse, montantDollars } from "./djazai";
+import { cheminInterne, cleErreurDjazAI, contenuReponse, demandeConnexion, montantDollars } from "./djazai";
 
 describe("DjazAI", () => {
   it("annonce la limite financière du mois, et pas une simple indisponibilité", () => {
@@ -41,5 +41,20 @@ describe("DjazAI", () => {
 
   it("coupe les longs messages de l'historique", () => {
     expect(historiquePourApi([{ id: "1", role: "assistant", contenu: "x".repeat(5000) }])[0].content).toHaveLength(1200);
+  });
+
+  it("invite un visiteur à se connecter quand sa question demande l'IA, jamais un membre", () => {
+    const refus = new ErreurApi(401, "assistant_login_required", "x");
+    expect(demandeConnexion(refus, false)).toBe(true);
+    // API pas encore à jour : elle demande un compte pour tout.
+    expect(demandeConnexion(new ErreurApi(401, "authentication_required", "x"), false)).toBe(true);
+    expect(demandeConnexion(new ErreurApi(429, "rate_limited", "x"), false)).toBe(false);
+    expect(demandeConnexion(refus, true)).toBe(false);
+    expect(cleErreurDjazAI(refus)).toBe("ia.sessionExpiree");
+  });
+
+  it("propose aux visiteurs des exemples sans compte dans les trois langues, sans prétendre qu'une réponse est prête", () => {
+    for (const textes of [fr, en, ar]) expect(textes.pageDjazai.suggestionsLibres).toHaveLength(3);
+    expect(fr.pageDjazai.verrou.titre).not.toContain("prête");
   });
 });
