@@ -103,7 +103,7 @@ export const BulleIA = () => {
 
     try {
       const resultat = await interrogerDjazAI(texte, historique, slugsPrecedents);
-      setQuota(resultat.quota);
+      if (resultat.quota) setQuota(resultat.quota);
       setMessages((courants) => [
         ...courants,
         { id: String(Date.now()) + "-assistant", role: "assistant", ...contenuReponse(resultat) },

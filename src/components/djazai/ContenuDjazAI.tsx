@@ -1,4 +1,5 @@
-import { ArrowRight, ExternalLink, ShieldCheck, Sparkles } from "lucide-react";
+import { useId, useState } from "react";
+import { ArrowRight, ChevronDown, ExternalLink, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -83,7 +84,7 @@ export const ComplementsReponse = ({ message, onOuvrir }: { message: MessageConv
   return (
     <div className="space-y-3 empty:hidden">
       <ImagesDjazAI images={images} zone={message.zone} onOuvrir={onOuvrir} />
-      <SourcesDjazAI sources={message.sources ?? []} zone={message.zone} dejaEnImage={images.map((image) => image.id)} onOuvrir={onOuvrir} />
+      <SourcesDjazAI sources={message.sources ?? []} zone={message.zone} onOuvrir={onOuvrir} />
       {cout !== null && message.mode && (
         <p className="text-xs text-muted-foreground">
           {t(`ia.mode.${message.mode}`)}
@@ -110,72 +111,63 @@ export const BadgeQuota = ({ quota, className }: { quota: QuotaDjazAI; className
   );
 };
 
-/** Fiches citées par une réponse : illustration (sauf si elle est déjà montrée en grand), formats, source, date, version, licence. */
-export const SourcesDjazAI = ({ sources, zone, dejaEnImage = [], onOuvrir }: { sources: SourceDjazAI[]; zone?: string | null; dejaEnImage?: string[]; onOuvrir?: () => void }) => {
+/** Une fiche citée, sur une ligne (titre et organisme source) ; formats, date, version et licence au clic sur la flèche. */
+const LigneSource = ({ source, zone, onOuvrir }: { source: SourceDjazAI; zone?: string | null; onOuvrir?: () => void }) => {
   const { t, i18n } = useTranslation();
+  const [ouverte, setOuverte] = useState(false);
+  const idDetails = useId();
+  const date = dateLisible(source.mis_a_jour_le, i18n.resolvedLanguage ?? "fr");
+  return (
+    <li>
+      <div className="flex items-center gap-1 pe-1 ps-3">
+        <Link to={routes.donnee(source.id, zone)} onClick={onOuvrir} className="group min-w-0 flex-1 py-2 focus-visible:outline-none">
+          <span className="block truncate text-[13px] font-semibold leading-snug text-foreground group-hover:underline group-focus-visible:underline">{source.titre}</span>
+          {source.source_nom && <span className="block truncate text-[11px] leading-snug text-muted-foreground">{source.source_nom}</span>}
+        </Link>
+        <button
+          type="button"
+          onClick={() => setOuverte((valeur) => !valeur)}
+          aria-expanded={ouverte}
+          aria-controls={idDetails}
+          aria-label={t("ia.detailsSource", { titre: source.titre })}
+          title={t("ia.details")}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f80ed]"
+        >
+          <ChevronDown className={cn("h-4 w-4 transition-transform motion-reduce:transition-none", ouverte && "rotate-180")} aria-hidden />
+        </button>
+      </div>
+      <div id={idDetails} hidden={!ouverte} className="px-3 pb-3 text-xs text-muted-foreground">
+        <div className="flex flex-wrap gap-x-3 gap-y-1">
+          {source.formats && source.formats.length > 0 && <span>{source.formats.slice(0, 4).join(" · ")}</span>}
+          {date && <span>{t("ia.misAJour")}: {date}</span>}
+          {source.version && <span>{t("ia.version")}: {source.version}</span>}
+          {source.licence_code && (
+            source.licence_url
+              ? <a href={source.licence_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t("ia.licence")}: {source.licence_code}</a>
+              : <span>{t("ia.licence")}: {source.licence_code}</span>
+          )}
+          {source.source_url && (
+            <a href={source.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-foreground">
+              {t("ia.sourceOfficielle")}
+              <ExternalLink className="h-3 w-3" aria-hidden />
+            </a>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+};
+
+/** Fiches citées par une réponse : une ligne chacune, pour laisser la place à la réponse. */
+export const SourcesDjazAI = ({ sources, zone, onOuvrir }: { sources: SourceDjazAI[]; zone?: string | null; onOuvrir?: () => void }) => {
+  const { t } = useTranslation();
   if (sources.length === 0) return null;
   return (
-    <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("ia.sources")}</p>
-      {sources.map((source, index) => {
-        const date = dateLisible(source.mis_a_jour_le, i18n.resolvedLanguage ?? "fr");
-        return (
-          <article
-            key={source.id}
-            className="animate-in fade-in slide-in-from-bottom-1 rounded-xl border border-border bg-card p-3 text-start shadow-sm duration-300 motion-reduce:animate-none"
-            style={{ animationDelay: `${Math.min(index, 4) * 60}ms` }}
-          >
-            <Link
-              to={routes.donnee(source.id, zone)}
-              onClick={onOuvrir}
-              className="group flex items-start gap-3 text-sm font-semibold text-emerald-800 hover:underline dark:text-emerald-300"
-            >
-              {!dejaEnImage.includes(source.id) && <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-emerald-50 dark:bg-emerald-950/60 sm:h-16 sm:w-24">
-                <Sparkles className="absolute inset-0 m-auto h-5 w-5 text-emerald-700/60 dark:text-emerald-300/60" aria-hidden />
-                {(source.illustration_url || source.image_url) && (
-                  <img
-                    src={source.illustration_url ?? source.image_url ?? undefined}
-                    alt={t("ia.apercuDataset", { titre: source.titre })}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(event) => { event.currentTarget.style.visibility = "hidden"; }}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
-                  />
-                )}
-              </span>}
-              <span className="min-w-0 flex-1">
-                <span className="block leading-snug">{source.titre}</span>
-                {source.formats && source.formats.length > 0 && (
-                  <span className="mt-1.5 flex flex-wrap gap-1">
-                    {source.formats.slice(0, 4).map((format) => (
-                      <span key={format} className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-                        {format}
-                      </span>
-                    ))}
-                  </span>
-                )}
-              </span>
-              <ExternalLink className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            </Link>
-            {source.source_nom && <p className="mt-2 text-xs text-muted-foreground">{t("ia.source")}: {source.source_nom}</p>}
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-              {date && <span>{t("ia.misAJour")}: {date}</span>}
-              {source.version && <span>{t("ia.version")}: {source.version}</span>}
-              {source.licence_code && (
-                source.licence_url
-                  ? <a href={source.licence_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t("ia.licence")}: {source.licence_code}</a>
-                  : <span>{t("ia.licence")}: {source.licence_code}</span>
-              )}
-            </div>
-            {source.source_url && (
-              <a href={source.source_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground">
-                {t("ia.sourceOfficielle")}
-                <ExternalLink className="h-3 w-3" aria-hidden />
-              </a>
-            )}
-          </article>
-        );
-      })}
+    <div>
+      <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{t("ia.sources")}</p>
+      <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card text-start">
+        {sources.map((source) => <LigneSource key={source.id} source={source} zone={zone} onOuvrir={onOuvrir} />)}
+      </ul>
     </div>
   );
 };

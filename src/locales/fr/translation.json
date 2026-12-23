@@ -627,7 +627,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs. Pour ne pas payer deux fois le même calcul, la réponse à une question générale peut être gardée 7 jours et resservie à d'autres membres, **sans votre compte ni le texte de votre question** (seulement une empreinte chiffrée).\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs. Pour ne pas payer deux fois le même calcul, la réponse à une question générale peut être gardée 7 jours et resservie à d'autres membres, **sans votre compte ni le texte de votre question** (seulement une empreinte chiffrée). Sans compte, DjazAI répond seulement aux questions simples, calculées par notre serveur : elles ne sont ni enregistrées, ni envoyées à une IA.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
         },
         {
           "id": "purpose",
@@ -1913,7 +1913,9 @@
       "directe": "Calculé sans IA · gratuit",
       "memoire": "Réponse déjà en mémoire · gratuit",
       "modele": "Rédigé par l’IA"
-    }
+    },
+    "details": "Détails",
+    "detailsSource": "Détails de la source « {{titre}} »"
   },
   "pageDjazai": {
     "metaTitre": "DjazAI · l’assistant des données algériennes | data-dz",
@@ -1931,14 +1933,15 @@
     },
     "conversation": {
       "titre": "Discute avec les données",
-      "texte": "Tes conversations restent dans ce navigateur. 5 questions par jour pour chaque membre.",
-      "accueilVisiteur": "Essaie : pose ta question. Pour lire la réponse, il suffit d’être connecté (c’est gratuit).",
-      "reserve": "Réponses réservées aux membres connectés · 5 questions par jour"
+      "texte": "Tes conversations restent dans ce navigateur.",
+      "accueilVisiteur": "Les questions simples marchent sans compte. Pour les autres, il suffit de te connecter (c’est gratuit).",
+      "reserve": "Questions simples sans compte · connexion gratuite pour les autres",
+      "ouvrir": "Ouvrir la conversation"
     },
     "verrou": {
-      "titre": "Ta réponse est prête",
-      "texte": "Connecte-toi pour la découvrir avec ses sources. 5 questions offertes chaque jour.",
-      "seConnecter": "Se connecter pour voir la réponse"
+      "titre": "Cette question demande l’IA",
+      "texte": "DjazAI doit lire et comparer les données avant de répondre. Connecte-toi, c’est gratuit : ta question t’attendra ici.",
+      "seConnecter": "Se connecter pour la poser"
     },
     "historique": {
       "titre": "Conversations",
@@ -1948,7 +1951,13 @@
       "toutEffacer": "Effacer tout l’historique",
       "confirmerEffacer": "Effacer toutes tes conversations de ce navigateur ?",
       "local": "Enregistrées seulement dans ce navigateur, jamais sur nos serveurs."
-    }
+    },
+    "placeholder": "Pose ta question…",
+    "suggestionsLibres": [
+      "Combien de pharmacies à Oran ?",
+      "Quelle wilaya a le plus de mosquées ?",
+      "Quelle est la population de Béjaïa ?"
+    ]
   },
   "analytics": {
     "titre": "Statistiques",

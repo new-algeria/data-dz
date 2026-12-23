@@ -56,7 +56,8 @@ export interface ReponseDjazAI {
   mode?: ModeDjazAI;
   /** Coût de la réponse, renvoyé à l'équipe seulement. */
   cout_usd?: number | null;
-  quota: QuotaDjazAI;
+  /** `null` pour un visiteur. */
+  quota: QuotaDjazAI | null;
 }
 
 export async function chargerQuotaDjazAI(): Promise<QuotaDjazAI> {
@@ -80,6 +81,9 @@ export async function interrogerDjazAI(
   });
 }
 
+/** Visiteur dont la question demande l'IA : l'API ne répond sans compte qu'aux questions simples, calculées sans IA. */
+export const demandeConnexion = (erreur: unknown, connecte: boolean) => !connecte && erreur instanceof ErreurApi && erreur.statut === 401;
+
 /** Clé i18n du message à afficher pour une erreur de DjazAI (même texte dans la bulle et sur la page). */
 export function cleErreurDjazAI(erreur: unknown): string {
   if (erreur instanceof ErreurApi) {
@@ -88,7 +92,8 @@ export function cleErreurDjazAI(erreur: unknown): string {
     if (erreur.code === "assistant_unconfigured") return "ia.erreurConfiguration";
     if (erreur.code === "assistant_daily_limit") return "ia.quotaAtteint";
     if (erreur.code === "assistant_quota_unavailable") return "ia.quotaIndisponible";
-    if (erreur.code === "authentication_required") return "ia.sessionExpiree";
+    // `assistant_login_required` chez un membre : sa session a expiré, l'API l'a pris pour un visiteur.
+    if (erreur.code === "authentication_required" || erreur.code === "assistant_login_required") return "ia.sessionExpiree";
     if (erreur.code === "assistant_capacity" || erreur.code === "rate_limited" || erreur.statut === 429 || erreur.statut === 503) {
       return "ia.erreurLimite";
     }
