@@ -1,13 +1,16 @@
-import { useId, useState } from "react";
-import { ArrowRight, ChevronDown, ExternalLink, ShieldCheck } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, ExternalLink, Mail, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link } from "react-router-dom";
+import { BoutonsConnexionSociale } from "@/components/auth/BoutonsConnexionSociale";
+import { Button } from "@/components/ui/button";
 import type { MessageConversation } from "@/lib/conversations-djazai";
-import { cheminInterne, montantDollars, type ImageDjazAI, type QuotaDjazAI, type SourceDjazAI } from "@/lib/djazai";
+import { cheminInterne, defilerVersEchange, montantDollars, type ImageDjazAI, type QuotaDjazAI, type SourceDjazAI } from "@/lib/djazai";
+import { QUESTIONS_DJAZAI, QUESTIONS_DJAZAI_ECOLE } from "@/lib/ecole-membre";
 import { urlIllustration } from "@/lib/illustrations";
-import { routes } from "@/lib/routes";
+import { avecSuite, routes } from "@/lib/routes";
 import { BLEU_DJAZAI, LOGO_DJAZAI } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
@@ -168,6 +171,56 @@ export const SourcesDjazAI = ({ sources, zone, onOuvrir }: { sources: SourceDjaz
       <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card text-start">
         {sources.map((source) => <LigneSource key={source.id} source={source} zone={zone} onOuvrir={onOuvrir} />)}
       </ul>
+    </div>
+  );
+};
+
+/**
+ * Question d'un visiteur qui demande l'IA : on le dit franchement (rien n'a été calculé), avec le fennec et la connexion
+ * directe (Google, Facebook, GitHub : ceux activés dans Supabase), comme pour un téléchargement.
+ * Retour dans la conversation de la page DjazAI, où la question gardée revient dans le champ.
+ */
+export const InvitationConnexion = ({ onOuvrir }: { onOuvrir?: () => void }) => {
+  const { t } = useTranslation();
+  const [erreur, setErreur] = useState<string | null>(null);
+  const suite = `${routes.djazai}#chat`;
+  const carteRef = useRef<HTMLDivElement>(null);
+
+  // Les boutons arrivent juste après la carte (réglages lus en ligne) : le fil redéfile pour qu'elle se voie en entier.
+  useEffect(() => {
+    const carte = carteRef.current;
+    if (!carte) return;
+    const observateur = new ResizeObserver(() => defilerVersEchange(carte.closest<HTMLElement>("[role=log]")));
+    observateur.observe(carte);
+    const minuteur = window.setTimeout(() => observateur.disconnect(), 2500);
+    return () => {
+      window.clearTimeout(minuteur);
+      observateur.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={carteRef} className="max-w-md rounded-2xl rounded-ss-md border border-border bg-card p-4 shadow-sm sm:p-5">
+      <div className="flex items-center gap-3">
+        <img src="/mascotte/fennec.webp" alt="" aria-hidden width={241} height={332} className="h-24 w-auto shrink-0 drop-shadow-md" />
+        <div className="min-w-0">
+          <p className="text-base font-bold leading-snug text-foreground">{t("pageDjazai.verrou.titre")}</p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t("pageDjazai.verrou.texte")}</p>
+        </div>
+      </div>
+      <div className="mt-4 space-y-3">
+        <BoutonsConnexionSociale suite={suite} surErreur={(cle) => setErreur(t(cle))} />
+        <Button asChild variant="ghost" className="h-11 w-full gap-2 text-muted-foreground hover:text-foreground">
+          <Link to={avecSuite(routes.connexion, suite)} onClick={onOuvrir}>
+            <Mail className="h-4 w-4" aria-hidden />
+            {t("telechargement.connexion.autreMode")}
+          </Link>
+        </Button>
+      </div>
+      {erreur && <p role="alert" className="mt-2 text-center text-sm text-destructive">{erreur}</p>}
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        {t("pageDjazai.verrou.quota", { base: QUESTIONS_DJAZAI, bonus: QUESTIONS_DJAZAI_ECOLE })}
+      </p>
     </div>
   );
 };
