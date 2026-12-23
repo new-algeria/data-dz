@@ -316,7 +316,7 @@ export default function PageDjazAI() {
     try {
       const resultat = await interrogerDjazAI(texte, historique, slugs);
       if (resultat.quota) setQuota(resultat.quota);
-      ajouter(id, { id: nouvelIdentifiant(), role: "assistant", ...contenuReponse(resultat) });
+      ajouter(id, { id: nouvelIdentifiant(), role: "assistant", ...contenuReponse(resultat, texte) });
     } catch (erreur) {
       if (demandeConnexion(erreur, Boolean(session))) {
         ecrireQuestionEnAttente(stockageNavigateur(), texte);
@@ -330,6 +330,16 @@ export default function PageDjazAI() {
       setEnvoiEnCours(false);
     }
   };
+
+  // « Demander à DjazAI » depuis la recherche ou une réponse partagée : la question arrive dans l'état de navigation
+  // (jamais dans l'adresse : un lien reçu ne doit pas pouvoir dépenser les questions d'un membre) et part toute seule.
+  const questionRecue = (emplacement.state as { question?: string } | null)?.question?.slice(0, 1200) ?? null;
+  useEffect(() => {
+    if (!questionRecue || champBloque || chargeesPour !== utilisateurId) return;
+    naviguer({ pathname: emplacement.pathname, search: emplacement.search, hash: emplacement.hash }, { replace: true, state: null });
+    void envoyer(questionRecue);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule fois, dès que la conversation est prête
+  }, [questionRecue, champBloque, chargeesPour, utilisateurId]);
 
   /** Question posée depuis le hero : envoyée si possible, sinon gardée dans le champ de la conversation (qui dit pourquoi). */
   const envoyerDepuisHero = (valeur: string) => {

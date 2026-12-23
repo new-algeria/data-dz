@@ -36,6 +36,8 @@ export const routes = {
   donneesIA: "/ai-datasets",
   thematiques: "/themes",
   djazai: "/djazai",
+  /** Réponse de DjazAI partagée par un lien public. */
+  reponsePartagee: (id: string) => `/djazai/answers/${encodeURIComponent(id)}`,
   wilayas: "/wilayas",
   /** Balade : galerie 3D des données. */
   balade: "/walk",

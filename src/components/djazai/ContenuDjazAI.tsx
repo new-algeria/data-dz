@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import { Link } from "react-router-dom";
 import { BoutonsConnexionSociale } from "@/components/auth/BoutonsConnexionSociale";
 import { Button } from "@/components/ui/button";
+import { BoutonPartageDjazAI } from "@/components/djazai/PartageDjazAI";
 import type { MessageConversation } from "@/lib/conversations-djazai";
 import { cheminInterne, defilerVersEchange, montantDollars, type ImageDjazAI, type QuotaDjazAI, type SourceDjazAI } from "@/lib/djazai";
 import { QUESTIONS_DJAZAI, QUESTIONS_DJAZAI_ECOLE } from "@/lib/ecole-membre";
@@ -79,15 +80,21 @@ export const ImagesDjazAI = ({ images, zone, onOuvrir }: { images: ImageDjazAI[]
   );
 };
 
-/** Sous une réponse : images, fiches citées et, pour l'équipe, ce qu'elle a coûté. */
-export const ComplementsReponse = ({ message, onOuvrir }: { message: MessageConversation; onOuvrir?: () => void }) => {
+/** Sous une réponse : images, fiches citées, partage et, pour l'équipe, ce qu'elle a coûté. `fiche` : donnée déjà affichée autour. */
+export const ComplementsReponse = ({ message, onOuvrir, fiche }: { message: MessageConversation; onOuvrir?: () => void; fiche?: string }) => {
   const { t, i18n } = useTranslation();
-  const images = message.images ?? [];
+  const autres = <T extends { id: string }>(liste: T[] | undefined) => (liste ?? []).filter((element) => element.id !== fiche);
+  const images = autres(message.images);
   const cout = message.cout ?? null;
   return (
     <div className="space-y-3 empty:hidden">
       <ImagesDjazAI images={images} zone={message.zone} onOuvrir={onOuvrir} />
-      <SourcesDjazAI sources={message.sources ?? []} zone={message.zone} onOuvrir={onOuvrir} />
+      <SourcesDjazAI sources={autres(message.sources)} zone={message.zone} onOuvrir={onOuvrir} />
+      {message.partage && (
+        <BoutonPartageDjazAI
+          reponse={{ ...message.partage, answer_markdown: message.contenu, slugs: (message.sources ?? []).map((source) => source.id), zone: message.zone ?? null }}
+        />
+      )}
       {cout !== null && message.mode && (
         <p className="text-xs text-muted-foreground">
           {t(`ia.mode.${message.mode}`)}
@@ -178,12 +185,11 @@ export const SourcesDjazAI = ({ sources, zone, onOuvrir }: { sources: SourceDjaz
 /**
  * Question d'un visiteur qui demande l'IA : on le dit franchement (rien n'a été calculé), avec le fennec et la connexion
  * directe (Google, Facebook, GitHub : ceux activés dans Supabase), comme pour un téléchargement.
- * Retour dans la conversation de la page DjazAI, où la question gardée revient dans le champ.
+ * Retour à `suite` (par défaut la conversation de la page DjazAI), où la question gardée revient dans le champ.
  */
-export const InvitationConnexion = ({ onOuvrir }: { onOuvrir?: () => void }) => {
+export const InvitationConnexion = ({ onOuvrir, suite = `${routes.djazai}#chat` }: { onOuvrir?: () => void; suite?: string }) => {
   const { t } = useTranslation();
   const [erreur, setErreur] = useState<string | null>(null);
-  const suite = `${routes.djazai}#chat`;
   const carteRef = useRef<HTMLDivElement>(null);
 
   // Les boutons arrivent juste après la carte (réglages lus en ligne) : le fil redéfile pour qu'elle se voie en entier.
