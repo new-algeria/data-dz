@@ -12,7 +12,6 @@
     "catalogue": "Catalogue des données",
     "monEspace": "Mon espace",
     "administration": "Administration",
-    "preferences": "Préférences",
     "langue": "Langue",
     "theme": "Thème",
     "api": "API",
@@ -22,7 +21,7 @@
     "rechercheChargement": "Chargement des données…",
     "aucunResultat": "Aucune donnée ne correspond.",
     "voirTousResultats": "Voir tous les résultats pour « {{terme}} »",
-    "avantagesCompte": "Crée ton compte gratuit pour suivre des données, commenter, proposer tes données et poser tes questions à DjazAI.",
+    "avantagesCompte": "Crée ton compte gratuit pour télécharger les données et poser toutes tes questions à DjazAI.",
     "groupeDonnees": "Données",
     "groupeMembres": "Membres",
     "groupeWilayas": "Wilayas",
@@ -34,7 +33,23 @@
     "reponseCarte": "Voir sur la carte",
     "reponseFiche": "Voir la donnée",
     "reponseContinuer": "Continuer avec DjazAI",
-    "demanderDjazai": "Demander à DjazAI"
+    "demanderDjazai": "Demander à DjazAI",
+    "voirProfil": "Voir mon profil",
+    "decouvrir": "Découvrir aussi",
+    "tuiles": {
+      "catalogue": "Catalogue",
+      "catalogueTexte": "Toutes les données",
+      "djazaiTexte": "Pose ta question",
+      "wilayaTexte": "Ses chiffres clés",
+      "baladeTexte": "La galerie en 3D"
+    },
+    "court": {
+      "favoris": "Favoris",
+      "propositions": "Propositions",
+      "mesProjets": "Mes projets",
+      "projets": "Projets",
+      "donneesIA": "Données IA"
+    }
   },
   "langue": {
     "choisir": "Choisir la langue"

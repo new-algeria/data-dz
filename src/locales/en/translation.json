@@ -12,7 +12,6 @@
     "catalogue": "Data catalogue",
     "monEspace": "My space",
     "administration": "Administration",
-    "preferences": "Preferences",
     "langue": "Language",
     "theme": "Theme",
     "api": "API",
@@ -22,7 +21,7 @@
     "rechercheChargement": "Loading datasets…",
     "aucunResultat": "No dataset matches.",
     "voirTousResultats": "See all results for “{{terme}}”",
-    "avantagesCompte": "Create your free account to follow datasets, comment, submit data and ask DjazAI your questions.",
+    "avantagesCompte": "Create your free account to download the data and ask DjazAI all your questions.",
     "groupeDonnees": "Datasets",
     "groupeMembres": "Members",
     "groupeWilayas": "Wilayas",
@@ -34,7 +33,23 @@
     "reponseCarte": "See on the map",
     "reponseFiche": "See the dataset",
     "reponseContinuer": "Continue with DjazAI",
-    "demanderDjazai": "Ask DjazAI"
+    "demanderDjazai": "Ask DjazAI",
+    "voirProfil": "View my profile",
+    "decouvrir": "Also discover",
+    "tuiles": {
+      "catalogue": "Catalogue",
+      "catalogueTexte": "All the data",
+      "djazaiTexte": "Ask your question",
+      "wilayaTexte": "Its key figures",
+      "baladeTexte": "The 3D gallery"
+    },
+    "court": {
+      "favoris": "Favourites",
+      "propositions": "Submissions",
+      "mesProjets": "My projects",
+      "projets": "Projects",
+      "donneesIA": "AI data"
+    }
   },
   "langue": {
     "choisir": "Choose language"
