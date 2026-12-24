@@ -12,6 +12,7 @@ import { LanguageSelector } from "./LanguageSelector";
 import { MenuUtilisateur } from "./auth/MenuUtilisateur";
 import { ClocheNotifications } from "./communaute/ClocheNotifications";
 import { MenuMobile } from "./MenuMobile";
+import { MenuExplorer } from "./menu/MenuExplorer";
 import { RechercheNavbar } from "./RechercheNavbar";
 import { useSection } from "@/hooks/use-section";
 import { VERT_DATA_DZ, type Section } from "@/lib/sections";
@@ -73,16 +74,19 @@ export const Navbar = () => {
             <NomSection section={section} />
           </Link>
         </div>
+        <div className="hidden shrink-0 md:block lg:ms-2">
+          <MenuExplorer />
+        </div>
 
         {/* Grands écrans : grande recherche (résultats en dessous) au centre. */}
         {(pathname !== routes.accueil || defile) && (
-          <div className="mx-4 hidden max-w-xl flex-1 md:block lg:mx-8">
+          <div className="mx-2 hidden max-w-xl flex-1 md:block lg:mx-6">
             <RechercheNavbar />
           </div>
         )}
 
         {/* À droite : langue (grand écran), thème, cloche, compte. Petits écrans : loupe, thème, cloche, avatar ou hamburger. */}
-        <div className="flex shrink-0 items-center gap-1 lg:gap-1.5">
+        <div className="ms-auto flex shrink-0 items-center gap-1 lg:gap-1.5">
           <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setRechercheOuverte(true)} aria-label={t("navbar.rechercher")}>
             <Search className="h-5 w-5" />
           </Button>
