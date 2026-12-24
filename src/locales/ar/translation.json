@@ -16,7 +16,6 @@
     "catalogue": "فهرس البيانات",
     "monEspace": "فضائي",
     "administration": "الإدارة",
-    "preferences": "التفضيلات",
     "langue": "اللغة",
     "theme": "المظهر",
     "api": "API",
@@ -26,7 +25,7 @@
     "rechercheChargement": "جارٍ تحميل البيانات…",
     "aucunResultat": "لا توجد بيانات مطابقة.",
     "voirTousResultats": "عرض كل النتائج لـ «{{terme}}»",
-    "avantagesCompte": "أنشئ حسابك المجاني لمتابعة البيانات والتعليق واقتراح بياناتك وطرح أسئلتك على DjazAI.",
+    "avantagesCompte": "أنشئ حسابك المجاني لتنزيل البيانات وطرح كل أسئلتك على DjazAI.",
     "groupeDonnees": "البيانات",
     "groupeMembres": "الأعضاء",
     "groupeWilayas": "الولايات",
@@ -38,7 +37,23 @@
     "reponseCarte": "عرض على الخريطة",
     "reponseFiche": "عرض البيانات",
     "reponseContinuer": "المتابعة مع DjazAI",
-    "demanderDjazai": "اسأل DjazAI"
+    "demanderDjazai": "اسأل DjazAI",
+    "voirProfil": "عرض ملفي الشخصي",
+    "decouvrir": "اكتشف أيضًا",
+    "tuiles": {
+      "catalogue": "الفهرس",
+      "catalogueTexte": "كل البيانات",
+      "djazaiTexte": "اطرح سؤالك",
+      "wilayaTexte": "أهم أرقامها",
+      "baladeTexte": "معرض ثلاثي الأبعاد"
+    },
+    "court": {
+      "favoris": "المفضلة",
+      "propositions": "اقتراحاتي",
+      "mesProjets": "مشاريعي",
+      "projets": "المشاريع",
+      "donneesIA": "بيانات للذكاء الاصطناعي"
+    }
   },
   "langue": {
     "choisir": "اختر اللغة"
