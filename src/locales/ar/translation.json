@@ -832,7 +832,7 @@
         {
           "id": "licenses",
           "titre": "رخص البيانات والشيفرة",
-          "texte": "تبقى كل مجموعة بيانات خاضعة **لرخصة مصدرها** المذكورة في بطاقتها. احترمها عند إعادة استخدام البيانات.\n\n- يجب ذكر مصدر بيانات **GeoAlgeria** (Yasser's studio).\n- البيانات المأخوذة من **OpenStreetMap** خاضعة لرخصة [ODbL](https://opendatacommons.org/licenses/odbl/): اذكر «© مساهمو OpenStreetMap» وشارك قواعد البيانات المشتقة بالشروط نفسها.\n\nشيفرة الموقع خاضعة لرخصة **MIT**: [github.com/new-algeria/data-dz](https://github.com/new-algeria/data-dz)."
+          "texte": "تبقى كل مجموعة بيانات خاضعة **لرخصة مصدرها** المذكورة في بطاقتها. احترمها عند إعادة استخدام البيانات.\n\n- يجب ذكر مصدر بيانات **GeoAlgeria** (Yasser's studio).\n- البيانات المأخوذة من **OpenStreetMap** خاضعة لرخصة [ODbL](https://opendatacommons.org/licenses/odbl/): اذكر «© مساهمو OpenStreetMap» وشارك قواعد البيانات المشتقة بالشروط نفسها.\n\n**نرجو ذكر [data-dz.com](https://data-dz.com)** عند إعادة استخدام هذه البيانات، إضافةً إلى مصدرها. لا يضيف هذا الطلب أي شرط إلى رخصة البيانات.\n\nشيفرة الموقع خاضعة لرخصة **MIT**: [github.com/new-algeria/data-dz](https://github.com/new-algeria/data-dz)."
         },
         {
           "id": "warranty",
