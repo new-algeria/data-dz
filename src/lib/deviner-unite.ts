@@ -99,6 +99,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "sols-wilayas": { fr: "communes", en: "municipalities", ar: "بلدية" },
   "biodiversite-algerie": { fr: "observations", en: "observations", ar: "رصدات" },
   "transports-urbains-algerie": { fr: "lignes de métro, tram et téléphérique", en: "metro, tram and cable car lines", ar: "خط مترو وترامواي وتلفريك" },
+  "alimentation-algerie": { fr: "aliments", en: "foods", ar: "مادة غذائية" },
   "education-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
   "horaires-priere-ramadan": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "reserves-eau-grace": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
