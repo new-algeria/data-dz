@@ -2,6 +2,7 @@ import { supabase } from "./supabase";
 import { fonctionAbsente } from "./contributions";
 import { tableAbsente } from "./reutilisations";
 import { modeBienvenue } from "./bienvenue";
+import { motsDe } from "./recherche-rapide";
 
 // École déclarée par un membre (migration 20261227000066, table membres_ecoles) : demandée une seule fois, au premier
 // retour un autre jour que l'inscription, si l'école n'est pas reconnue par le domaine de l'email (décidé par la base,
@@ -40,7 +41,7 @@ export function autreValide(texte: string): string | null {
   return nom.length >= LONGUEUR_AUTRE.min && nom.length <= LONGUEUR_AUTRE.max ? nom : null;
 }
 
-// Saisie du formulaire (fenêtre et carte « Mon école »).
+// Saisie du formulaire (invitation et fenêtre « Ton école »).
 export const ECOLE_AUTRE = "autre";
 
 export interface SaisieEcole {
@@ -55,6 +56,16 @@ export const saisieDepuis = (ecole: EcoleMembre | null | undefined): SaisieEcole
   autre: ecole?.etablissement_autre ?? "",
   publique: ecole?.publique ?? true,
 });
+
+/** Écoles dont le sigle, le nom ou la ville contient chaque mot cherché (début de mot, sans casse ni accents). */
+export function filtrerEcoles<T extends { nom: string; sigle: string | null; ville?: string | null }>(ecoles: T[], terme: string): T[] {
+  const cherches = motsDe(terme);
+  if (cherches.length === 0) return ecoles;
+  return ecoles.filter((e) => {
+    const mots = motsDe([e.sigle, e.nom, e.ville].filter(Boolean).join(" "));
+    return cherches.every((cherche) => mots.some((mot) => mot.startsWith(cherche)));
+  });
+}
 
 /** Valeurs à envoyer, ou null si la saisie n'est pas complète. */
 export function valeursEcole(saisie: SaisieEcole): { etablissementId: string | null; autre: string | null } | null {
@@ -102,7 +113,7 @@ export async function enregistrerEcole(etablissementId: string | null, autre: st
 
 /** École d'un membre : la sienne (même privée) ou celle d'un autre si elle est publique (RLS). Null sans migration. */
 let migrationAbsente = false;
-/** Migration 20261227000066 absente : la carte « Mon école » et la fenêtre restent cachées. */
+/** Migration 20261227000066 absente : l'école du profil et l'invitation restent cachées. */
 export const ecoleMembreDisponible = () => !migrationAbsente;
 
 export async function chargerEcoleMembre(id: string): Promise<EcoleMembre | null> {

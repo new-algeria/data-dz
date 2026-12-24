@@ -1,20 +1,16 @@
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Database, FilePlus2 } from "lucide-react";
+import { Database } from "lucide-react";
 import { CarteDonnee, CarteDonneeSquelette } from "@/components/catalogue/CarteDonnee";
-import { Button } from "@/components/ui/button";
 import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
 import { chargerDonneesProposees, donneesDansLOrdre } from "@/lib/contributions";
-import { routes } from "@/lib/routes";
 
 /**
- * « Données proposées » sur la page d'un membre (et sur « Mon profil ») : ses propositions devenues des données
- * publiées, en cartes comme dans le catalogue (même requête que l'accueil : rien de plus à télécharger).
- * Pour un autre membre sans donnée, la section n'apparaît pas ; sur son propre profil, une invitation à proposer.
+ * « Données proposées » sur la page publique d'un membre : ses propositions devenues des données publiées, en cartes
+ * comme dans le catalogue (même requête que l'accueil). Rien sans donnée. « Mon profil » les liste dans `OngletsProfil`.
  */
-export const DonneesProposees = ({ pseudo, soi = false }: { pseudo: string; soi?: boolean }) => {
+export const DonneesProposees = ({ pseudo }: { pseudo: string }) => {
   const { t } = useTranslation();
   const proposees = useQuery({ queryKey: ["donnees-proposees", pseudo], queryFn: () => chargerDonneesProposees(pseudo) });
   const aDesDonnees = (proposees.data?.length ?? 0) > 0;
@@ -27,7 +23,7 @@ export const DonneesProposees = ({ pseudo, soi = false }: { pseudo: string; soi?
   const parCategorie = useMemo(() => new Map(categories.map((categorie) => [categorie.slug, categorie])), [categories]);
   const donnees = useMemo(() => donneesDansLOrdre(proposees.data ?? [], catalogue.data ?? []), [proposees.data, catalogue.data]);
 
-  if (proposees.isError || (proposees.isSuccess && !aDesDonnees && !soi)) return null;
+  if (proposees.isError || (proposees.isSuccess && !aDesDonnees)) return null;
   const chargement = proposees.isPending || (aDesDonnees && catalogue.isPending);
 
   return (
@@ -48,22 +44,11 @@ export const DonneesProposees = ({ pseudo, soi = false }: { pseudo: string; soi?
           <CarteDonneeSquelette />
           <CarteDonneeSquelette />
         </div>
-      ) : donnees.length > 0 ? (
+      ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {donnees.map((donnee) => (
             <CarteDonnee key={donnee.slug} donnee={donnee} categorie={donnee.categorie_slug ? parCategorie.get(donnee.categorie_slug) : undefined} />
           ))}
-        </div>
-      ) : (
-        // Seulement sur son propre profil : aucune donnée publiée encore.
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white p-6 text-center dark:border-white/15 dark:bg-gray-800">
-          <p className="text-sm text-muted-foreground">{t("membre.aucuneDonneeProposee")}</p>
-          <Button asChild className="mt-4 gap-2 bg-emerald-700 text-white hover:bg-emerald-800">
-            <Link to={routes.proposer}>
-              <FilePlus2 className="h-4 w-4" aria-hidden />
-              {t("navbar.proposer")}
-            </Link>
-          </Button>
         </div>
       )}
     </section>

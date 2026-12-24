@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
-import { BadgeEcole } from "@/components/ecole/BadgeEcole";
+import { useState, type ReactNode } from "react";
+import { PastilleEcole } from "@/components/ecole/PastilleEcole";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { CalendarDays, Globe, ShieldCheck } from "lucide-react";
+import { Globe, ShieldCheck } from "lucide-react";
 import { AvatarMembre } from "@/components/AvatarMembre";
+import { useEcoleAffichee } from "@/hooks/use-ecole-membre";
 import { useLangue } from "@/hooks/use-langue";
 import { useRoles } from "@/hooks/use-roles";
+import { bioLongue } from "@/lib/onglets-profil";
 import { FORMAT_SITE_WEB, type Profil } from "@/lib/profils";
 import { CLASSES_COULEUR, codeRole, nomRole, trouverRole } from "@/lib/roles";
 import { localeNombres } from "@/lib/fichiers";
@@ -40,9 +42,41 @@ const BadgeRole = ({ membre }: { membre: Pick<Profil, "role" | "role_code"> }) =
 /** Nom de domaine affiché pour le site web (https://exemple.dz/page → exemple.dz/page). */
 const siteLisible = (url: string) => url.replace(/^https?:\/\//i, "").replace(/\/$/, "");
 
-/** En-tête de la page d'un membre (avatar, nom, rôle, pseudo), identique pour lui et pour les visiteurs. */
-export const EnTeteMembre = ({ membre, action }: { membre: Profil; action?: ReactNode }) => {
-  const nom = membre.nom_affiche || membre.pseudo;
+interface EnTeteMembreProps {
+  membre: Profil;
+  /** Son propre profil : appareil photo sur la photo, ouverture des fenêtres école et bio, boutons à droite. */
+  surPhoto?: ReactNode;
+  onEcole?: () => void;
+  onBio?: () => void;
+  actions?: ReactNode;
+  children?: ReactNode;
+}
+
+/** Bio, repliée si elle est longue. */
+const Bio = ({ texte }: { texte: string }) => {
+  const { t } = useTranslation();
+  const [deplie, setDeplie] = useState(false);
+  const longue = bioLongue(texte);
+  return (
+    <div className="mt-3 max-w-2xl text-[15px] leading-relaxed text-gray-700 dark:text-gray-200">
+      <p className={cn("whitespace-pre-line break-words", longue && !deplie && "line-clamp-3")} dir="auto">
+        {texte}
+      </p>
+      {longue && (
+        <button type="button" onClick={() => setDeplie(!deplie)} aria-expanded={deplie} className="py-1 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+          {t(deplie ? "membre.voirMoins" : "membre.voirPlus")}
+        </button>
+      )}
+    </div>
+  );
+};
+
+/** En-tête d'un membre (photo, école, nom, rôle, bio, site), identique pour lui et pour les visiteurs. */
+export const EnTeteMembre = ({ membre, surPhoto, onEcole, onBio, actions, children }: EnTeteMembreProps) => {
+  const { t } = useTranslation();
+  const langue = useLangue();
+  const { ecole } = useEcoleAffichee(membre.id);
+  const inscription = new Intl.DateTimeFormat(localeNombres(langue), { month: "long", year: "numeric" }).format(new Date(membre.cree_le));
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-emerald-50 via-white to-gray-50 pt-16 dark:from-[#03140f] dark:via-gray-900 dark:to-gray-900">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -52,64 +86,59 @@ export const EnTeteMembre = ({ membre, action }: { membre: Profil; action?: Reac
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
-        className="relative container mx-auto flex max-w-3xl flex-col items-center gap-5 px-4 py-12 text-center sm:flex-row sm:items-end sm:text-start"
+        className="relative container mx-auto max-w-3xl px-4 pb-5 pt-6 sm:pt-10"
       >
-        <AvatarMembre profil={membre} className="h-28 w-28 text-3xl ring-4 ring-white shadow-lg dark:ring-gray-800" />
-        <div className="flex-1 space-y-1.5">
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-            <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white" dir="auto">
-              {nom}
-            </h1>
-            <BadgeRole membre={membre} />
+        <div className="flex items-center gap-3 sm:gap-4">
+          <div className="relative shrink-0">
+            <AvatarMembre profil={membre} className="h-[84px] w-[84px] text-2xl shadow-lg ring-4 ring-white sm:h-28 sm:w-28 sm:text-3xl dark:ring-gray-800" />
+            {surPhoto}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-            <p className="font-mono text-sm text-muted-foreground" dir="ltr">
-              @{membre.pseudo}
-            </p>
-            <BadgeEcole idMembre={membre.id} />
-          </div>
+          <PastilleEcole idMembre={membre.id} onOuvrir={onEcole} />
+          {actions && <div className="ms-auto flex shrink-0 items-center gap-2">{actions}</div>}
         </div>
-        {action}
-      </motion.div>
-    </section>
-  );
-};
-
-/** Bio, site web et date d'inscription d'un membre. */
-export const CarteBio = ({ membre }: { membre: Profil }) => {
-  const { t } = useTranslation();
-  const langue = useLangue();
-  const inscription = new Intl.DateTimeFormat(localeNombres(langue), { month: "long", year: "numeric" }).format(new Date(membre.cree_le));
-  return (
-    <div className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-gray-800">
-      {membre.bio ? (
-        <p className="whitespace-pre-line text-gray-700 dark:text-gray-200" dir="auto">
-          {membre.bio}
+        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <h1 className="min-w-0 break-words text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl dark:text-white" dir="auto">
+            {membre.nom_affiche || membre.pseudo}
+          </h1>
+          <BadgeRole membre={membre} />
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground">
+          <bdi dir="ltr">@{membre.pseudo}</bdi>
+          {ecole && (
+            <>
+              {" · "}
+              <bdi title={ecole.nom}>{ecole.sigle}</bdi>
+            </>
+          )}
+          {" · "}
+          {t("membre.inscritDepuis", { date: inscription })}
         </p>
-      ) : (
-        <p className="italic text-muted-foreground">{t("membre.pasDeBio")}</p>
-      )}
-      <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-gray-100 pt-4 text-sm text-muted-foreground dark:border-white/10">
+        {membre.bio ? (
+          <Bio texte={membre.bio} />
+        ) : (
+          onBio && (
+            <button type="button" onClick={onBio} className="mt-1 min-h-[40px] text-[15px] font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+              + {t("profil.ajouterBio")}
+            </button>
+          )
+        )}
         {membre.site_web && FORMAT_SITE_WEB.test(membre.site_web) && (
-          <li className="flex items-center gap-1.5">
-            <Globe className="h-4 w-4" aria-hidden />
+          <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+            <Globe className="h-4 w-4 shrink-0" aria-hidden />
             {/* Lien saisi par le membre : pas de transmission de référent ni de crédit SEO. */}
             <a
               href={membre.site_web}
               target="_blank"
               rel="noopener noreferrer nofollow ugc"
-              className="font-medium text-emerald-700 hover:underline dark:text-emerald-400"
+              className="min-w-0 truncate font-medium text-emerald-700 hover:underline dark:text-emerald-400"
               dir="ltr"
             >
               {siteLisible(membre.site_web)}
             </a>
-          </li>
+          </p>
         )}
-        <li className="flex items-center gap-1.5">
-          <CalendarDays className="h-4 w-4" aria-hidden />
-          {t("membre.inscritDepuis", { date: inscription })}
-        </li>
-      </ul>
-    </div>
+        {children}
+      </motion.div>
+    </section>
   );
 };

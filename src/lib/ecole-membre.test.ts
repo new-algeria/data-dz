@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("./supabase", () => ({ supabase: {} }));
-import { aUneEcole, autreValide, pageAccueillePourEcole, regrouperEcolesAutres } from "./ecole-membre";
+import { aUneEcole, autreValide, filtrerEcoles, pageAccueillePourEcole, regrouperEcolesAutres } from "./ecole-membre";
 
 describe("aUneEcole", () => {
   it("renseignée avec un établissement ou un nom", () => {
@@ -69,5 +69,21 @@ describe("rappel de la cloche", () => {
     const { routes } = await import("./routes");
     const { PARAMETRE_DECLARER_ECOLE } = await import("./ecole-membre");
     expect(routes.declarerEcole).toBe(`/profile?${PARAMETRE_DECLARER_ECOLE}=1`);
+  });
+});
+
+describe("filtrerEcoles", () => {
+  const ecoles = [
+    { nom: "École nationale supérieure d'informatique", sigle: "ESI", ville: "Alger" },
+    { nom: "École supérieure en informatique", sigle: "ESI-SBA", ville: "Sidi Bel Abbès" },
+    { nom: "École nationale polytechnique", sigle: "ENP", ville: "Alger" },
+  ];
+  const sigles = (terme: string) => filtrerEcoles(ecoles, terme).map((e) => e.sigle);
+  it("sigle, nom ou ville, sans casse ni accents, chaque mot compte", () => {
+    expect(sigles("")).toEqual(["ESI", "ESI-SBA", "ENP"]);
+    expect(sigles("esi")).toEqual(["ESI", "ESI-SBA"]);
+    expect(sigles("ecole ABBES")).toEqual(["ESI-SBA"]);
+    expect(sigles("poly alger")).toEqual(["ENP"]);
+    expect(sigles("technique")).toEqual([]);
   });
 });

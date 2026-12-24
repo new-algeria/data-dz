@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Award, CalendarHeart, Database, Flag, FolderGit2, Lock, MessageCircle, MessagesSquare, Sparkles, Trophy, type LucideIcon } from "lucide-react";
+import { CalendarHeart, Database, Flag, FolderGit2, MessageCircle, MessagesSquare, Sparkles, Trophy, type LucideIcon } from "lucide-react";
 import { badgesAffiches, badgesMembre, type CodeBadge } from "@/lib/badges";
 import { compterCommentairesMembre } from "@/lib/commentaires";
 import { chargerDonneesProposees } from "@/lib/contributions";
@@ -8,6 +8,7 @@ import { chargerReutilisationsMembre } from "@/lib/reutilisations";
 import { compterPrixMembre } from "@/lib/defis";
 import type { Profil } from "@/lib/profils";
 import { cn } from "@/lib/utils";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const ICONES: Record<CodeBadge, LucideIcon> = {
   premiereDonnee: Database,
@@ -21,11 +22,11 @@ const ICONES: Record<CodeBadge, LucideIcon> = {
 };
 
 /**
- * Badges de contribution (logique dans `src/lib/badges.ts`). Page publique : seulement les badges obtenus, rien
+ * Badges de contribution en une ligne de médailles ; un clic explique chacune (logique dans `src/lib/badges.ts`). Page publique : seulement les badges obtenus, rien
  * s'il n'y en a aucun. Son propre profil (`soi`) : aussi les prochains à gagner, grisés, avec ce qu'il faut faire.
  * Jamais de classement entre membres.
  */
-export const BadgesMembre = ({ membre, soi = false }: { membre: Pick<Profil, "id" | "pseudo" | "cree_le">; soi?: boolean }) => {
+export const BadgesMembre = ({ membre, soi = false, className }: { membre: Pick<Profil, "id" | "pseudo" | "cree_le">; soi?: boolean; className?: string }) => {
   const { t } = useTranslation();
   // Mêmes clés que « Données proposées » et « Projets » de la page : une seule requête chacune.
   const donnees = useQuery({ queryKey: ["donnees-proposees", membre.pseudo], queryFn: () => chargerDonneesProposees(membre.pseudo) });
@@ -57,40 +58,39 @@ export const BadgesMembre = ({ membre, soi = false }: { membre: Pick<Profil, "id
   if (!badges.some((b) => b.obtenu) && !soi) return null;
 
   return (
-    <section aria-labelledby="titre-badges" className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-gray-800">
-      <h2 id="titre-badges" className="flex items-center gap-2 text-lg font-semibold">
-        <Award className="h-5 w-5 text-amber-500" aria-hidden />
-        {t("membre.badges.titre")}
-      </h2>
-      {soi && <p className="mt-1 text-sm text-muted-foreground">{t("membre.badges.texteSoi")}</p>}
-      <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <section aria-labelledby="titre-badges" className={className}>
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="titre-badges" className="text-[15px] font-semibold">
+          {t("membre.badges.titre")}
+        </h2>
+        {soi && <p className="text-sm text-muted-foreground">{t("membre.badges.compte", { obtenus: badges.filter((b) => b.obtenu).length, total: badges.length })}</p>}
+      </div>
+      {/* Toujours une seule ligne : les médailles rétrécissent sur un petit écran. */}
+      <ul className="mt-2.5 flex gap-1.5 sm:gap-2.5">
         {badges.map(({ code, obtenu }) => {
           const Icone = ICONES[code];
+          const nom = t(`membre.badges.liste.${code}.nom`);
           return (
-            <li
-              key={code}
-              className={cn(
-                "flex items-center gap-3 rounded-xl border p-3",
-                obtenu
-                  ? "border-amber-200 bg-amber-50/70 dark:border-amber-400/20 dark:bg-amber-400/10"
-                  : "border-dashed border-gray-200 dark:border-white/10"
-              )}
-            >
-              <span
-                className={cn(
-                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-                  obtenu ? "bg-amber-400 text-white shadow-sm shadow-amber-500/30" : "bg-muted text-muted-foreground"
-                )}
-              >
-                {obtenu ? <Icone className="h-5 w-5" aria-hidden /> : <Lock className="h-4 w-4" aria-hidden />}
-              </span>
-              <span className="min-w-0">
-                <span className={cn("block text-sm font-semibold", !obtenu && "text-muted-foreground")}>{t(`membre.badges.liste.${code}.nom`)}</span>
-                <span className="block text-xs text-muted-foreground">
-                  {obtenu ? t(`membre.badges.liste.${code}.texte`) : t(`membre.badges.liste.${code}.objectif`)}
-                </span>
-              </span>
-              <span className="sr-only">{obtenu ? t("membre.badges.obtenu") : t("membre.badges.aGagner")}</span>
+            <li key={code} className="min-w-0 max-w-[44px] flex-1">
+              <Popover>
+                <PopoverTrigger
+                  title={nom}
+                  aria-label={`${nom} (${t(obtenu ? "membre.badges.obtenu" : "membre.badges.aGagner")})`}
+                  className={cn(
+                    "flex aspect-square w-full items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 motion-reduce:transform-none dark:focus-visible:ring-offset-gray-900",
+                    obtenu
+                      ? "bg-amber-500 text-white shadow-sm shadow-amber-500/30"
+                      : "border border-dashed border-gray-300 bg-gray-100 text-gray-400 dark:border-white/20 dark:bg-white/5 dark:text-gray-500"
+                  )}
+                >
+                  <Icone className="h-1/2 w-1/2 max-w-5" aria-hidden />
+                </PopoverTrigger>
+                <PopoverContent className="w-64 p-3.5 text-sm" collisionPadding={12}>
+                  <p className="text-xs font-medium text-muted-foreground">{t(obtenu ? "membre.badges.obtenu" : "membre.badges.aGagner")}</p>
+                  <p className="mt-0.5 font-semibold">{nom}</p>
+                  <p className="mt-1 text-muted-foreground">{t(`membre.badges.liste.${code}.${obtenu ? "texte" : "objectif"}`)}</p>
+                </PopoverContent>
+              </Popover>
             </li>
           );
         })}
