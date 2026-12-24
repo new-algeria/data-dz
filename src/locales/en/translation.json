@@ -478,14 +478,10 @@
   },
   "profil": {
     "titre": "My profile",
-    "sousTitre": "Your profile is shown above. Use the button below to edit your information.",
-    "photo": "Profile picture",
     "changerPhoto": "Change picture",
     "retirerPhoto": "Remove",
-    "photoAide": "PNG, JPEG, WebP or GIF, {{taille}} MB max.",
     "avatarEnregistre": "Profile picture updated.",
     "avatarRetire": "Profile picture removed.",
-    "informations": "Public information",
     "pseudo": "Username",
     "pseudoAide": "3 to 30 characters: lowercase letters, digits, - and _.",
     "pseudoVerification": "Checking availability…",
@@ -496,21 +492,34 @@
     "siteWeb": "Website",
     "enregistrer": "Save",
     "enregistre": "Profile saved ✅",
-    "compte": "Account",
     "changerMotDePasse": "Change my password",
-    "copierLien": "Copy my profile link",
     "lienCopie": "Link copied!",
     "modifier": "Edit profile",
-    "annulerModification": "Cancel editing",
     "accueil": {
       "titre": "Appear on the home page",
-      "texte": "Your profile photo may appear, without your name, among the members on the home page.",
+      "texte": "Your photo, without your name, among the members",
       "erreur": "The setting could not be saved. Please try again."
+    },
+    "partager": "Share my profile",
+    "reglages": "Account settings",
+    "fermer": "Close",
+    "ajouterBio": "Add a short bio",
+    "onglets": {
+      "data": "Datasets",
+      "projects": "Projects",
+      "favorites": "Favourites"
+    },
+    "vide": {
+      "donnees": "No published dataset",
+      "donneesTexte": "Submit your first dataset",
+      "projets": "No project yet",
+      "projetsTexte": "Show what you built with the data",
+      "favoris": "No favourite",
+      "favorisTexte": "Tap the star on a dataset to follow it"
     }
   },
   "membre": {
     "description": "{{nom}}'s profile on data-dz.",
-    "pasDeBio": "This member has not written a bio yet.",
     "inscritDepuis": "Member since {{date}}",
     "erreur": "This profile cannot be loaded right now.",
     "introuvableTitre": "Member not found",
@@ -520,10 +529,8 @@
       "admin": "Administrator"
     },
     "donneesProposees": "Submitted datasets",
-    "aucuneDonneeProposee": "None of your submissions is published yet. Share a useful dataset: it will show up here once it's online.",
     "badges": {
       "titre": "Badges",
-      "texteSoi": "What you have already brought to data-dz, and the next badges to earn.",
       "obtenu": "Badge earned",
       "aGagner": "Badge to earn",
       "liste": {
@@ -567,8 +574,11 @@
           "texte": "Awarded by the jury of a data-dz challenge",
           "objectif": "Get awarded by a challenge jury"
         }
-      }
-    }
+      },
+      "compte": "{{obtenus}} of {{total}}"
+    },
+    "voirPlus": "Show more",
+    "voirMoins": "Show less"
   },
   "introuvable": {
     "retourAccueil": "Back to home"
@@ -673,7 +683,7 @@
         {
           "id": "public",
           "titre": "What is public",
-          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour school also appears on your public page if you gave it and left “Show my school” checked.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home page (“Join N members”). You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile). On the same line, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
+          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour school also appears on your public page if you gave it and left “Visible on my public page” on.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home page (“Join N members”). You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile). On the same line, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
         },
         {
           "id": "providers",
@@ -2305,8 +2315,6 @@
   },
   "compte": {
     "suppression": {
-      "titre": "Delete my account",
-      "explication": "Your profile, avatar, votes, favourites, notifications and submissions will be deleted. Your comments and ideas will stay visible without your name.",
       "bouton": "Delete my account",
       "confirmationTitre": "Permanently delete your account?",
       "detail": "Your profile, avatar, votes, favourites, notifications and submissions (with their files) will be deleted, on data-dz and on New Algeria. Your comments and ideas will stay visible, without your name.",
@@ -3000,15 +3008,15 @@
     "nouveautes_other": "{{count}} new items since your last visit"
   },
   "ecoleMembre": {
-    "titre": "My school",
+    "titre": "Your school",
     "champ": "Your school (current or past)",
     "choisir": "Choose your school…",
     "autre": "Other institution",
     "champAutre": "Name of your institution",
     "exempleAutre": "E.g. Abderrahmane Mira University of Béjaïa",
-    "publique": "Show my school on my public page",
+    "publique": "Visible on my public page",
     "privee": "Only visible to you (and the team)",
-    "explication": "Optional: the school you attend or the one you graduated from. With your school set: a badge on your profile to show you're part of innovation (if you want) and {{bonus}} DjazAI questions a day instead of {{base}}. You can change or remove it at any time.",
+    "explication": "Current or past, it's optional. In return: its logo on your profile and {{bonus}} DjazAI questions a day instead of {{base}}.",
     "enregistrer": "Save",
     "retirer": "Remove my school",
     "enregistree": "School saved 🎓",
@@ -3026,7 +3034,9 @@
     "avantages": {
       "badge": "Show you're part of innovation: your school's badge on your profile",
       "djazai": "{{bonus}} DjazAI questions a day instead of {{base}}"
-    }
+    },
+    "chercher": "Search for your school…",
+    "modifier": "Change my school"
   },
   "explorateur": {
     "ouvrir": "Browse all the data full screen",

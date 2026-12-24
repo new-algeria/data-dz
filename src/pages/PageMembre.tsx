@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
-import { CarteBio, EnTeteMembre } from "@/components/membres/FicheMembre";
+import { EnTeteMembre } from "@/components/membres/FicheMembre";
 import { DonneesProposees } from "@/components/membres/DonneesProposees";
 import { BadgesMembre } from "@/components/membres/BadgesMembre";
 import { ReutilisationsMembre } from "@/components/reutilisations/BlocsReutilisations";
@@ -22,13 +22,10 @@ const FicheMembre = ({ membre }: { membre: Profil }) => {
     <>
       <CustomMetaTags title={`${nom} (@${membre.pseudo}) - data-dz`} description={membre.bio || t("membre.description", { nom })} path={routes.membre(membre.pseudo)} />
       <EnTeteMembre membre={membre} />
-      <div className="container mx-auto max-w-3xl px-4 pt-8">
-        <CarteBio membre={membre} />
-        <div className="mt-6">
-          <BadgesMembre membre={membre} />
-        </div>
+      <div className="container mx-auto max-w-3xl px-4 pt-1">
+        <BadgesMembre membre={membre} />
       </div>
-      {/* Plus large que la bio : jusqu'à 3 cartes par ligne sur grand écran, comme le catalogue. */}
+      {/* Plus large que l'en-tête : jusqu'à 3 cartes par ligne sur grand écran, comme le catalogue. */}
       <div className="container mx-auto max-w-6xl px-4 py-8">
         <DonneesProposees pseudo={membre.pseudo} />
       </div>

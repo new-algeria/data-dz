@@ -226,7 +226,7 @@ export const FicheMembreAdmin = ({
                     </ul>
                   </Bloc>
 
-                  <BadgesMembre membre={membre} />
+                  <BadgesMembre membre={membre} className="rounded-xl border border-gray-200/80 p-4 dark:border-white/10" />
 
                   {membre.avatar_url && <RetraitAccueil idMembre={membre.id} />}
 

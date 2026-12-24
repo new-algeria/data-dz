@@ -1,10 +1,12 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { Eye } from "lucide-react";
+import { CLASSES_REGLAGE } from "@/components/profil/classes";
 import { Switch } from "@/components/ui/switch";
 import { chargerVisibiliteAccueil, enregistrerVisibiliteAccueil } from "@/lib/accueil-communaute";
 
-/** Case « Apparaître sur l'accueil » de /profile (cochée par défaut ; masquée sans la migration). */
+/** « Apparaître sur l'accueil », dans les réglages de /profile (cochée par défaut ; masquée sans la migration). */
 export const VisibiliteAccueil = ({ idMembre }: { idMembre: string }) => {
   const { t } = useTranslation();
   const clientRequetes = useQueryClient();
@@ -24,12 +26,13 @@ export const VisibiliteAccueil = ({ idMembre }: { idMembre: string }) => {
   };
 
   return (
-    <div className="mt-4 flex items-start justify-between gap-4 rounded-lg border p-3">
-      <label htmlFor="visibilite-accueil" className="text-sm">
-        <span className="font-medium">{t("profil.accueil.titre")}</span>
-        <span className="mt-0.5 block text-muted-foreground">{t("profil.accueil.texte")}</span>
-      </label>
+    <label htmlFor="visibilite-accueil" className={`${CLASSES_REGLAGE} cursor-pointer`}>
+      <Eye className="h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
+      <span className="flex-1">
+        <span className="block">{t("profil.accueil.titre")}</span>
+        <span className="block text-xs font-normal text-muted-foreground">{t("profil.accueil.texte")}</span>
+      </span>
       <Switch id="visibilite-accueil" checked={visible} onCheckedChange={changer} />
-    </div>
+    </label>
   );
 };

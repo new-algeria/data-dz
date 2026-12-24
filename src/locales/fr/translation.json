@@ -478,39 +478,48 @@
   },
   "profil": {
     "titre": "Mon profil",
-    "sousTitre": "Votre profil est affiché ci-dessus. Utilisez le bouton ci-dessous pour modifier vos informations.",
-    "photo": "Photo de profil",
     "changerPhoto": "Changer la photo",
     "retirerPhoto": "Retirer",
-    "photoAide": "PNG, JPEG, WebP ou GIF, {{taille}} Mo maximum.",
     "avatarEnregistre": "Photo de profil mise à jour.",
     "avatarRetire": "Photo de profil retirée.",
-    "informations": "Informations publiques",
     "pseudo": "Pseudo",
     "pseudoAide": "3 à 30 caractères : lettres minuscules, chiffres, - et _.",
     "pseudoVerification": "Vérification de la disponibilité…",
     "pseudoDisponible": "Ce pseudo est disponible.",
     "nomAffiche": "Nom affiché",
     "bio": "Bio",
-    "bioExemple": "Quelques mots sur vous, vos projets, les données qui vous intéressent…",
+    "bioExemple": "Quelques mots sur toi, tes projets, les données qui t'intéressent…",
     "siteWeb": "Site web",
     "enregistrer": "Enregistrer",
     "enregistre": "Profil enregistré ✅",
-    "compte": "Compte",
     "changerMotDePasse": "Changer mon mot de passe",
-    "copierLien": "Copier le lien de mon profil",
     "lienCopie": "Lien copié !",
     "modifier": "Modifier le profil",
-    "annulerModification": "Annuler les modifications",
     "accueil": {
       "titre": "Apparaître sur l'accueil",
-      "texte": "Ta photo de profil peut apparaître, sans ton nom, parmi les membres sur la page d'accueil.",
+      "texte": "Ta photo, sans ton nom, parmi les membres",
       "erreur": "Le réglage n'a pas pu être enregistré. Réessaie."
+    },
+    "partager": "Partager mon profil",
+    "reglages": "Réglages du compte",
+    "fermer": "Fermer",
+    "ajouterBio": "Ajoute une courte bio",
+    "onglets": {
+      "data": "Données",
+      "projects": "Projets",
+      "favorites": "Favoris"
+    },
+    "vide": {
+      "donnees": "Aucune donnée publiée",
+      "donneesTexte": "Propose ta première donnée",
+      "projets": "Aucun projet pour l'instant",
+      "projetsTexte": "Montre ce que tu as fait avec les données",
+      "favoris": "Aucun favori",
+      "favorisTexte": "Touche l'étoile d'une donnée pour la suivre"
     }
   },
   "membre": {
     "description": "Profil de {{nom}} sur data-dz.",
-    "pasDeBio": "Ce membre n'a pas encore écrit de bio.",
     "inscritDepuis": "Membre depuis {{date}}",
     "erreur": "Impossible de charger ce profil pour le moment.",
     "introuvableTitre": "Membre introuvable",
@@ -520,10 +529,8 @@
       "admin": "Administrateur"
     },
     "donneesProposees": "Données proposées",
-    "aucuneDonneeProposee": "Aucune de tes propositions n'est encore publiée. Partage une donnée utile : elle apparaîtra ici une fois en ligne.",
     "badges": {
       "titre": "Badges",
-      "texteSoi": "Ce que tu as déjà apporté à data-dz, et les prochains badges à gagner.",
       "obtenu": "Badge obtenu",
       "aGagner": "Badge à gagner",
       "liste": {
@@ -567,8 +574,11 @@
           "texte": "Primé par le jury d'un défi data-dz",
           "objectif": "Sois primé par le jury d'un défi"
         }
-      }
-    }
+      },
+      "compte": "{{obtenus}} sur {{total}}"
+    },
+    "voirPlus": "Voir plus",
+    "voirMoins": "Voir moins"
   },
   "introuvable": {
     "retourAccueil": "Retour à l'accueil"
@@ -673,7 +683,7 @@
         {
           "id": "public",
           "titre": "Ce qui est public",
-          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé la case « Afficher mon école » cochée.\n\nVotre **avatar** peut aussi apparaître, **sans votre nom ni lien vers votre page**, parmi les photos de membres de la page d'accueil (« Rejoins N membres »). Vous pouvez l'en retirer à tout moment avec la case « Apparaître sur l'accueil » dans [Mon profil](/profile). Sur cette même ligne, les logos de quelques écoles sont choisis d'après le nombre de membres de chaque école : seul ce total est utilisé, jamais la liste des membres.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord.\n\nUne réponse de DjazAI que vous choisissez de partager est publique pour toute personne ayant le lien, sans votre nom."
+          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé « Visible sur ma page publique » activé.\n\nVotre **avatar** peut aussi apparaître, **sans votre nom ni lien vers votre page**, parmi les photos de membres de la page d'accueil (« Rejoins N membres »). Vous pouvez l'en retirer à tout moment avec la case « Apparaître sur l'accueil » dans [Mon profil](/profile). Sur cette même ligne, les logos de quelques écoles sont choisis d'après le nombre de membres de chaque école : seul ce total est utilisé, jamais la liste des membres.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord.\n\nUne réponse de DjazAI que vous choisissez de partager est publique pour toute personne ayant le lien, sans votre nom."
         },
         {
           "id": "providers",
@@ -2299,8 +2309,6 @@
   },
   "compte": {
     "suppression": {
-      "titre": "Supprimer mon compte",
-      "explication": "Ton profil, ton avatar, tes votes, favoris, notifications et propositions seront supprimés. Tes commentaires et idées resteront visibles sans ton nom.",
       "bouton": "Supprimer mon compte",
       "confirmationTitre": "Supprimer définitivement ton compte ?",
       "detail": "Ton profil, ton avatar, tes votes, favoris, notifications et propositions (avec leurs fichiers) seront supprimés, sur data-dz comme sur New Algeria. Tes commentaires et idées resteront visibles, sans ton nom.",
@@ -2994,15 +3002,15 @@
     "nouveautes_other": "{{count}} nouveautés depuis ta dernière visite"
   },
   "ecoleMembre": {
-    "titre": "Mon école",
+    "titre": "Ton école",
     "champ": "Ton école (actuelle ou passée)",
     "choisir": "Choisis ton école…",
     "autre": "Autre établissement",
     "champAutre": "Nom de ton établissement",
     "exempleAutre": "Ex. : Université Abderrahmane Mira de Béjaïa",
-    "publique": "Afficher mon école sur ma page publique",
+    "publique": "Visible sur ma page publique",
     "privee": "Visible seulement par toi (et l'équipe)",
-    "explication": "Facultatif : l'école où tu étudies ou celle où tu as étudié. Avec ton école renseignée : un badge sur ton profil pour montrer que tu participes à l'innovation (si tu le veux) et {{bonus}} questions DjazAI par jour au lieu de {{base}}. Tu peux la changer ou la retirer à tout moment.",
+    "explication": "Actuelle ou passée, c'est facultatif. En échange : son logo sur ton profil et {{bonus}} questions DjazAI par jour au lieu de {{base}}.",
     "enregistrer": "Enregistrer",
     "retirer": "Retirer mon école",
     "enregistree": "École enregistrée 🎓",
@@ -3020,7 +3028,9 @@
     "avantages": {
       "badge": "Montre que tu participes à l'innovation : le badge de ton école sur ton profil",
       "djazai": "{{bonus}} questions DjazAI par jour au lieu de {{base}}"
-    }
+    },
+    "chercher": "Cherche ton école…",
+    "modifier": "Changer mon école"
   },
   "explorateur": {
     "ouvrir": "Parcourir toutes les données en plein écran",
