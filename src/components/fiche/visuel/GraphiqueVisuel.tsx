@@ -13,6 +13,7 @@ import {
   MESURES_COCHEES,
   optionsSeries,
   premiereValeur,
+  serieParDefaut,
   titreCourbe,
   uniteDepuisMesure,
   type Ligne,
@@ -106,7 +107,7 @@ const Infobulle = ({
 };
 
 /** Courbe (séries dans le temps, partie projetée en pointillés) ou barres horizontales (top 15). */
-const GraphiqueVisuel = ({ visuel, lignes, titreJeu, hauteur }: GraphiqueVisuelProps) => {
+const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, hauteur }: GraphiqueVisuelProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const rtl = langue === "ar";
@@ -114,7 +115,7 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, hauteur }: GraphiqueVisuelP
   const id = useId();
 
   const series = useMemo(() => (visuel.genre === "courbe" ? optionsSeries(lignes, visuel.dimensions, langue) : []), [visuel, lignes, langue]);
-  const [serie, setSerie] = useState<string | null>(series[0]?.cle ?? null);
+  const [serie, setSerie] = useState<string | null>(() => serieParDefaut(series, slug));
   const [cochees, setCochees] = useState<string[]>(visuel.mesures.slice(0, MESURES_COCHEES));
   const [mesure, setMesure] = useState(visuel.mesures[0]);
 

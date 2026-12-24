@@ -386,13 +386,24 @@ export interface OptionSerie {
   libelle: string;
 }
 
-/** Séries d'une courbe en format long, triées par libellé (la première est la série par défaut). */
+/** Séries d'une courbe en format long, triées par libellé (série affichée à l'ouverture : `serieParDefaut()`). */
 export function optionsSeries(lignes: Ligne[], dimensions: string[], langue = "fr"): OptionSerie[] {
   if (dimensions.length === 0) return [];
   const cles = new Set<string>();
   for (const ligne of lignes) if (dimensions.every((dimension) => !vide(ligne[dimension]))) cles.add(cleSerie(ligne, dimensions));
   const collateur = new Intl.Collator(langue, { sensitivity: "base", numeric: true });
   return [...cles].map((cle) => ({ cle, libelle: cle })).sort((a, b) => collateur.compare(a.libelle, b.libelle));
+}
+
+/** Série affichée à l'ouverture de la fiche, quand la première par ordre alphabétique n'est pas la plus parlante. */
+const SERIES_PAR_DEFAUT: Record<string, string> = {
+  "alimentation-algerie": "Farine et semoule de blé",
+};
+
+/** Série choisie pour cette donnée si elle existe dans le fichier, sinon la première de la liste. */
+export function serieParDefaut(options: OptionSerie[], slug: string): string | null {
+  const choisie = options.find((option) => option.cle === SERIES_PAR_DEFAUT[slug]);
+  return (choisie ?? options[0])?.cle ?? null;
 }
 
 export interface PointCourbe {

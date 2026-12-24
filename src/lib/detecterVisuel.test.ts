@@ -11,6 +11,7 @@ import {
   donneesCourbe,
   extraireLignes,
   optionsSeries,
+  serieParDefaut,
   pointsDepuisLignes,
   titreCourbe,
   valeursTemps,
@@ -341,5 +342,20 @@ describe("colonnes texte qui répètent la catégorie", () => {
     ];
     expect(sansColonnesRedondantes(lignes, ["pays", "indicateur"])).toEqual(["pays", "indicateur"]);
     expect(sansColonnesRedondantes(lignes, ["wilaya", "wilaya_ar"])).toEqual(["wilaya"]);
+  });
+});
+
+describe("série affichée à l'ouverture", () => {
+  const options = (noms: string[]) => noms.map((nom) => ({ cle: nom, libelle: nom }));
+
+  it("commence par le blé pour l'alimentation, par la première série ailleurs", () => {
+    const aliments = options(["Abricots", "Dattes", "Farine et semoule de blé"]);
+    expect(serieParDefaut(aliments, "alimentation-algerie")).toBe("Farine et semoule de blé");
+    expect(serieParDefaut(aliments, "production-agricole-algerie")).toBe("Abricots");
+  });
+
+  it("revient à la première série si le nom choisi a disparu, à rien sans série", () => {
+    expect(serieParDefaut(options(["Abricots", "Ail"]), "alimentation-algerie")).toBe("Abricots");
+    expect(serieParDefaut([], "alimentation-algerie")).toBeNull();
   });
 });
