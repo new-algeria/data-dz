@@ -745,7 +745,7 @@
         {
           "id": "licenses",
           "titre": "Licences des données et du code",
-          "texte": "Chaque jeu de données reste soumis à **la licence de sa source**, indiquée sur sa fiche. Respectez-la quand vous réutilisez les données.\n\n- Les données **GeoAlgeria** (Yasser's studio) doivent être citées.\n- Les données issues d'**OpenStreetMap** sont sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) : citez « © contributeurs OpenStreetMap » et partagez vos bases dérivées dans les mêmes conditions.\n\nLe code du site est sous licence **MIT** : [github.com/new-algeria/data-dz](https://github.com/new-algeria/data-dz)."
+          "texte": "Chaque jeu de données reste soumis à **la licence de sa source**, indiquée sur sa fiche. Respectez-la quand vous réutilisez les données.\n\n- Les données **GeoAlgeria** (Yasser's studio) doivent être citées.\n- Les données issues d'**OpenStreetMap** sont sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) : citez « © contributeurs OpenStreetMap » et partagez vos bases dérivées dans les mêmes conditions.\n\n**Merci de citer [data-dz.com](https://data-dz.com)** quand vous réutilisez ces données, en plus de leur source. Cette demande n'ajoute aucune condition à la licence des données.\n\nLe code du site est sous licence **MIT** : [github.com/new-algeria/data-dz](https://github.com/new-algeria/data-dz)."
         },
         {
           "id": "warranty",
