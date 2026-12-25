@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { CarteChoroplethe } from "@/components/wilayas/CarteChoroplethe";
 import { VignetteWilaya } from "@/components/wilayas/VignetteWilaya";
 import { PastilleDonnee } from "@/components/wilayas/PastilleDonnee";
-import { TEINTES_CLASSES, TEINTES_LEGENDE, TEINTES_LEGENDE_SOBRES, TEINTES_SOBRES } from "@/components/wilayas/teintes";
+import { TEINTES_CLASSES, TEINTES_DELICATES, TEINTES_LEGENDE, TEINTES_LEGENDE_DELICATES } from "@/components/wilayas/teintes";
 import { useChiffresWilayas } from "@/hooks/use-wilayas";
 import { useLangue } from "@/hooks/use-langue";
 import { routes } from "@/lib/routes";
@@ -177,7 +177,7 @@ const PageWilayas = () => {
                     <div className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground">
                       <span>{t("wilayas.carte.moins")}</span>
                       <span className="flex overflow-hidden rounded" aria-hidden>
-                        {(mesureDelicate ? TEINTES_LEGENDE_SOBRES : TEINTES_LEGENDE).map((teinte) => (
+                        {(mesureDelicate ? TEINTES_LEGENDE_DELICATES : TEINTES_LEGENDE).map((teinte) => (
                           <i key={teinte} className={cn("h-2.5 w-5", teinte)} />
                         ))}
                       </span>
@@ -193,7 +193,7 @@ const PageWilayas = () => {
                     choisie={choisie}
                     onChoisir={choisir}
                     nom={nom}
-                    teintes={mesureDelicate ? TEINTES_SOBRES : TEINTES_CLASSES}
+                    teintes={mesureDelicate ? TEINTES_DELICATES : TEINTES_CLASSES}
                     hauteurMax="max-lg:max-h-[max(17rem,calc(100svh-22rem))]"
                     bulle={(code) => ({
                       titre: `${code} · ${nom(code)}`,
@@ -213,7 +213,7 @@ const PageWilayas = () => {
                           {nom(choisie)} <span className="font-normal tabular-nums text-muted-foreground">{choisie}</span>
                         </p>
                         <p className="flex flex-wrap items-baseline gap-x-1.5 text-xs text-muted-foreground">
-                          <span className={cn("text-lg font-extrabold leading-tight tabular-nums", mesureDelicate ? "text-foreground" : "text-emerald-700 dark:text-emerald-400")}>{formatValeur(valeurs[choisie] ?? 0)}</span>
+                          <span className={cn("text-lg font-extrabold leading-tight tabular-nums", mesureDelicate ? "text-[#7a4016] dark:text-[#f0b57e]" : "text-emerald-700 dark:text-emerald-400")}>{formatValeur(valeurs[choisie] ?? 0)}</span>
                           <span>
                             {unite || libelleMesure(mesure).toLocaleLowerCase(langue)}
                             {mesureEstimee && ` (${t("wilayas.estimes")})`}
@@ -412,7 +412,7 @@ const Classement = ({
                   <span className="shrink-0 font-semibold tabular-nums">{formatValeur(valeur)}</span>
                 </span>
                 <span className="mt-1 block h-1 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
-                  <span className={cn("block h-full rounded-full", estDelicate(mesure) ? "bg-slate-400" : "bg-emerald-500")} style={{ width: `${maximum > 0 ? (valeur / maximum) * 100 : 0}%` }} />
+                  <span className={cn("block h-full rounded-full", estDelicate(mesure) ? "bg-[#cc7430]" : "bg-emerald-500")} style={{ width: `${maximum > 0 ? (valeur / maximum) * 100 : 0}%` }} />
                 </span>
               </span>
             </button>

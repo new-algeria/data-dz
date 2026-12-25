@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cadreZoom, tracerWilayas } from "./trace-wilayas";
+import { cadreZoom, placeDuTexte, tracerWilayas } from "./trace-wilayas";
 
 describe("cadreZoom", () => {
   it("centre un cadre carré autour d'une petite wilaya, 56 unités au moins", () => {
@@ -28,5 +28,15 @@ describe("tracerWilayas", () => {
     expect(chemins.map((c) => c.code)).toEqual(["01", "02"]);
     expect(hauteur).toBeGreaterThan(600);
     expect(chemins[0].d.startsWith("M0.0,")).toBe(true);
+  });
+});
+
+describe("placeDuTexte", () => {
+  it("place le nom dans la partie large d'un contour en L, pas au milieu de son emprise", () => {
+    const place = placeDuTexte([[0, 0], [10, 0], [10, 80], [100, 80], [100, 120], [0, 120], [0, 0]]);
+    expect(place.x).toBeCloseTo(50);
+    expect(place.largeur).toBeCloseTo(100);
+    expect(place.y).toBeGreaterThan(90);
+    expect(place.y).toBeLessThan(110);
   });
 });

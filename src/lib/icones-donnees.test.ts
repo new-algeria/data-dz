@@ -16,9 +16,9 @@ describe("icônes des données", () => {
     expect(apparenceDonnee("nouvelle-donnee", "heart-pulse")).toEqual(sante);
   });
 
-  it("reste sobre sur les sujets délicats", () => {
+  it("met les sujets délicats en marron", () => {
     expect(estDelicate("wildfires")).toBe(true);
     expect(estDelicate("pharmacies")).toBe(false);
-    expect(apparenceDonnee("seismes-algerie", "leaf").couleurs).toContain("slate");
+    expect(apparenceDonnee("seismes-algerie", "leaf").couleurs).toContain("#7a4016");
   });
 });

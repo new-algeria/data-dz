@@ -63,7 +63,7 @@ export const DONNEES_ESSENTIELLES = [
 ] as const;
 
 /**
- * Sujets délicats : jamais mis en avant, sans rang ni médaille, en gris. Être « 2e wilaya » pour les feux
+ * Sujets délicats : jamais mis en avant, sans rang ni médaille, en orange et marron. Être « 2e wilaya » pour les feux
  * n'est pas une fierté, et un visiteur peut avoir été touché.
  */
 const SUJETS_DELICATS = new Set(["seismes-algerie", "wildfires", "torcheres-gaz-algerie", "surfaces-brulees-algerie"]);
