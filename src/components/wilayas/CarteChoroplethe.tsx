@@ -6,7 +6,7 @@ import { useContoursWilayas } from "@/hooks/use-wilayas";
 import { useZoomCarte } from "@/hooks/use-zoom-carte";
 import { LARGEUR_CARTE, tracerWilayas, type CheminWilaya } from "@/lib/trace-wilayas";
 import { cn } from "@/lib/utils";
-import { placerReperes, ZOOM_MAX } from "@/lib/zoom-carte";
+import { nomsLisibles, ZOOM_MAX } from "@/lib/zoom-carte";
 import { TEINTE_VIDE, TEINTES_CLASSES } from "./teintes";
 
 interface CarteChoroplethePropos {
@@ -28,7 +28,7 @@ interface CarteChoroplethePropos {
 /**
  * Grande carte des 69 wilayas colorée selon une mesure : survol (bulle), clic ou clavier (Entrée) pour choisir une wilaya,
  * contour et repère sur la wilaya choisie (repère visible même pour les petites comme Alger). Zoom : boutons, pincement,
- * Ctrl/Cmd + molette, double-clic ; agrandie, elle se déplace en glissant et porte le nom ou le numéro des wilayas.
+ * Ctrl/Cmd + molette, double-clic ; agrandie, elle se déplace en glissant et porte le nom des wilayas où il tient.
  */
 export const CarteChoroplethe = memo(({ classes, choisie, onChoisir, bulle, nom, teintes = TEINTES_CLASSES, className, hauteurMax }: CarteChoroplethePropos) => {
   const { t } = useTranslation();
@@ -37,9 +37,10 @@ export const CarteChoroplethe = memo(({ classes, choisie, onChoisir, bulle, nom,
   const taille = useMemo(() => (trace ? { largeur: LARGEUR_CARTE, hauteur: Math.round(trace.hauteur) } : null), [trace]);
   const cadre = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
+  const commandes = useRef<HTMLDivElement>(null);
   const [survol, setSurvol] = useState<{ code: string; x: number; y: number } | null>(null);
   const choisieTrace = trace?.chemins.find((chemin) => chemin.code === choisie) ?? null;
-  const zoom = useZoomCarte(svg, taille, choisieTrace);
+  const zoom = useZoomCarte(svg, commandes, taille, choisieTrace);
 
   // Gestionnaires stables : pendant un zoom, seule la transformation change, pas les 69 tracés.
   const { vientDeGlisser } = zoom;
@@ -84,11 +85,19 @@ export const CarteChoroplethe = memo(({ classes, choisie, onChoisir, bulle, nom,
               {choisieTrace.taille * echelle < 22 && <circle cx={choisieTrace.centre[0]} cy={choisieTrace.centre[1]} r={20 / echelle} />}
             </g>
           )}
-          {zoom.agrandie && (
-            <g className="pointer-events-none fill-gray-900 stroke-white font-semibold [paint-order:stroke] [stroke-linejoin:round] dark:fill-white dark:stroke-gray-900" aria-hidden>
-              {placerReperes(trace.chemins, echelle / zoom.parPixel, nom, choisie).map(({ code, texte, centre }) => (
-                <text key={code} x={centre[0]} y={centre[1]} textAnchor="middle" dominantBaseline="central" fontSize={(12 * zoom.parPixel) / echelle} strokeWidth={(3 * zoom.parPixel) / echelle}>
-                  {texte}
+          {zoom.ecran && (
+            <g className="pointer-events-none font-medium" aria-hidden>
+              {nomsLisibles(trace.chemins, zoom.vue, zoom.ecran.cadre, zoom.ecran.parPixel, nom, zoom.ecran.boutons).map(({ code, texte }) => (
+                <text
+                  key={code}
+                  x={texte.x}
+                  y={texte.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize={(11 * zoom.ecran!.parPixel) / echelle}
+                  className={classes[code] === teintes.length - 1 ? "fill-white dark:fill-gray-900" : "fill-gray-900 dark:fill-white"}
+                >
+                  {nom(code)}
                 </text>
               ))}
             </g>
@@ -96,7 +105,7 @@ export const CarteChoroplethe = memo(({ classes, choisie, onChoisir, bulle, nom,
         </g>
       </svg>
       {/* Sous `lg`, dans le coin sud-ouest, toujours vide ; sur grand écran, en haut, où on les voit sans défiler. */}
-      <div className="absolute flex max-lg:bottom-0 max-lg:left-0 lg:end-0 lg:top-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white/95 shadow-sm dark:border-white/10 dark:bg-gray-900/95" role="group" aria-label={t("wilayas.carte.zoom")}>
+      <div ref={commandes} className="absolute flex max-lg:bottom-0 max-lg:left-0 lg:end-0 lg:top-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900" role="group" aria-label={t("wilayas.carte.zoom")}>
         {boutons.map(({ cle, libelle, Icone, action, inactif }) => (
           <button
             key={cle}

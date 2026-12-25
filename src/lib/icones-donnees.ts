@@ -116,7 +116,8 @@ export const ICONES_DONNEES: Record<string, LucideIcon> = {
   wildfires: Flame,
 };
 
-const COULEURS_SOBRES = "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300";
+/** Marron : ne se confond pas avec l'orange clair d'une catégorie. */
+const COULEURS_DELICATES = "bg-[#f1dcc8] text-[#7a4016] dark:bg-[#cc7430]/20 dark:text-[#f0b57e]";
 const COULEURS_POPULATION = "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300";
 
 /** Icône et couleurs d'une donnée, `iconeCategorie` étant la colonne `categories.icone` de sa catégorie. */
@@ -124,6 +125,6 @@ export function apparenceDonnee(slug: string, iconeCategorie?: string | null): A
   const categorie = apparenceCategorie(iconeCategorie);
   return {
     icone: ICONES_DONNEES[slug] ?? categorie.icone,
-    couleurs: estDelicate(slug) ? COULEURS_SOBRES : slug === "population" ? COULEURS_POPULATION : categorie.couleurs,
+    couleurs: estDelicate(slug) ? COULEURS_DELICATES : slug === "population" ? COULEURS_POPULATION : categorie.couleurs,
   };
 }

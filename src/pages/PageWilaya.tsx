@@ -395,7 +395,7 @@ const LigneChiffre = ({ chiffre }: { chiffre: ChiffreWilaya }) => {
           </span>
           <span className="mt-1.5 flex items-center gap-3">
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
-              {chiffre.nombre > 0 && <span className={cn("block h-full rounded-full", delicate ? "bg-slate-400" : "bg-emerald-500")} style={{ width: `${largeur}%` }} />}
+              {chiffre.nombre > 0 && <span className={cn("block h-full rounded-full", delicate ? "bg-[#cc7430]" : "bg-emerald-500")} style={{ width: `${largeur}%` }} />}
             </span>
             <span className="w-16 shrink-0 text-end text-xs text-muted-foreground">
               {chiffre.nombre > 0 && !delicate && t("wilayas.rangSur", { count: chiffre.rang, ordinal: true, total: NB_WILAYAS })}

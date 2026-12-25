@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
-import { bornerVue, cadreVisible, centrerSur, estVisible, PAS_ZOOM, VUE_ENTIERE, zoomAvant, zoomerAutour, type TailleCarte, type VueCarte } from "@/lib/zoom-carte";
+import { bornerVue, cadreVisible, centrerSur, estVisible, PAS_ZOOM, VUE_ENTIERE, zoomAvant, zoomerAutour, type CadreVisible, type TailleCarte, type VueCarte } from "@/lib/zoom-carte";
 
 interface Repere {
   centre: [number, number];
@@ -13,10 +13,10 @@ const SEUIL_GLISSEMENT = 6;
  * Zoom d'une carte SVG : boutons, pincement (doigts et pavé tactile, Safari compris), Ctrl/Cmd + molette, double-clic,
  * puis glisser une fois agrandie. La molette seule fait toujours défiler la page.
  */
-export function useZoomCarte(svg: RefObject<SVGSVGElement>, carte: TailleCarte | null, wilaya: Repere | null) {
+export function useZoomCarte(svg: RefObject<SVGSVGElement>, boutons: RefObject<HTMLElement>, carte: TailleCarte | null, wilaya: Repere | null) {
   const [vue, setVue] = useState<VueCarte>(VUE_ENTIERE);
-  /** Unités du tracé par pixel d'écran : les textes gardent la même taille sur téléphone et sur ordinateur. */
-  const [parPixel, setParPixel] = useState(1);
+  /** Partie visible et unités du tracé par pixel : les noms gardent la même taille sur tous les écrans. */
+  const [ecran, setEcran] = useState<{ cadre: CadreVisible; parPixel: number; boutons: CadreVisible | null } | null>(null);
   /** Un geste est en cours : pas d'animation, la carte colle au doigt. */
   const [geste, setGeste] = useState(false);
   const doigts = useRef(new Map<number, [number, number]>());
@@ -96,13 +96,15 @@ export function useZoomCarte(svg: RefObject<SVGSVGElement>, carte: TailleCarte |
     const element = svg.current;
     if (!element || !largeur) return;
     const observateur = new ResizeObserver(() => {
-      const { cadre, taille, parPixel: unites } = mesurer();
-      setParPixel(unites);
+      const { cadre, taille, parPixel, enUnites } = mesurer();
+      const boite = boutons.current?.getBoundingClientRect();
+      const [bx, by] = enUnites(boite?.left ?? 0, boite?.top ?? 0);
+      setEcran({ cadre, parPixel, boutons: boite ? { x: bx, y: by, largeur: boite.width * parPixel, hauteur: boite.height * parPixel } : null });
       setVue((avant) => (avant.echelle > 1 ? bornerVue(avant, cadre, taille) : avant));
     });
     observateur.observe(element);
     return () => observateur.disconnect();
-  }, [svg, largeur, mesurer]);
+  }, [svg, boutons, largeur, mesurer]);
 
   const surAppui = (evenement: PointerEvent<SVGSVGElement>) => {
     if (evenement.pointerType === "mouse" && evenement.button !== 0) return;
@@ -127,15 +129,15 @@ export function useZoomCarte(svg: RefObject<SVGSVGElement>, carte: TailleCarte |
     glisse.current = true;
     setGeste(true);
     doigts.current.set(evenement.pointerId, ici);
-    const { cadre, taille, parPixel: unites, enUnites } = mesurer();
+    const { cadre, taille, parPixel, enUnites } = mesurer();
     if (autre) {
       const ecartAvant = Math.hypot(avant[0] - autre[0], avant[1] - autre[1]);
       const ecart = Math.hypot(ici[0] - autre[0], ici[1] - autre[1]);
       const milieu = enUnites((ici[0] + autre[0]) / 2, (ici[1] + autre[1]) / 2);
-      const [dx, dy] = [((ici[0] - avant[0]) / 2) * unites, ((ici[1] - avant[1]) / 2) * unites];
+      const [dx, dy] = [((ici[0] - avant[0]) / 2) * parPixel, ((ici[1] - avant[1]) / 2) * parPixel];
       setVue((v) => zoomerAutour({ ...v, x: v.x + dx, y: v.y + dy }, ecartAvant > 0 ? ecart / ecartAvant : 1, milieu, cadre, taille));
     } else {
-      setVue((v) => bornerVue({ ...v, x: v.x + (ici[0] - avant[0]) * unites, y: v.y + (ici[1] - avant[1]) * unites }, cadre, taille));
+      setVue((v) => bornerVue({ ...v, x: v.x + (ici[0] - avant[0]) * parPixel, y: v.y + (ici[1] - avant[1]) * parPixel }, cadre, taille));
     }
   };
 
@@ -147,7 +149,7 @@ export function useZoomCarte(svg: RefObject<SVGSVGElement>, carte: TailleCarte |
   return {
     vue,
     geste,
-    parPixel,
+    ecran,
     agrandie: vue.echelle > 1,
     /** Vrai juste après un glissement : le clic qui le suit ne choisit pas de wilaya. */
     vientDeGlisser: () => glisse.current,

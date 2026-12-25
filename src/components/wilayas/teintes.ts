@@ -9,12 +9,18 @@ export const TEINTES_CLASSES = [
 export const TEINTES_LEGENDE = ["bg-emerald-100 dark:bg-emerald-950", "bg-emerald-200 dark:bg-emerald-900", "bg-emerald-300 dark:bg-emerald-800", "bg-emerald-500 dark:bg-emerald-600", "bg-emerald-700 dark:bg-emerald-400"];
 export const TEINTE_VIDE = "fill-gray-100 dark:fill-gray-800";
 
-/** Sujets délicats (séismes…) : gris ardoise, pas le vert qui dit « plus il y en a, mieux c'est ». */
-export const TEINTES_SOBRES = [
-  "fill-slate-200 dark:fill-slate-700",
-  "fill-slate-300 dark:fill-slate-600",
-  "fill-slate-400 dark:fill-slate-500",
-  "fill-slate-500 dark:fill-slate-400",
-  "fill-slate-700 dark:fill-slate-200",
+/** Sujets délicats (séismes, feux) : de l'orange au marron, pas le vert qui dit « plus il y en a, mieux c'est ». */
+export const TEINTES_DELICATES = [
+  "fill-[#fdebd9] dark:fill-[#3b2212]",
+  "fill-[#f8d0a9] dark:fill-[#5a3216]",
+  "fill-[#eda866] dark:fill-[#80481e]",
+  "fill-[#cc7430] dark:fill-[#bb6a2c]",
+  "fill-[#7a4016] dark:fill-[#f0b57e]",
 ];
-export const TEINTES_LEGENDE_SOBRES = ["bg-slate-200 dark:bg-slate-700", "bg-slate-300 dark:bg-slate-600", "bg-slate-400 dark:bg-slate-500", "bg-slate-500 dark:bg-slate-400", "bg-slate-700 dark:bg-slate-200"];
+export const TEINTES_LEGENDE_DELICATES = [
+  "bg-[#fdebd9] dark:bg-[#3b2212]",
+  "bg-[#f8d0a9] dark:bg-[#5a3216]",
+  "bg-[#eda866] dark:bg-[#80481e]",
+  "bg-[#cc7430] dark:bg-[#bb6a2c]",
+  "bg-[#7a4016] dark:bg-[#f0b57e]",
+];

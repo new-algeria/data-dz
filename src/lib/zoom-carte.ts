@@ -84,42 +84,35 @@ export function estVisible([cx, cy]: [number, number], vue: VueCarte, cadre: Cad
   return x >= cadre.x + marge && x <= cadre.x + cadre.largeur - marge && y >= cadre.y + marge && y <= cadre.y + cadre.hauteur - marge;
 }
 
-export interface RepereCarte {
-  code: string;
-  texte: string;
-  centre: [number, number];
-}
-
-/** Taille moyenne d'un caractère et hauteur d'une ligne (px), pour un texte de 12 px en gras avec son contour. */
-const LARGEUR_CARACTERE = 7.2;
-const HAUTEUR_LIGNE = 15;
+/** Largeur moyenne d'un caractère et hauteur d'une ligne (px), pour un texte de 11 px. */
+const LARGEUR_CARACTERE = 7;
+const HAUTEUR_LIGNE = 13;
 
 /**
- * Repères écrits sur la carte agrandie : le nom d'une wilaya s'il tient sur elle, sinon son numéro, sinon rien.
- * La wilaya choisie passe d'abord, puis les plus grandes ; un repère n'en recouvre jamais un autre.
- * `pixelsParUnite` : pixels d'écran pour une unité du tracé, zoom compris.
+ * Wilayas dont le nom s'écrit sur la carte agrandie : celles où il tient en entier, et en entier
+ * à l'écran, hors de l'`obstacle` (les boutons de zoom). Jamais de
+ * numéro à la place : plus on zoome, plus il y a de noms. `parPixel` : unités du tracé pour un pixel d'écran.
  */
-export function placerReperes(
-  wilayas: { code: string; centre: [number, number]; taille: number }[],
-  pixelsParUnite: number,
+export function nomsLisibles<T extends { code: string; texte: { x: number; y: number; largeur: number; hauteur: number } }>(
+  wilayas: T[],
+  vue: VueCarte,
+  cadre: CadreVisible,
+  parPixel: number,
   nom: (code: string) => string,
-  choisie: string | null = null
-): RepereCarte[] {
-  const places: { x: number; y: number; demi: number }[] = [];
-  const ordre = [...wilayas].sort((a, b) => Number(b.code === choisie) - Number(a.code === choisie) || b.taille - a.taille);
-  const reperes: RepereCarte[] = [];
-  for (const { code, centre, taille } of ordre) {
-    const place = taille * pixelsParUnite;
-    const [x, y] = [centre[0] * pixelsParUnite, centre[1] * pixelsParUnite];
-    for (const texte of [nom(code), code]) {
-      const largeur = texte.length * LARGEUR_CARACTERE;
-      if (place < largeur + 6) continue;
-      const demi = largeur / 2;
-      if (places.some((autre) => Math.abs(autre.y - y) < HAUTEUR_LIGNE && Math.abs(autre.x - x) < autre.demi + demi + 2)) continue;
-      places.push({ x, y, demi });
-      reperes.push({ code, texte, centre });
-      break;
-    }
-  }
-  return reperes;
+  obstacle: CadreVisible | null = null
+): T[] {
+  if (vue.echelle <= 1) return [];
+  return wilayas.filter(({ code, texte }) => {
+    const largeur = nom(code).length * LARGEUR_CARACTERE * parPixel;
+    const hauteur = HAUTEUR_LIGNE * parPixel;
+    if (texte.largeur * vue.echelle < largeur || texte.hauteur * vue.echelle < hauteur) return false;
+    const x = texte.x * vue.echelle + vue.x;
+    const y = texte.y * vue.echelle + vue.y;
+    const cache =
+      obstacle &&
+      Math.abs(x - obstacle.x - obstacle.largeur / 2) < (largeur + obstacle.largeur) / 2 &&
+      Math.abs(y - obstacle.y - obstacle.hauteur / 2) < (hauteur + obstacle.hauteur) / 2;
+    if (cache) return false;
+    return x - largeur / 2 >= cadre.x && x + largeur / 2 <= cadre.x + cadre.largeur && y - hauteur / 2 >= cadre.y && y + hauteur / 2 <= cadre.y + cadre.hauteur;
+  });
 }

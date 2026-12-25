@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bornerVue, cadreVisible, centrerSur, estVisible, placerReperes, VUE_ENTIERE, ZOOM_MAX, zoomAvant, zoomerAutour } from "./zoom-carte";
+import { bornerVue, cadreVisible, centrerSur, estVisible, nomsLisibles, VUE_ENTIERE, ZOOM_MAX, zoomAvant, zoomerAutour } from "./zoom-carte";
 
 const carte = { largeur: 600, hauteur: 600 };
 const cadre = cadreVisible({ largeur: 300, hauteur: 300 }, carte);
@@ -44,18 +44,18 @@ describe("zoom des cartes de wilayas", () => {
     expect(estVisible([50, 50], vue, cadre)).toBe(false);
   });
 
-  it("écrit le nom s'il tient, sinon le numéro, sans chevauchement", () => {
+  it("n'écrit un nom que s'il tient dans la wilaya et à l'écran", () => {
     const wilayas = [
-      { code: "16", centre: [100, 10] as [number, number], taille: 14 },
-      { code: "09", centre: [104, 12] as [number, number], taille: 12 },
-      { code: "30", centre: [100, 200] as [number, number], taille: 90 },
+      { code: "16", texte: { x: 330, y: 20, largeur: 12, hauteur: 6 } },
+      { code: "30", texte: { x: 400, y: 250, largeur: 120, hauteur: 60 } },
     ];
-    const nom = (code: string) => ({ "16": "Alger", "09": "Blida", "30": "Ouargla" })[code]!;
-    const textes = (pixels: number, choisie?: string) => placerReperes(wilayas, pixels, nom, choisie).map((r) => r.texte);
-    expect(textes(1)).toEqual(["Ouargla"]);
-    // Alger et Blida se touchent : une seule des deux, la wilaya choisie d'abord.
-    expect(textes(2)).toEqual(["Ouargla", "16"]);
-    expect(textes(2, "09")).toEqual(["09", "Ouargla"]);
-    expect(textes(12)).toEqual(["Ouargla", "Alger", "Blida"]);
+    const nom = (code: string) => (code === "16" ? "Alger" : "Ouargla");
+    const codes = (vue: typeof VUE_ENTIERE) => nomsLisibles(wilayas, vue, cadre, 1, nom).map((w) => w.code);
+    expect(codes(VUE_ENTIERE)).toEqual([]);
+    expect(codes(centrerSur([400, 250], 2, cadre, carte))).toEqual(["30"]);
+    expect(codes(centrerSur([330, 20], 6, cadre, carte))).toEqual(["16"]);
+    // Rien sous les boutons de zoom.
+    const vue = centrerSur([400, 250], 2, cadre, carte);
+    expect(nomsLisibles(wilayas, vue, cadre, 1, nom, { x: 280, y: 280, largeur: 40, hauteur: 40 })).toEqual([]);
   });
 });
