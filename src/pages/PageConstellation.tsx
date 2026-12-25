@@ -29,6 +29,8 @@ const Pastille = ({ famille }: { famille: FamilleSource }) => (
  * Page un peu cachée : ouverte depuis « Données reliées » d'une fiche, absente des menus, du sitemap et des moteurs.
  */
 export default function PageConstellation() {
+  // À côté du nom, le champ est court sur téléphone : le texte entier serait coupé.
+  const ecranEtroit = window.matchMedia("(max-width: 479px)").matches;
   const { t, i18n } = useTranslation();
   const langue = useLangue();
   const navigate = useNavigate();
@@ -137,12 +139,12 @@ export default function PageConstellation() {
         >
           <Retour className="h-5 w-5" aria-hidden />
         </button>
-        <Link to={routes.accueil} dir="ltr" aria-label="data-dz" className="pointer-events-auto flex h-10 items-center gap-2 text-lg font-bold tracking-tight max-[359px]:hidden">
+        <Link to={routes.accueil} dir="ltr" aria-label="data-dz" className="pointer-events-auto flex h-10 shrink-0 items-center gap-2 text-base font-bold tracking-tight max-[359px]:hidden sm:text-lg">
           <img src={logo} alt="" className="h-8 w-8" />
-          <span className="max-sm:hidden">data<span className="text-emerald-400">-dz</span></span>
+          <span className="whitespace-nowrap">data<span className="text-emerald-400">-dz</span></span>
         </Link>
 
-        <div className="pointer-events-auto relative ms-auto w-full max-w-[17rem]">
+        <div className="pointer-events-auto relative ms-auto w-full min-w-0 max-w-[17rem]">
           <Search className="pointer-events-none absolute start-3.5 top-3 z-10 h-4 w-4 text-white/70" aria-hidden />
           <input
             type="search"
@@ -151,12 +153,12 @@ export default function PageConstellation() {
             onKeyDown={(e) => {
               if (e.key === "Enter" && suggestions[0]) choisir(suggestions[0].slug);
             }}
-            placeholder={t("constellation.chercher")}
+            placeholder={t(ecranEtroit ? "constellation.chercherCourt" : "constellation.chercher")}
             aria-label={t("constellation.chercher")}
             className="!h-10 !w-full !rounded-full !border !border-white/15 !bg-white/10 !py-0 !pe-4 !ps-10 !text-base !text-white backdrop-blur placeholder:!text-white/60 focus:!border-white/50 focus:!ring-0"
           />
           {terme.trim() !== "" && (
-            <ul className="absolute inset-x-0 top-12 overflow-hidden rounded-2xl border border-white/10 bg-[#0d1730] py-1 shadow-xl">
+            <ul className="absolute end-0 top-12 w-[min(17rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#0d1730] py-1 shadow-xl">
               {suggestions.map((donnee) => (
                 <li key={donnee.slug}>
                   <button type="button" onClick={() => choisir(donnee.slug)} className="flex w-full items-center gap-2.5 px-3 py-2 text-start text-sm hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none">
