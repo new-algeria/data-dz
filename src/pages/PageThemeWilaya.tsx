@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
 import { EtatErreur } from "@/components/EtatErreur";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PastilleDonnee } from "@/components/wilayas/PastilleDonnee";
 import { CarteChoroplethe } from "@/components/wilayas/CarteChoroplethe";
 import { useChiffresWilayas } from "@/hooks/use-wilayas";
 import { useLangue } from "@/hooks/use-langue";
@@ -100,7 +101,10 @@ const PageThemeWilaya = () => {
             </nav>
 
             <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">{t("themesWilaya.surTitre", { code, wilaya: nom })}</p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 md:text-5xl dark:text-white">{titre}</h1>
+            <h1 className="mt-2 flex items-center gap-3 text-3xl font-extrabold tracking-tight text-gray-900 md:gap-4 md:text-5xl dark:text-white">
+              <PastilleDonnee slug={theme.slug} categorie={chiffre?.donnee.categorie_slug} taille="grande" className="md:h-14 md:w-14 md:rounded-2xl" />
+              <span className="min-w-0">{titre}</span>
+            </h1>
 
             {isPending ? (
               <Skeleton className="mt-5 h-24 w-full max-w-xl rounded-2xl" />
@@ -192,8 +196,9 @@ const PageThemeWilaya = () => {
                     <li key={autre.id}>
                       <Link
                         to={routes.wilayaTheme(ident, autre.id)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium hover:border-emerald-500 dark:border-white/10 dark:bg-gray-800"
+                        className="inline-flex items-center gap-2 rounded-2xl border border-gray-200 bg-white py-1.5 pe-4 ps-1.5 text-sm font-medium shadow-sm hover:border-emerald-500 dark:border-white/10 dark:bg-gray-800"
                       >
+                        <PastilleDonnee slug={autre.slug} categorie={chiffres.donnees.find((d) => d.slug === autre.slug)?.categorie_slug} className="rounded-xl" />
                         {t(`themesWilaya.themes.${autre.id}.nom`)}
                       </Link>
                     </li>
@@ -430,6 +435,10 @@ const CarteTheme = ({ classement, code, theme }: { classement: LigneClassement[]
         onChoisir={(autre) => {
           const ligne = parCode.get(autre);
           if (ligne && autre !== code) naviguer(routes.wilayaTheme(identifiantWilaya(ligne.wilaya), theme));
+        }}
+        nom={(autre) => {
+          const ligne = parCode.get(autre);
+          return ligne ? nomWilaya(ligne.wilaya, langue) : autre;
         }}
         bulle={(autre) => {
           const ligne = parCode.get(autre);

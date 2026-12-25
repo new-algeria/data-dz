@@ -1932,10 +1932,6 @@
     "partager": "Share my wilaya",
     "lienCopie": "Link copied: send it to your friends!",
     "faitsMarquants": "Key statistics",
-    "fait_ordinal_one": "{{count}}st wilaya · {{titre}}",
-    "fait_ordinal_two": "{{count}}nd wilaya · {{titre}}",
-    "fait_ordinal_few": "{{count}}rd wilaya · {{titre}}",
-    "fait_ordinal_other": "{{count}}th wilaya · {{titre}}",
     "faitDetail": "{{nombre}} on the map, {{part}}% of the country",
     "essentiel": "Key numbers in {{nom}}",
     "estimes": "estimated",
@@ -1977,6 +1973,10 @@
       "voirPage": "Full page for {{nom}}",
       "toutes": "All 69 wilayas",
       "note": "* estimated: OpenStreetMap data, possibly incomplete. Population: WorldPop estimate. Wilaya boundaries: GeoAlgeria, © OpenStreetMap contributors (ODbL).",
+      "zoom": "Map zoom",
+      "zoomAvant": "Zoom in",
+      "zoomArriere": "Zoom out",
+      "zoomEntier": "See all of Algeria",
       "credits": "Photo credits (Wikimedia Commons, cropped)"
     },
     "creditSatellite": "Satellite image: Sentinel-2 cloudless 2016 by EOX IT Services (contains modified Copernicus Sentinel data), CC BY 4.0"

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowDown, ArrowRight, Search, ChartNoAxesColumnIncreasing, Users, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Search, ChartNoAxesColumnIncreasing, X } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
@@ -9,7 +9,8 @@ import { EtatErreur } from "@/components/EtatErreur";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CarteChoroplethe } from "@/components/wilayas/CarteChoroplethe";
 import { VignetteWilaya } from "@/components/wilayas/VignetteWilaya";
-import { TEINTES_LEGENDE } from "@/components/wilayas/teintes";
+import { PastilleDonnee } from "@/components/wilayas/PastilleDonnee";
+import { TEINTES_CLASSES, TEINTES_LEGENDE, TEINTES_LEGENDE_SOBRES, TEINTES_SOBRES } from "@/components/wilayas/teintes";
 import { useChiffresWilayas } from "@/hooks/use-wilayas";
 import { useLangue } from "@/hooks/use-langue";
 import { routes } from "@/lib/routes";
@@ -21,6 +22,7 @@ import {
   classeDeValeur,
   classementMesure,
   codeDepuisIdentifiant,
+  estDelicate,
   estimee,
   filtrerWilayas,
   identifiantWilaya,
@@ -93,6 +95,7 @@ const PageWilayas = () => {
     return donnee ? titreSansPays(texteTraduit(donnee.titre, langue)) : slug;
   };
   const donneeMesure = chiffres?.donnees.find((d) => d.slug === mesure);
+  const mesureDelicate = estDelicate(mesure);
   const mesureEstimee = donneeMesure ? estimee(donneeMesure) : false;
   const formatValeur = (valeur: number) =>
     mode === "habitants" ? formateur(langue, { maximumFractionDigits: 1 }).format(valeur) : valeur >= 100_000 ? formateur(langue, { notation: "compact", maximumFractionDigits: 1 }).format(valeur) : formateur(langue).format(Math.round(valeur));
@@ -122,9 +125,9 @@ const PageWilayas = () => {
           </div>
         ) : (
           <>
-            <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mt-6 lg:[scrollbar-width:thin] max-lg:[&::-webkit-scrollbar]:hidden" role="group" aria-label={t("wilayas.carte.colorerSelon")}>
+            <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:mt-6 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label={t("wilayas.carte.colorerSelon")}>
               {isPending
-                ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-9 w-28 shrink-0 rounded-full" />)
+                ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-11 w-32 shrink-0 rounded-2xl" />)
                 : mesures.map((slug) => {
                     const donnee = chiffres?.donnees.find((d) => d.slug === slug);
                     return (
@@ -134,14 +137,17 @@ const PageWilayas = () => {
                         aria-pressed={slug === mesure}
                         onClick={() => changer({ mesure: slug === MESURE_POPULATION ? null : slug })}
                         className={cn(
-                          "shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",
+                          "flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl border py-1.5 pe-4 ps-1.5 text-sm font-medium shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500",
                           slug === mesure
                             ? "border-gray-900 bg-gray-900 text-white dark:border-white dark:bg-white dark:text-gray-900"
                             : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 dark:border-white/10 dark:bg-gray-800 dark:text-gray-200"
                         )}
                       >
-                        {libelleMesure(slug)}
-                        {donnee && estimee(donnee) && <span className="ms-1 opacity-60">*</span>}
+                        <PastilleDonnee slug={slug} categorie={donnee?.categorie_slug} className="rounded-xl" />
+                        <span>
+                          {libelleMesure(slug)}
+                          {donnee && estimee(donnee) && <span className="ms-1 opacity-60">*</span>}
+                        </span>
                       </button>
                     );
                   })}
@@ -171,7 +177,7 @@ const PageWilayas = () => {
                     <div className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground">
                       <span>{t("wilayas.carte.moins")}</span>
                       <span className="flex overflow-hidden rounded" aria-hidden>
-                        {TEINTES_LEGENDE.map((teinte) => (
+                        {(mesureDelicate ? TEINTES_LEGENDE_SOBRES : TEINTES_LEGENDE).map((teinte) => (
                           <i key={teinte} className={cn("h-2.5 w-5", teinte)} />
                         ))}
                       </span>
@@ -186,6 +192,8 @@ const PageWilayas = () => {
                     classes={classes}
                     choisie={choisie}
                     onChoisir={choisir}
+                    nom={nom}
+                    teintes={mesureDelicate ? TEINTES_SOBRES : TEINTES_CLASSES}
                     hauteurMax="max-lg:max-h-[max(17rem,calc(100svh-22rem))]"
                     bulle={(code) => ({
                       titre: `${code} · ${nom(code)}`,
@@ -205,12 +213,12 @@ const PageWilayas = () => {
                           {nom(choisie)} <span className="font-normal tabular-nums text-muted-foreground">{choisie}</span>
                         </p>
                         <p className="flex flex-wrap items-baseline gap-x-1.5 text-xs text-muted-foreground">
-                          <span className="text-lg font-extrabold leading-tight tabular-nums text-emerald-700 dark:text-emerald-400">{formatValeur(valeurs[choisie] ?? 0)}</span>
+                          <span className={cn("text-lg font-extrabold leading-tight tabular-nums", mesureDelicate ? "text-foreground" : "text-emerald-700 dark:text-emerald-400")}>{formatValeur(valeurs[choisie] ?? 0)}</span>
                           <span>
                             {unite || libelleMesure(mesure).toLocaleLowerCase(langue)}
                             {mesureEstimee && ` (${t("wilayas.estimes")})`}
                           </span>
-                          {(valeurs[choisie] ?? 0) > 0 && (
+                          {(valeurs[choisie] ?? 0) > 0 && !mesureDelicate && (
                             <span className="font-semibold text-foreground">
                               · {t("wilayas.rangSur", { count: rangDe(valeurs, choisie, chiffres.wilayas.map((w) => w.code)), ordinal: true, total: NB_WILAYAS })}
                             </span>
@@ -385,9 +393,12 @@ const Classement = ({
         <ChartNoAxesColumnIncreasing className="h-4 w-4 text-muted-foreground" aria-hidden />
         {t("wilayas.carte.classement")}
       </p>
-      <h2 className="mt-1 text-xl font-bold leading-tight">
-        {titre}
-        {mode === "habitants" && <span className="block text-sm font-medium text-muted-foreground">{t("wilayas.carte.unitePour100k")}</span>}
+      <h2 className="mt-2 flex items-center gap-3 text-xl font-bold leading-tight">
+        <PastilleDonnee slug={mesure} categorie={chiffres.donnees.find((d) => d.slug === mesure)?.categorie_slug} taille="grande" />
+        <span className="min-w-0">
+          {titre}
+          {mode === "habitants" && <span className="block text-sm font-medium text-muted-foreground">{t("wilayas.carte.unitePour100k")}</span>}
+        </span>
       </h2>
       <ol className="mt-4 space-y-1">
         {lignes.map(({ wilaya, valeur }, indice) => (
@@ -401,7 +412,7 @@ const Classement = ({
                   <span className="shrink-0 font-semibold tabular-nums">{formatValeur(valeur)}</span>
                 </span>
                 <span className="mt-1 block h-1 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
-                  <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${maximum > 0 ? (valeur / maximum) * 100 : 0}%` }} />
+                  <span className={cn("block h-full rounded-full", estDelicate(mesure) ? "bg-slate-400" : "bg-emerald-500")} style={{ width: `${maximum > 0 ? (valeur / maximum) * 100 : 0}%` }} />
                 </span>
               </span>
             </button>
@@ -442,7 +453,7 @@ const FicheWilaya = ({ chiffres, code, mesure, onFermer }: { chiffres: ChiffresW
       )}
       {wilaya.population && (
         <div className="mt-4 flex items-center gap-3 border-y border-gray-100 py-3 dark:border-white/10">
-          <Users className="h-5 w-5 text-muted-foreground" aria-hidden />
+          <PastilleDonnee slug={MESURE_POPULATION} taille="grande" />
           <div className="min-w-0 flex-1">
             <p className="text-xl font-bold tabular-nums">{nombre.format(wilaya.population.valeur)}</p>
             <p className="text-xs text-muted-foreground">{t("wilayas.habitants", { annee: wilaya.population.annee })}</p>
@@ -450,13 +461,15 @@ const FicheWilaya = ({ chiffres, code, mesure, onFermer }: { chiffres: ChiffresW
           <span className="text-sm font-semibold">{t("wilayas.rangSur", { count: rangDe(populations, code, codes), ordinal: true, total: NB_WILAYAS })}</span>
         </div>
       )}
-      <ul className="mt-3 space-y-0.5">
+      <ul className="mt-3 space-y-1">
         {lignes.map((donnee) => {
           const n = donnee.comptes[code] ?? 0;
           const rang = rangDe(donnee.comptes, code, codes);
-          const top = rang <= 3 && n > 0;
+          const delicate = estDelicate(donnee.slug);
+          const top = rang <= 3 && n > 0 && !delicate;
           return (
-            <li key={donnee.slug} className={cn("flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm", donnee.slug === mesure && "bg-gray-100 dark:bg-white/10")}>
+            <li key={donnee.slug} className={cn("flex items-center gap-2.5 rounded-xl p-1.5 text-sm", donnee.slug === mesure && "bg-gray-100 dark:bg-white/10")}>
+              <PastilleDonnee slug={donnee.slug} categorie={donnee.categorie_slug} />
               <span className="min-w-0 flex-1 truncate">
                 {titreSansPays(texteTraduit(donnee.titre, langue))}
                 {estimee(donnee) && <span className="ms-1 text-xs text-muted-foreground">({t("wilayas.estimes")})</span>}
@@ -465,10 +478,12 @@ const FicheWilaya = ({ chiffres, code, mesure, onFermer }: { chiffres: ChiffresW
               <span
                 className={cn(
                   "w-[4.5rem] shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums",
-                  top ? "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" : "bg-gray-100 text-muted-foreground dark:bg-white/10"
+                  top
+                    ? "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"
+                    : n > 0 && !delicate && "bg-gray-100 text-muted-foreground dark:bg-white/10"
                 )}
               >
-                {t("wilayas.rangSur", { count: rang, ordinal: true, total: NB_WILAYAS })}
+                {n > 0 && !delicate && t("wilayas.rangSur", { count: rang, ordinal: true, total: NB_WILAYAS })}
               </span>
             </li>
           );
