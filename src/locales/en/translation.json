@@ -1669,6 +1669,64 @@
     "erreur": "The visual's data could not be loaded. The files can still be downloaded.",
     "aideMolette": "Click the map to zoom with the mouse wheel",
     "projection": "Projection",
+    "reperes": {
+      "titre": "Historical landmarks",
+      "note": "These landmarks place the curve in time; they do not necessarily explain its changes.",
+      "liste": {
+        "guerreLiberation": {
+          "nom": "War of liberation",
+          "date": "1954 – 1962"
+        },
+        "independance": {
+          "nom": "Independence",
+          "date": "5 July 1962"
+        },
+        "hydrocarbures": {
+          "nom": "Oil and gas nationalised",
+          "date": "24 February 1971"
+        },
+        "seismeElAsnam": {
+          "nom": "El Asnam (Chlef) earthquake",
+          "date": "10 October 1980"
+        },
+        "mondial1982": {
+          "nom": "First World Cup",
+          "date": "June 1982"
+        },
+        "petrole1986": {
+          "nom": "Oil price crash",
+          "date": "1986"
+        },
+        "can1990": {
+          "nom": "AFCON winners",
+          "date": "16 March 1990"
+        },
+        "decennieNoire": {
+          "nom": "Black Decade",
+          "date": "1992 – 2002"
+        },
+        "seismeBoumerdes": {
+          "nom": "Boumerdès earthquake",
+          "date": "21 May 2003"
+        },
+        "petrole2014": {
+          "nom": "Oil price drop",
+          "date": "2014"
+        },
+        "mondial2014": {
+          "nom": "World Cup round of 16",
+          "date": "30 June 2014"
+        },
+        "can2019": {
+          "nom": "AFCON winners",
+          "date": "19 July 2019"
+        },
+        "covid": {
+          "nom": "Covid-19",
+          "date": "2020 – 2022"
+        }
+      }
+    },
     "telechargerImage": "Download image (PNG)",
     "serie": "Series shown",
     "mesures": "Measures shown",

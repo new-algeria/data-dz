@@ -1,10 +1,11 @@
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { useLangue } from "@/hooks/use-langue";
 import {
   donneesBarres,
@@ -21,8 +22,10 @@ import {
 } from "@/lib/detecterVisuel";
 import { localeNombres } from "@/lib/fichiers";
 import { cn } from "@/lib/utils";
+import { anneesCourbe, graduationsAnnees, reperesCourbe, type Repere } from "@/lib/reperes-historiques";
 import { aDesEcoles } from "@/lib/etablissements";
 import { EcolesSuivies } from "./EcolesSuivies";
+import { FondReperes, FriseReperes, type CadreCourbe } from "./ReperesHistoriques";
 
 // Couleurs des séries, lisibles en clair comme en sombre (palette Tailwind du site).
 const COULEURS = [
@@ -35,6 +38,19 @@ const COULEURS = [
 ];
 const couleur = (indice: number) => COULEURS[indice % COULEURS.length];
 
+// Marges de la courbe : les repères historiques sont dessinés dessous, exactement sur la zone tracée.
+// Le bord sans axe des valeurs laisse la place d'une demi-année (« 2025 »).
+const MARGE_AXE = 4;
+const MARGE_LIBRE = 18;
+const margesCourbe = (rtl: boolean) => ({ top: 8, right: rtl ? MARGE_AXE : MARGE_LIBRE, left: rtl ? MARGE_LIBRE : MARGE_AXE, bottom: 0 });
+const LARGEUR_AXE = 56;
+const HAUTEUR_AXE = 30;
+/** Place d'une année sur l'axe, espace compris. */
+const LARGEUR_ANNEE = 60;
+
+/** Repères affichés d'office à partir de md ; sur téléphone, ils prendraient trop de place. */
+const reperesAuDepart = () => window.matchMedia("(min-width: 768px)").matches;
+
 interface GraphiqueVisuelProps {
   visuel: VisuelGraphique;
   lignes: Ligne[];
@@ -42,6 +58,8 @@ interface GraphiqueVisuelProps {
   titreJeu: string;
   source: string | null;
   slug: string;
+  /** Catégorie de la donnée : choisit les repères historiques proposés. */
+  categorie?: string | null;
   hauteur: string;
 }
 
@@ -68,12 +86,14 @@ const Infobulle = ({
   label,
   libelles,
   unite,
+  reperes,
 }: {
   active?: boolean;
   payload?: EntreeInfobulle[];
   label?: string | number;
   libelles: Record<string, string>;
   unite: string | null;
+  reperes: Repere[];
 }) => {
   const { t } = useTranslation();
   const { precis } = useFormats();
@@ -102,16 +122,24 @@ const Infobulle = ({
           </span>
         </p>
       ))}
+      {reperes
+        .filter(({ debut, fin }) => Number(label) >= debut && Number(label) <= (fin ?? debut))
+        .map(({ id }) => (
+          <p key={id} className="mt-1 border-t border-dashed pt-1 text-muted-foreground">
+            {t(`visuel.reperes.liste.${id}.nom`)}
+          </p>
+        ))}
     </div>
   );
 };
 
 /** Courbe (séries dans le temps, partie projetée en pointillés) ou barres horizontales (top 15). */
-const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, hauteur }: GraphiqueVisuelProps) => {
+const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, categorie = null, hauteur }: GraphiqueVisuelProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const rtl = langue === "ar";
   const { compact } = useFormats();
+  const marges = margesCourbe(rtl);
   const id = useId();
 
   const series = useMemo(() => (visuel.genre === "courbe" ? optionsSeries(lignes, visuel.dimensions, langue) : []), [visuel, lignes, langue]);
@@ -123,6 +151,31 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, hauteur }: GraphiqueV
     () => (visuel.genre === "courbe" ? donneesCourbe(lignes, visuel, { serie, mesures: visuel.mesures.filter((nom) => cochees.includes(nom)) }) : null),
     [visuel, lignes, serie, cochees]
   );
+  // Repères historiques : seulement sur une courbe annuelle assez longue, dont l'axe devient alors une vraie échelle de temps.
+  const annees = useMemo(() => (courbe ? anneesCourbe(courbe.points) : null), [courbe]);
+  const reperes = useMemo(() => (annees ? reperesCourbe(slug, categorie, annees[0], annees[1]) : []), [annees, slug, categorie]);
+  const [reperesVisibles, setReperesVisibles] = useState(reperesAuDepart);
+  const zoneCourbe = useRef<HTMLDivElement>(null);
+  const [largeur, setLargeur] = useState(0);
+  useEffect(() => {
+    const element = zoneCourbe.current;
+    if (!element) return;
+    const observateur = new ResizeObserver(([entree]) => setLargeur(entree.contentRect.width));
+    observateur.observe(element);
+    return () => observateur.disconnect();
+  }, []);
+  const cadre: CadreCourbe | null =
+    annees && reperes.length > 0 && reperesVisibles && largeur > 0
+      ? {
+          largeur,
+          gauche: marges.left + (rtl ? 0 : LARGEUR_AXE),
+          droite: largeur - marges.right - (rtl ? LARGEUR_AXE : 0),
+          premiere: annees[0],
+          derniere: annees[1],
+          inverse: rtl,
+        }
+      : null;
+
   const barres = useMemo(() => (visuel.genre === "barres" ? donneesBarres(lignes, visuel.categorie, mesure) : []), [visuel, lignes, mesure]);
 
   let titre: string;
@@ -167,8 +220,8 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, hauteur }: GraphiqueV
         </h3>
       </div>
 
-      {/* Choix de la série (format long) et des mesures (format large) */}
-      {(series.length > 1 || visuel.mesures.length > 1) && (
+      {/* Choix de la série (format long), des mesures (format large) et repères historiques */}
+      {(series.length > 1 || visuel.mesures.length > 1 || reperes.length > 0) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {series.length > 1 && (
             <Select value={serie ?? undefined} onValueChange={setSerie}>
@@ -221,19 +274,43 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, hauteur }: GraphiqueV
               </SelectContent>
             </Select>
           )}
+          {reperes.length > 0 && (
+            <div className="flex items-center gap-2">
+              <Switch id={`${id}-reperes`} checked={reperesVisibles} onCheckedChange={setReperesVisibles} />
+              <Label htmlFor={`${id}-reperes`} className="cursor-pointer text-sm font-normal">
+                {t("visuel.reperes.titre")}
+              </Label>
+            </div>
+          )}
         </div>
       )}
 
-      <div>
+      <div ref={zoneCourbe} className="relative">
+        {cadre && <FondReperes reperes={reperes} cadre={cadre} haut={marges.top} bas={HAUTEUR_AXE} />}
         {vide ? (
           <p className={cn("flex items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground", hauteur)}>{t("visuel.aucuneValeur")}</p>
         ) : courbe ? (
           <ChartContainer config={config} className={cn("aspect-auto w-full", hauteur)}>
-            <LineChart data={courbe.points} margin={{ top: 8, right: 12, left: 4, bottom: 0 }}>
+            <LineChart data={courbe.points} margin={marges}>
               <CartesianGrid vertical={false} />
-              <XAxis dataKey="temps" reversed={rtl} tickLine={false} axisLine={false} minTickGap={24} tickMargin={8} />
-              <YAxis orientation={rtl ? "right" : "left"} tickLine={false} axisLine={false} width={56} tickFormatter={(valeur: number) => compact(valeur)} />
-              <ChartTooltip content={<Infobulle libelles={libelles} unite={unite} />} />
+              {annees && reperes.length > 0 ? (
+                <XAxis
+                  dataKey="tri"
+                  type="number"
+                  domain={["dataMin", "dataMax"]}
+                  ticks={graduationsAnnees(annees[0], annees[1], Math.max(4, Math.floor((largeur - LARGEUR_AXE) / LARGEUR_ANNEE)))}
+                  interval={0}
+                  height={HAUTEUR_AXE}
+                  reversed={rtl}
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                />
+              ) : (
+                <XAxis dataKey="temps" height={HAUTEUR_AXE} reversed={rtl} tickLine={false} axisLine={false} minTickGap={24} tickMargin={8} />
+              )}
+              <YAxis orientation={rtl ? "right" : "left"} tickLine={false} axisLine={false} width={LARGEUR_AXE} tickFormatter={(valeur: number) => compact(valeur)} />
+              <ChartTooltip content={<Infobulle libelles={libelles} unite={unite} reperes={cadre ? reperes : []} />} />
               {courbe.series.flatMap((element) => [
                 <Line key={element.cle} dataKey={element.cle} type="monotone" stroke={`var(--color-${element.cle})`} strokeWidth={2} dot={false} connectNulls isAnimationActive={false} />,
                 element.aProjection && (
@@ -268,12 +345,14 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, hauteur }: GraphiqueV
                 tick={{ fontSize: 11 }}
                 tickFormatter={(valeur: string) => (valeur.length > 18 ? `${valeur.slice(0, 17)}…` : valeur)}
               />
-              <ChartTooltip cursor={{ fillOpacity: 0.08 }} content={<Infobulle libelles={libelles} unite={unite} />} />
+              <ChartTooltip cursor={{ fillOpacity: 0.08 }} content={<Infobulle libelles={libelles} unite={unite} reperes={[]} />} />
               <Bar dataKey="valeur" fill="var(--color-valeur)" radius={4} isAnimationActive={false} />
             </BarChart>
           </ChartContainer>
         )}
       </div>
+
+      {cadre && <FriseReperes reperes={reperes} cadre={cadre} />}
 
       {/* Légende : séries, et pointillés pour la partie projetée */}
       {courbe && (courbe.series.length > 1 || aProjection) && (
