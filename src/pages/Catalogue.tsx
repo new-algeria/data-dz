@@ -471,7 +471,7 @@ const Catalogue = () => {
         </div>
 
         {/* Écrans peu hauts (portables) : espacements et titre resserrés pour que tout tienne sans défiler. */}
-        <div className="relative container mx-auto flex-1 px-4 py-8 md:py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-5 lg:gap-6 items-center [@media(max-height:820px)]:py-5">
+        <div className="relative container mx-auto flex-1 px-4 py-8 md:py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 lg:gap-6 items-center [@media(max-height:820px)]:py-5">
           <div className="text-center lg:text-start">
             <motion.span
               initial={{ opacity: 0, y: -10 }}
