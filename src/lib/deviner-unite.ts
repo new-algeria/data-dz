@@ -101,6 +101,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "transports-urbains-algerie": { fr: "lignes de métro, tram et téléphérique", en: "metro, tram and cable car lines", ar: "خط مترو وترامواي وتلفريك" },
   "alimentation-algerie": { fr: "aliments", en: "foods", ar: "مادة غذائية" },
   "education-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
+  "diplomes-superieur-algerie": { fr: "domaines d'études", en: "fields of study", ar: "مجالات دراسية" },
+  "emploi-secteurs-algerie": { fr: "secteurs d'activité", en: "economic sectors", ar: "قطاع نشاط" },
   "horaires-priere-ramadan": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "reserves-eau-grace": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
