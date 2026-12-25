@@ -20,7 +20,7 @@ export const EncartMaWilaya = () => {
             height={306}
             loading="lazy"
             decoding="async"
-            className="h-28 w-auto -rotate-[10deg] drop-shadow-lg transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-105 motion-reduce:transition-none min-[480px]:row-span-2 min-[480px]:h-36 lg:-my-4 lg:row-span-1"
+            className="h-20 w-auto -rotate-[10deg] drop-shadow-lg transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-105 motion-reduce:transition-none min-[480px]:row-span-2 min-[480px]:h-28 lg:-my-3 lg:row-span-1"
           />
           <span className="min-w-0 min-[480px]:self-end lg:self-center">
             <span id="titre-encart-wilaya" className="block text-2xl font-bold md:text-3xl">
