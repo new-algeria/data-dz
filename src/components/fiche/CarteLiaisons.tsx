@@ -8,9 +8,10 @@ import { ArrowLeft, ChevronRight, Plane, Search } from "lucide-react";
 import type { FeatureCollection, GeoJsonObject } from "geojson";
 import { useLangue } from "@/hooks/use-langue";
 import { localeNombres } from "@/lib/fichiers";
+import { urlDrapeau } from "@/lib/drapeaux";
 import { AEROPORTS_AJOUTES, autreBout, construireReseau, empriseLiaisons, JOURS, pointSurTrace, villeAeroport, type Aeroport, type Liaison } from "@/lib/liaisons";
 import type { Fichier } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { Drapeau } from "@/components/Drapeau";
 
 /** Globe de nuit dessiné avec les seuls continents (Natural Earth, domaine public) : aucune tuile, aucun service externe. */
 const STYLE_NUIT: maplibregl.StyleSpecification = {
@@ -31,15 +32,34 @@ const CENTRE: [number, number] = [12, 30];
 /** Images par seconde des points lumineux : fluide sans fatiguer un téléphone. */
 const IMAGES_PAR_SECONDE = 24;
 
-/** Nom de ville dessiné sur un canvas : toutes les langues (arabe compris) sans police externe. */
-function imageNom(texte: string, algerien: boolean): ImageData | null {
+const codePays = (pays: Record<string, string>, code: string): string | undefined => pays[code] ?? AEROPORTS_AJOUTES[code]?.pays;
+
+const DRAPEAUX = new Map<string, Promise<HTMLImageElement | null>>();
+/** Drapeau prêt à dessiner, chargé une fois par pays ; `null` si l'image manque. */
+function chargerDrapeau(pays: string): Promise<HTMLImageElement | null> {
+  const connu = DRAPEAUX.get(pays);
+  if (connu) return connu;
+  const image = new Image();
+  const attente = new Promise<HTMLImageElement | null>((resoudre) => {
+    image.onload = () => resoudre(image);
+    image.onerror = () => resoudre(null);
+  });
+  image.src = urlDrapeau(pays);
+  DRAPEAUX.set(pays, attente);
+  return attente;
+}
+
+/** Nom de ville dessiné sur un canvas, drapeau devant : toutes les langues (arabe compris) sans police externe. */
+function imageNom(texte: string, algerien: boolean, drapeau: HTMLImageElement | null): ImageData | null {
   const echelle = 2;
   const canvas = document.createElement("canvas");
   const dessin = canvas.getContext("2d", { willReadFrequently: true });
   if (!dessin) return null;
   const police = `600 ${12 * echelle}px Inter, system-ui, sans-serif`;
   dessin.font = police;
-  canvas.width = Math.ceil(dessin.measureText(texte).width) + 10 * echelle;
+  const [largeur, hauteur] = [15 * echelle, 11 * echelle];
+  const decalage = drapeau ? largeur + 5 * echelle : 0;
+  canvas.width = Math.ceil(dessin.measureText(texte).width) + 10 * echelle + decalage;
   canvas.height = 20 * echelle;
   dessin.font = police;
   dessin.textAlign = "center";
@@ -47,9 +67,15 @@ function imageNom(texte: string, algerien: boolean): ImageData | null {
   dessin.lineJoin = "round";
   dessin.lineWidth = 4 * echelle;
   dessin.strokeStyle = "rgba(4, 16, 28, 0.85)";
-  dessin.strokeText(texte, canvas.width / 2, canvas.height / 2);
+  dessin.strokeText(texte, (canvas.width + decalage) / 2, canvas.height / 2);
   dessin.fillStyle = algerien ? "#a7f3d0" : "#e2f2fb";
-  dessin.fillText(texte, canvas.width / 2, canvas.height / 2);
+  dessin.fillText(texte, (canvas.width + decalage) / 2, canvas.height / 2);
+  if (drapeau) {
+    const [x, y] = [4 * echelle, (canvas.height - hauteur) / 2];
+    dessin.fillStyle = "rgba(4, 16, 28, 0.85)";
+    dessin.fillRect(x - echelle, y - echelle, largeur + 2 * echelle, hauteur + 2 * echelle);
+    dessin.drawImage(drapeau, x, y, largeur, hauteur);
+  }
   return dessin.getImageData(0, 0, canvas.width, canvas.height);
 }
 
@@ -195,13 +221,23 @@ export const CarteLiaisons = ({ donnees, fichiers }: CarteLiaisonsProps) => {
   useEffect(() => {
     const carte = refCarte.current;
     if (!carte || !prete) return;
-    for (const aeroport of reseau.aeroports) {
-      const image = imageNom(villeAeroport(aeroport, langue), aeroport.algerien);
+    let annule = false;
+    const poser = (aeroport: Aeroport, drapeau: HTMLImageElement | null) => {
+      const image = imageNom(villeAeroport(aeroport, langue), aeroport.algerien, drapeau);
       const id = `nom-${aeroport.code}`;
       if (carte.hasImage(id)) carte.removeImage(id);
       if (image) carte.addImage(id, image, { pixelRatio: 2 });
+    };
+    for (const aeroport of reseau.aeroports) {
+      // Le nom d'abord, le drapeau dès qu'il est chargé. Pas de drapeau en Algérie : le pays est déjà en vert.
+      poser(aeroport, null);
+      const codeDuPays = aeroport.algerien ? undefined : codePays(pays ?? {}, aeroport.code);
+      if (codeDuPays) void chargerDrapeau(codeDuPays).then((drapeau) => !annule && drapeau && refCarte.current === carte && poser(aeroport, drapeau));
     }
-  }, [reseau, langue, prete]);
+    return () => {
+      annule = true;
+    };
+  }, [reseau, langue, prete, pays]);
 
   // Vols et aéroports affichés, puis cadrage : tout le globe, ou les destinations de l'aéroport choisi.
   const premier = useRef(true);
@@ -324,8 +360,10 @@ const PanneauAeroports = ({ aeroports, liaisons, pays, choisi, onChoisir, onSurv
     // Le 4 janvier 2026 est un dimanche.
     return Object.fromEntries(JOURS.map((jour, rang) => [jour, format.format(Date.UTC(2026, 0, 4 + rang))]));
   }, [langue]);
-  const codePays = (code: string) => pays[code] ?? AEROPORTS_AJOUTES[code]?.pays;
-  const paysDe = (code: string) => (codePays(code) ? nomsPays.of(codePays(code)!) ?? "" : "");
+  const paysDe = (code: string) => {
+    const codeDuPays = codePays(pays, code);
+    return codeDuPays ? nomsPays.of(codeDuPays) ?? "" : "";
+  };
   const parCode = useMemo(() => new Map(aeroports.map((aeroport) => [aeroport.code, aeroport])), [aeroports]);
 
   const cle = choisi?.code ?? null;
@@ -342,7 +380,7 @@ const PanneauAeroports = ({ aeroports, liaisons, pays, choisi, onChoisir, onSurv
     : aeroports.map((aeroport) => ({ aeroport, liaison: null }));
   const cherche = simplifier(terme.trim());
   const affichees = lignes.filter(({ aeroport }) => !cherche || [villeAeroport(aeroport, langue), aeroport.nom, aeroport.code, paysDe(aeroport.code)].some((texte) => simplifier(texte).includes(cherche)));
-  const nbPays = Object.keys(pays).length === 0 ? 0 : new Set(aeroports.filter(({ algerien }) => !algerien).map(({ code }) => codePays(code)).filter(Boolean)).size;
+  const nbPays = Object.keys(pays).length === 0 ? 0 : new Set(aeroports.filter(({ algerien }) => !algerien).map(({ code }) => codePays(pays, code)).filter(Boolean)).size;
 
   return (
     <div className="flex min-h-0 flex-col border-t bg-white lg:border-s lg:border-t-0 dark:bg-gray-900">
@@ -352,6 +390,7 @@ const PanneauAeroports = ({ aeroports, liaisons, pays, choisi, onChoisir, onSurv
             <button type="button" onClick={() => onChoisir(null)} aria-label={t("liaisons.retour")} className="-ms-1 rounded-full p-1.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
             </button>
+            <Drapeau pays={choisi.algerien ? "DZ" : codePays(pays, choisi.code)} className="mt-1" />
             <div className="min-w-0" aria-live="polite">
               <p className="truncate text-base font-bold leading-tight">{t("liaisons.depuis", { ville: villeAeroport(choisi, langue) })}</p>
               <p className="text-xs text-muted-foreground">
@@ -399,7 +438,7 @@ const PanneauAeroports = ({ aeroports, liaisons, pays, choisi, onChoisir, onSurv
                 onFocus={() => onSurvol(liaison?.cle ?? null)}
                 className="group flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-start hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
               >
-                <span className={cn("h-2.5 w-2.5 shrink-0 rounded-full", aeroport.algerien ? "bg-emerald-500" : "bg-sky-400")} aria-hidden />
+                <Drapeau pays={aeroport.algerien ? "DZ" : codePays(pays, aeroport.code)} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
                     <span className="truncate text-sm font-medium">{villeAeroport(aeroport, langue)}</span>
