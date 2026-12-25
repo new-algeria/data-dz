@@ -464,6 +464,7 @@
       "agrandir": "تكبير صورة {{nom}}"
     },
     "navigation": {
+      "remonter": "{{titre}}: العودة إلى أعلى الصفحة",
       "titre": "أقسام الصفحة",
       "carte": "الخريطة",
       "graphique": "الرسم البياني",

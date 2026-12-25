@@ -27,7 +27,7 @@ export const PourDeveloppeurs = ({ donnee }: { donnee: Donnee }) => {
     : null;
 
   return (
-    <details id="developpeurs" className="group scroll-mt-24 rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800">
+    <details id="developpeurs" className="group scroll-mt-32 rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800">
       <summary className="flex cursor-pointer list-none items-center gap-2 p-5 text-lg font-semibold md:p-6 [&::-webkit-details-marker]:hidden">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
           <Code2 className="h-4 w-4" aria-hidden />

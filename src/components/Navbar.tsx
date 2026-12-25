@@ -16,6 +16,8 @@ import { MenuExplorer } from "./menu/MenuExplorer";
 import { RechercheNavbar } from "./RechercheNavbar";
 import { useSection } from "@/hooks/use-section";
 import { VERT_DATA_DZ, type Section } from "@/lib/sections";
+import { useDepasse } from "@/hooks/use-depasse";
+import { RappelTitre, type DonneeRappelee } from "./fiche/RappelTitre";
 
 /** Nom à côté du logo : « data-dz » (vert), « data-dz/api » (API, violet) ou « DjazAI » (bleu). */
 const NomSection = ({ section }: { section: Section }) => {
@@ -37,7 +39,11 @@ const NomSection = ({ section }: { section: Section }) => {
   );
 };
 
-export const Navbar = () => {
+/**
+ * `donnee` : donnée de la fiche affichée. Sur téléphone, sa miniature et son titre prennent la place du logo
+ * dès que le titre de la page est passé sous l'en-tête (à partir de `md`, c'est `NavigationFiche` qui les montre).
+ */
+export const Navbar = ({ donnee }: { donnee?: DonneeRappelee }) => {
   const { theme, toggleTheme } = useTheme();
   const { t } = useTranslation();
   const { session, chargement } = useAuth();
@@ -46,6 +52,7 @@ export const Navbar = () => {
   const section = useSection();
   const [defile, setDefile] = useState(false);
   const [rechercheOuverte, setRechercheOuverte] = useState(false);
+  const rappel = useDepasse("titre-fiche", Boolean(donnee)) && donnee ? donnee : null;
 
   useEffect(() => {
     const surDefilement = () => setDefile(window.scrollY > 8);
@@ -64,7 +71,14 @@ export const Navbar = () => {
       )}
     >
       <nav className="container mx-auto flex h-16 items-center justify-between gap-2 px-4" aria-label="data-dz">
-        <div className="flex shrink-0 items-center gap-2" dir="ltr">
+        {rappel && (
+          <RappelTitre
+            donnee={rappel}
+            className="flex-1 animate-in fade-in slide-in-from-bottom-3 duration-200 motion-reduce:animate-none md:hidden"
+            classeTitre="line-clamp-2 text-[13px] leading-tight"
+          />
+        )}
+        <div className={cn("flex shrink-0 items-center gap-2", rappel && "max-md:hidden")} dir="ltr">
           <Link to={routes.accueil} className="group flex shrink-0 items-center gap-2.5" aria-label="data-dz">
             <img
               src={section.logo}
@@ -93,8 +107,9 @@ export const Navbar = () => {
           <div className="hidden md:block">
             <LanguageSelector />
           </div>
-          {/* Visiteur sur téléphone : le thème passe dans le menu pour laisser la place à « Se connecter ». */}
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t("theme.basculer")} className={visiteur ? "max-md:hidden" : undefined}>
+          {/* Visiteur sur téléphone : le thème passe dans le menu pour laisser la place à « Se connecter »,
+              comme sur une fiche dont le titre est affiché. */}
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t("theme.basculer")} className={visiteur || rappel ? "max-md:hidden" : undefined}>
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
           {session && <ClocheNotifications />}
@@ -102,10 +117,18 @@ export const Navbar = () => {
             <MenuUtilisateur />
           </div>
           {visiteur && (
-            <Button asChild size="sm" className="h-9 gap-1.5 rounded-full bg-emerald-700 px-3.5 font-semibold text-white shadow-sm hover:bg-emerald-800 md:hidden max-[359px]:w-9 max-[359px]:px-0">
+            <Button
+              asChild
+              size="sm"
+              className={cn(
+                "h-9 gap-1.5 rounded-full bg-emerald-700 px-3.5 font-semibold text-white shadow-sm hover:bg-emerald-800 md:hidden max-[359px]:w-9 max-[359px]:px-0",
+                // Titre de la donnée affiché : le bouton se réduit à son icône pour lui laisser la place.
+                rappel && "w-9 px-0"
+              )}
+            >
               <Link to={avecSuite(routes.connexion, `${pathname}${search}`)} aria-label={t("auth.seConnecter")}>
                 <LogIn className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
-                <span className="max-[359px]:sr-only">{t("auth.seConnecter")}</span>
+                <span className={cn("max-[359px]:sr-only", rappel && "sr-only")}>{t("auth.seConnecter")}</span>
               </Link>
             </Button>
           )}
