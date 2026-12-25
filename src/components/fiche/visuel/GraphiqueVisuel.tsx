@@ -4,6 +4,7 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis, YAxis } from "rec
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { IconeAliment } from "@/components/IconeAliment";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useLangue } from "@/hooks/use-langue";
@@ -215,9 +216,12 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, categorie = null, hau
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="me-auto min-w-0 text-base font-semibold leading-snug" dir="auto">
-          {titre}
-        </h3>
+        <div className="me-auto flex min-w-0 items-center gap-2">
+          <IconeAliment nom={serie} className="h-8 w-8" />
+          <h3 className="min-w-0 text-base font-semibold leading-snug" dir="auto">
+            {titre}
+          </h3>
+        </div>
       </div>
 
       {/* Choix de la série (format long), des mesures (format large) et repères historiques */}
@@ -231,7 +235,10 @@ const GraphiqueVisuel = ({ visuel, lignes, titreJeu, slug, categorie = null, hau
               <SelectContent className="max-h-72">
                 {series.map((option) => (
                   <SelectItem key={option.cle} value={option.cle}>
-                    <span dir="auto">{option.libelle}</span>
+                    <span className="flex items-center gap-2">
+                      <IconeAliment nom={option.libelle} />
+                      <span dir="auto">{option.libelle}</span>
+                    </span>
                   </SelectItem>
                 ))}
               </SelectContent>
