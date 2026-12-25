@@ -17,6 +17,7 @@ import { analyserRecherche } from "@/lib/moteur-recherche";
 import { effacerConsultees, lireConsultees } from "@/lib/consultees";
 import { chargerWilayas } from "@/lib/referentiels";
 import { identifiantWilaya } from "@/lib/wilayas";
+import { VignetteWilaya } from "@/components/wilayas/VignetteWilaya";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import { useLangue } from "@/hooks/use-langue";
@@ -308,11 +309,11 @@ export const RechercheNavbar = ({
                           onMouseEnter={() => setActif(indice)}
                           className={cn("flex w-full items-center gap-3 px-4 py-2.5 text-start", actif === indice && "bg-accent")}
                         >
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-xs font-bold tabular-nums text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-                            {wilaya.code}
-                          </span>
+                          <VignetteWilaya code={wilaya.code} />
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium">{(langue === "ar" && wilaya.nom.ar) || wilaya.nom.fr}</span>
+                            <span className="block truncate text-sm font-medium">
+                              {(langue === "ar" && wilaya.nom.ar) || wilaya.nom.fr} <span className="ms-1 text-xs font-normal tabular-nums text-muted-foreground">{wilaya.code}</span>
+                            </span>
                             <span className="flex items-center gap-1 truncate text-xs text-muted-foreground">
                               <MapPin className="h-3 w-3 shrink-0" aria-hidden />
                               {t("navbar.voirWilaya")}

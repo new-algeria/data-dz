@@ -27,6 +27,7 @@ import {
   type ZoneWilaya,
 } from "@/lib/zones-carte";
 import type { Couche, ZoneAffichee } from "@/components/fiche/GlobeDonnees";
+import { VignetteWilaya } from "@/components/wilayas/VignetteWilaya";
 import { cn } from "@/lib/utils";
 
 const SLUG_DIVISIONS = "divisions-administratives";
@@ -314,15 +315,13 @@ const BarreZone = ({ zone, wilayas, communes, chargementListe, chargementZone, e
                     indice === actif ? "bg-emerald-50 dark:bg-emerald-900/30" : "hover:bg-muted"
                   )}
                 >
-                  <span
-                    className={cn(
-                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold",
-                      resultat.type === "wilaya" ? "bg-emerald-600 text-white" : "bg-muted text-muted-foreground"
-                    )}
-                    aria-hidden
-                  >
-                    {resultat.type === "wilaya" ? resultat.code : <Building2 className="h-4 w-4" />}
-                  </span>
+                  {resultat.type === "wilaya" ? (
+                    <VignetteWilaya code={resultat.code} />
+                  ) : (
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground" aria-hidden>
+                      <Building2 className="h-4 w-4" />
+                    </span>
+                  )}
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium" dir="auto">
                       {nomZone(resultat.nom, langue)}
