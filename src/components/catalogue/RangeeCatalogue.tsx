@@ -17,7 +17,7 @@ interface RangeeCatalogueProps {
 
 /**
  * Une rangée de cartes qui défile à l'horizontale (au doigt, à la molette ou avec les flèches à partir de `lg`).
- * Chaque enfant est une carte : la largeur de la piste en montre 1,2 sur téléphone, 2,2 sur tablette, 3 sur grand écran.
+ * Chaque enfant est une carte : la largeur de la piste en montre 1,2 sur téléphone, 2 dès 560 px (tablette, fenêtre étroite), 3 sur grand écran.
  */
 export function RangeeCatalogue({ titre, icone, voirTout, onVoirTout, defilementAuto = true, children }: RangeeCatalogueProps) {
   const { t, i18n } = useTranslation();
@@ -126,7 +126,7 @@ export function RangeeCatalogue({ titre, icone, voirTout, onVoirTout, defilement
       </div>
       <div
         ref={piste}
-        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] md:gap-6"
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </div>
@@ -136,5 +136,5 @@ export function RangeeCatalogue({ titre, icone, voirTout, onVoirTout, defilement
 
 /** Enveloppe d'une carte dans une rangée : largeur fixe et point d'arrêt du défilement. */
 export function CaseRangee({ children }: { children: ReactNode }) {
-  return <div className="w-[82%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-3rem)/3)]">{children}</div>;
+  return <div className="w-[82%] shrink-0 snap-start min-[560px]:w-[46%] md:w-[45%] lg:w-[calc((100%-3rem)/3)]">{children}</div>;
 }

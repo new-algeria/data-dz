@@ -15,7 +15,6 @@ export const BoutonBalade = () => {
       <span className="bouton-balade-fond">
         <Rotate3d className="bouton-balade-icone" aria-hidden />
         <span>{t("accueil.balade")}</span>
-        <span className="bouton-balade-badge">3D</span>
       </span>
     </Link>
   );
