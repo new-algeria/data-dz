@@ -8,7 +8,7 @@ export interface EntreeVisuel {
   detection: DetectionVisuel;
 }
 
-const CLE_STOCKAGE = "data-dz:visuels:v1";
+const CLE_STOCKAGE = "data-dz:visuels:v2";
 const MAX_ENTREES = 150;
 const memoire = new Map<string, EntreeVisuel>();
 

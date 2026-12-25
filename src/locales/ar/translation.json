@@ -190,7 +190,8 @@
       "telechargements_two": "تنزيلان",
       "telechargements_few": "تنزيلات",
       "telechargements_many": "تنزيلًا",
-      "telechargements_other": "تنزيل"
+      "telechargements_other": "تنزيل",
+      "prix": "عرض الأسعار"
     },
     "titre": "فهرس البيانات",
     "recherche": "ابحث (مثلا: صيدليات، ولايات، مدارس…)",
@@ -277,7 +278,12 @@
     }
   },
   "fiche": {
-    "nomsFichiers": {"aviation": {"routes": "الرحلات الدولية", "airports": "المطارات"}},
+    "nomsFichiers": {
+      "aviation": {
+        "routes": "الرحلات الدولية",
+        "airports": "المطارات"
+      }
+    },
     "sources": {
       "aide": "هذه البيانات متوفرة من عدة مصادر: اختر المصدر الذي تريد تحميله.",
       "choisir": "مصدر الملفات",
@@ -349,8 +355,10 @@
       "actionCourte": {
         "carte": "الخريطة",
         "graphique": "المخطط",
-        "calendrier": "التقويم"
-      }
+        "calendrier": "التقويم",
+        "prix": "الأسعار"
+      },
+      "voirPrix": "عرض الأسعار"
     },
     "developpeurs": {
       "titre": "للمطوّرين",
@@ -464,7 +472,8 @@
       "colonnes": "الأعمدة",
       "documentation": "التوثيق",
       "fichiers": "الملفات",
-      "commentaires": "التعليقات"
+      "commentaires": "التعليقات",
+      "prix": "الأسعار"
     },
     "djazai": {
       "titre": "اسأل هذه البيانات",
@@ -1906,7 +1915,23 @@
     "legendeConcentration": "الكثافة النسبية للرصدات",
     "faible": "منخفض",
     "elevee": "مرتفع",
-    "noteConcentration": "يمثل اللون عدد الرصدات، وليس درجة حرارة مقاسة."
+    "noteConcentration": "يمثل اللون عدد الرصدات، وليس درجة حرارة مقاسة.",
+    "prix": {
+      "titre": "الأسعار في {{wilaya}} بتاريخ {{date}}",
+      "tous": "الكل",
+      "gros": "الجملة: {{prix}}",
+      "detail": "سعر التجزئة",
+      "da": "{{nombre}} دج",
+      "le": {
+        "kg": "للكيلوغرام",
+        "unite": "للوحدة"
+      },
+      "afficher": "عرض كل المنتجات ({{nombre}})",
+      "reduire": "عرض أقل",
+      "wilaya": "الولاية",
+      "categories": "الأقسام",
+      "note": "أسعار التجزئة بالدينار كما نشرتها مديرية التجارة للولاية. لا تظهر هنا إلا الولايات التي تنشر أسعارها."
+    }
   },
   "pageApi": {
     "titre": "واجهة data-dz البرمجية",

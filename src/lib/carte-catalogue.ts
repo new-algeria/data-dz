@@ -1,3 +1,4 @@
+import { estReleveDePrix } from "./liste-prix";
 import { devinerUnite, type LangueUnite } from "./deviner-unite";
 import { normaliserCle } from "./detecterVisuel";
 import { ajouteeDepuis } from "./recents";
@@ -54,7 +55,7 @@ export const compteurVisible = (nombre: number | null | undefined): nombre is nu
 
 export const estRestreinte = (donnee: { diffusion_restreinte?: boolean }) => donnee.diffusion_restreinte === true;
 
-export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versions" | "diffusion_restreinte">): "carte" | "graphique" | "calendrier" | null {
+export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versions" | "diffusion_restreinte">): "carte" | "graphique" | "calendrier" | "prix" | null {
   // Rien à montrer sans les fichiers.
   if (estRestreinte(donnee)) return null;
   if ((donnee.ressources ?? []).some((ressource) => ressource.fichiers.some((fichier) =>
@@ -62,6 +63,7 @@ export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versio
     ["text/calendar", "application/ics", "application/icalendar+xml"].includes(fichier.type_mime?.toLowerCase().split(";")[0].trim() ?? "")
   ))) return "calendrier";
   if (aDesCoordonnees(donnee)) return "carte";
+  if (estReleveDePrix((donnee.versions?.colonnes ?? []).map((colonne) => colonne.nom))) return "prix";
   if (aDesWilayas(donnee)) return "carte";
   if (estSerieTemporelle(donnee.versions?.colonnes)) return "graphique";
   return null;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BadgeCheck, CalendarDays, ChartLine, ChevronRight, Download, Eye, Loader2, Map as IconeCarte, Share2 } from "lucide-react";
+import { BadgeCheck, CalendarDays, ChartLine, Tag, ChevronRight, Download, Eye, Loader2, Map as IconeCarte, Share2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -328,11 +328,11 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
               )}
               {action && (
                 <Button asChild size="lg" variant="outline" className="gap-2 bg-white/80 max-sm:px-4 dark:bg-white/5">
-                  <a href="#visuel" aria-label={t(action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : "fiche.entete.voirGraphique")}>
-                    {action === "carte" ? <IconeCarte className="h-5 w-5" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-5 w-5" aria-hidden /> : <ChartLine className="h-5 w-5" aria-hidden />}
+                  <a href="#visuel" aria-label={t(action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : action === "prix" ? "fiche.entete.voirPrix" : "fiche.entete.voirGraphique")}>
+                    {action === "carte" ? <IconeCarte className="h-5 w-5" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-5 w-5" aria-hidden /> : action === "prix" ? <Tag className="h-5 w-5" aria-hidden /> : <ChartLine className="h-5 w-5" aria-hidden />}
                     {/* Téléphone : libellé court (« Carte »), pour que l'étoile et le partage tiennent sur la même ligne. */}
                     <span className="sm:hidden">{t(`fiche.entete.actionCourte.${action}`)}</span>
-                    <span className="max-sm:hidden">{t(action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : "fiche.entete.voirGraphique")}</span>
+                    <span className="max-sm:hidden">{t(action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : action === "prix" ? "fiche.entete.voirPrix" : "fiche.entete.voirGraphique")}</span>
                   </a>
                 </Button>
               )}
