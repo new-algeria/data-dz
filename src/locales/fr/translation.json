@@ -3386,5 +3386,48 @@
     "confirmerRetrait": "Retirer cette page ? Son texte sera effacé et la réponse ne pourra plus être partagée.",
     "retiree": "Page retirée",
     "erreurRetrait": "La page n'a pas pu être retirée."
+  },
+  "liens": {
+    "titre": "Données reliées",
+    "calculeeAvec": "Calculée avec",
+    "utiliseePar_one": "A servi à calculer {{count}} donnée",
+    "utiliseePar_other": "A servi à calculer {{count}} données",
+    "voirConstellation": "Voir la constellation des données",
+    "voirToutes_one": "Voir la donnée dans la constellation",
+    "voirToutes_other": "Voir les {{count}} données dans la constellation",
+    "raisons": {
+      "decoupage": "Ses limites servent à répartir les chiffres par wilaya ou par commune.",
+      "localisation": "Ses limites disent dans quelle wilaya se trouve chaque lieu.",
+      "chefsLieux": "Donne la position du chef-lieu de chaque wilaya, où les chiffres sont calculés.",
+      "contour": "Ses limites servent à ne garder que l'Algérie.",
+      "population": "Sert à calculer les chiffres par habitant.",
+      "reprise": "Une partie de ses chiffres est reprise ici."
+    }
+  },
+  "constellation": {
+    "titre": "La constellation",
+    "metaDescription": "Les données de data-dz et les liens entre elles : quelle donnée a servi à en calculer une autre.",
+    "description": "Ciel en 3D de {{donnees}} données et {{liens}} liens de calcul. La recherche et le panneau donnent les mêmes informations en texte.",
+    "intro": "Chaque étoile est une donnée. Touche-en une pour voir ce qui la relie aux autres.",
+    "traits": "Un trait lumineux : une donnée a servi à en calculer une autre. Un trait fin : même source. Plus une étoile est grosse, plus elle est téléchargée.",
+    "compteDonnees_one": "{{count}} donnée",
+    "compteDonnees_other": "{{count}} données",
+    "compteLiens_one": "{{count}} lien de calcul",
+    "compteLiens_other": "{{count}} liens de calcul",
+    "familles": {
+      "titre": "Mettre une famille de sources en avant",
+      "geoalgeria": "GeoAlgeria",
+      "openstreetmap": "OpenStreetMap",
+      "ciel": "Satellites et modèles",
+      "autres": "Autres sources"
+    },
+    "chercher": "Chercher une donnée",
+    "rien": "Aucune donnée trouvée",
+    "ouvrir": "Ouvrir la fiche",
+    "fermer": "Revenir à toutes les étoiles",
+    "retour": "Retour",
+    "seule": "Cette donnée vient directement de sa source : aucune autre donnée du site n'a servi à la calculer.",
+    "erreur": "Le ciel n'a pas pu se charger.",
+    "reessayer": "Réessayer"
   }
 }
