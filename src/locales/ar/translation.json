@@ -2554,6 +2554,47 @@
     "message": "مرحبًا {{prenom}}! 🎉",
     "messageSansPrenom": "مرحبًا بك في data-dz! 🎉"
   },
+  "carteCommunes": {
+    "note": "قيم تقديرية. مرّر المؤشر فوق بلدية أو المسها لرؤية رقمها.",
+    "mesures": {
+      "temps_voiture_minutes": {
+        "nom": "المدة بالسيارة إلى مستشفى أو عيادة",
+        "unite": "دقيقة"
+      },
+      "temps_pied_minutes": {
+        "nom": "المدة مشيًا إلى مستشفى أو عيادة",
+        "unite": "دقيقة"
+      },
+      "part_pied_plus_60min_pct": {
+        "nom": "السكان على بعد أكثر من ساعة مشيًا من مستشفى أو عيادة",
+        "unite": "%"
+      },
+      "temps_ville_minutes": {
+        "nom": "مدة التنقل إلى مدينة يبلغ عدد سكانها 50 ألف نسمة أو أكثر",
+        "unite": "دقيقة"
+      },
+      "densite_hab_km2": {
+        "nom": "الكثافة السكانية",
+        "unite": "نسمة/كم²"
+      },
+      "population_2025": {
+        "nom": "عدد السكان سنة 2025",
+        "unite": "نسمة"
+      },
+      "batiments_par_km2": {
+        "nom": "كثافة المباني",
+        "unite": "مبنى/كم²"
+      },
+      "batiments": {
+        "nom": "عدد المباني",
+        "unite": "مبنى"
+      },
+      "surface_moyenne_batiment_m2": {
+        "nom": "متوسط مساحة المبنى",
+        "unite": "م²"
+      }
+    }
+  },
   "zoneCarte": {
     "placeholder": "ولاية أو بلدية…",
     "wilaya": "الولاية {{code}}",

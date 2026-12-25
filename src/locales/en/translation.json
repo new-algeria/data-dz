@@ -2361,6 +2361,47 @@
     "message": "Welcome {{prenom}}! 🎉",
     "messageSansPrenom": "Welcome to data-dz! 🎉"
   },
+  "carteCommunes": {
+    "note": "Estimated values. Hover or tap a town to see its figure.",
+    "mesures": {
+      "temps_voiture_minutes": {
+        "nom": "Driving time to a hospital or clinic",
+        "unite": "min"
+      },
+      "temps_pied_minutes": {
+        "nom": "Walking time to a hospital or clinic",
+        "unite": "min"
+      },
+      "part_pied_plus_60min_pct": {
+        "nom": "Residents more than 1 h on foot from a hospital or clinic",
+        "unite": "%"
+      },
+      "temps_ville_minutes": {
+        "nom": "Travel time to a city of 50,000 people or more",
+        "unite": "min"
+      },
+      "densite_hab_km2": {
+        "nom": "Population density",
+        "unite": "people/km²"
+      },
+      "population_2025": {
+        "nom": "Population in 2025",
+        "unite": "people"
+      },
+      "batiments_par_km2": {
+        "nom": "Building density",
+        "unite": "buildings/km²"
+      },
+      "batiments": {
+        "nom": "Number of buildings",
+        "unite": "buildings"
+      },
+      "surface_moyenne_batiment_m2": {
+        "nom": "Average building size",
+        "unite": "m²"
+      }
+    }
+  },
   "zoneCarte": {
     "placeholder": "Wilaya or town…",
     "wilaya": "Wilaya {{code}}",
