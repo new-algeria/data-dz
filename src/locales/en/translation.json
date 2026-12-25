@@ -2365,6 +2365,8 @@
     "placeholder": "Wilaya or town…",
     "wilaya": "Wilaya {{code}}",
     "commune": "Town · {{wilaya}}",
+    "communes_one": "{{count}} town",
+    "communes_other": "{{count}} towns",
     "chargement": "Loading…",
     "aucun": "No wilaya or town found",
     "effacer": "Back to all of Algeria",
