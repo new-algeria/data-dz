@@ -17,3 +17,4 @@ supabase/.branches/
 .DS_Store
 .vscode/
 .idea/
+__pycache__/
