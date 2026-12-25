@@ -222,6 +222,7 @@
     }
   },
   "fiche": {
+    "nomsFichiers": {"aviation": {"routes": "International flights", "airports": "Airports"}},
     "sources": {
       "aide": "This data is available from several sources: pick the one to download.",
       "choisir": "File source",
@@ -2401,6 +2402,27 @@
         "unite": "m²"
       }
     }
+  },
+  "liaisons": {
+    "titre": "Air Algérie's network",
+    "titreGlobe": "Globe of Air Algérie's international flights",
+    "retour": "Back to all airports",
+    "depuis": "From {{ville}}",
+    "rechercher": "City, country or code",
+    "aucun": "No airport found.",
+    "groupeAlgerie": "From Algeria",
+    "groupeMonde": "To Algeria",
+    "tousLesJours": "every day",
+    "note": "Confirmed Air Algérie international flights, compiled by GeoAlgeria, checked and completed by data-dz in December 2026. Domestic, announced or suspended flights and other airlines are not included. Schedules change: check with the airline before booking.",
+    "liaisons_one": "{{count}} route",
+    "liaisons_other": "{{count}} routes",
+    "aeroports_one": "{{count}} airport",
+    "aeroports_other": "{{count}} airports",
+    "pays_one": "{{count}} country",
+    "pays_other": "{{count}} countries",
+    "destinations_one": "{{count}} destination",
+    "destinations_other": "{{count}} destinations",
+    "saisonnier": "Seasonal"
   },
   "zoneCarte": {
     "placeholder": "Wilaya or town…",

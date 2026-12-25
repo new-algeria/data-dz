@@ -1,0 +1,438 @@
+{
+  "aeroports": {
+    "BSL": {
+      "nom": "EuroAirport Bâle-Mulhouse-Fribourg",
+      "position": [
+        7.52917,
+        47.59
+      ],
+      "pays": "FR"
+    },
+    "LIS": {
+      "nom": "Aéroport de Lisbonne",
+      "position": [
+        -9.13417,
+        38.77417
+      ],
+      "pays": "PT"
+    },
+    "MAD": {
+      "nom": "Aéroport de Madrid-Barajas",
+      "position": [
+        -3.56083,
+        40.47222
+      ],
+      "pays": "ES"
+    },
+    "MXP": {
+      "nom": "Aéroport de Milan-Malpensa",
+      "position": [
+        8.72306,
+        45.63
+      ],
+      "pays": "IT"
+    },
+    "PMI": {
+      "nom": "Aéroport de Palma de Majorque",
+      "position": [
+        2.73889,
+        39.55167
+      ],
+      "pays": "ES"
+    }
+  },
+  "vols": {
+    "AAE-CDG": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_AAE_CDG",
+        "https://en.wikipedia.org/wiki/Rabah_Bitat_Airport"
+      ]
+    },
+    "AAE-IST": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_AAE_IST",
+        "https://en.wikipedia.org/wiki/Rabah_Bitat_Airport"
+      ]
+    },
+    "AAE-LYS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_AAE_LYS",
+        "https://en.wikipedia.org/wiki/Rabah_Bitat_Airport"
+      ]
+    },
+    "AAE-MRS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_AAE_MRS",
+        "https://en.wikipedia.org/wiki/Rabah_Bitat_Airport"
+      ]
+    },
+    "AAE-ORY": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_AAE_ORY",
+        "https://en.wikipedia.org/wiki/Rabah_Bitat_Airport"
+      ]
+    },
+    "ALG-ABJ": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_ABJ",
+        "https://observalgerie.com/2026/12/03/voyage/air-algerie-va-relancer-ses-vols-vers-cette-destination-apres-une-longue-suspension/"
+      ]
+    },
+    "ALG-ADD": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://www.aps.dz/en/economy/trade-services/mnhb8dbp-air-algerie-launches-resumes-three-routes-to-kuala-lumpur-budapest-addis-ababa",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-AYT": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_AYT",
+        "https://www.visa-algerie.com/?p=102004"
+      ]
+    },
+    "ALG-BSL": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_MLH",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-ETZ": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_ETZ",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-FCO": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_FCO",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-HRG": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://observalgerie.com/2026/07/26/voyage/air-algerie-le-1er-vol-charter-alger-hurghada-effectue/",
+        "https://www.visa-algerie.com/?p=102004"
+      ]
+    },
+    "ALG-JED": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_JED",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-LIS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_LIS",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-MAD": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_MAD",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-MED": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_MED",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-MPL": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_MPL",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-MXP": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_MXP",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-NIM": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_NIM",
+        "https://observalgerie.com/2026/12/03/voyage/air-algerie-va-relancer-ses-vols-vers-cette-destination-apres-une-longue-suspension/"
+      ]
+    },
+    "ALG-PMI": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_PMI",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-RTM": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_RTM",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-SSH": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://www.visa-algerie.com/?p=102004",
+        "https://www.aeroroutes.com/eng/250722-ah3q25eg"
+      ]
+    },
+    "ALG-TLS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_TLS",
+        "https://en.wikipedia.org/wiki/Houari_Boumediene_Airport"
+      ]
+    },
+    "ALG-VLC": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ALG_VLC",
+        "https://en.wikipedia.org/wiki/Valencia_Airport"
+      ]
+    },
+    "BJA-CDG": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BJA_CDG",
+        "https://en.wikipedia.org/wiki/Abane_Ramdane_Airport"
+      ]
+    },
+    "BJA-LYS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BJA_LYS",
+        "https://en.wikipedia.org/wiki/Abane_Ramdane_Airport"
+      ]
+    },
+    "BJA-MRS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BJA_MRS",
+        "https://en.wikipedia.org/wiki/Abane_Ramdane_Airport"
+      ]
+    },
+    "BJA-ORY": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BJA_ORY",
+        "https://en.wikipedia.org/wiki/Abane_Ramdane_Airport"
+      ]
+    },
+    "BLJ-LYS": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BLJ_LYS",
+        "https://en.wikipedia.org/wiki/Mostépha_Ben_Boulaid_Airport"
+      ]
+    },
+    "BLJ-MRS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BLJ_MRS",
+        "https://en.wikipedia.org/wiki/Mostépha_Ben_Boulaid_Airport"
+      ]
+    },
+    "BSK-CDG": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BSK_CDG",
+        "https://en.wikipedia.org/wiki/Charles_de_Gaulle_Airport"
+      ]
+    },
+    "BSK-LYS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BSK_LYS",
+        "https://en.wikipedia.org/wiki/Biskra_Airport"
+      ]
+    },
+    "BSK-ORY": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_BSK_ORY",
+        "https://en.wikipedia.org/wiki/Biskra_Airport"
+      ]
+    },
+    "CFK-CDG": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CFK_CDG",
+        "https://en.wikipedia.org/wiki/Chlef_International_Airport"
+      ]
+    },
+    "CZL-BSL": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CZL_MLH",
+        "https://en.wikipedia.org/wiki/Mohamed_Boudiaf_International_Airport"
+      ]
+    },
+    "CZL-ETZ": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CZL_ETZ",
+        "https://en.wikipedia.org/wiki/Mohamed_Boudiaf_International_Airport"
+      ]
+    },
+    "CZL-JED": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CZL_JED",
+        "https://en.wikipedia.org/wiki/Mohamed_Boudiaf_International_Airport"
+      ]
+    },
+    "CZL-LIL": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://www.lille.aeroport.fr/infos-vols-et-compagnies/compagnies-aeriennes/",
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CZL_LIL"
+      ]
+    },
+    "CZL-MED": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CZL_MED",
+        "https://en.wikipedia.org/wiki/Mohamed_Boudiaf_International_Airport"
+      ]
+    },
+    "CZL-MIR": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://observalgerie.com/2026/06/23/voyage/air-algerie-ouvre-une-nouvelle-ligne-estivale-vers-la-tunisie/",
+        "https://www.aaco.org/media-center/news/aaco-members/air-algerie-commences-constantine-monastir-and-algiers-luanda-services-in-june-2026"
+      ]
+    },
+    "CZL-ORY": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CZL_ORY",
+        "https://en.wikipedia.org/wiki/Mohamed_Boudiaf_International_Airport"
+      ]
+    },
+    "CZL-TLS": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_CZL_TLS",
+        "https://en.wikipedia.org/wiki/Mohamed_Boudiaf_International_Airport"
+      ]
+    },
+    "ORN-BCN": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ORN_BCN",
+        "https://observalgerie.com/2025/09/13/voyage/air-algerie-retour-des-vols-directs-entre-oran-et-barcelone/"
+      ]
+    },
+    "ORN-BOD": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://www.visa-algerie.com/air-algerie-volotea-cet-aeroport-francais-maintient-les-lignes-algerie-cet-hiver/",
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ORN_BOD"
+      ]
+    },
+    "ORN-ETZ": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://observalgerie.com/2026/10/22/misc/vols-france-algerie-air-algerie-maintient-cette-liaison-directe-toute-lannee/",
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ORN_ETZ"
+      ]
+    },
+    "ORN-MPL": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_ORN_MPL",
+        "https://en.wikipedia.org/wiki/Ahmed_Ben_Bella_Airport"
+      ]
+    },
+    "ORN-SSH": {
+      "statut": "saisonnier",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://observalgerie.com/2026/07/31/misc/air-algerie-effectue-son-1er-vol-charter-vers-sharm-el-sheikh/",
+        "https://www.aeroroutes.com/eng/250722-ah3q25eg"
+      ]
+    },
+    "QSF-LYS": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_QSF_LYS",
+        "https://en.wikipedia.org/wiki/Ain_Arnat_Airport"
+      ]
+    },
+    "TLM-ORY": {
+      "statut": "actif",
+      "verifie_le": "2026-12-25",
+      "sources": [
+        "https://info.flightmapper.net/route/Air_Algerie_AH_TLM_ORY",
+        "https://observalgerie.com/2026/08/05/voyage/promotion-air-algerie-des-vols-france-algerie-a-partir-de-116-euros"
+      ]
+    }
+  }
+}

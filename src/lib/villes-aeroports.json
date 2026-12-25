@@ -1,0 +1,35 @@
+{
+  "DZ": {
+    "ALG": ["Alger", "Algiers", "الجزائر العاصمة"], "ORN": ["Oran", "Oran", "وهران"], "CZL": ["Constantine", "Constantine", "قسنطينة"],
+    "AAE": ["Annaba", "Annaba", "عنابة"], "TLM": ["Tlemcen", "Tlemcen", "تلمسان"], "BJA": ["Béjaïa", "Bejaia", "بجاية"],
+    "QSF": ["Sétif", "Setif", "سطيف"], "BLJ": ["Batna", "Batna", "باتنة"], "BSK": ["Biskra", "Biskra", "بسكرة"],
+    "CFK": ["Chlef", "Chlef", "الشلف"], "DJG": ["Djanet", "Djanet", "جانت"], "ELU": ["El Oued", "El Oued", "الوادي"], "GJL": ["Jijel", "Jijel", "جيجل"]
+  },
+  "monde": {
+    "BSL": ["Bâle-Mulhouse", "Basel-Mulhouse", "بازل ميلوز"], "LIS": ["Lisbonne", "Lisbon", "لشبونة"], "MAD": ["Madrid", "Madrid", "مدريد"],
+    "MXP": ["Milan", "Milan", "ميلانو"], "PMI": ["Palma de Majorque", "Palma de Mallorca", "بالما دي مايوركا"],
+    "ABJ": ["Abidjan", "Abidjan", "أبيدجان"], "ABV": ["Abuja", "Abuja", "أبوجا"], "ADD": ["Addis-Abeba", "Addis Ababa", "أديس أبابا"],
+    "ALC": ["Alicante", "Alicante", "أليكانتي"], "AMM": ["Amman", "Amman", "عمّان"], "ATH": ["Athènes", "Athens", "أثينا"],
+    "AYT": ["Antalya", "Antalya", "أنطاليا"], "BCN": ["Barcelone", "Barcelona", "برشلونة"], "BER": ["Berlin", "Berlin", "برلين"],
+    "BEY": ["Beyrouth", "Beirut", "بيروت"], "BKO": ["Bamako", "Bamako", "باماكو"], "BOD": ["Bordeaux", "Bordeaux", "بوردو"],
+    "BRU": ["Bruxelles", "Brussels", "بروكسل"], "BUD": ["Budapest", "Budapest", "بودابست"], "BZV": ["Brazzaville", "Brazzaville", "برازافيل"],
+    "CAI": ["Le Caire", "Cairo", "القاهرة"], "CAN": ["Canton", "Guangzhou", "قوانغتشو"], "CDG": ["Paris-CDG", "Paris CDG", "باريس شارل ديغول"],
+    "CKY": ["Conakry", "Conakry", "كوناكري"], "DEL": ["Delhi", "Delhi", "دلهي"], "DJE": ["Djerba", "Djerba", "جربة"],
+    "DLA": ["Douala", "Douala", "دوالا"], "DOH": ["Doha", "Doha", "الدوحة"], "DSS": ["Dakar", "Dakar", "داكار"],
+    "DXB": ["Dubaï", "Dubai", "دبي"], "ETZ": ["Metz-Nancy", "Metz-Nancy", "ميتز نانسي"], "FCO": ["Rome", "Rome", "روما"],
+    "FRA": ["Francfort", "Frankfurt", "فرانكفورت"], "GVA": ["Genève", "Geneva", "جنيف"], "HRG": ["Hurghada", "Hurghada", "الغردقة"],
+    "ICN": ["Séoul", "Seoul", "سيول"], "IST": ["Istanbul", "Istanbul", "إسطنبول"], "JED": ["Djeddah", "Jeddah", "جدة"],
+    "JNB": ["Johannesburg", "Johannesburg", "جوهانسبرغ"], "KUL": ["Kuala Lumpur", "Kuala Lumpur", "كوالالمبور"], "KWI": ["Koweït", "Kuwait City", "الكويت"],
+    "LBV": ["Libreville", "Libreville", "ليبرفيل"], "LHR": ["Londres Heathrow", "London Heathrow", "لندن هيثرو"], "LIL": ["Lille", "Lille", "ليل"],
+    "LOS": ["Lagos", "Lagos", "لاغوس"], "LYS": ["Lyon", "Lyon", "ليون"], "MAN": ["Manchester", "Manchester", "مانشستر"],
+    "MCT": ["Mascate", "Muscat", "مسقط"], "MED": ["Médine", "Medina", "المدينة المنورة"], "MIR": ["Monastir", "Monastir", "المنستير"],
+    "MJI": ["Tripoli", "Tripoli", "طرابلس"], "MPL": ["Montpellier", "Montpellier", "مونبلييه"], "MRS": ["Marseille", "Marseille", "مرسيليا"],
+    "NBJ": ["Luanda", "Luanda", "لواندا"], "NCE": ["Nice", "Nice", "نيس"], "NDJ": ["N'Djaména", "N'Djamena", "نجامينا"],
+    "NIM": ["Niamey", "Niamey", "نيامي"], "NKC": ["Nouakchott", "Nouakchott", "نواكشوط"], "NTE": ["Nantes", "Nantes", "نانت"],
+    "OPO": ["Porto", "Porto", "بورتو"], "ORY": ["Paris-Orly", "Paris Orly", "باريس أورلي"], "OUA": ["Ouagadougou", "Ouagadougou", "واغادوغو"],
+    "PEK": ["Pékin", "Beijing", "بكين"], "PVG": ["Shanghai", "Shanghai", "شانغهاي"], "RTM": ["Rotterdam", "Rotterdam", "روتردام"],
+    "SSH": ["Charm el-Cheikh", "Sharm el-Sheikh", "شرم الشيخ"], "STN": ["Londres Stansted", "London Stansted", "لندن ستانستد"], "SVO": ["Moscou", "Moscow", "موسكو"],
+    "SXB": ["Strasbourg", "Strasbourg", "ستراسبورغ"], "TLS": ["Toulouse", "Toulouse", "تولوز"], "TUN": ["Tunis", "Tunis", "تونس"],
+    "VIE": ["Vienne", "Vienna", "فيينا"], "VLC": ["Valence", "Valencia", "بلنسية"], "WAW": ["Varsovie", "Warsaw", "وارسو"], "YUL": ["Montréal", "Montreal", "مونتريال"]
+  }
+}
