@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { EtatErreur } from "@/components/EtatErreur";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ListePrix } from "./ListePrix";
 import { useVisuel, type VueVisuel } from "@/hooks/use-visuel";
 import type { Fichier } from "@/lib/types";
 import { useLangue } from "@/hooks/use-langue";
@@ -85,6 +86,7 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
 
   if (etat.statut === "aucun") return null;
   const { detection, vue, lignes } = etat;
+  const graphique = detection?.graphique ?? null;
   const deuxVues = Boolean(detection?.carte && detection?.graphique);
   const carteGeojson = detection?.carte?.genre === "points" && detection.carte.origine === "geojson";
   const besoinLignes = vue === "graphique" || (vue === "carte" && !carteGeojson);
@@ -98,8 +100,13 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
       contenu = <GlobeDonnees fichiers={geojsons} initial={detection.carte.fichierId} hauteur={HAUTEUR_VISUEL} projection="mercator" heatmapInitiale={slug === "wildfires"} rechercheZone={rechercheZone} slug={slug} tousFichiers={fichiers} />;
     } else if (lignes && vue === "carte" && detection.carte && !(detection.carte.genre === "points" && detection.carte.origine === "geojson")) {
       contenu = <CarteDepuisLignes visuel={detection.carte} lignes={lignes} hauteur={HAUTEUR_VISUEL} rechercheZone={rechercheZone} />;
-    } else if (lignes && vue === "graphique" && detection.graphique) {
-      contenu = <GraphiqueVisuel visuel={detection.graphique} lignes={lignes} titreJeu={titre} source={source} slug={slug} categorie={categorie} hauteur={HAUTEUR_VISUEL} />;
+    } else if (lignes && vue === "graphique" && graphique) {
+      contenu =
+        graphique.genre === "prix" ? (
+          <ListePrix lignes={lignes} />
+        ) : (
+          <GraphiqueVisuel visuel={graphique} lignes={lignes} titreJeu={titre} source={source} slug={slug} categorie={categorie} hauteur={HAUTEUR_VISUEL} />
+        );
     }
   }
 

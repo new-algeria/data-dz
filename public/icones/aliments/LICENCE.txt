@@ -1,7 +1,8 @@
 Icônes tirées de Fluent Emoji (https://github.com/microsoft/fluentui-emoji), certaines assemblées à deux (agrumes, fruits).
 
-Dessins de data-dz, dans le même style et sous la même licence : abricots, amandes, artichauts, courgettes, dattes,
-farine, feves, figues, huile-olive, huile-soja, oranges, pois-chiches, prunes, sucre.
+Dessins de data-dz, dans le même style et sous la même licence : abricots, amandes, artichauts, betteraves, courgettes,
+couscous, dattes, eau, farine, feves, figues, haricots-verts, huile, huile-olive, huile-soja, lait-poudre, lentilles,
+levure, navets, oranges, pois-chiches, prunes, sucre.
 
 MIT License
 

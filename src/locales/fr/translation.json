@@ -162,7 +162,8 @@
       "vues_one": "vue",
       "vues_other": "vues",
       "telechargements_one": "téléchargement",
-      "telechargements_other": "téléchargements"
+      "telechargements_other": "téléchargements",
+      "prix": "Voir les prix"
     },
     "titre": "Catalogue des données",
     "recherche": "Rechercher (ex. pharmacies, wilayas, écoles…)",
@@ -222,7 +223,12 @@
     }
   },
   "fiche": {
-    "nomsFichiers": {"aviation": {"routes": "Vols internationaux", "airports": "Aéroports"}},
+    "nomsFichiers": {
+      "aviation": {
+        "routes": "Vols internationaux",
+        "airports": "Aéroports"
+      }
+    },
     "sources": {
       "aide": "Ces données existent chez plusieurs sources : choisis celle à télécharger.",
       "choisir": "Source des fichiers",
@@ -266,8 +272,10 @@
       "actionCourte": {
         "carte": "Carte",
         "graphique": "Graphique",
-        "calendrier": "Calendrier"
-      }
+        "calendrier": "Calendrier",
+        "prix": "Prix"
+      },
+      "voirPrix": "Voir les prix"
     },
     "developpeurs": {
       "titre": "Pour les développeurs",
@@ -377,7 +385,8 @@
       "colonnes": "Colonnes",
       "documentation": "Documentation",
       "fichiers": "Fichiers",
-      "commentaires": "Commentaires"
+      "commentaires": "Commentaires",
+      "prix": "Prix"
     },
     "djazai": {
       "titre": "Demande à cette donnée",
@@ -1744,7 +1753,23 @@
     "legendeConcentration": "Concentration relative des détections",
     "faible": "Faible",
     "elevee": "Élevée",
-    "noteConcentration": "La couleur indique le nombre de détections, pas une température mesurée."
+    "noteConcentration": "La couleur indique le nombre de détections, pas une température mesurée.",
+    "prix": {
+      "titre": "Prix à {{wilaya}}, relevés le {{date}}",
+      "tous": "Tout",
+      "gros": "Gros : {{prix}}",
+      "detail": "Prix de détail",
+      "da": "{{nombre}} DA",
+      "le": {
+        "kg": "le kilo",
+        "unite": "l'unité"
+      },
+      "afficher": "Afficher les {{nombre}} produits",
+      "reduire": "Réduire la liste",
+      "wilaya": "Wilaya",
+      "categories": "Rayons",
+      "note": "Prix de détail en dinars, tels que publiés par la direction du commerce de la wilaya. Seules les wilayas qui publient leurs prix figurent ici."
+    }
   },
   "pageApi": {
     "titre": "API data-dz",

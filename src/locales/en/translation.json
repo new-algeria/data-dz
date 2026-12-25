@@ -162,7 +162,8 @@
       "vues_one": "view",
       "vues_other": "views",
       "telechargements_one": "download",
-      "telechargements_other": "downloads"
+      "telechargements_other": "downloads",
+      "prix": "View prices"
     },
     "titre": "Data catalogue",
     "recherche": "Search (e.g. pharmacies, wilayas, schools…)",
@@ -222,7 +223,12 @@
     }
   },
   "fiche": {
-    "nomsFichiers": {"aviation": {"routes": "International flights", "airports": "Airports"}},
+    "nomsFichiers": {
+      "aviation": {
+        "routes": "International flights",
+        "airports": "Airports"
+      }
+    },
     "sources": {
       "aide": "This data is available from several sources: pick the one to download.",
       "choisir": "File source",
@@ -266,8 +272,10 @@
       "actionCourte": {
         "carte": "Map",
         "graphique": "Chart",
-        "calendrier": "Calendar"
-      }
+        "calendrier": "Calendar",
+        "prix": "Prices"
+      },
+      "voirPrix": "View prices"
     },
     "developpeurs": {
       "titre": "For developers",
@@ -377,7 +385,8 @@
       "colonnes": "Columns",
       "documentation": "Documentation",
       "fichiers": "Files",
-      "commentaires": "Comments"
+      "commentaires": "Comments",
+      "prix": "Prices"
     },
     "djazai": {
       "titre": "Ask this dataset",
@@ -1744,7 +1753,23 @@
     "legendeConcentration": "Relative detection concentration",
     "faible": "Low",
     "elevee": "High",
-    "noteConcentration": "Color represents the number of detections, not a measured temperature."
+    "noteConcentration": "Color represents the number of detections, not a measured temperature.",
+    "prix": {
+      "titre": "Prices in {{wilaya}}, recorded on {{date}}",
+      "tous": "All",
+      "gros": "Wholesale: {{prix}}",
+      "detail": "Retail price",
+      "da": "{{nombre}} DZD",
+      "le": {
+        "kg": "per kilo",
+        "unite": "each"
+      },
+      "afficher": "Show all {{nombre}} products",
+      "reduire": "Show fewer",
+      "wilaya": "Province",
+      "categories": "Categories",
+      "note": "Retail prices in dinars, as published by the province's trade directorate. Only provinces that publish their prices appear here."
+    }
   },
   "pageApi": {
     "titre": "data-dz API",

@@ -53,7 +53,7 @@ const LARGEUR_ANNEE = 60;
 const reperesAuDepart = () => window.matchMedia("(min-width: 768px)").matches;
 
 interface GraphiqueVisuelProps {
-  visuel: VisuelGraphique;
+  visuel: Exclude<VisuelGraphique, { genre: "prix" }>;
   lignes: Ligne[];
   /** Titre du jeu, utilisé quand plusieurs mesures sont tracées ensemble. */
   titreJeu: string;

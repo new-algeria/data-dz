@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { ICONES_ALIMENTS, urlIconeAliment } from "./icones-aliments";
+import { FICHIERS_ALIMENTS, urlIconeAliment } from "./icones-aliments";
 
 const DOSSIER = resolve(__dirname, "../../public/icones/aliments");
 
@@ -28,13 +28,15 @@ describe("urlIconeAliment", () => {
     expect(urlIconeAliment("Choux-fleurs et brocolis")).toBe("/icones/aliments/brocolis.svg");
     expect(urlIconeAliment("Poulets (cheptel)")).toBe("/icones/aliments/poulets.svg");
     expect(urlIconeAliment("Huile d’olive")).toBe("/icones/aliments/huile-olive.svg");
+    expect(urlIconeAliment("Thé")).toBe("/icones/aliments/the.svg");
+    expect(urlIconeAliment("The number of births")).toBeNull();
     expect(urlIconeAliment("Laiton")).toBeNull();
     expect(urlIconeAliment("Pêche en mer")).toBeNull();
     expect(urlIconeAliment(null)).toBeNull();
   });
 
   it("a une image pour chaque icône, et aucune image inutilisée", () => {
-    const fichiers = [...new Set(Object.values(ICONES_ALIMENTS))];
+    const fichiers = FICHIERS_ALIMENTS;
     expect(fichiers.filter((fichier) => !existsSync(resolve(DOSSIER, `${fichier}.svg`)))).toEqual([]);
     expect(readdirSync(DOSSIER).filter((nom) => nom.endsWith(".svg") && !fichiers.includes(nom.slice(0, -4)))).toEqual([]);
   });

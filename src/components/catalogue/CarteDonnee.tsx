@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, Check, ChartLine, Download, Eye, Map as IconeCarte, Package, Sparkles } from "lucide-react";
+import { CalendarDays, Check, ChartLine, Tag, Download, Eye, Map as IconeCarte, Package, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -235,8 +235,8 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
               {action && (
                 <Button asChild className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800">
                   <Link to={routes.donnee(donnee.slug, zone)}>
-                    {action === "carte" ? <IconeCarte className="h-4 w-4" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-4 w-4" aria-hidden /> : <ChartLine className="h-4 w-4" aria-hidden />}
-                    {t(action === "carte" ? "catalogue.carte.voirCarte" : action === "calendrier" ? "catalogue.carte.calendrier" : "catalogue.carte.graphique")}
+                    {action === "carte" ? <IconeCarte className="h-4 w-4" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-4 w-4" aria-hidden /> : action === "prix" ? <Tag className="h-4 w-4" aria-hidden /> : <ChartLine className="h-4 w-4" aria-hidden />}
+                    {t(action === "carte" ? "catalogue.carte.voirCarte" : action === "calendrier" ? "catalogue.carte.calendrier" : action === "prix" ? "catalogue.carte.prix" : "catalogue.carte.graphique")}
                   </Link>
                 </Button>
               )}

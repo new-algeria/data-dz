@@ -69,6 +69,7 @@ describe("cartes du catalogue", () => {
 
   it("propose la carte (GeoJSON ou lat/lon), sinon le graphique (série), sinon rien", () => {
     expect(actionVisuelle({ ressources: [ressource("geojson")], versions: null })).toBe("carte");
+    expect(actionVisuelle({ ressources: [ressource("json")], versions: { numero: "1", nb_lignes: 48, publie_le: null, colonnes: colonnes("date_observation", "wilaya", "produit", "prix_detail_da") } })).toBe("prix");
     expect(actionVisuelle({ ressources: [ressource("json")], versions: { numero: "1", nb_lignes: 1, publie_le: null, colonnes: colonnes("nom", "Latitude", "longitude") } })).toBe(
       "carte"
     );
