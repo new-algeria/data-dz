@@ -8,3 +8,13 @@ export const TEINTES_CLASSES = [
 ];
 export const TEINTES_LEGENDE = ["bg-emerald-100 dark:bg-emerald-950", "bg-emerald-200 dark:bg-emerald-900", "bg-emerald-300 dark:bg-emerald-800", "bg-emerald-500 dark:bg-emerald-600", "bg-emerald-700 dark:bg-emerald-400"];
 export const TEINTE_VIDE = "fill-gray-100 dark:fill-gray-800";
+
+/** Sujets délicats (séismes…) : gris ardoise, pas le vert qui dit « plus il y en a, mieux c'est ». */
+export const TEINTES_SOBRES = [
+  "fill-slate-200 dark:fill-slate-700",
+  "fill-slate-300 dark:fill-slate-600",
+  "fill-slate-400 dark:fill-slate-500",
+  "fill-slate-500 dark:fill-slate-400",
+  "fill-slate-700 dark:fill-slate-200",
+];
+export const TEINTES_LEGENDE_SOBRES = ["bg-slate-200 dark:bg-slate-700", "bg-slate-300 dark:bg-slate-600", "bg-slate-400 dark:bg-slate-500", "bg-slate-500 dark:bg-slate-400", "bg-slate-700 dark:bg-slate-200"];

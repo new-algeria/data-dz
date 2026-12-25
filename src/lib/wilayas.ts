@@ -62,6 +62,14 @@ export const DONNEES_ESSENTIELLES = [
   "culture",
 ] as const;
 
+/**
+ * Sujets délicats : jamais mis en avant, sans rang ni médaille, en gris. Être « 2e wilaya » pour les feux
+ * n'est pas une fierté, et un visiteur peut avoir été touché.
+ */
+const SUJETS_DELICATS = new Set(["seismes-algerie", "wildfires", "torcheres-gaz-algerie", "surfaces-brulees-algerie"]);
+
+export const estDelicate = (slug: string) => SUJETS_DELICATS.has(slug);
+
 /** Partie lisible d'une URL : « Bordj Bou Arréridj » → « bordj-bou-arreridj ». */
 export function slugTexte(texte: string): string {
   return texte
@@ -156,11 +164,11 @@ export function chiffresEssentiels(liste: ChiffreWilaya[]): ChiffreWilaya[] {
 
 /**
  * Faits marquants : les données où la wilaya est dans le top 3 (avec au moins 3 éléments et 10 wilayas couvertes,
- * pour éviter les « 1re sur 2 »), les plus nettes d'abord. Au plus `nombre`.
+ * pour éviter les « 1re sur 2 »), les plus nettes d'abord, jamais un sujet délicat. Au plus `nombre`.
  */
 export function faitsMarquants(liste: ChiffreWilaya[], nombre = 4): ChiffreWilaya[] {
   return liste
-    .filter((chiffre) => chiffre.rang <= 3 && chiffre.nombre >= 3 && chiffre.wilayasCouvertes >= 10)
+    .filter((chiffre) => !estDelicate(chiffre.donnee.slug) && chiffre.rang <= 3 && chiffre.nombre >= 3 && chiffre.wilayasCouvertes >= 10)
     .sort((a, b) => a.rang - b.rang || b.part - a.part)
     .slice(0, nombre);
 }

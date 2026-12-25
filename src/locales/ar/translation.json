@@ -2116,7 +2116,6 @@
     "partager": "شارك ولايتي",
     "lienCopie": "تم نسخ الرابط: أرسله لأصدقائك!",
     "faitsMarquants": "إحصاءات بارزة",
-    "fait_ordinal_other": "المرتبة {{count}} وطنيًا · {{titre}}",
     "faitDetail": "{{nombre}} على الخريطة، أي {{part}}٪ من البلاد",
     "essentiel": "أهم الأرقام في {{nom}}",
     "estimes": "تقديري",
@@ -2162,6 +2161,10 @@
       "voirPage": "الصفحة الكاملة لـ {{nom}}",
       "toutes": "الولايات الـ69",
       "note": "* تقديري: بيانات OpenStreetMap، قد تكون ناقصة. السكان: تقدير WorldPop. حدود الولايات: GeoAlgeria، © مساهمو OpenStreetMap (ODbL).",
+      "zoom": "تكبير الخريطة",
+      "zoomAvant": "تكبير",
+      "zoomArriere": "تصغير",
+      "zoomEntier": "عرض كل الجزائر",
       "credits": "حقوق الصور (ويكيميديا كومنز، مقصوصة)"
     },
     "creditSatellite": "صورة فضائية: Sentinel-2 cloudless 2016 من EOX IT Services (بيانات Copernicus Sentinel معدّلة)، CC BY 4.0"

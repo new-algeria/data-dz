@@ -118,6 +118,9 @@ describe("Ma wilaya en chiffres", () => {
     const faits = faitsMarquants(chiffresDeLaWilaya(jeu, "12"));
     expect(faits.map((f) => [f.donnee.slug, f.rang])).toEqual([["ecoles", 1]]);
     expect(faitsMarquants(chiffresDeLaWilaya(jeu, "01"))).toEqual([]);
+    // Être bien placé pour les feux ou les séismes n'est jamais « remarquable ».
+    const delicat = { ...jeu, donnees: jeu.donnees.map((d) => ({ ...d, slug: "wildfires" })) };
+    expect(faitsMarquants(chiffresDeLaWilaya(delicat, "12"))).toEqual([]);
   });
 
   it("donne le rang et la part de la population", () => {
