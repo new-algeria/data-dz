@@ -3,8 +3,8 @@ import { motsDe, normaliser } from "./recherche-rapide";
 import { slugTexte } from "./wilayas";
 
 /**
- * Recherche d'une zone sur la carte d'une fiche (wilaya ou commune) : suggestions, filtrage des points dans la zone,
- * masque grisé autour. Contours : fichiers du jeu « divisions-administratives » (un fichier par wilaya avec les
+ * Recherche d'une zone sur la carte d'une fiche (wilaya ou commune) : suggestions, filtrage des points ou des communes
+ * dans la zone, masque grisé autour. Contours : fichiers du jeu « divisions-administratives » (un fichier par wilaya avec les
  * polygones de ses communes, `wilaya-boundaries` pour le tracé des wilayas). Fonctions pures, testées.
  */
 
@@ -140,9 +140,11 @@ export interface ContourZone {
   boite: [number, number, number, number];
   /** Wilaya : un point qui porte son code de wilaya est classé d'après ce code (plus sûr près des côtes). */
   codeWilaya?: string;
+  /** Zone demandée : une carte faite de contours de communes est classée d'après le nom et le code, pas la géométrie. */
+  zone?: Zone;
 }
 
-export function contourDepuisSurfaces(surfaces: Surface[], codeWilaya?: string): ContourZone | null {
+export function contourDepuisSurfaces(surfaces: Surface[], codeWilaya?: string, zone?: Zone): ContourZone | null {
   if (surfaces.length === 0) return null;
   const boite: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const surface of surfaces) {
@@ -154,7 +156,7 @@ export function contourDepuisSurfaces(surfaces: Surface[], codeWilaya?: string):
       boite[3] = Math.max(boite[3], y);
     }
   }
-  return { surfaces, boite, codeWilaya };
+  return { surfaces, boite, codeWilaya, zone };
 }
 
 /** Polygones des communes d'une wilaya : toute la wilaya, ou la seule commune demandée (même nom, sans casse ni accents). */
@@ -174,6 +176,14 @@ function codeWilayaDe(proprietes: Record<string, unknown> | null | undefined): s
     if (code) return code;
   }
   return null;
+}
+
+/** Entité qui est le contour d'une commune (population, bâtiments, accès aux soins par commune, limites administratives). */
+function communeDe(feature: Feature): { code: string; nom: string } | null {
+  if (!estSurface(feature.geometry) || !feature.properties || feature.properties.code_commune === undefined) return null;
+  const code = codeWilayaDe(feature.properties);
+  const nom = feature.properties.commune ?? feature.properties.name_fr;
+  return code && nom ? { code, nom: normaliser(String(nom)) } : null;
 }
 
 /** Premier point d'une géométrie : sert à classer une ligne ou une surface dans une zone. */
@@ -196,6 +206,10 @@ function premierPoint(geometrie: Geometry): Position | null {
 
 export function estDansZone(feature: Feature, contour: ContourZone): boolean {
   if (!feature.geometry) return false;
+  const commune = contour.zone ? communeDe(feature) : null;
+  if (commune && contour.zone) {
+    return commune.code === contour.zone.code && (contour.zone.type === "wilaya" || commune.nom === normaliser(contour.zone.nom.fr ?? ""));
+  }
   if (contour.codeWilaya) {
     const code = codeWilayaDe(feature.properties);
     if (code) return code === contour.codeWilaya;
@@ -213,16 +227,26 @@ const estCollection = (donnees: GeoJsonObject): donnees is FeatureCollection =>
 
 const estPonctuel = (feature: Feature) => feature.geometry?.type === "Point" || feature.geometry?.type === "MultiPoint";
 
-/** Données réduites à la zone, et nombre de points gardés. */
-export function filtrerDansZone(donnees: GeoJsonObject, contour: ContourZone): { donnees: GeoJsonObject; points: number } {
-  if (!estCollection(donnees)) return { donnees, points: 0 };
+/** Données réduites à la zone, avec le nombre de points et les communes gardés. */
+export function filtrerDansZone(donnees: GeoJsonObject, contour: ContourZone): { donnees: GeoJsonObject; points: number; communes: Feature[] } {
+  if (!estCollection(donnees)) return { donnees, points: 0, communes: [] };
   const features = donnees.features.filter((feature) => estDansZone(feature, contour));
   const filtrees: FeatureCollection = { ...donnees, features };
-  return { donnees: filtrees, points: features.filter(estPonctuel).length };
+  return { donnees: filtrees, points: features.filter(estPonctuel).length, communes: features.filter((feature) => communeDe(feature) !== null) };
 }
 
 /** Nombre de points d'une collection (sans filtre). */
 export const nombrePoints = (donnees: GeoJsonObject) => (estCollection(donnees) ? donnees.features.filter(estPonctuel).length : 0);
+
+/** Carte faite de contours de communes : la recherche y trouve une commune et affiche son résumé. */
+export const aDesCommunes = (donnees: GeoJsonObject) => estCollection(donnees) && donnees.features.some((feature) => communeDe(feature) !== null);
+
+/** Phrase qui résume une commune (« 98 550 habitants en 2025… »), dans la langue de la page si elle existe. */
+export function resumeCommune(feature: Feature | undefined, langue: string): string | null {
+  const { resume, resume_ar } = feature?.properties ?? {};
+  const texte = langue === "ar" && resume_ar ? resume_ar : resume;
+  return typeof texte === "string" && texte.trim() ? texte.trim() : null;
+}
 
 /** Voile grisé sur tout le reste du monde : un grand rectangle percé par les contours de la zone. */
 export function masqueHorsZone(contour: ContourZone): Feature<Polygon> {

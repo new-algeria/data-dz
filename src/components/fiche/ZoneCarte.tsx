@@ -9,6 +9,7 @@ import { useLangue } from "@/hooks/use-langue";
 import { chargerFicheDonnee } from "@/lib/catalogue";
 import { chargerWilayas } from "@/lib/referentiels";
 import {
+  aDesCommunes,
   chercherZones,
   codeDeuxChiffres,
   communesDepuisListe,
@@ -18,6 +19,7 @@ import {
   masqueHorsZone,
   nombrePoints,
   nomZone,
+  resumeCommune,
   surfacesDeZone,
   zoneDepuisIdentifiant,
   type CommuneBrute,
@@ -29,6 +31,7 @@ import { cn } from "@/lib/utils";
 
 const SLUG_DIVISIONS = "divisions-administratives";
 export const PARAMETRE_ZONE = "zone";
+const AUCUNE_COMMUNE: Feature[] = [];
 
 /** Fichier publié de `divisions-administratives` (« communes », « 16 », « wilaya-boundaries »…). */
 function useFichierDivisions(nom: string | null, format: "json" | "geojson", actif: boolean) {
@@ -56,14 +59,18 @@ interface OptionsZone {
 
 /**
  * Recherche d'une wilaya ou d'une commune sur la carte : la carte se cadre sur la zone, le reste est grisé et seuls
- * les points de la zone restent affichés, avec leur nombre. La zone est gardée dans l'adresse (`?zone=16-bab-ezzouar`).
+ * les points de la zone restent affichés, avec leur nombre. Sur une carte de contours de communes, la pastille donne le
+ * résumé de la commune (ou le nombre de communes de la wilaya). La zone est gardée dans l'adresse (`?zone=16-bab-ezzouar`).
  */
 export function useZoneCarte({ couches, unite, estimee, active = true }: OptionsZone) {
   const langue = useLangue();
   const [parametres, setParametres] = useSearchParams();
-  // Seulement sur une carte à points (pas sur une carte colorée des wilayas).
-  const avecPoints = active && couches.some((couche) => !couche.choroplethe && nombrePoints(couche.donnees as GeoJsonObject) > 0);
-  const identifiant = avecPoints ? parametres.get(PARAMETRE_ZONE) : null;
+  // Sur une carte à points ou de contours de communes (pas sur une carte colorée des wilayas).
+  const cherchable = useMemo(
+    () => active && couches.some((couche) => !couche.choroplethe && (nombrePoints(couche.donnees as GeoJsonObject) > 0 || aDesCommunes(couche.donnees as GeoJsonObject))),
+    [active, couches]
+  );
+  const identifiant = cherchable ? parametres.get(PARAMETRE_ZONE) : null;
   const [actif, setActif] = useState(Boolean(identifiant));
   useEffect(() => {
     if (identifiant) setActif(true);
@@ -90,19 +97,24 @@ export function useZoneCarte({ couches, unite, estimee, active = true }: Options
   const contour = useMemo(() => {
     const collection = fichierWilaya.donnees as FeatureCollection | null;
     if (!zone || !collection?.features) return null;
-    return contourDepuisSurfaces(surfacesDeZone(collection, zone), zone.type === "wilaya" ? zone.code : undefined);
+    return contourDepuisSurfaces(surfacesDeZone(collection, zone), zone.type === "wilaya" ? zone.code : undefined, zone);
   }, [zone, fichierWilaya.donnees]);
 
   const filtrage = useMemo(() => {
     if (!contour) return null;
     let points = 0;
+    const trouvees: Feature[] = [];
     const filtrees = couches.map((couche) => {
       const resultat = filtrerDansZone(couche.donnees as GeoJsonObject, contour);
       points += resultat.points;
+      trouvees.push(...resultat.communes);
       return { ...couche, donnees: resultat.donnees };
     });
-    return { couches: filtrees, points };
+    return { couches: filtrees, points, communes: trouvees };
   }, [couches, contour]);
+
+  // Le résumé d'une commune tient sur plusieurs lignes : la carte lui laisse plus de place.
+  const avecResume = zone?.type === "commune" && filtrage?.points === 0 && resumeCommune(filtrage.communes[0], langue) !== null;
 
   const zoneAffichee = useMemo<ZoneAffichee | null>(() => {
     if (!contour || !zone) return null;
@@ -121,8 +133,8 @@ export function useZoneCarte({ couches, unite, estimee, active = true }: Options
       .map((feature) => feature.geometry)
       .filter((geometrie): geometrie is Polygon | MultiPolygon => geometrie?.type === "Polygon" || geometrie?.type === "MultiPolygon");
     const masque = masqueHorsZone(contourDepuisSurfaces(surfacesTrace) ?? contour);
-    return { cle: identifiantZone(zone), masque, trace: { type: "FeatureCollection", features: trace }, boite: contour.boite };
-  }, [contour, zone, contoursWilayas.donnees]);
+    return { cle: identifiantZone(zone), masque, trace: { type: "FeatureCollection", features: trace }, boite: contour.boite, margeHaut: avecResume ? 112 : 76 };
+  }, [contour, zone, contoursWilayas.donnees, avecResume]);
 
   const choisir = (nouvelle: Zone | null) => {
     setParametres(
@@ -146,6 +158,7 @@ export function useZoneCarte({ couches, unite, estimee, active = true }: Options
       chargementZone={chargementZone}
       erreurZone={Boolean(zone) && fichierWilaya.erreur}
       points={filtrage?.points ?? null}
+      communesTrouvees={filtrage?.communes ?? AUCUNE_COMMUNE}
       unite={unite}
       estimee={estimee}
       langue={langue}
@@ -154,7 +167,7 @@ export function useZoneCarte({ couches, unite, estimee, active = true }: Options
     />
   );
 
-  return { couches: filtrage?.couches ?? couches, zone: zoneAffichee, barre: avecPoints ? barre : null };
+  return { couches: filtrage?.couches ?? couches, zone: zoneAffichee, barre: cherchable ? barre : null };
 }
 
 interface BarreZoneProps {
@@ -165,6 +178,8 @@ interface BarreZoneProps {
   chargementZone: boolean;
   erreurZone: boolean;
   points: number | null;
+  /** Contours de communes gardés dans la zone (vide sur une carte à points). */
+  communesTrouvees: Feature[];
   unite: string;
   estimee: boolean;
   langue: string;
@@ -172,7 +187,7 @@ interface BarreZoneProps {
   onChoisir: (zone: Zone | null) => void;
 }
 
-const BarreZone = ({ zone, wilayas, communes, chargementListe, chargementZone, erreurZone, points, unite, estimee, langue, onActiver, onChoisir }: BarreZoneProps) => {
+const BarreZone = ({ zone, wilayas, communes, chargementListe, chargementZone, erreurZone, points, communesTrouvees, unite, estimee, langue, onActiver, onChoisir }: BarreZoneProps) => {
   const { t } = useTranslation();
   const idListe = useId();
   const [terme, setTerme] = useState("");
@@ -195,6 +210,7 @@ const BarreZone = ({ zone, wilayas, communes, chargementListe, chargementZone, e
   if (zone) {
     const nom = nomZone(zone.nom, langue);
     const sousTitre = zone.type === "commune" ? nomZone(zone.nomWilaya, langue) : t("zoneCarte.wilaya", { code: zone.code });
+    const resume = zone.type === "commune" && points === 0 ? resumeCommune(communesTrouvees[0], langue) : null;
     return (
       <div className="pointer-events-auto flex max-w-[min(22rem,100%)] items-center gap-2.5 rounded-2xl border border-white/60 bg-white/95 py-2 pe-2 ps-3 shadow-lg backdrop-blur dark:border-white/10 dark:bg-gray-900/95">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
@@ -204,11 +220,15 @@ const BarreZone = ({ zone, wilayas, communes, chargementListe, chargementZone, e
           <p className="truncate text-sm font-semibold leading-tight" dir="auto">
             {nom} <span className="font-normal text-muted-foreground">· {sousTitre}</span>
           </p>
-          <p className="truncate text-xs leading-tight text-muted-foreground">
+          <p className={cn("text-xs leading-tight text-muted-foreground", resume ? "mt-0.5 line-clamp-4" : "truncate")} dir={resume ? "auto" : undefined}>
             {erreurZone ? (
               t("zoneCarte.erreur")
             ) : chargementZone || points === null ? (
               t("zoneCarte.chargement")
+            ) : resume ? (
+              resume
+            ) : points === 0 && communesTrouvees.length > 0 ? (
+              t("zoneCarte.communes", { count: communesTrouvees.length })
             ) : (
               <>
                 <span className="text-base font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400">{format.format(points)}</span>{" "}

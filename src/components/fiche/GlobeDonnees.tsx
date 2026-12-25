@@ -130,6 +130,8 @@ export interface ZoneAffichee {
   masque: Feature<Polygon>;
   trace: FeatureCollection;
   boite: [number, number, number, number];
+  /** Place laissée en haut de la carte pour la pastille de la zone, en pixels. */
+  margeHaut: number;
 }
 
 // Au-delà, les points sont regroupés (clusters) pour rester lisibles et fluides.
@@ -467,7 +469,7 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
       avant
     );
     carte.addLayer({ id: "zone-contour", type: "line", source: "zone-trace", paint: { "line-color": VERT, "line-width": 2.5 } }, avant);
-    carte.fitBounds(zone.boite, { padding: { top: 76, bottom: 24, left: 24, right: 56 }, maxZoom: 12.5, duration: duree, essential: false });
+    carte.fitBounds(zone.boite, { padding: { top: zone.margeHaut, bottom: 24, left: 24, right: 56 }, maxZoom: 12.5, duration: duree, essential: false });
   }, [zone, prete, mouvementReduit]);
 
   if (indisponible) {
@@ -509,7 +511,8 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
           </div>
         </div>
       )}
-      {!molette && (
+      {/* Une zone choisie : sa pastille prend cette place. */}
+      {!molette && !zone && (
         <p className={cn("pointer-events-none absolute rounded-md", barreZone ? "left-2 top-[4.5rem]" : "start-2 top-2", " bg-white/85 px-2 py-1 text-[11px] text-gray-700 shadow-sm backdrop-blur dark:bg-gray-900/85 dark:text-gray-200 max-sm:hidden")}>
           {t("visuel.aideMolette")}
         </p>

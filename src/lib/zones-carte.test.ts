@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Feature, FeatureCollection, Polygon } from "geojson";
 import {
+  aDesCommunes,
   chercherZones,
   communesDepuisListe,
   contourDepuisSurfaces,
@@ -9,6 +10,7 @@ import {
   identifiantZone,
   masqueHorsZone,
   pointDansSurface,
+  resumeCommune,
   surfacesDeZone,
   zoneDepuisIdentifiant,
   type ZoneWilaya,
@@ -112,5 +114,48 @@ describe("géométrie", () => {
   it("voile percé par la zone", () => {
     const masque = masqueHorsZone(contourDepuisSurfaces([carre(0, 0, 1)])!);
     expect(masque.geometry.coordinates).toHaveLength(2);
+  });
+});
+
+describe("carte de contours de communes", () => {
+  const carre = (x: number, proprietes: Record<string, unknown>): Feature<Polygon> => ({
+    type: "Feature",
+    properties: proprietes,
+    geometry: { type: "Polygon", coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] },
+  });
+  const carte: FeatureCollection = {
+    type: "FeatureCollection",
+    features: [
+      carre(0, { commune: "Oran", code_wilaya: "31", code_commune: "3101", resume: "8 min en voiture", resume_ar: "8 دقائق" }),
+      carre(1, { commune: "Es-Sénia", code_wilaya: "31", code_commune: "3105", resume: "5 min en voiture" }),
+      carre(2, { commune: "Oran", code_wilaya: "16", code_commune: "1699" }),
+      carre(3, { name_fr: "Bir El Djir", wilaya_code: 31, code_commune: 3104 }),
+    ],
+  };
+  // Contours voisins : le premier sommet d'une commune touche aussi sa voisine, la géométrie seule se tromperait.
+  const filtrer = (zone: Parameters<typeof surfacesDeZone>[1]) => {
+    const contour = contourDepuisSurfaces([carre(0, {}).geometry, carre(1, {}).geometry], zone.type === "wilaya" ? zone.code : undefined, zone);
+    return filtrerDansZone(carte, contour!).communes;
+  };
+
+  it("reconnaît une carte de communes, pas une carte de wilayas ou de zones", () => {
+    expect(aDesCommunes(carte)).toBe(true);
+    expect(aDesCommunes({ type: "FeatureCollection", features: [carre(0, { name_fr: "Oran", wilaya_code: 31 })] } as FeatureCollection)).toBe(false);
+  });
+
+  it("garde la commune choisie d'après son nom et sa wilaya, ou toute la wilaya", () => {
+    const oran = filtrer({ type: "commune", code: "31", nom: { fr: "Oran" }, nomWilaya: { fr: "Oran" } });
+    expect(oran.map((feature) => feature.properties?.code_commune)).toEqual(["3101"]);
+    expect(filtrer({ type: "commune", code: "31", nom: { fr: "Es-Senia" }, nomWilaya: {} })).toHaveLength(1);
+    expect(filtrer({ type: "wilaya", code: "31", nom: { fr: "Oran" } })).toHaveLength(3);
+  });
+
+  it("résume la commune dans la langue de la page", () => {
+    const [oran, senia, sans] = carte.features;
+    expect(resumeCommune(oran, "ar")).toBe("8 دقائق");
+    expect(resumeCommune(oran, "fr")).toBe("8 min en voiture");
+    expect(resumeCommune(senia, "ar")).toBe("5 min en voiture");
+    expect(resumeCommune(sans, "fr")).toBeNull();
+    expect(resumeCommune(undefined, "fr")).toBeNull();
   });
 });
