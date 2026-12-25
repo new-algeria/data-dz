@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Search, ChartNoAxesColumnIncreasing, Users, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Search, ChartNoAxesColumnIncreasing, Users, X } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
@@ -57,6 +57,7 @@ const PageWilayas = () => {
   const mode: ModeCarte = params.get("mode") === "habitants" && mesure !== MESURE_POPULATION ? "habitants" : "total";
   const choisie = codeDepuisIdentifiant(params.get("wilaya") ?? undefined);
   const fiche = useRef<HTMLElement>(null);
+  const resume = useRef<HTMLDivElement>(null);
 
   const changer = (valeurs: Record<string, string | null>) =>
     setParams(
@@ -71,13 +72,15 @@ const PageWilayas = () => {
       { replace: true }
     );
 
-  // Sur téléphone, la fiche est sous la carte : on y fait défiler l'écran quand on choisit une wilaya.
+  const defiler = (element: HTMLElement | null, bloc: ScrollLogicalPosition) => {
+    const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element?.scrollIntoView({ behavior: doux ? "smooth" : "auto", block: bloc });
+  };
+
+  // Sur un écran étroit, la fiche est sous la carte : un résumé collé à la carte donne le chiffre sans la quitter.
   const choisir = (code: string) => {
     changer({ wilaya: code });
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      const doux = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.requestAnimationFrame(() => fiche.current?.scrollIntoView({ behavior: doux ? "smooth" : "auto", block: "start" }));
-    }
+    if (window.matchMedia("(max-width: 1023px)").matches) window.requestAnimationFrame(() => defiler(resume.current, "nearest"));
   };
 
   const valeurs = useMemo(() => (chiffres ? valeursMesure(chiffres, mesure, mode) : {}), [chiffres, mesure, mode]);
@@ -89,6 +92,8 @@ const PageWilayas = () => {
     const donnee = chiffres?.donnees.find((d) => d.slug === slug);
     return donnee ? titreSansPays(texteTraduit(donnee.titre, langue)) : slug;
   };
+  const donneeMesure = chiffres?.donnees.find((d) => d.slug === mesure);
+  const mesureEstimee = donneeMesure ? estimee(donneeMesure) : false;
   const formatValeur = (valeur: number) =>
     mode === "habitants" ? formateur(langue, { maximumFractionDigits: 1 }).format(valeur) : valeur >= 100_000 ? formateur(langue, { notation: "compact", maximumFractionDigits: 1 }).format(valeur) : formateur(langue).format(Math.round(valeur));
   const unite = mesure === MESURE_POPULATION ? t("wilayas.carte.uniteHabitants") : mode === "habitants" ? t("wilayas.carte.unitePour100k") : "";
@@ -102,11 +107,11 @@ const PageWilayas = () => {
     <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
       <CustomMetaTags title={`${t("wilayas.titre")} - data-dz`} description={t("wilayas.sousTitre")} path={routes.wilayas} />
       <Navbar />
-      <main className="container mx-auto max-w-7xl flex-1 px-4 pb-16 pt-24">
-        <div className="grid grid-cols-1 items-end gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+      <main className="container mx-auto max-w-7xl flex-1 px-4 pb-16 pt-20 lg:pt-24">
+        <div className="grid grid-cols-1 items-end gap-3 min-[560px]:grid-cols-[auto_minmax(0,1fr)] min-[560px]:items-center min-[560px]:gap-5 lg:items-end lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
           <div className="min-w-0">
-            <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{t("wilayas.titre")}</h1>
-            <p className="mt-1 max-w-2xl text-sm text-muted-foreground md:text-base">{t("wilayas.carte.sousTitre")}</p>
+            <h1 className="text-2xl font-bold tracking-tight lg:text-4xl">{t("wilayas.titre")}</h1>
+            <p className="mt-1 max-w-2xl text-base text-muted-foreground max-lg:sr-only">{t("wilayas.carte.sousTitre")}</p>
           </div>
           {chiffres && <RechercheWilaya chiffres={chiffres} onChoisir={choisir} />}
         </div>
@@ -117,7 +122,7 @@ const PageWilayas = () => {
           </div>
         ) : (
           <>
-            <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:thin]" role="group" aria-label={t("wilayas.carte.colorerSelon")}>
+            <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mt-6 lg:[scrollbar-width:thin] max-lg:[&::-webkit-scrollbar]:hidden" role="group" aria-label={t("wilayas.carte.colorerSelon")}>
               {isPending
                 ? Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-9 w-28 shrink-0 rounded-full" />)
                 : mesures.map((slug) => {
@@ -142,7 +147,7 @@ const PageWilayas = () => {
                   })}
             </div>
 
-            <div className="mt-3 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="mt-1 grid grid-cols-1 items-start gap-5 lg:mt-3 lg:grid-cols-[minmax(0,1fr)_380px]">
               <section className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm md:p-5 dark:border-white/10 dark:bg-gray-800" aria-label={t("wilayas.carteLibelle")}>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
                   <div className="inline-flex rounded-full border border-gray-200 bg-gray-50 p-0.5 dark:border-white/10 dark:bg-gray-900" role="group" aria-label={t("wilayas.carte.mode")}>
@@ -181,12 +186,51 @@ const PageWilayas = () => {
                     classes={classes}
                     choisie={choisie}
                     onChoisir={choisir}
+                    hauteurMax="max-lg:max-h-[max(17rem,calc(100svh-22rem))]"
                     bulle={(code) => ({
                       titre: `${code} · ${nom(code)}`,
                       detail: `${libelleMesure(mesure)} : ${formatValeur(valeurs[code] ?? 0)}${unite ? ` ${unite}` : ""}`,
                     })}
                   />
                 )}
+                {/* Marge de fin : place de la bulle DjazAI, qui flotte dans ce coin. */}
+                <div ref={resume} className="mt-3 flex min-h-[3.75rem] scroll-mb-4 items-center gap-3 rounded-xl bg-gray-50 py-2 pe-14 ps-3 md:pe-32 lg:hidden dark:bg-gray-900/60" aria-live="polite">
+                  {choisie && chiffres ? (
+                    <>
+                      <span className="shrink-0 max-[359px]:hidden">
+                        <VignetteWilaya code={choisie} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold">
+                          {nom(choisie)} <span className="font-normal tabular-nums text-muted-foreground">{choisie}</span>
+                        </p>
+                        <p className="flex flex-wrap items-baseline gap-x-1.5 text-xs text-muted-foreground">
+                          <span className="text-lg font-extrabold leading-tight tabular-nums text-emerald-700 dark:text-emerald-400">{formatValeur(valeurs[choisie] ?? 0)}</span>
+                          <span>
+                            {unite || libelleMesure(mesure).toLocaleLowerCase(langue)}
+                            {mesureEstimee && ` (${t("wilayas.estimes")})`}
+                          </span>
+                          {(valeurs[choisie] ?? 0) > 0 && (
+                            <span className="font-semibold text-foreground">
+                              · {t("wilayas.rangSur", { count: rangDe(valeurs, choisie, chiffres.wilayas.map((w) => w.code)), ordinal: true, total: NB_WILAYAS })}
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => defiler(fiche.current, "start")}
+                        aria-label={t("wilayas.carte.tousChiffres")}
+                        className="flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                      >
+                        <span className="max-[419px]:hidden">{t("wilayas.carte.tousChiffres")}</span>
+                        <ArrowDown className="h-4 w-4" aria-hidden />
+                      </button>
+                    </>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">{t("wilayas.carte.aideCourte")}</p>
+                  )}
+                </div>
               </section>
 
               <aside ref={fiche} className="scroll-mt-20 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm lg:sticky lg:top-24 dark:border-white/10 dark:bg-gray-800" aria-live="polite">
@@ -271,7 +315,7 @@ const RechercheWilaya = ({ chiffres, onChoisir }: { chiffres: ChiffresWilayas; o
         aria-autocomplete="list"
         autoComplete="off"
         value={terme}
-        placeholder={t("wilayas.rechercher")}
+        placeholder={t(window.matchMedia("(max-width: 1023px)").matches ? "wilayas.rechercherCourt" : "wilayas.rechercher")}
         onChange={(evenement) => {
           setTerme(evenement.target.value);
           setActif(0);

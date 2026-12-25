@@ -14,13 +14,15 @@ interface CarteChoroplethePropos {
   /** Texte de la bulle au survol (nom et valeur). */
   bulle: (code: string) => { titre: string; detail: string };
   className?: string;
+  /** Hauteur maximale de la carte (classe Tailwind). */
+  hauteurMax?: string;
 }
 
 /**
  * Grande carte des 69 wilayas colorée selon une mesure : survol (bulle), clic ou clavier (Entrée) pour choisir une wilaya,
  * contour et repère sur la wilaya choisie (repère visible même pour les petites comme Alger).
  */
-export const CarteChoroplethe = memo(({ classes, choisie, onChoisir, bulle, className }: CarteChoroplethePropos) => {
+export const CarteChoroplethe = memo(({ classes, choisie, onChoisir, bulle, className, hauteurMax }: CarteChoroplethePropos) => {
   const { t } = useTranslation();
   const { data: contours, isError } = useContoursWilayas();
   const trace = useMemo(() => (contours ? tracerWilayas(contours) : null), [contours]);
@@ -40,7 +42,7 @@ export const CarteChoroplethe = memo(({ classes, choisie, onChoisir, bulle, clas
 
   return (
     <div ref={cadre} className={cn("relative", className)}>
-      <svg viewBox={`0 0 ${LARGEUR_CARTE} ${trace.hauteur.toFixed(0)}`} className="h-auto max-h-[72vh] w-full" role="group" aria-label={t("wilayas.carteLibelle")}>
+      <svg viewBox={`0 0 ${LARGEUR_CARTE} ${trace.hauteur.toFixed(0)}`} className={cn("h-auto max-h-[72vh] w-full", hauteurMax)} role="group" aria-label={t("wilayas.carteLibelle")}>
         {trace.chemins.map(({ code, d }) => {
           const classe = classes[code] ?? -1;
           return (
