@@ -160,8 +160,8 @@ export const BulleIA = () => {
   };
 
   // La page DjazAI a sa propre conversation en grand : pas de bulle par-dessus.
-  // Masquée sur la page DjazAI (la conversation y est en grand) et dans la balade (plein écran).
-  if (emplacement.pathname === routes.djazai || emplacement.pathname === routes.balade) return null;
+  // Masquée sur la page DjazAI (la conversation y est en grand) et sur les pages plein écran (balade, constellation).
+  if (([routes.djazai, routes.balade, routes.constellation] as string[]).includes(emplacement.pathname)) return null;
 
   return (
     // Sur téléphone, la fiche d'une donnée met son bouton « Télécharger » flottant à cette place (`TelechargerFlottant`).

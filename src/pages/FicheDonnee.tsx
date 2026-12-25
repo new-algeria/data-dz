@@ -31,6 +31,7 @@ import { noterConsultee } from "@/lib/consultees";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { PourDeveloppeurs } from "@/components/fiche/PourDeveloppeurs";
 import { ListeFichiers } from "@/components/fiche/ListeFichiers";
+import { DonneesReliees } from "@/components/fiche/DonneesReliees";
 import { DonneesSimilaires } from "@/components/fiche/DonneesSimilaires";
 import { DonneesUtiles } from "@/components/fiche/DonneesUtiles";
 import { ReutilisationsDonnee } from "@/components/reutilisations/BlocsReutilisations";
@@ -304,6 +305,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
               </Section>
             )}
             {!restreinte && !djazaiFerme && <LigneQuestionsDonnee key={`ligne-${donnee.slug}`} donnee={donnee} />}
+            <DonneesReliees key={`reliees-${donnee.slug}`} slug={donnee.slug} />
             {!restreinte && <PourDeveloppeurs donnee={donnee} />}
             <ReutilisationsDonnee datasetId={donnee.id} slug={donnee.slug} />
             <DonneesUtiles datasetId={donnee.id} />

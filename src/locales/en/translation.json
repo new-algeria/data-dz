@@ -3388,5 +3388,48 @@
     "confirmerRetrait": "Remove this page? Its text will be erased and the answer can no longer be shared.",
     "retiree": "Page removed",
     "erreurRetrait": "The page could not be removed."
+  },
+  "liens": {
+    "titre": "Related data",
+    "calculeeAvec": "Computed with",
+    "utiliseePar_one": "Used to compute {{count}} dataset",
+    "utiliseePar_other": "Used to compute {{count}} datasets",
+    "voirConstellation": "See the data constellation",
+    "voirToutes_one": "See the dataset in the constellation",
+    "voirToutes_other": "See all {{count}} datasets in the constellation",
+    "raisons": {
+      "decoupage": "Its boundaries split the figures by wilaya or municipality.",
+      "localisation": "Its boundaries tell which wilaya each place is in.",
+      "chefsLieux": "Gives the position of each wilaya capital, where the figures are computed.",
+      "contour": "Its boundaries keep only Algeria.",
+      "population": "Used to compute figures per inhabitant.",
+      "reprise": "Some of its figures are reused here."
+    }
+  },
+  "constellation": {
+    "titre": "The constellation",
+    "metaDescription": "The data-dz datasets and the links between them: which dataset was used to compute another.",
+    "description": "3D sky of {{donnees}} datasets and {{liens}} computation links. The search box and the panel give the same information as text.",
+    "intro": "Each star is a dataset. Tap one to see what links it to the others.",
+    "traits": "A bright line: one dataset was used to compute another. A thin line: same source. The bigger the star, the more it is downloaded.",
+    "compteDonnees_one": "{{count}} dataset",
+    "compteDonnees_other": "{{count}} datasets",
+    "compteLiens_one": "{{count}} computation link",
+    "compteLiens_other": "{{count}} computation links",
+    "familles": {
+      "titre": "Highlight a family of sources",
+      "geoalgeria": "GeoAlgeria",
+      "openstreetmap": "OpenStreetMap",
+      "ciel": "Satellites and models",
+      "autres": "Other sources"
+    },
+    "chercher": "Find a dataset",
+    "rien": "No dataset found",
+    "ouvrir": "Open the dataset",
+    "fermer": "Back to all stars",
+    "retour": "Back",
+    "seule": "This dataset comes straight from its source: no other dataset on the site was used to compute it.",
+    "erreur": "The sky could not load.",
+    "reessayer": "Try again"
   }
 }

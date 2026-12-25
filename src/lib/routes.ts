@@ -41,6 +41,8 @@ export const routes = {
   wilayas: "/wilayas",
   /** Balade : galerie 3D des données. */
   balade: "/walk",
+  /** Constellation : les données et les liens entre elles (`?dataset=<slug>` en choisit une). Absente des menus. */
+  constellation: "/constellation",
   /** Soutenir data-dz (dons sur Ko-fi). */
   soutien: "/support",
   /** Kit média : logos, couleurs, mascotte et textes pour la presse et les partenaires. */
