@@ -2131,7 +2131,8 @@
       "fermer": "العودة إلى الترتيب",
       "voirPage": "الصفحة الكاملة لـ {{nom}}",
       "toutes": "الولايات الـ69",
-      "note": "* تقديري: بيانات OpenStreetMap، قد تكون ناقصة. السكان: تقدير WorldPop. حدود الولايات: GeoAlgeria، © مساهمو OpenStreetMap (ODbL)."
+      "note": "* تقديري: بيانات OpenStreetMap، قد تكون ناقصة. السكان: تقدير WorldPop. حدود الولايات: GeoAlgeria، © مساهمو OpenStreetMap (ODbL).",
+      "credits": "حقوق الصور (ويكيميديا كومنز، مقصوصة)"
     },
     "creditSatellite": "صورة فضائية: Sentinel-2 cloudless 2016 من EOX IT Services (بيانات Copernicus Sentinel معدّلة)، CC BY 4.0"
   },

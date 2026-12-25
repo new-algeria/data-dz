@@ -8,12 +8,15 @@ import { CustomMetaTags } from "@/components/MetaTags";
 import { EtatErreur } from "@/components/EtatErreur";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CarteChoroplethe } from "@/components/wilayas/CarteChoroplethe";
+import { VignetteWilaya } from "@/components/wilayas/VignetteWilaya";
 import { TEINTES_LEGENDE } from "@/components/wilayas/teintes";
 import { useChiffresWilayas } from "@/hooks/use-wilayas";
 import { useLangue } from "@/hooks/use-langue";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
+import { urlPageFichier } from "@/lib/photos-wilayas";
+import creditsVignettes from "@/lib/vignettes-wilayas.json";
 import {
   classeDeValeur,
   classementMesure,
@@ -211,6 +214,7 @@ const PageWilayas = () => {
 
             {chiffres && <ToutesLesWilayas chiffres={chiffres} />}
             <p className="mt-6 text-xs text-muted-foreground">{t("wilayas.carte.note")}</p>
+            {chiffres && <CreditsPhotos chiffres={chiffres} />}
           </>
         )}
       </main>
@@ -292,8 +296,10 @@ const RechercheWilaya = ({ chiffres, onChoisir }: { chiffres: ChiffresWilayas; o
                   onClick={() => valider(wilaya.code)}
                   className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm", indice === actif && "bg-accent")}
                 >
-                  <span className="w-8 shrink-0 rounded-md bg-gray-100 py-0.5 text-center text-xs font-bold tabular-nums dark:bg-white/10">{wilaya.code}</span>
-                  <span className="min-w-0 flex-1 truncate font-medium">{nomWilaya(wilaya, langue)}</span>
+                  <VignetteWilaya code={wilaya.code} />
+                  <span className="min-w-0 flex-1 truncate font-medium">
+                    {nomWilaya(wilaya, langue)} <span className="ms-1 text-xs font-normal tabular-nums text-muted-foreground">{wilaya.code}</span>
+                  </span>
                   {langue !== "ar" && wilaya.nom.ar && (
                     <span className="shrink-0 text-xs text-muted-foreground" lang="ar">
                       {wilaya.nom.ar}
@@ -342,14 +348,17 @@ const Classement = ({
       <ol className="mt-4 space-y-1">
         {lignes.map(({ wilaya, valeur }, indice) => (
           <li key={wilaya.code}>
-            <button type="button" onClick={() => onChoisir(wilaya.code)} className="group w-full rounded-lg px-2 py-1.5 text-start hover:bg-gray-50 dark:hover:bg-white/5">
-              <span className="flex items-baseline gap-2 text-sm">
-                <span className="w-5 shrink-0 text-xs tabular-nums text-muted-foreground">{indice + 1}</span>
-                <span className="min-w-0 flex-1 truncate font-medium group-hover:text-emerald-700 dark:group-hover:text-emerald-400">{nomWilaya(wilaya, langue)}</span>
-                <span className="shrink-0 font-semibold tabular-nums">{formatValeur(valeur)}</span>
-              </span>
-              <span className="ms-7 mt-1 block h-1 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
-                <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${maximum > 0 ? (valeur / maximum) * 100 : 0}%` }} />
+            <button type="button" onClick={() => onChoisir(wilaya.code)} className="group flex w-full items-center gap-2.5 rounded-lg px-2 py-1 text-start hover:bg-gray-50 dark:hover:bg-white/5">
+              <span className="w-4 shrink-0 text-center text-xs tabular-nums text-muted-foreground">{indice + 1}</span>
+              <VignetteWilaya code={wilaya.code} />
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline gap-2 text-sm">
+                  <span className="min-w-0 flex-1 truncate font-medium group-hover:text-emerald-700 dark:group-hover:text-emerald-400">{nomWilaya(wilaya, langue)}</span>
+                  <span className="shrink-0 font-semibold tabular-nums">{formatValeur(valeur)}</span>
+                </span>
+                <span className="mt-1 block h-1 overflow-hidden rounded-full bg-gray-100 dark:bg-white/10">
+                  <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${maximum > 0 ? (valeur / maximum) * 100 : 0}%` }} />
+                </span>
               </span>
             </button>
           </li>
@@ -452,6 +461,33 @@ const ToutesLesWilayas = ({ chiffres }: { chiffres: ChiffresWilayas }) => {
         ))}
       </ul>
     </section>
+  );
+};
+
+/** Auteur et licence de chaque petite photo (obligatoires), repliés en bas de page. */
+const CreditsPhotos = ({ chiffres }: { chiffres: ChiffresWilayas }) => {
+  const { t } = useTranslation();
+  const langue = useLangue();
+  const credits: Record<string, { fichier: string; auteur?: string | null; licence?: string | null }> = creditsVignettes;
+  return (
+    <details className="mt-2 text-xs text-muted-foreground">
+      <summary className="cursor-pointer font-medium">{t("wilayas.carte.credits")}</summary>
+      <ul className="mt-2 columns-1 gap-6 sm:columns-2 lg:columns-3">
+        {chiffres.wilayas.map((wilaya) => {
+          const credit = credits[wilaya.code];
+          return (
+            credit && (
+              <li key={wilaya.code} className="break-inside-avoid py-0.5">
+                {nomWilaya(wilaya, langue)} :{" "}
+                <a href={urlPageFichier(credit.fichier)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground" dir="auto">
+                  {[credit.auteur, credit.licence].filter(Boolean).join(" · ")}
+                </a>
+              </li>
+            )
+          );
+        })}
+      </ul>
+    </details>
   );
 };
 

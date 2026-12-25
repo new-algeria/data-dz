@@ -1946,7 +1946,8 @@
       "fermer": "Back to the ranking",
       "voirPage": "Full page for {{nom}}",
       "toutes": "All 69 wilayas",
-      "note": "* estimated: OpenStreetMap data, possibly incomplete. Population: WorldPop estimate. Wilaya boundaries: GeoAlgeria, © OpenStreetMap contributors (ODbL)."
+      "note": "* estimated: OpenStreetMap data, possibly incomplete. Population: WorldPop estimate. Wilaya boundaries: GeoAlgeria, © OpenStreetMap contributors (ODbL).",
+      "credits": "Photo credits (Wikimedia Commons, cropped)"
     },
     "creditSatellite": "Satellite image: Sentinel-2 cloudless 2016 by EOX IT Services (contains modified Copernicus Sentinel data), CC BY 4.0"
   },
