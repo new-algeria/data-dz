@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import maplibregl, { type MapGeoJSONFeature } from "maplibre-gl";
 import type { Feature, FeatureCollection, GeoJsonObject, Polygon } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -13,6 +13,8 @@ import { EtatErreur } from "@/components/EtatErreur";
 import { useChargementJSON } from "@/hooks/use-chargement-fichier";
 import { formaterTaille, localeNombres, nomSansFormat } from "@/lib/fichiers";
 import { mesuresCommunes, TEINTES_COMMUNES } from "@/lib/couleurs-communes";
+import { estLiaisons } from "@/lib/liaisons";
+import { lazyAvecRechargement } from "@/lib/rechargement";
 import { calculerEmprise, type Emprise } from "@/lib/emprise";
 import { useLangue } from "@/hooks/use-langue";
 import type { Fichier } from "@/lib/types";
@@ -23,6 +25,9 @@ import { useZoneCarte } from "@/components/fiche/ZoneCarte";
 import { chargerImageObjet, estImageEntiere, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
 import type { TFunction } from "i18next";
 import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
+
+// Globe des vols : chargé seulement pour un fichier de liaisons aériennes.
+const CarteLiaisons = lazyAvecRechargement(() => import("@/components/fiche/CarteLiaisons"));
 
 // Au-delà de cette taille, le globe ne se charge que si le visiteur le demande.
 const SEUIL_GROS_FICHIER = 10 * 1024 * 1024;
@@ -572,10 +577,14 @@ interface GlobeDonneesProps {
   heatmapInitiale?: boolean;
   /** Recherche d'une wilaya ou d'une commune sur la carte (visuel de la fiche). */
   rechercheZone?: { unite: string; estimee: boolean };
+  /** Slug de la donnée : noms lisibles de certains fichiers (`fiche.nomsFichiers`). */
+  slug?: string;
+  /** Tous les fichiers de la donnée, GeoJSON ou non (pays des aéroports du globe des vols). */
+  tousFichiers?: Fichier[];
 }
 
 /** Carte des fichiers GeoJSON d'une fiche : choix du fichier affiché, ou superposition de tous. */
-export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", projection, heatmapInitiale = false, rechercheZone }: GlobeDonneesProps) => {
+export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", projection, heatmapInitiale = false, rechercheZone, slug = "", tousFichiers = fichiers }: GlobeDonneesProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const parDefaut = initial ?? (fichiers.find((fichier) => fichier.principal) ?? fichiers[0])?.id ?? "";
@@ -603,6 +612,9 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
         : [],
     [chargement.statut, chargement.donnees, modeHeatmap, heatmapInitiale, choix, fichiers] // eslint-disable-line react-hooks/exhaustive-deps
   );
+
+  const vols = couches.length === 1 && estLiaisons(couches[0].donnees);
+  const nomFichier = (fichier: Fichier) => t(`fiche.nomsFichiers.${slug}.${nomSansFormat(fichier)}`, { defaultValue: nomSansFormat(fichier) });
 
   // Carte de communes : couleur selon la mesure choisie (la première au départ).
   const mesures = useMemo(() => (couches.length === 1 ? mesuresCommunes(couches[0].donnees) : []), [couches]);
@@ -641,7 +653,7 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
               {fichiers.length <= MAX_SUPERPOSES && <SelectItem value={TOUT}>{t("fiche.toutSuperposer", { count: fichiers.length })}</SelectItem>}
               {fichiers.map((fichier) => (
                 <SelectItem key={fichier.id} value={fichier.id}>
-                  <span dir="ltr">{nomSansFormat(fichier)}</span>
+                  <span dir="auto">{nomFichier(fichier)}</span>
                   {fichier.taille_octets !== null && <span className="ms-2 text-xs text-muted-foreground">{formaterTaille(fichier.taille_octets, langue)}</span>}
                 </SelectItem>
               ))}
@@ -718,6 +730,12 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
           </p>
         )}
       </ChargementDataDz>
+    );
+  } else if (vols) {
+    contenu = (
+      <Suspense fallback={<ChargementDataDz taille="bloc" className={hauteur} message={t("fiche.carteChargement")} />}>
+        <CarteLiaisons donnees={couches[0].donnees} fichiers={tousFichiers} />
+      </Suspense>
     );
   } else {
     contenu = (

@@ -277,6 +277,7 @@
     }
   },
   "fiche": {
+    "nomsFichiers": {"aviation": {"routes": "الرحلات الدولية", "airports": "المطارات"}},
     "sources": {
       "aide": "هذه البيانات متوفرة من عدة مصادر: اختر المصدر الذي تريد تحميله.",
       "choisir": "مصدر الملفات",
@@ -2594,6 +2595,43 @@
         "unite": "م²"
       }
     }
+  },
+  "liaisons": {
+    "titre": "شبكة الخطوط الجوية الجزائرية",
+    "titreGlobe": "مجسم الرحلات الدولية للخطوط الجوية الجزائرية",
+    "retour": "العودة إلى كل المطارات",
+    "depuis": "من {{ville}}",
+    "rechercher": "مدينة أو بلد أو رمز",
+    "aucun": "لم يتم العثور على أي مطار.",
+    "groupeAlgerie": "من الجزائر",
+    "groupeMonde": "نحو الجزائر",
+    "tousLesJours": "كل يوم",
+    "note": "الرحلات الدولية المؤكدة للخطوط الجوية الجزائرية، جمعها GeoAlgeria، وتحقق منها data-dz وأكملها في ديسمبر 2026. لا تشمل الرحلات الداخلية ولا المعلنة أو المعلقة ولا الشركات الأخرى. البرامج تتغير: تحقق لدى الشركة قبل الحجز. لا تربط data-dz أي علاقة بالخطوط الجوية الجزائرية.",
+    "liaisons_zero": "لا خطوط",
+    "liaisons_one": "خط واحد",
+    "liaisons_two": "خطان",
+    "liaisons_few": "{{count}} خطوط",
+    "liaisons_many": "{{count}} خطًا",
+    "liaisons_other": "{{count}} خط",
+    "aeroports_zero": "لا مطارات",
+    "aeroports_one": "مطار واحد",
+    "aeroports_two": "مطاران",
+    "aeroports_few": "{{count}} مطارات",
+    "aeroports_many": "{{count}} مطارًا",
+    "aeroports_other": "{{count}} مطار",
+    "pays_zero": "لا بلدان",
+    "pays_one": "بلد واحد",
+    "pays_two": "بلدان",
+    "pays_few": "{{count}} بلدان",
+    "pays_many": "{{count}} بلدًا",
+    "pays_other": "{{count}} بلد",
+    "destinations_zero": "لا وجهات",
+    "destinations_one": "وجهة واحدة",
+    "destinations_two": "وجهتان",
+    "destinations_few": "{{count}} وجهات",
+    "destinations_many": "{{count}} وجهة",
+    "destinations_other": "{{count}} وجهة",
+    "saisonnier": "موسمي"
   },
   "zoneCarte": {
     "placeholder": "ولاية أو بلدية…",

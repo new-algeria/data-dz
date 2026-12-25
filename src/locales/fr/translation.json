@@ -222,6 +222,7 @@
     }
   },
   "fiche": {
+    "nomsFichiers": {"aviation": {"routes": "Vols internationaux", "airports": "Aéroports"}},
     "sources": {
       "aide": "Ces données existent chez plusieurs sources : choisis celle à télécharger.",
       "choisir": "Source des fichiers",
@@ -2395,6 +2396,31 @@
         "unite": "m²"
       }
     }
+  },
+  "liaisons": {
+    "titre": "Le réseau d'Air Algérie",
+    "titreGlobe": "Globe des vols internationaux d'Air Algérie",
+    "retour": "Revenir à tous les aéroports",
+    "depuis": "Depuis {{ville}}",
+    "rechercher": "Ville, pays ou code",
+    "aucun": "Aucun aéroport trouvé.",
+    "groupeAlgerie": "Depuis l'Algérie",
+    "groupeMonde": "Vers l'Algérie",
+    "tousLesJours": "tous les jours",
+    "note": "Vols internationaux d'Air Algérie confirmés, recensés par GeoAlgeria, vérifiés et complétés par data-dz en décembre 2026. Les vols intérieurs, annoncés ou suspendus et les autres compagnies n'y sont pas. Les programmes changent : vérifie auprès de la compagnie avant de réserver. data-dz n'est pas lié à Air Algérie.",
+    "liaisons_one": "{{count}} liaison",
+    "liaisons_many": "{{count}} liaisons",
+    "liaisons_other": "{{count}} liaisons",
+    "aeroports_one": "{{count}} aéroport",
+    "aeroports_many": "{{count}} aéroports",
+    "aeroports_other": "{{count}} aéroports",
+    "pays_one": "{{count}} pays",
+    "pays_many": "{{count}} pays",
+    "pays_other": "{{count}} pays",
+    "destinations_one": "{{count}} destination",
+    "destinations_many": "{{count}} destinations",
+    "destinations_other": "{{count}} destinations",
+    "saisonnier": "Saisonnier"
   },
   "zoneCarte": {
     "placeholder": "Wilaya ou commune…",
