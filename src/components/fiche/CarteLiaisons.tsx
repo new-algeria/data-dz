@@ -4,7 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "framer-motion";
-import { ArrowLeft, ChevronRight, Plane, Search } from "lucide-react";
+import { ArrowLeft, ChevronRight, Search } from "lucide-react";
 import type { FeatureCollection, GeoJsonObject } from "geojson";
 import { useLangue } from "@/hooks/use-langue";
 import { localeNombres } from "@/lib/fichiers";
@@ -385,6 +385,7 @@ const PanneauAeroports = ({ aeroports, liaisons, pays, choisi, onChoisir, onSurv
   return (
     <div className="flex min-h-0 flex-col border-t bg-white lg:border-s lg:border-t-0 dark:bg-gray-900">
       <div className="border-b p-3">
+        <img src="/compagnies/air-algerie.svg" alt="Air Algérie" width={135} height={24} className="mb-2.5 h-6 w-auto dark:box-content dark:rounded-md dark:bg-white dark:px-2 dark:py-1" />
         {choisi ? (
           <div className="flex items-start gap-2">
             <button type="button" onClick={() => onChoisir(null)} aria-label={t("liaisons.retour")} className="-ms-1 rounded-full p-1.5 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
@@ -400,10 +401,7 @@ const PanneauAeroports = ({ aeroports, liaisons, pays, choisi, onChoisir, onSurv
           </div>
         ) : (
           <>
-            <p className="flex items-center gap-2 text-base font-bold leading-tight">
-              <Plane className="h-4 w-4 text-emerald-600" aria-hidden />
-              {t("liaisons.titre")}
-            </p>
+            <p className="text-base font-bold leading-tight">{t("liaisons.titre")}</p>
             <p className="mt-0.5 text-xs text-muted-foreground">
               {[t("liaisons.liaisons", { count: liaisons.length }), t("liaisons.aeroports", { count: aeroports.length }), nbPays > 0 && t("liaisons.pays", { count: nbPays })].filter(Boolean).join(" · ")}
             </p>
