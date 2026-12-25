@@ -377,6 +377,7 @@
       "agrandir": "Agrandir la photo de {{nom}}"
     },
     "navigation": {
+      "remonter": "{{titre}} : remonter en haut de la fiche",
       "titre": "Sections de la fiche",
       "carte": "Carte",
       "graphique": "Graphique",

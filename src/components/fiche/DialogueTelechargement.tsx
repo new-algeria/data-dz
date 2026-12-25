@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from "react";
+import { useEffect, useRef, useState, type ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Check, Download, Loader2, Package } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -64,6 +64,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
   const { session, chargement } = useAuth();
   const [parametres, setParametres] = useSearchParams();
   const [nomRetour, setNomRetour] = useState<string | null>(null);
+  const retourFocus = useRef<Element | null>(null);
   const [ouvertInterne, setOuvertInterne] = useState(false);
   const ouvert = ouvertExterne ?? ouvertInterne;
   const setOuvert = (valeur: boolean) => {
@@ -204,7 +205,16 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
         </DialogTrigger>
       )}
 
-      <DialogContent className={cn("max-h-[90vh] overflow-y-auto", session && invitation === null ? "sm:max-w-5xl" : "sm:max-w-md")}>
+      <DialogContent
+        className={cn("max-h-[90vh] overflow-y-auto", session && invitation === null ? "sm:max-w-5xl" : "sm:max-w-md")}
+        onOpenAutoFocus={() => (retourFocus.current = document.activeElement)}
+        // Le bouton de l'en-tête est souvent cliqué à distance (barre de la fiche, bouton flottant) : lui rendre le
+        // focus à la fermeture ferait remonter la page. On le rend à l'élément cliqué, sans défiler.
+        onCloseAutoFocus={(evenement) => {
+          evenement.preventDefault();
+          if (retourFocus.current instanceof HTMLElement) retourFocus.current.focus({ preventScroll: true });
+        }}
+      >
         {session && invitation !== null ? (
           <InvitationSoutien
             nombre={invitation}

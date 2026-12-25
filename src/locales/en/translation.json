@@ -377,6 +377,7 @@
       "agrandir": "Enlarge the photo of {{nom}}"
     },
     "navigation": {
+      "remonter": "{{titre}}: back to top of page",
       "titre": "Page sections",
       "carte": "Map",
       "graphique": "Chart",

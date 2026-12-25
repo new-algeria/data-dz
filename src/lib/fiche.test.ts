@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deuxPhrases, formatsBouton, fraicheurCourte, sectionsFiche, wilayasCouvertes } from "./fiche";
+import { deuxPhrases, estDepasse, estTelechargeable, formatsBouton, fraicheurCourte, sectionsFiche, wilayasCouvertes } from "./fiche";
 import type { Ressource } from "./types";
 
 const ressource = (natifs: string[], sorties = ["csv", "xlsx", "json", "geojson"]): Ressource => ({
@@ -64,5 +64,19 @@ describe("sectionsFiche", () => {
   it("calendrier ICS : documentation à la place des onglets, sans visuel détecté", () => {
     expect(sectionsFiche({ ...base, visuel: null, calendrierICS: true }).map((s) => s.id)).toEqual(["documentation", "files", "comments"]);
     expect(sectionsFiche({ ...base, visuel: "graphique", calendrierICS: true, documentation: false, nbFichiers: 0 }).map((s) => s.cle)).toEqual(["graphique", "commentaires"]);
+  });
+});
+
+describe("rappel du titre", () => {
+  it("un élément est dépassé quand son bas atteint l'en-tête du site (64 px)", () => {
+    expect(estDepasse(300)).toBe(false);
+    expect(estDepasse(65)).toBe(false);
+    expect(estDepasse(64)).toBe(true);
+    expect(estDepasse(-900)).toBe(true);
+  });
+  it("« Télécharger » seulement si le fichier principal a un format à proposer", () => {
+    expect(estTelechargeable([])).toBe(false);
+    expect(estTelechargeable([ressource(["json"], [])])).toBe(false);
+    expect(estTelechargeable([ressource(["json"])])).toBe(true);
   });
 });

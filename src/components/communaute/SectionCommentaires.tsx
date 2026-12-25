@@ -156,7 +156,7 @@ const ElementCommentaire = ({ commentaire: c, cible, moderateur, idUtilisateur, 
 
   if (c.supprime) {
     return (
-      <div id={ancre} className="scroll-mt-24 flex items-center gap-2 py-1 text-sm italic text-muted-foreground">
+      <div id={ancre} className="scroll-mt-32 flex items-center gap-2 py-1 text-sm italic text-muted-foreground">
         <Trash2 className="h-4 w-4" aria-hidden />
         {t("commentaires.supprime")} · {date}
       </div>
@@ -169,7 +169,7 @@ const ElementCommentaire = ({ commentaire: c, cible, moderateur, idUtilisateur, 
       id={ancre}
       aria-label={t("commentaires.par", { nom })}
       className={cn(
-        "scroll-mt-24 flex gap-3 rounded-xl p-2 transition-colors",
+        "scroll-mt-32 flex gap-3 rounded-xl p-2 transition-colors",
         cible === ancre && "bg-emerald-50 ring-2 ring-emerald-500/60 dark:bg-emerald-500/10",
         c.masque && "bg-amber-50 dark:bg-amber-400/10"
       )}
@@ -335,7 +335,7 @@ export const SectionCommentaires = ({ datasetId, slug }: { datasetId: string; sl
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="scroll-mt-20 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm md:p-6 dark:border-white/10 dark:bg-gray-800"
+      className="scroll-mt-32 rounded-2xl border border-gray-200/80 bg-white p-5 shadow-sm md:p-6 dark:border-white/10 dark:bg-gray-800"
     >
       <h2 id="titre-commentaires" className="mb-4 flex items-center gap-2 text-lg font-semibold">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">

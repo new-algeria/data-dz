@@ -12,6 +12,7 @@ import { aSourceConvertible, deuxPhrases, fraicheurCourte, ressourcePrincipale, 
 import { formaterNombre } from "@/lib/fichiers";
 import { urlIllustration } from "@/lib/illustrations";
 import { texteTraduit } from "@/lib/traduction";
+import { cn } from "@/lib/utils";
 import { useLangue } from "@/hooks/use-langue";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { feterTelechargement } from "@/lib/confettis";
@@ -29,7 +30,15 @@ import { BoutonModifierDonnee } from "./BoutonModifierDonnee";
 
 const ChiffreCle = ({ valeur, libelle }: { valeur: string; libelle: string }) => (
   <div className="min-w-0">
-    <p className="text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400 md:text-3xl">{valeur}</p>
+    {/* Téléphone : une valeur longue (« Aujourd'hui », « 12 523 344 ») est réduite, sinon elle élargit la page. */}
+    <p
+      className={cn(
+        "font-bold tabular-nums text-emerald-700 dark:text-emerald-400 sm:text-2xl md:text-3xl",
+        valeur.length > 8 ? "text-lg leading-8 max-[359px]:text-base max-[359px]:leading-8" : "text-2xl"
+      )}
+    >
+      {valeur}
+    </p>
     <p className="text-sm text-muted-foreground">{libelle}</p>
   </div>
 );
@@ -220,7 +229,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
   const vues = nombreVues ?? donnee.nb_vues ?? 0;
 
   return (
-    <section className="border-b border-emerald-900/5 bg-gradient-to-b from-emerald-50 via-white to-gray-50 pt-16 dark:border-white/5 dark:from-[#03140f] dark:via-gray-900 dark:to-gray-900">
+    <section id="entete-fiche" className="border-b border-emerald-900/5 bg-gradient-to-b from-emerald-50 via-white to-gray-50 pt-16 dark:border-white/5 dark:from-[#03140f] dark:via-gray-900 dark:to-gray-900">
       <div className="container mx-auto px-4 pb-10 pt-6 md:pb-12">
         <nav aria-label={t("fiche.filAriane")} className="mb-5 flex items-center gap-1.5 text-sm text-muted-foreground">
           <Link to={routes.catalogue} className="hover:text-foreground">
@@ -275,7 +284,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
                 </span>
               )}
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl">{titre}</h1>
+            <h1 id="titre-fiche" className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl">{titre}</h1>
             {resume && <p className="mt-4 max-w-2xl text-lg text-gray-600 dark:text-gray-400">{resume}</p>}
             {donnee.sources && <p className="mt-3 text-sm text-muted-foreground">{t("fiche.sourceNom", { nom: donnee.sources.nom })}</p>}
             <ProposePar datasetId={donnee.id} />

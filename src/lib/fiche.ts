@@ -116,7 +116,19 @@ export function fraicheurCourte(date: string | null | undefined, maintenant = Da
 /** Ancre de « Demande à cette donnée » (retour de connexion compris). */
 export const ANCRE_QUESTIONS = "ask";
 
-/** Une entrée de la barre de sections collante (fiche sur téléphone). `id` = ancre de la section. */
+/** Vrai si le bouton « Télécharger » de l'en-tête existe : un fichier principal, dans au moins un format. */
+export function estTelechargeable(ressources: Ressource[]): boolean {
+  const principale = ressourcePrincipale(ressources);
+  return Boolean(principale && telechargementsRessource(principale).length > 0);
+}
+
+/** Hauteur de l'en-tête du site (`h-16`), qui couvre le haut de la page. */
+export const HAUTEUR_ENTETE_SITE = 64;
+
+/** Un élément est « dépassé » quand son bas (par rapport à l'écran) est passé sous l'en-tête du site. */
+export const estDepasse = (bas: number): boolean => bas <= HAUTEUR_ENTETE_SITE;
+
+/** Une entrée de la barre de sections collante de la fiche. `id` = ancre de la section. */
 export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrier" | "prix" | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
 
 /** Sections présentes sur la fiche, dans l'ordre de la page (mêmes conditions que `FicheDonnee`). */

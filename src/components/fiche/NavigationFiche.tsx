@@ -1,20 +1,42 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useDepasse } from "@/hooks/use-depasse";
 import { cn } from "@/lib/utils";
 import type { SectionFiche } from "@/lib/fiche";
+import { RappelTitre, type DonneeRappelee } from "./RappelTitre";
 
 /** Hauteur de l'en-tête du site (64 px) + de cette barre : une section atteinte n'est jamais cachée dessous. */
 const DECALAGE = 120;
 
+/** Position dans la page, sans les décalages d'animation (les sections arrivent 20 px plus bas, `whileInView`). */
+const hautDansLaPage = (element: HTMLElement): number => {
+  let haut = 0;
+  for (let e: HTMLElement | null = element; e; e = e.offsetParent as HTMLElement | null) haut += e.offsetTop;
+  return haut;
+};
+
 const animationsReduites = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+interface NavigationFicheProps {
+  sections: SectionFiche[];
+  donnee: DonneeRappelee;
+  /** Faux pour une donnée non redistribuable ou sans fichier : pas de bouton « Télécharger ». */
+  telechargeable: boolean;
+}
+
 /**
- * Téléphone et tablette (sous `md`) : barre collante sous l'en-tête du site pour sauter aux sections de la fiche
- * (Carte · Aperçu · Fichiers · Commentaires). La section en cours est mise en avant pendant le défilement.
+ * Barre collante sous l'en-tête du site, avec les sections de la fiche (Carte · Aperçu · Fichiers · Commentaires) ;
+ * la section en cours est mise en avant pendant le défilement.
+ * - Sous `md` : toujours là, les sections seulement (le titre prend la place du logo dans `Navbar`).
+ * - À partir de `md` : n'apparaît qu'une fois l'en-tête de la fiche passé, avec la miniature, le titre et
+ *   « Télécharger ». Posée par-dessus la page (`fixed`) : son arrivée ne décale rien.
  */
-export const NavigationFiche = ({ sections }: { sections: SectionFiche[] }) => {
+export const NavigationFiche = ({ sections, donnee, telechargeable }: NavigationFicheProps) => {
   const { t } = useTranslation();
   const [active, setActive] = useState<string | null>(null);
+  const depasse = useDepasse("entete-fiche");
   // La liste est recréée à chaque rendu de la fiche : on ne relance l'écoute que si les sections changent.
   const cle = sections.map((s) => s.id).join(",");
 
@@ -43,42 +65,67 @@ export const NavigationFiche = ({ sections }: { sections: SectionFiche[] }) => {
     };
   }, [cle]);
 
-  if (sections.length < 2) return null;
-
   const aller = (id: string) => {
     const cible = document.getElementById(id);
     if (!cible) return;
-    window.scrollTo({ top: cible.getBoundingClientRect().top + window.scrollY - DECALAGE + 8, behavior: animationsReduites() ? "auto" : "smooth" });
+    window.scrollTo({ top: hautDansLaPage(cible) - DECALAGE - 8, behavior: animationsReduites() ? "auto" : "smooth" });
     setActive(id);
   };
 
+  const liens = sections.map((section) => (
+    <li key={section.id} className="shrink-0">
+      <a
+        href={`#${section.id}`}
+        onClick={(evenement) => {
+          evenement.preventDefault();
+          aller(section.id);
+        }}
+        aria-current={active === section.id ? "location" : undefined}
+        className={cn(
+          "flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors",
+          active === section.id ? "bg-emerald-700 text-white" : "bg-muted/70 text-muted-foreground hover:text-foreground"
+        )}
+      >
+        {t(`fiche.navigation.${section.cle}`)}
+      </a>
+    </li>
+  ));
+  const fond = "border-b border-gray-200/70 bg-white/85 backdrop-blur-lg dark:border-white/10 dark:bg-gray-950/85";
+
   return (
-    <nav
-      aria-label={t("fiche.navigation.titre")}
-      className="sticky top-16 z-30 border-b border-gray-200/70 bg-white/85 backdrop-blur-lg dark:border-white/10 dark:bg-gray-950/85 md:hidden"
-    >
-      <ul className="container mx-auto flex gap-1.5 overflow-x-auto px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {sections.map((section) => (
-          <li key={section.id} className="shrink-0">
-            <a
-              href={`#${section.id}`}
-              onClick={(evenement) => {
-                evenement.preventDefault();
-                aller(section.id);
-              }}
-              aria-current={active === section.id ? "location" : undefined}
-              className={cn(
-                "flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors",
-                active === section.id
-                  ? "bg-emerald-700 text-white"
-                  : "bg-muted/70 text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {t(`fiche.navigation.${section.cle}`)}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <>
+      {sections.length > 1 && (
+        <nav aria-label={t("fiche.navigation.titre")} className={cn("sticky top-16 z-30 md:hidden", fond)}>
+          <ul className="container mx-auto flex gap-1.5 overflow-x-auto px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{liens}</ul>
+        </nav>
+      )}
+
+      {depasse && (
+        <div
+          data-barre-fiche
+          className={cn("fixed inset-x-0 top-16 z-30 hidden shadow-sm animate-in fade-in slide-in-from-top-3 duration-200 motion-reduce:animate-none md:block", fond)}
+        >
+          <div className="container mx-auto flex h-14 items-center gap-4 px-4">
+            <RappelTitre donnee={donnee} className="flex-1" classeTitre="truncate text-[15px]" />
+            {sections.length > 1 && (
+              <nav aria-label={t("fiche.navigation.titre")} className="hidden shrink-0 lg:block">
+                <ul className="flex gap-1.5">{liens}</ul>
+              </nav>
+            )}
+            {telechargeable && (
+              <Button
+                size="sm"
+                // Clique le bouton de l'en-tête de la fiche : même parcours (connexion, format, soutien, confettis).
+                onClick={() => document.querySelector<HTMLButtonElement>("[data-telecharger-principal]")?.click()}
+                className="h-9 shrink-0 gap-1.5 rounded-lg bg-emerald-700 px-3.5 text-white hover:bg-emerald-800"
+              >
+                <Download className="h-4 w-4" aria-hidden />
+                {t("fiche.telecharger")}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+    </>
   );
 };

@@ -24,7 +24,7 @@ import { aDesInfosSource } from "@/lib/couverture";
 import { actionVisuelle, estRestreinte } from "@/lib/carte-catalogue";
 import { EnTeteFiche } from "@/components/fiche/EnTeteFiche";
 import { NavigationFiche } from "@/components/fiche/NavigationFiche";
-import { sectionsFiche } from "@/lib/fiche";
+import { estTelechargeable, sectionsFiche } from "@/lib/fiche";
 import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { LigneQuestionsDonnee, QuestionsDonnee } from "@/components/fiche/QuestionsDonnee";
 import { noterConsultee } from "@/lib/consultees";
@@ -193,6 +193,8 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
 
       <EnTeteFiche donnee={donnee} nombreEvenementsCalendrier={nombreEvenementsCalendrier} nombreVues={nombreVues} />
       <NavigationFiche
+        donnee={donnee}
+        telechargeable={!restreinte && estTelechargeable(donnee.ressources)}
         sections={sectionsFiche({
           visuel: actionVisuelle(donnee),
           restreinte,
@@ -205,7 +207,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
       <div className="container mx-auto px-4 pb-12">
         {/* Ancre des boutons « Voir la carte » / « Voir le graphique » de l'en-tête */}
         {!restreinte && (
-          <div id="visuel" className="mt-6 relative scroll-mt-24">
+          <div id="visuel" className="mt-6 relative scroll-mt-32">
             <VisuelDonnee estimee={["openstreetmap", "osm"].includes(donnee.sources?.slug ?? "")} slug={donnee.slug} categorie={donnee.categorie_slug} titre={titre} source={donnee.sources?.nom ?? null} sourceUrl={donnee.sources?.url ?? donnee.url_source} fichiers={fichiers} onNombreEvenementsChange={publierNombreEvenements} />
           </div>
         )}
@@ -428,7 +430,7 @@ const FicheDonnee = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
-      <Navbar />
+      <Navbar donnee={requete.data ?? undefined} />
       <main className="flex-grow">
         {requete.isPending ? (
           <SqueletteFiche />
