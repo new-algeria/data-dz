@@ -173,7 +173,10 @@ Toute aide est bienvenue : code, design, traduction, signalement d'erreurs dans 
 ## 📜 Licences
 
 - **Données** : chacune garde la licence de sa source, indiquée sur sa fiche (attribution GeoAlgeria et OpenStreetMap obligatoire en cas de réutilisation).
-- **Code** : aucune licence n'est encore choisie. Tant qu'il n'y a pas de fichier `LICENSE`, le code est consultable mais pas légalement réutilisable.
+- **Code** : [GNU AGPL v3 ou ultérieure](./LICENSE), © 2025-2026 New Algeria et ses contributeurs. Tu peux l'utiliser, le modifier et le redistribuer. Si tu mets une version modifiée en ligne, propose son code source à ses utilisateurs, sous la même licence.
+- **Nom, logos et mascotte** : « data-dz », « DjazAI », « New Algeria », leurs logos et le fennec ne sont pas couverts par cette licence. Une version modifiée doit porter un autre nom et une autre identité (règles d'usage dans le [kit média](https://www.data-dz.com/brand)).
+- **Éléments d'autres auteurs** : ils gardent leur propre licence ou leurs droits. C'est le cas des photos (auteur et licence affichés sur le site), des drapeaux et de certaines icônes (MIT), des composants [shadcn/ui](https://ui.shadcn.com) (MIT) et des logos d'écoles, de compagnies et d'organismes, qui appartiennent à leurs propriétaires.
+- **Contributions** : en ouvrant une pull request, tu acceptes que ton code soit publié sous la licence du dépôt.
 
 ---
 
