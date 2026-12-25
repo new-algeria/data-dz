@@ -124,7 +124,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
           <BoutonFavori donnee={donnee} taille="icone" className="absolute end-3 top-3 z-10" />
         </div>
 
-        <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
           {/* 2. Titre et résumé */}
           <div className="space-y-1.5">
             <h3 className="line-clamp-2 text-lg font-semibold leading-snug">
@@ -233,7 +233,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
           {(action || principal) && (
             <div className={cn("relative z-10 grid gap-2 pt-1", action && principal ? "grid-cols-2" : "grid-cols-1")}>
               {action && (
-                <Button asChild className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800">
+                <Button asChild className="min-w-0 gap-1.5 bg-emerald-700 px-2 text-[13px] text-white md:gap-2 md:px-4 md:text-sm hover:bg-emerald-800">
                   <Link to={routes.donnee(donnee.slug, zone)}>
                     {action === "carte" ? <IconeCarte className="h-4 w-4" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-4 w-4" aria-hidden /> : action === "prix" ? <Tag className="h-4 w-4" aria-hidden /> : <ChartLine className="h-4 w-4" aria-hidden />}
                     {t(action === "carte" ? "catalogue.carte.voirCarte" : action === "calendrier" ? "catalogue.carte.calendrier" : action === "prix" ? "catalogue.carte.prix" : "catalogue.carte.graphique")}
@@ -246,7 +246,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
                   slug={donnee.slug}
                   nomInitial={principal}
                   declencheur={
-                    <Button variant="outline" className="gap-2 dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10" aria-label={t("catalogue.carte.telechargerDonnee", { titre })}>
+                    <Button variant="outline" className="min-w-0 gap-1.5 px-2 text-[13px] md:gap-2 md:px-4 md:text-sm dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10" aria-label={t("catalogue.carte.telechargerDonnee", { titre })}>
                       <Download className="h-4 w-4" aria-hidden />
                       {t("fiche.telecharger")}
                     </Button>
@@ -305,7 +305,7 @@ export function CarteDonneeSquelette() {
   return (
     <Card className="h-full overflow-hidden bg-white dark:bg-gray-800">
       <div className="h-[125px] animate-pulse bg-muted sm:h-[150px]" />
-      <div className="space-y-3 p-5">
+      <div className="space-y-3 p-4 md:p-5">
         <div className="h-6 w-3/4 animate-pulse rounded bg-muted" />
         <div className="h-4 w-full animate-pulse rounded bg-muted" />
         <div className="h-8 w-1/3 animate-pulse rounded bg-muted" />

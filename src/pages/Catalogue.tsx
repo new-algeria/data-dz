@@ -495,8 +495,8 @@ const Catalogue = () => {
                 className="inline-block h-[0.62em] w-[0.93em] -translate-y-[0.06em] rounded-[0.08em] align-middle shadow-sm"
                 titre={t("drapeau")}
               />{" "}
-              {/* À partir de « md », la fin du titre passe entière sur sa propre ligne : la partie soulignée n'est jamais coupée en deux. */}
-              <span className="md:block">
+              {/* À partir de 560 px, la fin du titre passe entière sur sa propre ligne : la partie soulignée n'est jamais coupée en deux. */}
+              <span className="min-[560px]:block">
                 {t("accueil.titreLiaison") && <>{t("accueil.titreLiaison")} </>}
                 <span className="bg-gradient-to-r from-emerald-600 via-green-500 to-teal-500 dark:from-emerald-400 dark:via-green-300 dark:to-teal-300 bg-clip-text text-transparent animate-gradient bg-[length:200%_auto] [--bg-size:200%] underline decoration-wavy decoration-emerald-400/60 decoration-2 underline-offset-[0.2em] [text-decoration-skip-ink:none]">
                   {t("accueil.titreSurligne")}
@@ -683,7 +683,7 @@ const Catalogue = () => {
           {requeteCatalogue.isError ? (
             <EtatErreur message={t("catalogue.erreur")} onReessayer={() => requeteCatalogue.refetch()} />
           ) : requeteCatalogue.isPending ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true">
+            <div className="grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" aria-busy="true">
               {Array.from({ length: 6 }, (_, indice) => (
                 <CarteDonneeSquelette key={indice} />
               ))}
@@ -804,7 +804,7 @@ const Catalogue = () => {
               ) : (
                 <div
                   ref={grille}
-                  className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity ${
+                  className={`grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 transition-opacity ${
                     requeteCatalogue.isPlaceholderData ? "opacity-60" : ""
                   }`}
                 >
