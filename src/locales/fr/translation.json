@@ -1669,6 +1669,64 @@
     "erreur": "Impossible de charger les données du visuel. Les fichiers restent téléchargeables.",
     "aideMolette": "Cliquez sur la carte pour zoomer à la molette",
     "projection": "Projection",
+    "reperes": {
+      "titre": "Repères historiques",
+      "note": "Ces repères situent la courbe dans le temps, ils n'expliquent pas forcément ses variations.",
+      "liste": {
+        "guerreLiberation": {
+          "nom": "Guerre de libération",
+          "date": "1954 – 1962"
+        },
+        "independance": {
+          "nom": "Indépendance",
+          "date": "5 juillet 1962"
+        },
+        "hydrocarbures": {
+          "nom": "Nationalisation des hydrocarbures",
+          "date": "24 février 1971"
+        },
+        "seismeElAsnam": {
+          "nom": "Séisme d'El Asnam (Chlef)",
+          "date": "10 octobre 1980"
+        },
+        "mondial1982": {
+          "nom": "Premier Mondial des Verts",
+          "date": "Juin 1982"
+        },
+        "petrole1986": {
+          "nom": "Chute du prix du pétrole",
+          "date": "1986"
+        },
+        "can1990": {
+          "nom": "Victoire à la CAN",
+          "date": "16 mars 1990"
+        },
+        "decennieNoire": {
+          "nom": "Décennie noire",
+          "date": "1992 – 2002"
+        },
+        "seismeBoumerdes": {
+          "nom": "Séisme de Boumerdès",
+          "date": "21 mai 2003"
+        },
+        "petrole2014": {
+          "nom": "Baisse du prix du pétrole",
+          "date": "2014"
+        },
+        "mondial2014": {
+          "nom": "Huitième de finale du Mondial",
+          "date": "30 juin 2014"
+        },
+        "can2019": {
+          "nom": "Victoire à la CAN",
+          "date": "19 juillet 2019"
+        },
+        "covid": {
+          "nom": "Covid-19",
+          "date": "2020 – 2022"
+        }
+      }
+    },
     "telechargerImage": "Télécharger l'image (PNG)",
     "serie": "Série affichée",
     "mesures": "Mesures affichées",

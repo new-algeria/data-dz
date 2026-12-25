@@ -43,6 +43,8 @@ const Squelette = () => {
 
 interface VisuelDonneeProps {
   slug: string;
+  /** Catégorie du catalogue (repères historiques de la courbe). */
+  categorie?: string | null;
   titre: string;
   source: string | null;
   sourceUrl?: string | null;
@@ -56,7 +58,7 @@ interface VisuelDonneeProps {
  * Visuel détecté automatiquement en tête de fiche : carte (GeoJSON, coordonnées, wilayas) ou graphique.
  * Rien n'est affiché si le jeu n'a rien de traçable. Si les deux existent, un sélecteur permet de basculer.
  */
-export const VisuelDonnee = ({ slug, titre, source, sourceUrl, fichiers, onNombreEvenementsChange, estimee = false }: VisuelDonneeProps) => {
+export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl, fichiers, onNombreEvenementsChange, estimee = false }: VisuelDonneeProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const rechercheZone = useMemo(() => ({ unite: devinerUnite(titre, langue, slug), estimee }), [titre, langue, slug, estimee]);
@@ -97,7 +99,7 @@ export const VisuelDonnee = ({ slug, titre, source, sourceUrl, fichiers, onNombr
     } else if (lignes && vue === "carte" && detection.carte && !(detection.carte.genre === "points" && detection.carte.origine === "geojson")) {
       contenu = <CarteDepuisLignes visuel={detection.carte} lignes={lignes} hauteur={HAUTEUR_VISUEL} rechercheZone={rechercheZone} />;
     } else if (lignes && vue === "graphique" && detection.graphique) {
-      contenu = <GraphiqueVisuel visuel={detection.graphique} lignes={lignes} titreJeu={titre} source={source} slug={slug} hauteur={HAUTEUR_VISUEL} />;
+      contenu = <GraphiqueVisuel visuel={detection.graphique} lignes={lignes} titreJeu={titre} source={source} slug={slug} categorie={categorie} hauteur={HAUTEUR_VISUEL} />;
     }
   }
 
