@@ -11,12 +11,14 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Progress } from "@/components/ui/progress";
 import { EtatErreur } from "@/components/EtatErreur";
 import { useChargementJSON } from "@/hooks/use-chargement-fichier";
-import { formaterTaille, nomSansFormat } from "@/lib/fichiers";
+import { formaterTaille, localeNombres, nomSansFormat } from "@/lib/fichiers";
+import { mesuresCommunes, TEINTES_COMMUNES } from "@/lib/couleurs-communes";
 import { calculerEmprise, type Emprise } from "@/lib/emprise";
 import { useLangue } from "@/hooks/use-langue";
 import type { Fichier } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { champsLisibles, COULEUR_SANS_VALEUR, DEGRADE_VERT } from "@/lib/carte";
+import { LegendeCommunes } from "@/components/fiche/LegendeCommunes";
 import { useZoneCarte } from "@/components/fiche/ZoneCarte";
 import { chargerImageObjet, estImageEntiere, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
 import type { TFunction } from "i18next";
@@ -124,6 +126,14 @@ export interface Couche {
   heatmap?: boolean;
 }
 
+/** Communes colorées par paliers selon une propriété numérique ; `etiquette` : texte au survol. */
+export interface Coloration {
+  cle: string;
+  seuils: number[];
+  couleurs: string[];
+  etiquette: (proprietes: Record<string, unknown>) => string | null;
+}
+
 /** Zone choisie dans la recherche de la carte (wilaya ou commune) : voile autour, contour, cadrage. */
 export interface ZoneAffichee {
   cle: string;
@@ -169,13 +179,15 @@ interface GlobeProps {
   zone?: ZoneAffichee | null;
   /** Recherche de zone posée en haut de la carte. */
   barreZone?: ReactNode;
+  /** Couleurs des communes : appliquées à la première couche sans recharger ses données. */
+  coloration?: Coloration | null;
 }
 
 /**
  * Carte MapLibre (fond OpenStreetMap, projection globe), cadrée sur l'Algérie au départ.
  * Molette : zoom seulement après un clic sur la carte (la page défile normalement sinon).
  */
-export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, projection = "globe", zone = null, barreZone }: GlobeProps) => {
+export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, projection = "globe", zone = null, barreZone, coloration = null }: GlobeProps) => {
   const { t, i18n } = useTranslation();
   const langue = useLangue();
   const conteneur = useRef<HTMLDivElement>(null);
@@ -191,6 +203,8 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
   const refZone = useRef<ZoneAffichee | null>(zone);
   refZone.current = zone;
   const zonePrecedente = useRef<string | null>(null);
+  const refColoration = useRef<Coloration | null>(coloration);
+  refColoration.current = coloration;
 
   // La carte est créée une seule fois ; changer de fichier ne fait qu'échanger ses couches.
   useEffect(() => {
@@ -248,6 +262,7 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
         if (typeof entite.properties.infobulle === "string") infobulle.setLngLat(evenement.lngLat).setText(entite.properties.infobulle).addTo(carte);
         return;
       }
+      infobulle.remove();
       const contenu = contenuPopup(entite.properties, refLangue.current, new Set(parCalque.values()).size > 1 ? couche : undefined);
       if (!contenu) return;
       const enveloppe = document.createElement("div");
@@ -283,8 +298,14 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
       const entite = calques.length > 0 ? carte.queryRenderedFeatures(evenement.point, { layers: calques })[0] : undefined;
       carte.getCanvas().style.cursor = entite ? "pointer" : "";
       // Carte des wilayas : « Adrar : 88 jours » au survol.
-      if (entite && parCalque.get(entite.layer.id)?.choroplethe && typeof entite.properties.infobulle === "string") {
-        infobulle.setLngLat(evenement.lngLat).setText(entite.properties.infobulle).addTo(carte);
+      // Communes colorées : « Tizi-Rached : 3 min ».
+      const etiquette = !entite
+        ? null
+        : parCalque.get(entite.layer.id)?.choroplethe
+          ? typeof entite.properties.infobulle === "string" && entite.properties.infobulle
+          : refColoration.current?.etiquette(entite.properties);
+      if (etiquette) {
+        infobulle.setLngLat(evenement.lngLat).setText(etiquette).addTo(carte);
       } else {
         infobulle.remove();
       }
@@ -445,6 +466,24 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     carte.fitBounds(emprise, { padding: 40, maxZoom: 9, duration: duree, essential: false });
   }, [couches, prete, mouvementReduit]);
 
+  // Communes colorées : seule la peinture change, la carte garde ses données et son cadrage.
+  useEffect(() => {
+    const carte = refCarte.current;
+    if (!carte || !prete || !coloration || !carte.getLayer("donnees-0-surfaces")) return;
+    const { cle, seuils, couleurs } = coloration;
+    carte.setPaintProperty("donnees-0-surfaces", "fill-color", [
+      "case",
+      ["==", ["typeof", ["get", cle]], "number"],
+      ["step", ["get", cle], couleurs[0], ...seuils.flatMap((seuil, rang) => [seuil, couleurs[rang + 1]])],
+      COULEUR_SANS_VALEUR,
+    ]);
+    carte.setPaintProperty("donnees-0-surfaces", "fill-opacity", 0.85);
+    carte.setPaintProperty("donnees-0-contours", "line-color", "#ffffff");
+    carte.setPaintProperty("donnees-0-contours", "line-width", ["interpolate", ["linear"], ["zoom"], 5, 0.4, 10, 1.2]);
+    // Vue nationale : les limites de 1 541 communes blanchiraient tout le Nord.
+    carte.setPaintProperty("donnees-0-contours", "line-opacity", ["interpolate", ["linear"], ["zoom"], 4, 0.12, 7, 0.9]);
+  }, [coloration, couches, prete]);
+
   // Zone choisie : voile sombre autour, double contour (blanc puis vert), carte cadrée sur la zone.
   useEffect(() => {
     const carte = refCarte.current;
@@ -543,6 +582,7 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
   const [choix, setChoix] = useState(parDefaut);
   const [autorises, setAutorises] = useState<string[]>([]);
   const [modeHeatmap, setModeHeatmap] = useState(heatmapInitiale);
+  const [cleMesure, setCleMesure] = useState<string | null>(null);
 
   const selection = choix === TOUT ? fichiers : fichiers.filter((fichier) => fichier.id === choix);
   const tailleSelection = selection.reduce((somme, fichier) => somme + (fichier.taille_octets ?? 0), 0);
@@ -564,9 +604,31 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
     [chargement.statut, chargement.donnees, modeHeatmap, heatmapInitiale, choix, fichiers] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
+  // Carte de communes : couleur selon la mesure choisie (la première au départ).
+  const mesures = useMemo(() => (couches.length === 1 ? mesuresCommunes(couches[0].donnees) : []), [couches]);
+  const mesure = mesures.find(({ cle }) => cle === cleMesure) ?? mesures[0] ?? null;
+  const formater = useMemo(() => {
+    const format = new Intl.NumberFormat(localeNombres(langue), { maximumFractionDigits: 1 });
+    return (valeur: number) => format.format(valeur);
+  }, [langue]);
+  const coloration = useMemo<Coloration | null>(
+    () =>
+      mesure && {
+        cle: mesure.cle,
+        seuils: mesure.seuils,
+        couleurs: TEINTES_COMMUNES[mesure.teinte],
+        etiquette: (proprietes) => {
+          const nom = (langue === "ar" && proprietes.commune_ar) || proprietes.commune;
+          const valeur = proprietes[mesure.cle];
+          return nom && typeof valeur === "number" ? `${nom} : ${formater(valeur)} ${t(`carteCommunes.mesures.${mesure.cle}.unite`)}` : null;
+        },
+      },
+    [mesure, langue, formater, t]
+  );
+
   const zoneCarte = useZoneCarte({ couches, unite: rechercheZone?.unite ?? "", estimee: rechercheZone?.estimee ?? false, active: Boolean(rechercheZone) });
 
-  const selecteur = (fichiers.length > 1 || heatmapInitiale) && (
+  const selecteur = (fichiers.length > 1 || heatmapInitiale || mesures.length > 1) && (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
       {fichiers.length > 1 && (
         <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -586,6 +648,20 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
             </SelectContent>
           </Select>
         </div>
+      )}
+      {mesure && mesures.length > 1 && (
+        <Select value={mesure.cle} onValueChange={setCleMesure}>
+          <SelectTrigger className="h-9 w-auto min-w-[12rem] max-w-full" aria-label={t("visuel.mesure")}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {mesures.map(({ cle }) => (
+              <SelectItem key={cle} value={cle}>
+                {t(`carteCommunes.mesures.${cle}.nom`)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       )}
       {heatmapInitiale && (
         <ToggleGroup
@@ -645,7 +721,7 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
     );
   } else {
     contenu = (
-      <Globe couches={zoneCarte.couches} hauteur={hauteur} projection={projection} enSurimpression={legendeChaleur} zone={zoneCarte.zone} barreZone={zoneCarte.barre} />
+      <Globe couches={zoneCarte.couches} hauteur={hauteur} projection={projection} enSurimpression={legendeChaleur} zone={zoneCarte.zone} barreZone={zoneCarte.barre} coloration={coloration} />
     );
   }
 
@@ -653,6 +729,7 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
     <div>
       {selecteur}
       {contenu}
+      {mesure && <LegendeCommunes mesure={mesure} formater={formater} />}
     </div>
   );
 };
