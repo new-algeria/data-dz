@@ -2662,6 +2662,7 @@
   },
   "zoneCarte": {
     "placeholder": "ولاية أو بلدية…",
+    "placeholderCourt": "ولايتك…",
     "wilaya": "الولاية {{code}}",
     "commune": "بلدية · {{wilaya}}",
     "communes_zero": "لا توجد بلديات",

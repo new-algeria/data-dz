@@ -252,8 +252,17 @@ const BarreZone = ({ zone, wilayas, communes, chargementListe, chargementZone, e
     );
   }
 
+  // Courte au repos pour laisser voir le nord du pays, plus large pendant la recherche (noms des suggestions).
+  const enSaisie = ouvert || terme !== "";
+  const ecranEtroit = window.matchMedia("(max-width: 767px)").matches;
+
   return (
-    <div className="pointer-events-auto relative w-[min(19rem,100%)]">
+    <div
+      className={cn(
+        "pointer-events-auto relative transition-[width] duration-200 motion-reduce:transition-none",
+        enSaisie ? "w-[min(19rem,100%)]" : "w-[9.5rem] md:w-[13rem]"
+      )}
+    >
       <div className="flex items-center gap-2 rounded-full border border-white/60 bg-white/95 ps-3.5 shadow-lg backdrop-blur transition focus-within:ring-2 focus-within:ring-emerald-500/60 dark:border-white/10 dark:bg-gray-900/95">
         <Search className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden />
         <input
@@ -283,7 +292,7 @@ const BarreZone = ({ zone, wilayas, communes, chargementListe, chargementZone, e
               setOuvert(false);
             }
           }}
-          placeholder={t("zoneCarte.placeholder")}
+          placeholder={t(!enSaisie && ecranEtroit ? "zoneCarte.placeholderCourt" : "zoneCarte.placeholder")}
           aria-label={t("zoneCarte.placeholder")}
           role="combobox"
           aria-expanded={ouvert && resultats.length > 0}

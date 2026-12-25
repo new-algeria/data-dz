@@ -2453,6 +2453,7 @@
   },
   "zoneCarte": {
     "placeholder": "Wilaya or town…",
+    "placeholderCourt": "Wilaya…",
     "wilaya": "Wilaya {{code}}",
     "commune": "Town · {{wilaya}}",
     "communes_one": "{{count}} town",
