@@ -163,7 +163,8 @@
       "vues_other": "views",
       "telechargements_one": "download",
       "telechargements_other": "downloads",
-      "prix": "View prices"
+      "prix": "View prices",
+      "animaux": "See the animals"
     },
     "titre": "Data catalogue",
     "recherche": "Search (e.g. pharmacies, wilayas, schools…)",
@@ -273,9 +274,11 @@
         "carte": "Map",
         "graphique": "Chart",
         "calendrier": "Calendar",
-        "prix": "Prices"
+        "prix": "Prices",
+        "animaux": "Animals"
       },
-      "voirPrix": "View prices"
+      "voirPrix": "View prices",
+      "voirAnimaux": "See the animals"
     },
     "developpeurs": {
       "titre": "For developers",
@@ -387,7 +390,8 @@
       "documentation": "Documentation",
       "fichiers": "Files",
       "commentaires": "Comments",
-      "prix": "Prices"
+      "prix": "Prices",
+      "animaux": "Animals"
     },
     "djazai": {
       "titre": "Ask this dataset",
@@ -1770,6 +1774,49 @@
       "wilaya": "Province",
       "categories": "Categories",
       "note": "Retail prices in dinars, as published by the province's trade directorate. Only provinces that publish their prices appear here."
+    },
+    "animaux": {
+      "chercher": "Fennec, stork, فنك…",
+      "chercherLabel": "Search for an animal",
+      "filtrer": "Filter the animals",
+      "filtres": {
+        "tous": "All",
+        "sahara": "Sahara",
+        "foret": "Forests and countryside",
+        "eau": "Lakes and rivers",
+        "mer": "Sea",
+        "maison": "With people",
+        "menace": "Threatened",
+        "disparu": "Gone"
+      },
+      "etats": {
+        "LC": "Not threatened",
+        "NT": "Near threatened",
+        "VU": "Vulnerable",
+        "EN": "Endangered",
+        "CR": "Critically endangered",
+        "disparu": "Gone from Algeria",
+        "disparuNord": "Gone from the north"
+      },
+      "nombre_zero": "No animals",
+      "nombre_one": "{{count}} animal",
+      "nombre_other": "{{count}} animals",
+      "aucun": "No animal found. Try another name.",
+      "afficher": "Show all {{nombre}} animals",
+      "reduire": "Show fewer",
+      "ou": "Where",
+      "statut": "Status",
+      "dansLeMonde": "{{statut}} (worldwide)",
+      "scientifique": "Scientific name",
+      "signalements": "Recorded",
+      "nbSignalements_one": "{{nombre}} time in Algeria, in {{annee}}",
+      "nbSignalements_other": "{{nombre}} times in Algeria, last year: {{annee}}",
+      "noteSignalements": "These are observations recorded by naturalists (GBIF), not the number of animals left. An old year does not mean the animal is gone.",
+      "photo": "Photo:",
+      "auteurInconnu": "unknown author",
+      "fermer": "Close",
+      "credits": "Photo credits (Wikimedia Commons)",
+      "note": "A selection, not a list of every species. Conservation status: IUCN, worldwide. Not all photos were taken in Algeria. To protect threatened species, no precise location is given."
     }
   },
   "pageApi": {

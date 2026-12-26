@@ -1,4 +1,5 @@
 import type { FeatureCollection, Point } from "geojson";
+import { estGalerieAnimaux } from "./galerie-animaux";
 import { estReleveDePrix } from "./liste-prix";
 import type { Fichier } from "./types";
 
@@ -36,7 +37,9 @@ export type VisuelGraphique =
     }
   | { genre: "barres"; fichierId: string; categorie: string; mesures: string[]; unite: string | null }
   /** Relevé de prix (`produit`, `prix_detail_da`) : liste des produits, voir `liste-prix.ts`. */
-  | { genre: "prix"; fichierId: string };
+  | { genre: "prix"; fichierId: string }
+  /** Les animaux d'Algérie : galerie de photos, voir `galerie-animaux.ts`. */
+  | { genre: "animaux"; fichierId: string };
 
 export interface DetectionVisuel {
   carte: VisuelCarte | null;
@@ -280,6 +283,7 @@ export const estProjection = (valeur: unknown) => typeof valeur === "string" && 
 export function detecterDepuisLignes(lignes: Ligne[], fichierId: string): DetectionVisuel {
   if (lignes.length === 0) return { carte: null, graphique: null };
   if (estReleveDePrix(Object.keys(lignes[0]))) return { carte: null, graphique: { genre: "prix", fichierId } };
+  if (estGalerieAnimaux(Object.keys(lignes[0]))) return { carte: null, graphique: { genre: "animaux", fichierId } };
   const roles = analyserRoles(lignes);
 
   let carte: VisuelCarte | null = null;
