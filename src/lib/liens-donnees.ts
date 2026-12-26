@@ -85,6 +85,7 @@ export const LIENS_DONNEES: LienDonnees[] = [
   ...depuis("population-communes", "population", ["batiments-communes"]),
   // Chiffres repris tels quels.
   ...depuis("commerce-exterieur-algerie", "reprise", ["partenaires-algerie"]),
+  ...depuis("faune-algerie", "reprise", ["animaux-algerie"]),
 ];
 
 /** Données qui ont servi à calculer `slug`. */

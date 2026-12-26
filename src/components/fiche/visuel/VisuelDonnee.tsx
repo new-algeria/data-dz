@@ -16,6 +16,7 @@ import { devinerUnite } from "@/lib/deviner-unite";
 const GlobeDonnees = lazyAvecRechargement(() => import("@/components/fiche/GlobeDonnees"));
 const CarteDepuisLignes = lazyAvecRechargement(() => import("./CarteDepuisLignes"));
 const GraphiqueVisuel = lazyAvecRechargement(() => import("./GraphiqueVisuel"));
+const GalerieAnimaux = lazyAvecRechargement(() => import("./GalerieAnimaux").then((module) => ({ default: module.GalerieAnimaux })));
 const CalendrierICS = lazyAvecRechargement(() => import("./CalendrierICS"));
 const AUCUN_FICHIER: Fichier[] = [];
 
@@ -104,6 +105,8 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
       contenu =
         graphique.genre === "prix" ? (
           <ListePrix lignes={lignes} />
+        ) : graphique.genre === "animaux" ? (
+          <GalerieAnimaux lignes={lignes} />
         ) : (
           <GraphiqueVisuel visuel={graphique} lignes={lignes} titreJeu={titre} source={source} slug={slug} categorie={categorie} hauteur={HAUTEUR_VISUEL} />
         );

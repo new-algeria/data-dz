@@ -163,7 +163,8 @@
       "vues_other": "vues",
       "telechargements_one": "téléchargement",
       "telechargements_other": "téléchargements",
-      "prix": "Voir les prix"
+      "prix": "Voir les prix",
+      "animaux": "Voir les animaux"
     },
     "titre": "Catalogue des données",
     "recherche": "Rechercher (ex. pharmacies, wilayas, écoles…)",
@@ -273,9 +274,11 @@
         "carte": "Carte",
         "graphique": "Graphique",
         "calendrier": "Calendrier",
-        "prix": "Prix"
+        "prix": "Prix",
+        "animaux": "Animaux"
       },
-      "voirPrix": "Voir les prix"
+      "voirPrix": "Voir les prix",
+      "voirAnimaux": "Voir les animaux"
     },
     "developpeurs": {
       "titre": "Pour les développeurs",
@@ -387,7 +390,8 @@
       "documentation": "Documentation",
       "fichiers": "Fichiers",
       "commentaires": "Commentaires",
-      "prix": "Prix"
+      "prix": "Prix",
+      "animaux": "Animaux"
     },
     "djazai": {
       "titre": "Demande à cette donnée",
@@ -1770,6 +1774,49 @@
       "wilaya": "Wilaya",
       "categories": "Rayons",
       "note": "Prix de détail en dinars, tels que publiés par la direction du commerce de la wilaya. Seules les wilayas qui publient leurs prix figurent ici."
+    },
+    "animaux": {
+      "chercher": "Fennec, maknine, فنك…",
+      "chercherLabel": "Chercher un animal",
+      "filtrer": "Filtrer les animaux",
+      "filtres": {
+        "tous": "Tous",
+        "sahara": "Sahara",
+        "foret": "Forêts et campagnes",
+        "eau": "Lacs et oueds",
+        "mer": "Mer",
+        "maison": "Auprès de l'homme",
+        "menace": "Menacés",
+        "disparu": "Disparus"
+      },
+      "etats": {
+        "LC": "Pas menacé",
+        "NT": "À surveiller",
+        "VU": "Vulnérable",
+        "EN": "En danger",
+        "CR": "En danger critique",
+        "disparu": "Disparu d'Algérie",
+        "disparuNord": "Disparu du Nord"
+      },
+      "nombre_zero": "Aucun animal",
+      "nombre_one": "{{count}} animal",
+      "nombre_other": "{{count}} animaux",
+      "aucun": "Aucun animal trouvé. Essaie un autre nom.",
+      "afficher": "Afficher les {{nombre}} animaux",
+      "reduire": "Afficher moins",
+      "ou": "Où",
+      "statut": "Statut",
+      "dansLeMonde": "{{statut}} (dans le monde)",
+      "scientifique": "Nom scientifique",
+      "signalements": "Signalé",
+      "nbSignalements_one": "{{nombre}} fois en Algérie, en {{annee}}",
+      "nbSignalements_other": "{{nombre}} fois en Algérie, dernière année : {{annee}}",
+      "noteSignalements": "Ce sont les observations notées par des naturalistes (GBIF), pas le nombre d'animaux qui restent. Une année ancienne ne veut pas dire que l'animal a disparu.",
+      "photo": "Photo :",
+      "auteurInconnu": "auteur inconnu",
+      "fermer": "Fermer",
+      "credits": "Crédits des photos (Wikimedia Commons)",
+      "note": "Une sélection, pas la liste de toutes les espèces. Statuts de protection : UICN, au niveau mondial. Toutes les photos n'ont pas été prises en Algérie. Pour protéger les espèces menacées, aucun lieu précis n'est donné."
     }
   },
   "pageApi": {

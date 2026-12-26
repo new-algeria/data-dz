@@ -129,11 +129,11 @@ export const HAUTEUR_ENTETE_SITE = 64;
 export const estDepasse = (bas: number): boolean => bas <= HAUTEUR_ENTETE_SITE;
 
 /** Une entrée de la barre de sections collante de la fiche. `id` = ancre de la section. */
-export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrier" | "prix" | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
+export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrier" | "prix" | "animaux" | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
 
 /** Sections présentes sur la fiche, dans l'ordre de la page (mêmes conditions que `FicheDonnee`). */
 export function sectionsFiche(options: {
-  visuel: "carte" | "graphique" | "calendrier" | "prix" | null;
+  visuel: "carte" | "graphique" | "calendrier" | "prix" | "animaux" | null;
   restreinte: boolean;
   calendrierICS: boolean;
   documentation: boolean;
