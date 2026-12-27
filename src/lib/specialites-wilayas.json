@@ -17,6 +17,24 @@
         "url": "https://fr.wikipedia.org/wiki/Foggara"
       },
       "photo": null
+    },
+    {
+      "id": "manuscrits-tamentit",
+      "titre": {
+        "fr": "Les manuscrits de Tamentit",
+        "en": "The manuscripts of Tamentit",
+        "ar": "مخطوطات تمنطيط"
+      },
+      "texte": {
+        "fr": "Dans le vieux ksar de Tamentit, au cœur du Touat, la bibliothèque El-Bikriya garde plus de 3 000 manuscrits.",
+        "en": "In the old ksar of Tamentit, in the heart of Touat, the El-Bikriya library keeps more than 3,000 manuscripts.",
+        "ar": "في قصر تمنطيط العتيق بقلب توات، تحفظ خزانة البكرية أكثر من 3000 مخطوط."
+      },
+      "source": {
+        "nom": "Algérie 360",
+        "url": "https://www.algerie360.com/khizana-el-bikriya-patrimoine-ancestral-temoignant-dun-essor-scientifique-touat/"
+      },
+      "photo": null
     }
   ],
   "02": [
@@ -75,6 +93,24 @@
         "url": "https://fr.wikipedia.org/wiki/Laghouat"
       },
       "photo": null
+    },
+    {
+      "id": "tidjaniya",
+      "titre": {
+        "fr": "Aïn Madhi, berceau de la Tidjaniya",
+        "en": "Aïn Madhi, birthplace of the Tijaniyya",
+        "ar": "عين ماضي، مهد التيجانية"
+      },
+      "texte": {
+        "fr": "Ahmed Tijani est né ici. La confrérie soufie qu'il a fondée est aujourd'hui suivie jusqu'au Sénégal.",
+        "en": "Ahmad al-Tijani was born here. The Sufi order he founded is now followed as far away as Senegal.",
+        "ar": "هنا وُلد أحمد التيجاني، مؤسس طريقة صوفية يمتد أتباعها اليوم حتى السنغال."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Tijaniyyah"
+      },
+      "photo": null
     }
   ],
   "04": [
@@ -95,6 +131,24 @@
         "url": "https://fr.wikipedia.org/wiki/Wilaya_d'Oum_El_Bouaghi"
       },
       "photo": null
+    },
+    {
+      "id": "sigus",
+      "titre": {
+        "fr": "Les dolmens de Sigus",
+        "en": "The dolmens of Sigus",
+        "ar": "دولمنات سيقوس"
+      },
+      "texte": {
+        "fr": "Une vaste nécropole de pierre, plus ancienne que l'arrivée des Romains.",
+        "en": "A vast stone necropolis, older than the arrival of the Romans.",
+        "ar": "مقبرة حجرية شاسعة، أقدم من وصول الرومان."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Sigus"
+      },
+      "photo": null
     }
   ],
   "05": [
@@ -113,6 +167,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Timgad"
+      },
+      "photo": null
+    },
+    {
+      "id": "medracen",
+      "titre": {
+        "fr": "Le Medracen",
+        "en": "The Medracen",
+        "ar": "إمدغاسن"
+      },
+      "texte": {
+        "fr": "Un mausolée royal numide de 59 mètres de diamètre, bâti environ 300 ans avant notre ère.",
+        "en": "A Numidian royal mausoleum 59 metres across, built around 300 BC.",
+        "ar": "ضريح ملكي نوميدي قطره 59 مترا، بُني نحو 300 سنة قبل الميلاد."
+      },
+      "source": {
+        "nom": "UNESCO",
+        "url": "https://whc.unesco.org/fr/listesindicatives/6832/"
       },
       "photo": null
     }
@@ -217,6 +289,24 @@
         "url": "https://fr.wikipedia.org/wiki/Taghit"
       },
       "photo": null
+    },
+    {
+      "id": "hasna-el-becharia",
+      "titre": {
+        "fr": "Hasna El Becharia",
+        "en": "Hasna El Becharia",
+        "ar": "حسناء البشارية"
+      },
+      "texte": {
+        "fr": "Première femme à jouer du guembri, elle a donné des concerts jusqu'en France et en Égypte. Un film lui est consacré : La Rockeuse du désert.",
+        "en": "The first woman to play the guembri, she gave concerts as far away as France and Egypt. A film tells her story: The Desert Rocker.",
+        "ar": "أول امرأة تعزف على القمبري، وأحيت حفلات وصلت إلى فرنسا ومصر. وقد خُصص لها فيلم وثائقي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Hasna_El-Bacharia"
+      },
+      "photo": null
     }
   ],
   "09": [
@@ -235,6 +325,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Blida"
+      },
+      "photo": null
+    },
+    {
+      "id": "chrea",
+      "titre": {
+        "fr": "Les cèdres de Chréa",
+        "en": "The cedars of Chréa",
+        "ar": "أرز الشريعة"
+      },
+      "texte": {
+        "fr": "Des forêts de cèdres centenaires et une station de sports d'hiver, à une cinquantaine de kilomètres d'Alger.",
+        "en": "Forests of century-old cedars and a winter sports resort, about fifty kilometres from Algiers.",
+        "ar": "غابات من الأرز المعمّر ومحطة للرياضات الشتوية، على بعد نحو خمسين كيلومترا من العاصمة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Parc_national_de_Chr%C3%A9a"
       },
       "photo": null
     }
@@ -313,6 +421,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/T%C3%A9bessa"
+      },
+      "photo": null
+    },
+    {
+      "id": "basilique",
+      "titre": {
+        "fr": "La basilique de Tébessa",
+        "en": "The basilica of Tébessa",
+        "ar": "بازيليكا تبسة"
+      },
+      "texte": {
+        "fr": "L'un des plus grands vestiges de basilique romaine d'Afrique du Nord, dédié à sainte Crispine, une Numide.",
+        "en": "One of the largest remains of a Roman basilica in North Africa, dedicated to Saint Crispina, a Numidian woman.",
+        "ar": "من أكبر بقايا البازيليكات الرومانية في شمال إفريقيا، مكرّسة للقديسة النوميدية كريسبينا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Tebessa_Basilica"
       },
       "photo": null
     }
@@ -466,6 +592,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Casbah_d'Alger"
+      },
+      "photo": null
+    },
+    {
+      "id": "jardin-essai",
+      "titre": {
+        "fr": "Le Jardin d'Essai du Hamma",
+        "en": "The Hamma Test Garden",
+        "ar": "حديقة التجارب بالحامة"
+      },
+      "texte": {
+        "fr": "Un jardin botanique créé en 1832, face à la mer. Une partie du film Tarzan de 1932 y a été tournée.",
+        "en": "A botanical garden created in 1832, facing the sea. Part of the 1932 film Tarzan was shot there.",
+        "ar": "حديقة نباتية أُنشئت سنة 1832 قبالة البحر، وصُوّر فيها جزء من فيلم طرزان لسنة 1932."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Jardin_d%27essai_du_Hamma"
       },
       "photo": null
     }
@@ -662,6 +806,24 @@
         "url": "https://fr.wikipedia.org/wiki/Hippone"
       },
       "photo": null
+    },
+    {
+      "id": "sidi-bou-merouane",
+      "titre": {
+        "fr": "La mosquée Sidi Bou Merouane",
+        "en": "The Sidi Bou Merouane mosque",
+        "ar": "مسجد سيدي أبي مروان"
+      },
+      "texte": {
+        "fr": "Bâtie en 1033, à l'époque des Zirides, elle a près de mille ans.",
+        "en": "Built in 1033, in the time of the Zirids, it is almost a thousand years old.",
+        "ar": "بُني سنة 1033 في عهد الزيريين، وعمره يقارب ألف سنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Annaba"
+      },
+      "photo": null
     }
   ],
   "24": [
@@ -680,6 +842,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Hammam_Meskhoutine"
+      },
+      "photo": null
+    },
+    {
+      "id": "theatre-romain",
+      "titre": {
+        "fr": "Le théâtre romain",
+        "en": "The Roman theatre",
+        "ar": "المسرح الروماني"
+      },
+      "texte": {
+        "fr": "Offert à la ville par une femme, Annia Aelia Restituta, il y a environ 1 800 ans. Il a été reconstruit au début du XXe siècle.",
+        "en": "A gift to the town from a woman, Annia Aelia Restituta, about 1,800 years ago. It was rebuilt in the early 20th century.",
+        "ar": "أهدته إلى المدينة امرأة هي أنيا إيليا ريستيتوتا قبل نحو 1800 سنة، وأُعيد بناؤه في بداية القرن العشرين."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Calama_(Numidia)"
       },
       "photo": null
     }
