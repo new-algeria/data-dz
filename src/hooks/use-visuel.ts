@@ -27,7 +27,7 @@ export interface EtatVisuel {
 }
 
 /**
- * Visuel d'une fiche : choix des fichiers, téléchargement du JSON (5 Mo maximum) et détection.
+ * Visuel d'une fiche : choix des fichiers, téléchargement du JSON (8 Mo maximum) et détection.
  * La détection est gardée en cache : à la visite suivante, une carte issue d'un GeoJSON s'affiche
  * sans retélécharger le JSON, qui n'est alors chargé que si l'on passe au graphique.
  */

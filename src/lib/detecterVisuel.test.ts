@@ -95,16 +95,23 @@ const pharmacies: Ligne[] = Array.from({ length: 30 }, (_, k) => ({
 // ------------------------------------------------------------------------------------------------
 
 describe("choix des fichiers", () => {
-  it("prend le GeoJSON principal, sinon le premier, en ignorant ceux de plus de 5 Mo", () => {
+  it("prend le GeoJSON principal, sinon le premier, en ignorant ceux de plus de 8 Mo", () => {
     expect(choisirFichierCarte([fichier("a", "geojson", 100), fichier("b", "geojson", 200, true)])?.nom).toBe("b");
-    expect(choisirFichierCarte([fichier("gros", "geojson", 6e6, true), fichier("petit", "geojson", 200)])?.nom).toBe("petit");
-    expect(choisirFichierCarte([fichier("gros", "geojson", 6e6)])).toBeNull();
+    expect(choisirFichierCarte([fichier("gros", "geojson", 9e6, true), fichier("petit", "geojson", 200)])?.nom).toBe("petit");
+    expect(choisirFichierCarte([fichier("gros", "geojson", 9e6)])).toBeNull();
   });
 
   it("prend le JSON principal, sinon le plus léger", () => {
     expect(choisirFichierGraphique([fichier("a", "json", 900), fichier("b", "json", 100), fichier("c", "csv", 10)])?.nom).toBe("b");
     expect(choisirFichierGraphique([fichier("a", "json", 900, true), fichier("b", "json", 100)])?.nom).toBe("a");
-    expect(choisirFichierGraphique([fichier("a", "json", 6e6, true), fichier("b", "json", 7e6)])).toBeNull();
+    expect(choisirFichierGraphique([fichier("a", "json", 9e6, true), fichier("b", "json", 9e6)])).toBeNull();
+  });
+});
+
+describe("colonnes jamais tracées", () => {
+  it("ne trace pas le rang d'affichage des tranches", () => {
+    const lignes = ["moins de 30 min", "30 min à 1 h", "plus de 1 h"].map((tranche, i) => ({ ordre: i + 1, tranche, part_pct: 80 - i * 30 }));
+    expect(detecterVisuel([fichier("tranches", "json", 300, true)], lignes).graphique).toMatchObject({ genre: "barres", categorie: "tranche", mesures: ["part_pct"] });
   });
 });
 
