@@ -44,6 +44,9 @@ import {
   type ChiffreWilaya,
 } from "@/lib/wilayas";
 
+/** Texte blanc posé sur une photo : une ombre douce le garde lisible sur un ciel clair, sans assombrir la photo. */
+const OMBRE_TEXTE = "[text-shadow:0_1px_2px_rgba(0,0,0,0.55),0_0_16px_rgba(0,0,0,0.45)]";
+
 const formateur = (langue: string, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat(langue === "ar" ? "ar-DZ" : langue, options);
 
 /** /wilayas/:wilaya : tout ce que data-dz sait d'une wilaya, avec son rang parmi les 69. */
@@ -126,15 +129,15 @@ const PageWilaya = () => {
                 fetchPriority="high"
               />
               <div
-                className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/25 md:bg-gradient-to-r md:from-black/75 md:via-black/35 md:to-black/10 rtl:md:bg-gradient-to-l"
+                className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/25 to-black/30 md:bg-gradient-to-r md:from-black/65 md:via-black/15 md:to-transparent rtl:md:bg-gradient-to-l"
                 aria-hidden
               />
-              <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-2/3 bg-gradient-to-t from-black/70 to-transparent md:block" aria-hidden />
+              <div className="absolute inset-x-0 bottom-0 -z-10 hidden h-1/2 bg-gradient-to-t from-black/60 to-transparent md:block" aria-hidden />
               <CreditImage {...couverture} />
             </>
           )}
           <div className={cn("container mx-auto max-w-6xl px-4", couverture ? "flex min-h-[540px] flex-col py-6 md:min-h-[600px] md:py-8" : "py-8 md:py-12")}>
-            <nav className={cn("flex items-center gap-1 text-sm", couverture ? "mb-auto text-white/80" : "mb-5 text-muted-foreground")} aria-label={t("wilayas.filAriane")}>
+            <nav className={cn("flex items-center gap-1 text-sm", couverture ? cn("mb-auto text-white/90", OMBRE_TEXTE) : "mb-5 text-muted-foreground")} aria-label={t("wilayas.filAriane")}>
               <Link to={routes.wilayas} className="hover:underline">
                 {t("wilayas.titre")}
               </Link>
@@ -160,7 +163,7 @@ const PageWilaya = () => {
                 {isPending ? (
                   <Skeleton className="mt-4 h-12 w-2/3" />
                 ) : (
-                  <h1 className={cn("mt-4 text-5xl font-extrabold tracking-tight md:text-7xl", !couverture && "text-gray-900 dark:text-white")}>
+                  <h1 className={cn("mt-4 text-5xl font-extrabold tracking-tight md:text-7xl", couverture ? OMBRE_TEXTE : "text-gray-900 dark:text-white")}>
                     {nom}
                     {/* Espace : sans lui, le titre lu par les moteurs colle les deux noms (« Algerالجزائر »). */}
                     {wilaya?.nom.ar && langue !== "ar" && " "}
@@ -174,7 +177,7 @@ const PageWilaya = () => {
                   </h1>
                 )}
                 {population && (
-                  <p className={cn("mt-4 text-base md:text-lg", couverture ? "text-white/90" : "text-muted-foreground")}>
+                  <p className={cn("mt-4 text-base md:text-lg", couverture ? cn("text-white/95", OMBRE_TEXTE) : "text-muted-foreground")}>
                     <strong className={cn("font-bold tabular-nums", couverture ? "text-white" : "text-foreground")}>{nombre.format(population.valeur)}</strong>{" "}
                     {t("wilayas.habitants", { annee: population.annee })}
                   </p>

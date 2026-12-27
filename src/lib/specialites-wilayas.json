@@ -244,13 +244,7 @@
         "nom": "OMPI",
         "url": "https://www.wipo.int/fr/web/office-algeria/w/news/2024/valorisation-de-la-datte-deglet-nour-de-tolga-"
       },
-      "photo": {
-        "fichier": "Dattes de Deglet nour à Tolga (Wilaya de Biskra).jpg",
-        "image": "/photos-wilayas/grandes/07-deglet-nour.webp",
-        "auteur": "Yelles",
-        "licence": "CC BY-SA 3.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Dattes_de_Deglet_nour_%C3%A0_Tolga_(Wilaya_de_Biskra).jpg"
-      }
+      "photo": null
     },
     {
       "id": "hammam-salihine",
@@ -612,7 +606,11 @@
         "url": "https://fr.wikipedia.org/wiki/Casbah_d'Alger"
       },
       "photo": {
-        "fichier": "Terrasse casbah alger.jpg"
+        "fichier": "Terrasse casbah alger.jpg",
+        "image": "/photos-wilayas/grandes/16-casbah.webp",
+        "auteur": "Yves Jalabert",
+        "licence": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Terrasse_casbah_alger.jpg"
       }
     },
     {
@@ -632,7 +630,11 @@
         "url": "https://fr.wikipedia.org/wiki/Jardin_d%27essai_du_Hamma"
       },
       "photo": {
-        "fichier": "Jardin d'essai du Hamma, Alger , Algérie.jpg"
+        "fichier": "Jardin d'essai du Hamma, Alger , Algérie.jpg",
+        "image": "/photos-wilayas/grandes/16-jardin-essai.webp",
+        "auteur": "Sabi sabrwina",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Jardin_d'essai_du_Hamma,_Alger_,_Alg%C3%A9rie.jpg"
       }
     },
     {
