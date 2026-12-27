@@ -653,7 +653,13 @@
         "nom": "Wikipédia",
         "url": "https://en.wikipedia.org/wiki/El_Hadj_M%27Hamed_El_Anka"
       },
-      "photo": null
+      "photo": {
+        "fichier": "El Hadj M'hamed El Anka.jpg",
+        "image": "/photos-wilayas/grandes/16-el-anka.webp",
+        "auteur": "Anonyme, 1955",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:El_Hadj_M'hamed_El_Anka.jpg"
+      }
     },
     {
       "id": "djamaa-el-djazair",
@@ -671,7 +677,13 @@
         "nom": "Wikipédia",
         "url": "https://en.wikipedia.org/wiki/Djamaa_el_Djaza%C3%AFr"
       },
-      "photo": null
+      "photo": {
+        "fichier": "Djamaâ El Djazaïr – The Great Mosque of Algiers 11.jpg",
+        "image": "/photos-wilayas/grandes/16-djamaa-el-djazair.webp",
+        "auteur": "Rachid Hamatou",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Djama%C3%A2_El_Djaza%C3%AFr_%E2%80%93_The_Great_Mosque_of_Algiers_11.jpg"
+      }
     }
   ],
   "17": [

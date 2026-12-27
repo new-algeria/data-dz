@@ -87,7 +87,7 @@ const CarteSpecialite = ({ specialite, aligner, seule }: { specialite: Specialit
 
 /** Auteur et licence, en petit dans le coin de la photo (obligatoire pour les licences libres). */
 export const CreditImage = ({ auteur, licence, page, className }: { auteur: string; licence: string; page: string | null; className?: string }) => {
-  const texte = `© ${auteur} · ${licence}`;
+  const texte = `${licence === "Public domain" ? "" : "© "}${auteur} · ${licence}`;
   const classes = cn("absolute bottom-2 right-2 rtl:left-2 rtl:right-auto max-w-[80%] truncate rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90", className);
   return page ? (
     <a href={page} dir="ltr" target="_blank" rel="noopener noreferrer" className={cn(classes, "hover:bg-black/70")}>
