@@ -1668,6 +1668,44 @@
       "photo": null
     }
   ],
+  "63": [
+    {
+      "id": "dayet-el-ferd",
+      "titre": {
+        "fr": "Dayet El Ferd",
+        "en": "Dayet El Ferd",
+        "ar": "ضاية الفرد"
+      },
+      "texte": {
+        "fr": "Un lac au milieu de la steppe, classé zone humide d'importance mondiale depuis 2004. Le tadorne casarca, un canard roux, y vit toute l'année.",
+        "en": "A lake in the middle of the steppe, listed as a wetland of international importance since 2004. The ruddy shelduck, a russet duck, lives there all year round.",
+        "ar": "بحيرة وسط السهوب، مصنفة منطقة رطبة ذات أهمية عالمية منذ 2004. ويعيش فيها طوال السنة الشهرمان الأحمر، وهو نوع من البط."
+      },
+      "source": {
+        "nom": "Ramsar",
+        "url": "https://rsis.ramsar.org/ris/1419"
+      },
+      "photo": null
+    },
+    {
+      "id": "tamaris",
+      "titre": {
+        "fr": "Le nom du tamaris",
+        "en": "Named after the tamarisk",
+        "ar": "اسم شجرة الأثل"
+      },
+      "texte": {
+        "fr": "El Aricha tient son nom d'un mot berbère zénète qui désigne le tamaris, un arbre qui résiste à la sécheresse.",
+        "en": "El Aricha takes its name from a Zenati Berber word for the tamarisk, a tree that withstands drought.",
+        "ar": "تأخذ العريشة اسمها من كلمة أمازيغية زناتية تعني الأثل، وهي شجرة تقاوم الجفاف."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Aricha"
+      },
+      "photo": null
+    }
+  ],
   "64": [
     {
       "id": "tapis",
@@ -1688,6 +1726,44 @@
       "photo": null
     }
   ],
+  "65": [
+    {
+      "id": "zehrez-chergui",
+      "titre": {
+        "fr": "Le Zehrez Chergui",
+        "en": "Zehrez Chergui",
+        "ar": "زهرز الشرقي"
+      },
+      "texte": {
+        "fr": "Un immense lac salé au sud de Had Sahary, environ 50 000 hectares classés zone humide d'importance mondiale depuis 2003.",
+        "en": "A vast salt lake south of Had Sahary: about 50,000 hectares listed as a wetland of international importance since 2003.",
+        "ar": "بحيرة مالحة شاسعة جنوب حد الصحاري، نحو 50000 هكتار مصنفة منطقة رطبة ذات أهمية عالمية منذ 2003."
+      },
+      "source": {
+        "nom": "Ramsar",
+        "url": "https://rsis.ramsar.org/ris/1294"
+      },
+      "photo": null
+    },
+    {
+      "id": "source-route-du-sud",
+      "titre": {
+        "fr": "La source sur la route du Sud",
+        "en": "The spring on the road south",
+        "ar": "النبع على طريق الجنوب"
+      },
+      "texte": {
+        "fr": "Avant la ville, il y avait une source, une halte sur la route de Laghouat. Aujourd'hui, la Transsaharienne y passe toujours.",
+        "en": "Before the town there was a spring, a stop on the road to Laghouat. Today the Trans-Saharan Highway still passes through.",
+        "ar": "قبل المدينة كان هناك نبع، ومحطة على طريق الأغواط. واليوم لا يزال الطريق العابر للصحراء يمر من هنا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/A%C3%AFn_Oussera"
+      },
+      "photo": null
+    }
+  ],
   "66": [
     {
       "id": "burnous",
@@ -1704,6 +1780,44 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Messaad"
+      },
+      "photo": null
+    }
+  ],
+  "67": [
+    {
+      "id": "achir",
+      "titre": {
+        "fr": "Achir, première capitale des Zirides",
+        "en": "Achir, first capital of the Zirids",
+        "ar": "أشير، أول عاصمة للزيريين"
+      },
+      "texte": {
+        "fr": "Ziri ibn Menad la fait bâtir vers 935, à environ 1 400 m d'altitude. Ses vestiges sont à Kef Lakhdar.",
+        "en": "Ziri ibn Manad had it built around 935, at about 1,400 m above sea level. Its remains are in Kef Lakhdar.",
+        "ar": "بناها زيري بن مناد نحو سنة 935، على ارتفاع يقارب 1400 متر. وتوجد آثارها في الكاف الأخضر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Achir"
+      },
+      "photo": null
+    },
+    {
+      "id": "boubagra",
+      "titre": {
+        "fr": "Boubagra",
+        "en": "Boubagra",
+        "ar": "بوبقرة"
+      },
+      "texte": {
+        "fr": "Le paysan plein de bon sens qui a fait rire l'Algérie, dans plus de trente films. Son interprète, Hassan El-Hassani, est né ici, en 1916.",
+        "en": "The peasant full of common sense who made Algeria laugh, in more than thirty films. The actor who played him, Hassan El-Hassani, was born here in 1916.",
+        "ar": "الفلاح الحكيم الذي أضحك الجزائر في أكثر من ثلاثين فيلما. وُلد الممثل حسن الحسني، صاحب الشخصية، هنا سنة 1916."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Hassan_El-Hassani"
       },
       "photo": null
     }
