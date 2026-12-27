@@ -1,0 +1,5 @@
+Logos des outils montrés sur la page /api, seulement pour les nommer (data-dz n'est pas lié à ces marques).
+- excel.svg : vscode-icons (licence MIT)
+- powerbi.svg, python.svg, r.svg : gilbarbara/logos (CC0)
+- sheets.svg : simple-icons (CC0)
+Les marques appartiennent à leurs propriétaires.
