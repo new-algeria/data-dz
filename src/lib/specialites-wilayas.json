@@ -365,6 +365,24 @@
         "url": "https://fr.wikipedia.org/wiki/Tikjda"
       },
       "photo": null
+    },
+    {
+      "id": "lalla-khedidja",
+      "titre": {
+        "fr": "Lalla Khedidja",
+        "en": "Lalla Khedidja",
+        "ar": "لالة خديجة"
+      },
+      "texte": {
+        "fr": "À 2 308 m, le point culminant du Djurdjura et de tout l'Atlas tellien.",
+        "en": "At 2,308 m, the highest point of the Djurdjura and of the whole Tell Atlas.",
+        "ar": "على ارتفاع 2308 أمتار، أعلى قمة في جرجرة وفي الأطلس التلي كله."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Lalla_Khedidja"
+      },
+      "photo": null
     }
   ],
   "11": [
@@ -710,6 +728,24 @@
         "url": "https://fr.wikipedia.org/wiki/Grottes_merveilleuses"
       },
       "photo": null
+    },
+    {
+      "id": "sittelle",
+      "titre": {
+        "fr": "La sittelle kabyle",
+        "en": "The Algerian nuthatch",
+        "ar": "كاسر الجوز القبائلي"
+      },
+      "texte": {
+        "fr": "Le seul oiseau qui ne vit qu'en Algérie. Découvert en 1975, on le trouve aussi dans les forêts de Jijel.",
+        "en": "The only bird that lives nowhere but Algeria. Discovered in 1975, it is also found in the forests of Jijel.",
+        "ar": "الطائر الوحيد الذي لا يعيش إلا في الجزائر. اكتُشف سنة 1975، ويوجد أيضا في غابات جيجل."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Sittelle_kabyle"
+      },
+      "photo": null
     }
   ],
   "19": [
@@ -768,6 +804,24 @@
         "url": "https://fr.wikipedia.org/wiki/Sa%C3%AFda_(Alg%C3%A9rie)"
       },
       "photo": null
+    },
+    {
+      "id": "mouloudia",
+      "titre": {
+        "fr": "Le Mouloudia de Saïda",
+        "en": "Mouloudia de Saïda",
+        "ar": "مولودية سعيدة"
+      },
+      "texte": {
+        "fr": "Vainqueur de la Coupe d'Algérie en 1965, une première pour un club de l'Ouest.",
+        "en": "Winner of the Algerian Cup in 1965, a first for a club from the west of the country.",
+        "ar": "فاز بكأس الجزائر سنة 1965، وكان أول ناد من الغرب يحرزها."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/MC_Sa%C3%AFda"
+      },
+      "photo": null
     }
   ],
   "21": [
@@ -824,6 +878,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Ra%C3%AFna_Ra%C3%AF"
+      },
+      "photo": null
+    },
+    {
+      "id": "rimitti",
+      "titre": {
+        "fr": "Cheikha Rimitti",
+        "en": "Cheikha Rimitti",
+        "ar": "الشيخة الريميتي"
+      },
+      "texte": {
+        "fr": "Née à Tessala en 1923, on l'appelle « la mère du raï moderne ».",
+        "en": "Born in Tessala in 1923, she is called “the mother of modern raï”.",
+        "ar": "وُلدت في تسالة سنة 1923، وتُلقب بـ«أم الراي الحديث»."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Cheikha_Rimitti"
       },
       "photo": null
     }
@@ -960,6 +1032,24 @@
         "url": "https://fr.wikipedia.org/wiki/M%C3%A9d%C3%A9a"
       },
       "photo": null
+    },
+    {
+      "id": "bencheneb",
+      "titre": {
+        "fr": "Mohammed Bencheneb",
+        "en": "Mohammed Bencheneb",
+        "ar": "محمد بن أبي شنب"
+      },
+      "texte": {
+        "fr": "Né ici en 1869, ce professeur parlait au moins neuf langues, dont le persan, le turc et le latin.",
+        "en": "Born here in 1869, this professor knew at least nine languages, including Persian, Turkish and Latin.",
+        "ar": "وُلد هنا سنة 1869، وكان هذا الأستاذ يتقن تسع لغات على الأقل، منها الفارسية والتركية واللاتينية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Mohammed_Bencheneb"
+      },
+      "photo": null
     }
   ],
   "27": [
@@ -978,6 +1068,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Mostaganem"
+      },
+      "photo": null
+    },
+    {
+      "id": "ben-khlouf",
+      "titre": {
+        "fr": "Sidi Lakhdar Ben Khlouf",
+        "en": "Sidi Lakhdar Ben Khlouf",
+        "ar": "سيدي لخضر بن خلوف"
+      },
+      "texte": {
+        "fr": "Un grand poète du XVIe siècle, l'un des saints patrons de la région. Le chaâbi chante encore ses textes.",
+        "en": "A great 16th-century poet and one of the region's patron saints. Chaabi singers still perform his poems.",
+        "ar": "شاعر كبير من القرن السادس عشر ومن أولياء المنطقة. ما زال مطربو الشعبي يغنون قصائده."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Lakhdar_Ben_Khlouf"
       },
       "photo": null
     }
@@ -1000,6 +1108,24 @@
         "url": "https://fr.wikipedia.org/wiki/Kal%C3%A2a_des_B%C3%A9ni_Hammad"
       },
       "photo": null
+    },
+    {
+      "id": "chott-hodna",
+      "titre": {
+        "fr": "Le chott El Hodna",
+        "en": "Chott El Hodna",
+        "ar": "شط الحضنة"
+      },
+      "texte": {
+        "fr": "Un immense lac salé, le deuxième du pays, où l'on compte 119 espèces d'oiseaux.",
+        "en": "A vast salt lake, the country's second largest, home to 119 species of birds.",
+        "ar": "بحيرة مالحة شاسعة، ثاني أكبر بحيرة في البلاد، تضم 119 نوعا من الطيور."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Chott_el_Hodna"
+      },
+      "photo": null
     }
   ],
   "29": [
@@ -1020,6 +1146,24 @@
         "url": "https://fr.wikipedia.org/wiki/Mascara_(Alg%C3%A9rie)"
       },
       "photo": null
+    },
+    {
+      "id": "tighennif",
+      "titre": {
+        "fr": "L'homme de Tighennif",
+        "en": "Tighennif man",
+        "ar": "إنسان تيغنيف"
+      },
+      "texte": {
+        "fr": "Près de Mascara, on a trouvé les plus anciens fossiles humains connus d'Afrique du Nord : environ un million d'années.",
+        "en": "Near Mascara, the oldest known human fossils in North Africa were found: about one million years old.",
+        "ar": "قرب معسكر، عُثر على أقدم الحفريات البشرية المعروفة في شمال إفريقيا: نحو مليون سنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tighennif_(site_acheul%C3%A9en)"
+      },
+      "photo": null
     }
   ],
   "30": [
@@ -1038,6 +1182,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Hassi_Messaoud"
+      },
+      "photo": null
+    },
+    {
+      "id": "sedrata",
+      "titre": {
+        "fr": "Sédrata",
+        "en": "Sedrata",
+        "ar": "سدراتة"
+      },
+      "texte": {
+        "fr": "À 14 km de la ville, une ancienne cité ibadite presque entièrement recouverte par le sable.",
+        "en": "14 km from the city, a former Ibadi town almost entirely covered by the sand.",
+        "ar": "على بعد 14 كلم من المدينة، مدينة إباضية قديمة غطتها الرمال كلها تقريبا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/S%C3%A9drata_(Ouargla)"
       },
       "photo": null
     }
@@ -1176,6 +1338,24 @@
         "url": "https://fr.wikipedia.org/wiki/Bordj_Bou_Arreridj"
       },
       "photo": null
+    },
+    {
+      "id": "el-mokrani",
+      "titre": {
+        "fr": "Cheikh El Mokrani",
+        "en": "Cheikh El Mokrani",
+        "ar": "الشيخ المقراني"
+      },
+      "texte": {
+        "fr": "Grande figure de l'insurrection de 1871. Sa statue se dresse au centre de Bordj Bou Arreridj.",
+        "en": "A leading figure of the 1871 uprising. His statue stands in the centre of Bordj Bou Arreridj.",
+        "ar": "من أبرز وجوه ثورة 1871. ينتصب تمثاله في وسط برج بوعريريج."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Cheikh_El_Mokrani"
+      },
+      "photo": null
     }
   ],
   "35": [
@@ -1194,6 +1374,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Dellys"
+      },
+      "photo": null
+    },
+    {
+      "id": "rocher-noir",
+      "titre": {
+        "fr": "Rocher Noir",
+        "en": "Rocher Noir",
+        "ar": "الصخرة السوداء"
+      },
+      "texte": {
+        "fr": "C'était son ancien nom. En mars 1962, l'Exécutif provisoire s'y installe, juste avant l'indépendance.",
+        "en": "This was its former name. In March 1962, the Provisional Executive settled here, just before independence.",
+        "ar": "كان هذا اسمها القديم. في مارس 1962، استقرت فيها الهيئة التنفيذية المؤقتة قبيل الاستقلال."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Boumerd%C3%A8s"
       },
       "photo": null
     }
@@ -1292,6 +1490,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/El_Oued"
+      },
+      "photo": null
+    },
+    {
+      "id": "ghouts",
+      "titre": {
+        "fr": "Les ghouts",
+        "en": "The ghouts",
+        "ar": "الغيطان"
+      },
+      "texte": {
+        "fr": "Des palmeraies creusées dans le sable du Souf. La FAO les a inscrites au patrimoine agricole mondial.",
+        "en": "Palm groves dug into the sand of the Souf. The FAO has listed them as world agricultural heritage.",
+        "ar": "بساتين نخيل محفورة في رمال سوف. أدرجتها منظمة الأغذية والزراعة ضمن التراث الزراعي العالمي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ghout"
       },
       "photo": null
     }
