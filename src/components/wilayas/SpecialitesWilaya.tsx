@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLangue } from "@/hooks/use-langue";
+import { specialitesWilaya, type Specialite } from "@/lib/specialites-wilayas";
+import { texteTraduit } from "@/lib/traduction";
+import { cn } from "@/lib/utils";
+
+/** « Ce qui fait Oran » : un plat, une musique, un lieu… avec sa photo et sa source. Rien pour une wilaya sans anecdote. */
+export const SpecialitesWilaya = ({ code, nom }: { code: string; nom: string }) => {
+  const { t } = useTranslation();
+  const specialites = specialitesWilaya(code);
+  if (specialites.length === 0) return null;
+  const avecPhotos = specialites.some((specialite) => specialite.photo);
+  return (
+    <section className="mt-12" aria-labelledby="titre-specialites">
+      <h2 id="titre-specialites" className="text-2xl font-bold tracking-tight md:text-3xl">
+        {t("wilayas.specialites.titre", { nom })}
+      </h2>
+      <ul className={cn("mt-5 grid grid-cols-1 gap-5", specialites.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+        {specialites.map((specialite) => (
+          <CarteSpecialite key={specialite.id} specialite={specialite} aligner={avecPhotos} />
+        ))}
+      </ul>
+    </section>
+  );
+};
+
+/** `aligner` : une autre carte a une photo, donc celle qui n'en a pas montre son nom en grand à la place. */
+const CarteSpecialite = ({ specialite, aligner }: { specialite: Specialite; aligner: boolean }) => {
+  const { t } = useTranslation();
+  const langue = useLangue();
+  const [echec, setEchec] = useState(false);
+  const { photo, source } = specialite;
+  return (
+    <li className="flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800">
+      {(!photo || echec) && aligner && (
+        <div className="hidden aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-4xl font-extrabold text-white md:flex" aria-hidden>
+          <span lang={langue === "ar" ? "fr" : "ar"} dir="auto">
+            {langue === "ar" ? specialite.titre.fr : specialite.titre.ar}
+          </span>
+        </div>
+      )}
+      {photo && !echec && (
+        <figure className="relative aspect-[4/3] overflow-hidden bg-gray-200 dark:bg-white/10">
+          <img
+            src={photo.image}
+            alt={texteTraduit(specialite.titre, langue)}
+            loading="lazy"
+            decoding="async"
+            onError={() => setEchec(true)}
+            className="h-full w-full object-cover"
+            style={{ objectPosition: photo.cadrage }}
+          />
+          <CreditImage {...photo} />
+        </figure>
+      )}
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-bold text-gray-900 dark:text-white">{texteTraduit(specialite.titre, langue)}</h3>
+        <p className="mt-1.5 leading-relaxed text-gray-600 dark:text-gray-300">{texteTraduit(specialite.texte, langue)}</p>
+        <a href={source.url} target="_blank" rel="noopener noreferrer" className="mt-auto pt-3 text-xs text-muted-foreground hover:underline">
+          {t("wilayas.specialites.source", { nom: source.nom })}
+        </a>
+      </div>
+    </li>
+  );
+};
+
+/** Auteur et licence, en petit dans le coin de la photo (obligatoire pour les licences libres). */
+export const CreditImage = ({ auteur, licence, page, className }: { auteur: string; licence: string; page: string | null; className?: string }) => {
+  const texte = `© ${auteur} · ${licence}`;
+  const classes = cn("absolute bottom-2 right-2 rtl:left-2 rtl:right-auto max-w-[80%] truncate rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90", className);
+  return page ? (
+    <a href={page} dir="ltr" target="_blank" rel="noopener noreferrer" className={cn(classes, "hover:bg-black/70")}>
+      {texte}
+    </a>
+  ) : (
+    <span dir="ltr" className={classes}>
+      {texte}
+    </span>
+  );
+};

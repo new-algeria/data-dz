@@ -1957,7 +1957,6 @@
     "sousTitre": "Choisis ta wilaya : écoles, pharmacies, bibliothèques, stations… tout ce que data-dz sait sur elle, et sa place parmi les 69.",
     "metaTitre": "{{nom}} en chiffres : écoles, santé, services - data-dz",
     "metaDescription": "Tout ce que les données ouvertes disent de la wilaya de {{nom}} : population, écoles, pharmacies, bibliothèques, stations… et sa place parmi les 69 wilayas.",
-    "accroche": "Ce que les données ouvertes de data-dz disent de {{nom}}, et sa place parmi les 69 wilayas.",
     "filAriane": "Fil d'Ariane",
     "carteLibelle": "Carte des 69 wilayas d'Algérie",
     "carteAide": "Clique sur une wilaya pour voir ses chiffres.",
@@ -1971,11 +1970,9 @@
     "rangSur_ordinal_other": "{{count}}e / {{total}}",
     "rangCourt_ordinal_one": "{{count}}re",
     "rangCourt_ordinal_other": "{{count}}e",
-    "partPopulation": "{{part}} % de la population du pays",
     "partager": "Partager ma wilaya",
     "lienCopie": "Lien copié : envoie-le à tes proches !",
     "faitsMarquants": "Statistiques remarquables",
-    "faitDetail": "{{nombre}} sur la carte, soit {{part}} % du pays",
     "essentiel": "L'essentiel à {{nom}}",
     "estimes": "estimés",
     "pour100k": "{{valeur}} pour 100 000 hab. (moyenne nationale : {{national}})",
@@ -2022,7 +2019,37 @@
       "zoomEntier": "Voir toute l'Algérie",
       "credits": "Crédits des photos (Wikimedia Commons, recadrées)"
     },
-    "creditSatellite": "Image satellite : Sentinel-2 cloudless 2016 par EOX IT Services (données Copernicus Sentinel modifiées), CC BY 4.0"
+    "creditSatellite": "Image satellite : Sentinel-2 cloudless 2016 par EOX IT Services (données Copernicus Sentinel modifiées), CC BY 4.0",
+    "specialites": {
+      "titre": "Ce qui fait {{nom}}",
+      "source": "Source : {{nom}}"
+    },
+    "climat": {
+      "titre": "Le climat d'ici",
+      "graphique": "Mois par mois, de la nuit à l'après-midi",
+      "mois": "{{mois}} : {{nuit}} °C la nuit, {{jour}} °C l'après-midi",
+      "chaud": "Le plus chaud",
+      "chaudDetail": "un après-midi de {{mois}}",
+      "froid": "Le plus froid",
+      "froidDetail": "une nuit de {{mois}}",
+      "mer": "La mer en été",
+      "merDetail": "à la surface, au large",
+      "soleil": "Le soleil",
+      "soleilDetail": "par an avec un panneau de 1 kW",
+      "pluie": "La pluie",
+      "pluieDetail": "en une année",
+      "sommet": "Le point le plus haut",
+      "sommetDetail": "commune de {{commune}}",
+      "iftar": "Premier iftar {{annee}}",
+      "iftarApres": "{{minutes}} min après Alger",
+      "iftarAvant": "{{minutes}} min avant Alger",
+      "iftarMeme": "à la même heure qu'à Alger",
+      "note": "Moyennes estimées au chef-lieu, 1991–2020 pour les températures. Iftar : date prévue et calcul indicatif, à confirmer avec le calendrier officiel."
+    },
+    "faitPart": "{{part}} % du pays",
+    "rangPopulation_ordinal_one": "{{count}}re / {{total}} la plus peuplée",
+    "rangPopulation_ordinal_other": "{{count}}e / {{total}} la plus peuplée",
+    "nonRecenses": "Aucun lieu recensé : {{liste}}."
   },
   "ia": {
     "libelle": "DjazAI",
