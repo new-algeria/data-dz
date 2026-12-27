@@ -19,6 +19,7 @@ const Logo = ({ id, className }: { id: AssistantIA["id"]; className?: string }) 
 
 /**
  * « Pose tes questions dans Claude » : un logo par assistant IA, la marche à suivre pour ajouter le connecteur data-dz,
+ * (à partir de `md` seulement : trop haute sur téléphone et dans la fenêtre des lives)
  * et un exemple de conversation dont la réponse est calculée en direct par l'API (jamais un chiffre écrit en dur).
  */
 export const AssistantsApi = () => {
@@ -98,7 +99,7 @@ export const AssistantsApi = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-            <div key={assistant.id} className="oa-contenu flex flex-col p-5 sm:p-7 md:min-h-[23rem]">
+            <div key={assistant.id} className="oa-contenu flex flex-col p-7 max-md:hidden md:min-h-[23rem]">
               <p className="self-start rounded-full bg-violet-100 px-3 py-1 text-[13px] font-medium text-violet-950">{t(`pageApi.assistants.offres.${assistant.offre}`)}</p>
               <ol className="mt-5 space-y-4">
                 {Array.from({ length: NB_ETAPES }, (_, indice) => (
@@ -110,7 +111,7 @@ export const AssistantsApi = () => {
                   </li>
                 ))}
               </ol>
-              <Button asChild className="mt-6 h-11 gap-2 self-start bg-violet-700 px-5 text-base text-white hover:bg-violet-800 max-sm:self-stretch md:mt-auto">
+              <Button asChild className="mt-auto h-11 gap-2 self-start bg-violet-700 px-5 text-base text-white hover:bg-violet-800">
                 <a href={assistant.lien} target="_blank" rel="noopener noreferrer">
                   {ouvrir}
                   <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
@@ -120,7 +121,10 @@ export const AssistantsApi = () => {
             <Conversation assistant={assistant} active={approche} />
           </div>
         </div>
-        <p className="mx-auto mt-4 max-w-2xl text-balance text-center text-xs leading-relaxed text-violet-100/75">{t("pageApi.assistants.note")}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-balance text-center text-xs leading-relaxed text-violet-100/75">
+          <span className="block font-medium text-violet-100 md:hidden">{assistant.nom} · {t(`pageApi.assistants.offres.${assistant.offre}`)}</span>
+          {t("pageApi.assistants.note")}
+        </p>
       </div>
     </section>
   );
@@ -145,7 +149,7 @@ const Conversation = ({ assistant, active }: { assistant: AssistantIA; active: b
   const source = reponse?.sources[0];
 
   return (
-    <div className="flex min-w-0 flex-col border-t border-violet-100 bg-violet-50/70 p-5 sm:p-7 md:border-s md:border-t-0">
+    <div className="flex min-w-0 flex-col border-violet-100 bg-violet-50/70 p-5 sm:p-7 md:border-s">
       <p key={question} className="oa-contenu ms-auto max-w-[85%] rounded-2xl rounded-ee-md bg-violet-700 px-4 py-2.5 text-white">{insecable(question)}</p>
 
       <div className="mt-4 flex min-h-[11.5rem] gap-3" aria-live="polite" aria-busy={isPending}>
