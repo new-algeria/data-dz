@@ -8,7 +8,7 @@ import { ArrowLeft, Building2, Maximize2, ExternalLink, FileArchive, Globe2, Inf
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
-import { descriptionMeta, jsonLdDataset } from "@/lib/donnees-structurees";
+import { descriptionMeta, jsonLdDataset, jsonLdFilAriane } from "@/lib/donnees-structurees";
 import { urlIllustration } from "@/lib/illustrations";
 import CustomMarkdown from "@/components/CustomMarkdown";
 import { EtatErreur } from "@/components/EtatErreur";
@@ -182,14 +182,14 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
         description={descriptionMeta(descriptionSeo)}
         path={routes.donnee(donnee.slug)}
         image={urlApercu(donnee.slug, langue, donnee.mis_a_jour_le)}
-        donneesStructurees={jsonLdDataset(donnee, {
+        donneesStructurees={[jsonLdDataset(donnee, {
           titre,
           description: descriptionSeo,
           complement: complementSeo,
           url: `${URL_SITE_PUBLIC}${routes.donnee(donnee.slug)}`,
           image: urlIllustration(donnee),
           langue,
-        })}
+        }), jsonLdFilAriane([{ nom: t("catalogue.titre"), chemin: routes.accueil }, { nom: titre, chemin: routes.donnee(donnee.slug) }])]}
       />
 
       <EnTeteFiche donnee={donnee} nombreEvenementsCalendrier={nombreEvenementsCalendrier} nombreVues={nombreVues} />
@@ -442,12 +442,13 @@ const FicheDonnee = () => {
             <div className="text-center">{retour}</div>
           </div>
         ) : !requete.data ? (
-          <div className="container mx-auto px-4 pt-28 pb-12 flex flex-col items-center text-center gap-3">
+          <div className="container mx-auto min-h-[100svh] px-4 pt-28 pb-12 flex flex-col items-center text-center gap-3">
+            <CustomMetaTags title={t("introuvable.metaTitre")} description={t("fiche.introuvable")} path={null} indexable={false} />
             <SearchX className="h-10 w-10 text-muted-foreground" aria-hidden />
             <p className="font-mono text-lg" dir="ltr">
               {slug}
             </p>
-            <p className="text-lg">{t("fiche.introuvable")}</p>
+            <h1 className="text-lg">{t("fiche.introuvable")}</h1>
             {retour}
           </div>
         ) : (

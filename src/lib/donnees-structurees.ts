@@ -133,6 +133,15 @@ export function jsonLdDataset(donnee: Donnee, options: OptionsDataset): Record<s
   return bloc;
 }
 
+/** Fil d'Ariane schema.org (`BreadcrumbList`) : Google l'affiche à la place de l'adresse. Le dernier élément est la page. */
+export function jsonLdFilAriane(etapes: { nom: string; chemin: string }[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: etapes.map(({ nom, chemin }, i) => ({ "@type": "ListItem", position: i + 1, name: nom, item: `${URL_SITE}${chemin}` })),
+  };
+}
+
 /** Bloc schema.org de la page d'une wilaya : une division administrative de l'Algérie. */
 export function jsonLdWilaya(wilaya: WilayaChiffres, options: { nom: string; url: string; description: string }) {
   const nomsAlternatifs = [wilaya.nom.fr, wilaya.nom.ar].filter((nom): nom is string => Boolean(nom) && nom !== options.nom);

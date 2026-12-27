@@ -87,7 +87,7 @@ const PageDonneesIA = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-[#020817]">
-      <CustomMetaTags title={`${t("ressourcesIA.titre")} - data-dz`} description={t("ressourcesIA.metaDescription")} path={routes.donneesIA} />
+      <CustomMetaTags title={t("ressourcesIA.metaTitre")} description={t("ressourcesIA.metaDescription")} path={routes.donneesIA} />
       <Navbar />
 
       <header className="bg-gradient-to-b from-emerald-50 via-white to-gray-50 pt-24 dark:from-[#03140f] dark:via-[#020817] dark:to-[#020817]">

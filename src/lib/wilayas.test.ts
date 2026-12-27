@@ -9,6 +9,7 @@ import {
   valeursMesure,
   chiffresEssentiels,
   codeDepuisIdentifiant,
+  deNom,
   estimee,
   faitsMarquants,
   filtrerWilayas,
@@ -196,5 +197,11 @@ describe("carte colorée des wilayas", () => {
       ["34", 40],
     ]);
     expect(classementMesure(chiffres, "plages", "total").map((l) => l.wilaya.code)).toEqual(["16"]);
+  });
+});
+
+describe("deNom", () => {
+  it("élide « de » devant une voyelle, accentuée ou non", () => {
+    expect(["Oran", "El Oued", "Aïn Defla", "Illizi", "Blida", "M'Sila", "Béjaïa"].map(deNom)).toEqual(["d'Oran", "d'El Oued", "d'Aïn Defla", "d'Illizi", "de Blida", "de M'Sila", "de Béjaïa"]);
   });
 });

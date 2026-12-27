@@ -78,8 +78,8 @@
     "titre": "All of Algeria",
     "titreSurligne": "numbers and maps",
     "sousTitre": "Pharmacies, schools, climate… Search, visualize and download data about your wilaya, for your studies, your research or your project.",
-    "metaTitre": "data-dz - Open data about Algeria",
-    "metaDescription": "Open source data portal about Algeria: catalogue, previews, maps and downloads, with source and licence.",
+    "metaTitre": "Algeria data: free maps, figures and datasets | data-dz",
+    "metaDescription": "Pharmacies, schools, climate… Search, visualise and download data about any wilaya of Algeria for free. Open source, made by Algerians.",
     "badge": "Free · DZ · Verified",
     "explorer": "Explore the catalogue",
     "globe": "Globe centred on Algeria",
@@ -596,7 +596,10 @@
     "voirMoins": "Show less"
   },
   "introuvable": {
-    "retourAccueil": "Back to home"
+    "retourAccueil": "Back to home",
+    "metaTitre": "Page not found - data-dz",
+    "titre": "This page does not exist",
+    "texte": "The address may have changed, or it contains a small mistake. You can find all the data from the home page."
   },
   "erreurs": {
     "pageTitre": "This page could not be displayed",
@@ -2031,7 +2034,8 @@
       "resultats_one": "{{count}} result",
       "resultats_other": "{{count}} results"
     },
-    "limites": "120 calls per minute, 30 for detailed records."
+    "limites": "120 calls per minute, 30 for detailed records.",
+    "metaTitre": "Free API: Algeria's data in JSON | data-dz"
   },
   "thematiques": {
     "titre": "Themes",
@@ -2039,7 +2043,8 @@
     "nbDonnees_one": "{{count}} dataset",
     "nbDonnees_other": "{{count}} datasets",
     "voirDonnees_one": "See the dataset",
-    "voirDonnees_other": "See the {{count}} datasets"
+    "voirDonnees_other": "See the {{count}} datasets",
+    "metaTitre": "Algeria datasets by theme: health, education, climate | data-dz"
   },
   "wilayas": {
     "titre": "My wilaya in numbers",
@@ -2146,7 +2151,8 @@
     "rangPopulation_ordinal_two": "{{count}}nd of {{total}} by population",
     "rangPopulation_ordinal_few": "{{count}}rd of {{total}} by population",
     "rangPopulation_ordinal_other": "{{count}}th of {{total}} by population",
-    "nonRecenses": "No place recorded: {{liste}}."
+    "nonRecenses": "No place recorded: {{liste}}.",
+    "metaTitreListe": "Algeria's 69 wilayas in numbers: map and ranking | data-dz"
   },
   "ia": {
     "libelle": "DjazAI",
@@ -2520,7 +2526,8 @@
       "selon-corpus": "Licence varies by corpus",
       "cc-by-annotations": "CC BY 4.0 (annotations)",
       "conditions-fao": "FAO terms"
-    }
+    },
+    "metaTitre": "Data for AI: Algerian and global datasets | data-dz"
   },
   "balade": {
     "menu": "The walk",

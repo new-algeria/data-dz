@@ -25,7 +25,9 @@ import {
   themeDepuisId,
   type LigneClassement,
 } from "@/lib/themes-wilaya";
-import { classeDeValeur, codeDepuisIdentifiant, estimee, identifiantWilaya, NB_WILAYAS, nomWilaya, seuilsQuantiles, titreSansPays } from "@/lib/wilayas";
+import { classeDeValeur, codeDepuisIdentifiant, deNom, estimee, identifiantWilaya, NB_WILAYAS, nomWilaya, seuilsQuantiles, titreSansPays, WILAYAS_CONNUES } from "@/lib/wilayas";
+import { jsonLdFilAriane } from "@/lib/donnees-structurees";
+import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
 const formateur = (langue: string, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat(langue === "ar" ? "ar-DZ" : langue, options);
 
@@ -43,7 +45,8 @@ const PageThemeWilaya = () => {
   const theme = themeDepuisId(idTheme);
   const { data: chiffres, isPending, isError, refetch } = useChiffresWilayas();
 
-  const wilaya = chiffres?.wilayas.find((w) => w.code === code);
+  // Noms fournis avec le site : le titre s'affiche tout de suite, sans attendre l'API.
+  const wilaya = WILAYAS_CONNUES.find((w) => w.code === code);
   const chiffre = chiffres && code && theme ? chiffreTheme(chiffres, theme.slug, code) : null;
   const classement = useMemo(() => (chiffres && theme ? classementTheme(chiffres, theme.slug) : []), [chiffres, theme]);
 
@@ -62,7 +65,8 @@ const PageThemeWilaya = () => {
   const titre = t(`themesWilaya.themes.${theme.id}.titre`, { wilaya: nom });
   const unite = (n: number) => t(`themesWilaya.themes.${theme.id}.unite`, { count: n });
   const rangTexte = chiffre ? t("wilayas.rangSur", { count: chiffre.rang, ordinal: true, total: NB_WILAYAS }) : "";
-  const estime = chiffre ? estimee(chiffre.donnee) : false;
+  // Avant les chiffres : seules les données OpenStreetMap n'ont pas de liste de communes.
+  const estime = chiffre ? estimee(chiffre.donnee) : !theme.communes;
 
   const description = chiffre
     ? t("themesWilaya.metaDescription", {
@@ -83,6 +87,11 @@ const PageThemeWilaya = () => {
         path={routes.wilayaTheme(ident, theme.id)}
         // Tant que les chiffres ne sont pas là, on ne décide rien ; ensuite, pas d'indexation sous le seuil.
         indexable={!chiffre || indexable(chiffre.nombre)}
+        donneesStructurees={jsonLdFilAriane([
+          { nom: t("wilayas.titre"), chemin: routes.wilayas },
+          { nom, chemin: routes.wilaya(ident) },
+          { nom: t(`themesWilaya.themes.${theme.id}.nom`), chemin: routes.wilayaTheme(ident, theme.id) },
+        ])}
       />
       <Navbar />
       <main className="flex-1 pb-16 pt-20">
@@ -106,25 +115,24 @@ const PageThemeWilaya = () => {
               <span className="min-w-0">{titre}</span>
             </h1>
 
-            {isPending ? (
-              <Skeleton className="mt-5 h-24 w-full max-w-xl rounded-2xl" />
-            ) : chiffre ? (
+            {chiffre || isPending ? (
               <>
-                <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
-                  <span className="text-5xl font-extrabold tabular-nums tracking-tight text-emerald-700 md:text-6xl dark:text-emerald-400">{nombre.format(chiffre.nombre)}</span>
+                {/* Pendant le chargement : mêmes lignes, invisibles, pour que rien ne saute à l'arrivée des chiffres (CLS). */}
+                <p className={cn("mt-4 flex flex-wrap items-baseline gap-x-3", !chiffre && "invisible")}>
+                  <span className="text-5xl font-extrabold tabular-nums tracking-tight text-emerald-700 md:text-6xl dark:text-emerald-400">{chiffre ? nombre.format(chiffre.nombre) : "000"}</span>
                   <span className="text-xl font-semibold text-gray-900 dark:text-white">
-                    {unite(chiffre.nombre)}
+                    {unite(chiffre?.nombre ?? 100)}
                     {estime && <span className="ms-1.5 text-sm font-normal text-muted-foreground">({t("wilayas.estimes")})</span>}
                   </span>
                 </p>
-                <p className="mt-3 max-w-2xl text-base text-muted-foreground md:text-lg">
-                  {chiffre.nombre > 0
+                <p className={cn("mt-3 max-w-2xl text-base text-muted-foreground md:text-lg", !chiffre && "invisible")}>
+                  {!chiffre || chiffre.nombre > 0
                     ? t(estime ? "themesWilaya.introEstimee" : "themesWilaya.intro", {
                         code,
                         wilaya: nom,
-                        nombre: nombre.format(chiffre.nombre),
-                        unite: unite(chiffre.nombre),
-                        part: decimal.format(chiffre.part),
+                        nombre: chiffre ? nombre.format(chiffre.nombre) : "000",
+                        unite: unite(chiffre?.nombre ?? 100),
+                        part: chiffre ? decimal.format(chiffre.part) : "0,0",
                       })
                     : t("themesWilaya.aucun")}
                 </p>
@@ -155,10 +163,9 @@ const PageThemeWilaya = () => {
               <EtatErreur message={t("wilayas.erreur")} onReessayer={() => void refetch()} />
             </div>
           ) : isPending ? (
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {Array.from({ length: 3 }, (_, i) => (
-                <Skeleton key={i} className="h-28 rounded-2xl" />
-              ))}
+            // Toute la hauteur de l'écran : le pied de page n'apparaît pas pour être repoussé ensuite.
+            <div className="min-h-[100svh]">
+              <ChargementDataDz taille="bloc" className="h-72" />
             </div>
           ) : chiffre ? (
             <>
@@ -208,7 +215,7 @@ const PageThemeWilaya = () => {
                       to={routes.wilaya(ident)}
                       className="inline-flex items-center gap-1.5 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900"
                     >
-                      {t("themesWilaya.voirWilaya", { wilaya: nom })}
+                      {t("themesWilaya.voirWilaya", { wilaya: nom, deWilaya: deNom(nom) })}
                       <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                     </Link>
                   </li>

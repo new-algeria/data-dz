@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { ExternalLink } from "lucide-react";
 import { useDefilementAuto } from "@/hooks/use-defilement-auto";
+import { deNom } from "@/lib/wilayas";
 import { chargerPhotosWilaya, fichiersWilaya, type PhotoWilaya } from "@/lib/photos-wilayas";
 import { cn } from "@/lib/utils";
 
@@ -77,10 +78,10 @@ const CartePhoto = ({ photo, nom, premiere, seule, onEchec }: { photo: PhotoWila
         enHauteur && "md:max-w-md"
       )}
     >
-      <a href={photo.page} target="_blank" rel="noopener noreferrer" className="group block h-full" aria-label={t("wilayas.photos.voir", { nom })}>
+      <a href={photo.page} target="_blank" rel="noopener noreferrer" className="group block h-full" aria-label={t("wilayas.photos.voir", { nom, deNom: deNom(nom) })}>
         <img
           src={photo.vignette}
-          alt={t("wilayas.photos.alt", { nom })}
+          alt={t("wilayas.photos.alt", { nom, deNom: deNom(nom) })}
           loading={premiere ? "eager" : "lazy"}
           decoding="async"
           referrerPolicy="no-referrer"

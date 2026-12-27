@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { descriptionMeta, jsonLdDataset, jsonLdWilaya, periodeCouverte, texteBrut, urlLicence } from "./donnees-structurees";
+import { descriptionMeta, jsonLdDataset, jsonLdFilAriane, jsonLdWilaya, periodeCouverte, texteBrut, urlLicence } from "./donnees-structurees";
 import type { Donnee } from "./types";
 
 const donnee = (champs: Partial<Donnee> = {}): Donnee =>
@@ -127,5 +127,19 @@ describe("jsonLdWilaya", () => {
       { nom: "Alger", url: "https://www.data-dz.com/wilayas/16-alger", description: "Alger en chiffres" }
     );
     expect(bloc).toMatchObject({ "@type": "AdministrativeArea", identifier: "16", alternateName: ["الجزائر"] });
+  });
+});
+
+describe("jsonLdFilAriane", () => {
+  it("numérote les étapes avec des adresses complètes", () => {
+    const fil = jsonLdFilAriane([
+      { nom: "Ma wilaya en chiffres", chemin: "/wilayas" },
+      { nom: "Oran", chemin: "/wilayas/31-oran" },
+    ]);
+    expect(fil["@type"]).toBe("BreadcrumbList");
+    expect(fil.itemListElement).toEqual([
+      { "@type": "ListItem", position: 1, name: "Ma wilaya en chiffres", item: "https://www.data-dz.com/wilayas" },
+      { "@type": "ListItem", position: 2, name: "Oran", item: "https://www.data-dz.com/wilayas/31-oran" },
+    ]);
   });
 });

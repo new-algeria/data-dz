@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 interface MiseEnPageProps {
   titre: string;
   sousTitre?: string;
+  /** Titre de l'onglet et des moteurs, s'il doit dire plus que le titre affiché. */
+  titreMeta?: string;
   chemin?: string;
   /** Boutons affichés à droite du titre. */
   actions?: ReactNode;
@@ -17,9 +19,9 @@ interface MiseEnPageProps {
 }
 
 /** Gabarit des pages de compte, de propositions et de modération. */
-export const MiseEnPage = ({ titre, sousTitre, chemin, actions, avant, largeur = "etroite", children }: MiseEnPageProps) => (
+export const MiseEnPage = ({ titre, sousTitre, titreMeta, chemin, actions, avant, largeur = "etroite", children }: MiseEnPageProps) => (
   <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
-    <CustomMetaTags title={`${titre} - data-dz`} description={sousTitre ?? titre} path={chemin} />
+    <CustomMetaTags title={titreMeta ?? `${titre} - data-dz`} description={sousTitre ?? titre} path={chemin} />
     <Navbar />
     <main className={cn("container mx-auto flex-1 px-4 pb-16 pt-24", largeur === "etroite" ? "max-w-3xl" : "max-w-6xl")}>
       {avant && <div className="mb-4">{avant}</div>}
