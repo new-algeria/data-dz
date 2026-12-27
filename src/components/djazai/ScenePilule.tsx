@@ -1,4 +1,5 @@
 import { useReducedMotion } from "framer-motion";
+import "./scene-pilule.css";
 
 // Drapeau de la scène, dans son propre repère (66 × 44, proportions 3:2 du vrai drapeau) :
 // croissant = disque de rayon h/4 moins un disque de rayon h/5 décalé de h/16, étoile de rayon h/8.
@@ -64,20 +65,6 @@ export const ScenePilule = () => {
         <stop offset="1" stopColor="#000" stopOpacity="0.18" />
       </linearGradient>
     </defs>
-
-    <style>{`
-      .djazai-defile-lent { animation: djazai-defile 38s linear infinite; }
-      .djazai-defile-moyen { animation: djazai-defile 24s linear infinite; }
-      .djazai-defile-rapide { animation: djazai-defile 15s linear infinite; }
-      .djazai-soleil { animation: djazai-souffle 6s ease-in-out infinite; transform-origin: 200px 132px; transform-box: view-box; }
-      .djazai-point { animation: djazai-scintille 3.2s ease-in-out infinite; }
-      @keyframes djazai-defile { from { transform: translateX(0); } to { transform: translateX(-400px); } }
-      @keyframes djazai-souffle { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.06); opacity: 1; } }
-      @keyframes djazai-scintille { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
-      @media (prefers-reduced-motion: reduce) {
-        .djazai-defile-lent, .djazai-defile-moyen, .djazai-defile-rapide, .djazai-soleil, .djazai-point { animation: none; }
-      }
-    `}</style>
 
     <rect width="400" height="220" fill="url(#djazai-ciel)" />
 

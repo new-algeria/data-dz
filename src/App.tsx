@@ -58,6 +58,7 @@ const MesReutilisations = lazyAvecRechargement(() => import("./pages/reutilisati
 const ModerationReutilisations = lazyAvecRechargement(() => import("./pages/moderation/ModerationReutilisations"));
 const GestionEtablissements = lazyAvecRechargement(() => import("./pages/admin/GestionEtablissements"));
 const GestionDefis = lazyAvecRechargement(() => import("./pages/admin/GestionDefis"));
+const PageNonTrouvee = lazyAvecRechargement(() => import("./pages/PageNonTrouvee"));
 const PageDefi = lazyAvecRechargement(() => import("./pages/PageDefi"));
 
 /**
@@ -235,7 +236,8 @@ function App() {
             {ancienneUrl("/mes-propositions/:id", (p) => routes.maProposition(p.id ?? ""))}
             {ancienneUrl("/moderation/propositions/:id", (p) => routes.moderationProposition(p.id ?? ""))}
 
-            <Route path="*" element={<Navigate to={routes.accueil} replace />} />
+            {/* Adresse inconnue : page 404 (vercel.json répond aussi avec le statut 404). */}
+            <Route path="*" element={<PageNonTrouvee />} />
           </Routes>
         </Suspense>
       </LimiteErreurParPage>

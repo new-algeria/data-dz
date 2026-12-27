@@ -112,6 +112,9 @@ export function titreSansPays(titre: string): string {
 export const nomWilaya = (wilaya: Pick<WilayaChiffres, "nom">, langue: string) =>
   langue === "ar" && wilaya.nom.ar ? wilaya.nom.ar : wilaya.nom.fr;
 
+/** « de » élidé en français devant une voyelle : « d'Oran », « d'El Oued », « de Blida ». */
+export const deNom = (nom: string) => (/^[aeiouyœæ]/i.test(nom.normalize("NFD")) ? `d'${nom}` : `de ${nom}`);
+
 /** Les 69 wilayas et leurs noms, fournis avec le site : une page affiche son titre sans attendre l'API. */
 export const WILAYAS_CONNUES: WilayaChiffres[] = Object.entries(noms)
   .map(([code, nom]) => ({ code, nom, population: null }))

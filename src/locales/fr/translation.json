@@ -78,8 +78,8 @@
     "titre": "Toute l'Algérie",
     "titreSurligne": "chiffres et en cartes",
     "sousTitre": "Pharmacies, écoles, climat… Cherche, visualise et télécharge les données de ta wilaya, pour tes études, tes recherches ou ton projet.",
-    "metaTitre": "data-dz - Données ouvertes sur l'Algérie",
-    "metaDescription": "Portail open source de données sur l'Algérie : catalogue, aperçu, cartes et téléchargements, avec source et licence.",
+    "metaTitre": "Données de l'Algérie : cartes, chiffres et fichiers gratuits | data-dz",
+    "metaDescription": "Pharmacies, écoles, climat… Cherche, visualise et télécharge gratuitement les données de ta wilaya. Open source, fait par des Algériens.",
     "badge": "Gratuit · DZ · Vérifié",
     "explorer": "Explorer le catalogue",
     "globe": "Globe terrestre centré sur l'Algérie",
@@ -596,7 +596,10 @@
     "voirMoins": "Voir moins"
   },
   "introuvable": {
-    "retourAccueil": "Retour à l'accueil"
+    "retourAccueil": "Retour à l'accueil",
+    "metaTitre": "Page introuvable - data-dz",
+    "titre": "Cette page n'existe pas",
+    "texte": "L'adresse a peut-être changé, ou elle contient une petite erreur. Retrouve toutes les données depuis l'accueil."
   },
   "erreurs": {
     "pageTitre": "Cette page n'a pas pu s'afficher",
@@ -2031,7 +2034,8 @@
       "resultats_one": "{{count}} résultat",
       "resultats_other": "{{count}} résultats"
     },
-    "limites": "120 appels par minute, 30 pour les données détaillées."
+    "limites": "120 appels par minute, 30 pour les données détaillées.",
+    "metaTitre": "API gratuite : les données de l'Algérie en JSON | data-dz"
   },
   "thematiques": {
     "titre": "Thématiques",
@@ -2039,14 +2043,15 @@
     "nbDonnees_one": "{{count}} jeu de données",
     "nbDonnees_other": "{{count}} jeux de données",
     "voirDonnees_one": "Voir le jeu de données",
-    "voirDonnees_other": "Voir les {{count}} jeux de données"
+    "voirDonnees_other": "Voir les {{count}} jeux de données",
+    "metaTitre": "Données de l'Algérie par thème : santé, école, climat | data-dz"
   },
   "wilayas": {
     "titre": "Ma wilaya en chiffres",
     "menu": "Ma wilaya",
     "sousTitre": "Choisis ta wilaya : écoles, pharmacies, bibliothèques, stations… tout ce que data-dz sait sur elle, et sa place parmi les 69.",
     "metaTitre": "{{nom}} en chiffres : écoles, santé, services - data-dz",
-    "metaDescription": "Tout ce que les données ouvertes disent de la wilaya de {{nom}} : population, écoles, pharmacies, bibliothèques, stations… et sa place parmi les 69 wilayas.",
+    "metaDescription": "Tout ce que les données ouvertes disent de la wilaya {{deNom}} : population, écoles, pharmacies, bibliothèques, stations… et sa place parmi les 69 wilayas.",
     "filAriane": "Fil d'Ariane",
     "carteLibelle": "Carte des 69 wilayas d'Algérie",
     "carteAide": "Clique sur une wilaya pour voir ses chiffres.",
@@ -2080,8 +2085,8 @@
     "photos": {
       "titre": "{{nom}} en images",
       "source": "Photos : Wikimedia Commons, via Wikidata. Clique sur une photo pour voir son auteur et sa licence.",
-      "voir": "Voir la photo de {{nom}} sur Wikimedia Commons (auteur et licence)",
-      "alt": "Photo de la wilaya de {{nom}}",
+      "voir": "Voir la photo {{deNom}} sur Wikimedia Commons (auteur et licence)",
+      "alt": "Photo de la wilaya {{deNom}}",
       "commons": "Wikimedia Commons"
     },
     "carte": {
@@ -2100,7 +2105,7 @@
       "aideCourte": "Touche une wilaya pour voir son chiffre.",
       "tousChiffres": "Tous ses chiffres",
       "fermer": "Revenir au classement",
-      "voirPage": "Toute la page de {{nom}}",
+      "voirPage": "Toute la page {{deNom}}",
       "toutes": "Les 69 wilayas",
       "note": "* estimés : données OpenStreetMap, peut-être incomplètes. Population : estimation WorldPop. Limites des wilayas : GeoAlgeria, © contributeurs OpenStreetMap (ODbL).",
       "zoom": "Zoom de la carte",
@@ -2140,7 +2145,8 @@
     "faitPart": "{{part}} % du pays",
     "rangPopulation_ordinal_one": "{{count}}re / {{total}} la plus peuplée",
     "rangPopulation_ordinal_other": "{{count}}e / {{total}} la plus peuplée",
-    "nonRecenses": "Aucun lieu recensé : {{liste}}."
+    "nonRecenses": "Aucun lieu recensé : {{liste}}.",
+    "metaTitreListe": "Les 69 wilayas d'Algérie en chiffres : carte et classement | data-dz"
   },
   "ia": {
     "libelle": "DjazAI",
@@ -2514,7 +2520,8 @@
       "selon-corpus": "Licence selon le corpus",
       "cc-by-annotations": "CC BY 4.0 (annotations)",
       "conditions-fao": "Conditions de la FAO"
-    }
+    },
+    "metaTitre": "Données pour l'IA : jeux de données algériens et mondiaux | data-dz"
   },
   "balade": {
     "menu": "La balade",
@@ -3199,7 +3206,7 @@
     "autresThemes": "Autres chiffres à {{wilaya}}",
     "toutesWilayas": "{{theme}} dans les 69 wilayas",
     "methode": "Lieux du fichier « {{fichier}} » de la donnée « {{titre}} », rangés par wilaya. Population : estimation {{annee}}.",
-    "voirWilaya": "Tous les chiffres de {{wilaya}}",
+    "voirWilaya": "Tous les chiffres {{deWilaya}}",
     "filAriane": "Fil d’Ariane",
     "autresWilayas": "{{theme}} : les autres wilayas",
     "pour100kCourt": "pour 100 000 hab."

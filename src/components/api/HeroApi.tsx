@@ -262,7 +262,7 @@ export const HeroApi = ({ urlDocs }: Props) => {
         <h1 id="titre-hero-api">
           <span className="ha-ln">
             <span className="ha-ln-i">{t("pageApi.hero.titre1")}</span>
-          </span>
+          </span>{" "}
           <span className="ha-ln">
             <span className="ha-ln-i">{t("pageApi.hero.titre2")}</span>
           </span>

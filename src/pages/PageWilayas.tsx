@@ -36,6 +36,8 @@ import {
   valeursMesure,
   type ChiffresWilayas,
   type ModeCarte,
+  deNom,
+  WILAYAS_CONNUES,
 } from "@/lib/wilayas";
 
 const formateur = (langue: string, options?: Intl.NumberFormatOptions) => new Intl.NumberFormat(langue === "ar" ? "ar-DZ" : langue, options);
@@ -108,7 +110,7 @@ const PageWilayas = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
-      <CustomMetaTags title={`${t("wilayas.titre")} - data-dz`} description={t("wilayas.sousTitre")} path={routes.wilayas} />
+      <CustomMetaTags title={t("wilayas.metaTitreListe")} description={t("wilayas.sousTitre")} path={routes.wilayas} />
       <Navbar />
       <main className="container mx-auto max-w-7xl flex-1 px-4 pb-16 pt-20 lg:pt-24">
         <div className="grid grid-cols-1 items-end gap-3 min-[560px]:grid-cols-[auto_minmax(0,1fr)] min-[560px]:items-center min-[560px]:gap-5 lg:items-end lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
@@ -116,7 +118,8 @@ const PageWilayas = () => {
             <h1 className="text-2xl font-bold tracking-tight lg:text-4xl">{t("wilayas.titre")}</h1>
             <p className="mt-1 max-w-2xl text-base text-muted-foreground max-lg:sr-only">{t("wilayas.carte.sousTitre")}</p>
           </div>
-          {chiffres && <RechercheWilaya chiffres={chiffres} onChoisir={choisir} />}
+          {/* Noms fournis avec le site : la recherche est là tout de suite, rien ne saute à l'arrivée des chiffres. */}
+          <RechercheWilaya onChoisir={choisir} />
         </div>
 
         {isError ? (
@@ -276,14 +279,14 @@ const PageWilayas = () => {
 };
 
 /** Recherche par nom (fr / ar, sans accents) ou numéro, avec suggestions au clavier. */
-const RechercheWilaya = ({ chiffres, onChoisir }: { chiffres: ChiffresWilayas; onChoisir: (code: string) => void }) => {
+const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const [terme, setTerme] = useState("");
   const [actif, setActif] = useState(0);
   const [ouvert, setOuvert] = useState(false);
   const champ = useRef<HTMLInputElement>(null);
-  const resultats = useMemo(() => (terme.trim() ? filtrerWilayas(chiffres.wilayas, terme).slice(0, 8) : []), [chiffres, terme]);
+  const resultats = useMemo(() => (terme.trim() ? filtrerWilayas(WILAYAS_CONNUES, terme).slice(0, 8) : []), [terme]);
 
   const valider = (code: string) => {
     onChoisir(code);
@@ -493,7 +496,7 @@ const FicheWilaya = ({ chiffres, code, mesure, onFermer }: { chiffres: ChiffresW
         to={routes.wilaya(identifiantWilaya(wilaya))}
         className="mt-5 flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
       >
-        {t("wilayas.carte.voirPage", { nom: nomWilaya(wilaya, langue) })}
+        {t("wilayas.carte.voirPage", { nom: nomWilaya(wilaya, langue), deNom: deNom(nomWilaya(wilaya, langue)) })}
         <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
       </Link>
     </>

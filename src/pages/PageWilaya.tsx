@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, ChevronRight, Info, Share2 } from "lucide-react"
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
-import { jsonLdWilaya } from "@/lib/donnees-structurees";
+import { jsonLdFilAriane, jsonLdWilaya } from "@/lib/donnees-structurees";
 import { EtatErreur } from "@/components/EtatErreur";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
 import { CarteWilayas } from "@/components/wilayas/CarteWilayas";
@@ -42,6 +42,7 @@ import {
   voisines,
   WILAYAS_CONNUES,
   type ChiffreWilaya,
+  deNom,
 } from "@/lib/wilayas";
 
 /** Texte blanc posé sur une photo : une ombre douce le garde lisible sur un ciel clair, sans assombrir la photo. */
@@ -100,15 +101,15 @@ const PageWilaya = () => {
     <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
       <CustomMetaTags
         title={titrePage}
-        description={t("wilayas.metaDescription", { nom })}
+        description={t("wilayas.metaDescription", { nom, deNom: deNom(nom) })}
         path={wilaya ? routes.wilaya(identifiantWilaya(wilaya)) : routes.wilayas}
         donneesStructurees={
           wilaya
-            ? jsonLdWilaya(wilaya, {
+            ? [jsonLdWilaya(wilaya, {
                 nom,
                 url: `${URL_SITE_PUBLIC}${routes.wilaya(identifiantWilaya(wilaya))}`,
-                description: t("wilayas.metaDescription", { nom }),
-              })
+                description: t("wilayas.metaDescription", { nom, deNom: deNom(nom) }),
+              }), jsonLdFilAriane([{ nom: t("wilayas.titre"), chemin: routes.wilayas }, { nom, chemin: routes.wilaya(identifiantWilaya(wilaya)) }])]
             : undefined
         }
       />
@@ -127,7 +128,7 @@ const PageWilaya = () => {
             <>
               <img
                 src={couverture.image}
-                alt={t("wilayas.photos.alt", { nom })}
+                alt={t("wilayas.photos.alt", { nom, deNom: deNom(nom) })}
                 className="absolute inset-0 -z-10 h-full w-full object-cover"
                 style={{ objectPosition: couverture.cadrage }}
                 fetchPriority="high"
@@ -231,9 +232,10 @@ const PageWilaya = () => {
         </section>
 
         <div className="container mx-auto max-w-6xl px-4">
-          {couverture && mobile && (
-            <div className={cn("mx-auto mt-8 min-h-[345px] max-w-[300px] transition-opacity duration-500", !contours && "opacity-0")}>
-              <CarteWilayas surbrillance={code} />
+          {/* Place gardée par le CSS dès le premier affichage : `mobile` n'est connu qu'après (sinon la suite saute). */}
+          {couverture && (
+            <div className={cn("mx-auto mt-8 min-h-[345px] max-w-[300px] transition-opacity duration-500 md:hidden", !contours && "opacity-0")}>
+              {mobile && <CarteWilayas surbrillance={code} />}
             </div>
           )}
           {/* Anecdotes sans photo : la galerie passe au-dessus, pour commencer par des images. */}

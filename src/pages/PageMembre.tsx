@@ -70,7 +70,7 @@ const PageMembre = () => {
           </div>
         ) : !requete.data ? (
           <>
-            <CustomMetaTags title={`${t("membre.introuvableTitre")} - data-dz`} description={t("membre.introuvableTexte", { pseudo })} />
+            <CustomMetaTags title={`${t("membre.introuvableTitre")} - data-dz`} description={t("membre.introuvableTexte", { pseudo })} path={null} indexable={false} />
             <div className="pt-16">
               <PageIntrouvable titre={t("membre.introuvableTitre")} texte={t("membre.introuvableTexte", { pseudo })} />
             </div>
