@@ -23,7 +23,9 @@ const wilayas = JSON.parse(readFileSync(FICHIER, "utf8"));
 for (const [code, wilaya] of Object.entries(wilayas)) {
   const [w, chef] = [await entite(wilaya.wikidata), await entite(wilaya.chef_lieu)];
   const photos = [...valeurs(chef, "P948"), ...valeurs(w, "P948"), ...valeurs(w, "P18"), ...valeurs(chef, "P18")];
-  wilaya.photos = [...new Set(photos)].slice(0, 4);
+  // `exclus` / `ajouts`, tenus à la main : photo d'un lieu qui n'est plus dans cette wilaya, photo qui manque sur Wikidata.
+  const gardees = photos.filter((photo) => !(wilaya.exclus ?? []).includes(photo));
+  wilaya.photos = [...new Set([...gardees, ...(wilaya.ajouts ?? [])])].slice(0, 4);
   console.log(code, wilaya.photos.length);
   await attendre(300);
 }

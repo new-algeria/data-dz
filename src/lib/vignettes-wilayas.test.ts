@@ -1,6 +1,7 @@
 import { existsSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fichiersWilaya } from "./photos-wilayas";
+import { fichiersDejaMontres } from "./specialites-wilayas";
 import { urlVignetteWilaya, WILAYAS_SANS_PHOTO } from "./vignettes-wilayas";
 import credits from "./vignettes-wilayas.json";
 
@@ -18,10 +19,10 @@ describe("vignettes des wilayas", () => {
     }
   });
 
-  it("garde l'origine et la licence de chaque photo, visible aussi dans la galerie de sa wilaya", () => {
+  it("garde l'origine et la licence de chaque photo, visible aussi sur la page de sa wilaya", () => {
     expect(Object.keys(vignettes).sort()).toEqual(codes.filter((code) => !WILAYAS_SANS_PHOTO.includes(code)));
     for (const [code, { fichier, licence }] of Object.entries(vignettes)) {
-      expect(fichiersWilaya(code), code).toContain(fichier);
+      expect([...fichiersDejaMontres(code), ...fichiersWilaya(code)], code).toContain(fichier);
       expect(licence, code).toBeTruthy();
     }
   });

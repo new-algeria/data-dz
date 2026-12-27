@@ -63,8 +63,14 @@
   "chef_lieu": "Q638704",
   "photos": [
    "Abadla العبادلة (38283819515) (cropped).jpg",
-   "Béni-Abbés Oued saoura.JPG",
-   "Gourai.jpg"
+   "Gourai.jpg",
+   "Taghit - Bechar.jpg"
+  ],
+  "ajouts": [
+   "Taghit - Bechar.jpg"
+  ],
+  "exclus": [
+   "Béni-Abbés Oued saoura.JPG"
   ]
  },
  "09": {
@@ -241,9 +247,11 @@
   "chef_lieu": "Q402825",
   "photos": [
    "المسيلة.jpg",
-   "La porte du désert « Bou ssada ».jpg",
    "Monument aux martyrs à M'Sila (Algérie).jpg",
    "M'sila Eucalyptus.jpg"
+  ],
+  "exclus": [
+   "La porte du désert « Bou ssada ».jpg"
   ]
  },
  "29": {
@@ -437,7 +445,11 @@
   "wikidata": "Q21606902",
   "chef_lieu": "Q130246",
   "photos": [
-   "Béni-Abbés Oued saoura.JPG"
+   "Béni-Abbés Oued saoura.JPG",
+   "Ksar de Beni Abbes Bechar.jpg"
+  ],
+  "ajouts": [
+   "Ksar de Beni Abbes Bechar.jpg"
   ]
  },
  "53": {
@@ -552,7 +564,11 @@
   "wikidata": "Q131925452",
   "chef_lieu": "Q401741",
   "photos": [
-   "Bousaayel.jpg"
+   "Bousaayel.jpg",
+   "La porte du désert « Bou ssada ».jpg"
+  ],
+  "ajouts": [
+   "La porte du désert « Bou ssada ».jpg"
   ]
  },
  "69": {

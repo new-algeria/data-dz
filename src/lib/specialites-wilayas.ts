@@ -18,6 +18,8 @@ export interface CreditPhoto {
 export interface PhotoHebergee extends CreditPhoto {
   /** Chemin dans `public/`. */
   image: string;
+  /** Fichier Wikimedia Commons d'origine. */
+  fichier?: string;
   /** Point à garder visible quand la photo est recadrée (`object-position`), centre par défaut. */
   cadrage?: string;
 }
@@ -37,3 +39,7 @@ export const couvertureWilaya = (code: string): PhotoHebergee | null => photoPre
 
 export const specialitesWilaya = (code: string): Specialite[] =>
   ((specialites as unknown as Record<string, Specialite[]>)[code] ?? []).map((specialite) => ({ ...specialite, photo: photoPrete(specialite.photo) }));
+
+/** Fichiers Commons déjà montrés en en-tête ou sur une carte : la galerie du bas ne les répète pas. */
+export const fichiersDejaMontres = (code: string): string[] =>
+  [couvertureWilaya(code), ...specialitesWilaya(code).map(({ photo }) => photo)].flatMap((photo) => photo?.fichier ?? []);

@@ -1,4 +1,39 @@
 {
+  "02": {
+    "fichier": "Pont Baarge de Oued Fooda.jpg",
+    "image": "/photos-wilayas/grandes/02.webp",
+    "auteur": "Hadbi Ahmed Tayeb",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pont_Baarge_de_Oued_Fooda.jpg"
+  },
+  "03": {
+    "fichier": "Musé Communal de Laghouat.jpg",
+    "image": "/photos-wilayas/grandes/03.webp",
+    "auteur": "Chettouh Nabil",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9_Communal_de_Laghouat.jpg"
+  },
+  "04": {
+    "fichier": "Les hautes plaines sous la neige1.jpg"
+  },
+  "05": {
+    "fichier": "Timgad vue globale.jpg"
+  },
+  "06": {
+    "fichier": "Béjaia بجاية 11.jpg"
+  },
+  "07": {
+    "fichier": "Dattes de Deglet nour à Tolga (Wilaya de Biskra).jpg"
+  },
+  "09": {
+    "fichier": "Blida centre.jpg"
+  },
+  "10": {
+    "fichier": "BOUIRA.jpg"
+  },
+  "11": {
+    "fichier": "Hoggar dpuis assekrem.jpg"
+  },
   "13": {
     "fichier": "Vue sur Tlemcen depuis les hauteurs de Lalla Setti.jpg",
     "image": "/photos-wilayas/grandes/13.webp",
@@ -6,11 +41,44 @@
     "licence": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Vue_sur_Tlemcen_depuis_les_hauteurs_de_Lalla_Setti.jpg"
   },
+  "14": {
+    "fichier": "Retenue collinaire tawghazout frenda tiaret.JPG"
+  },
   "15": {
     "fichier": "Beni Yenni.jpg"
   },
+  "16": {
+    "fichier": "Argel 3.jpg"
+  },
+  "17": {
+    "fichier": "Djelfabul.JPG"
+  },
+  "18": {
+    "fichier": "Corniche jijelienne 04.jpg"
+  },
+  "19": {
+    "fichier": "Roman Ruins of Djemila in Sétif, Algeria.jpg"
+  },
+  "21": {
+    "fichier": "Skikda3.jpg"
+  },
+  "23": {
+    "fichier": "Hippone.JPG"
+  },
+  "24": {
+    "fichier": "Hammam Meskhoutine vue générale 1.JPG"
+  },
   "25": {
-    "fichier": "Pont de Sidi Rached.JPG"
+    "fichier": "La vieille ville de Constantine et le pont sidi Rached.jpg"
+  },
+  "26": {
+    "fichier": "Médéa 32 (6147241859).jpg"
+  },
+  "28": {
+    "fichier": "Kalaa des Beni Hammad, M'sila.jpg"
+  },
+  "29": {
+    "fichier": "Ville de Mascara مدينة معسكر - panoramio (1).jpg"
   },
   "31": {
     "fichier": "ORAN City & Coast.jpg",
@@ -20,8 +88,55 @@
     "licence": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:ORAN_City_%26_Coast.jpg"
   },
+  "33": {
+    "fichier": "Tassili Desert Algeria.jpg"
+  },
+  "34": {
+    "fichier": "Bordj Bou Arreridj مدينة برج بوعريريج.jpg"
+  },
+  "35": {
+    "fichier": "Vue d'un village de Timezrit.JPG"
+  },
+  "37": {
+    "fichier": "Tindouf تندوف 2.jpg"
+  },
+  "38": {
+    "fichier": "Ouarsenis 2012, Wilaya de Tissemsilt (Algérie).jpg"
+  },
+  "40": {
+    "fichier": "Atlas Cedar Forest in Mount Chelia.jpg"
+  },
+  "43": {
+    "fichier": "Une mangnific land scap a Wlad L kayam Mila - Algeria.jpg"
+  },
+  "44": {
+    "fichier": "Région de Miliana.JPG"
+  },
+  "45": {
+    "fichier": "N47, Tiout, Algérie - panoramio (15).jpg"
+  },
   "47": {
-    "fichier": "Ksar Ghardaia place marché 1.jpg",
-    "cadrage": "center 60%"
+    "fichier": "Ksar Ghardaia place marché 1.jpg"
+  },
+  "49": {
+    "fichier": "Le ksar d'ighzer.jpg"
+  },
+  "52": {
+    "fichier": "Béni-Abbés Oued saoura.JPG"
+  },
+  "53": {
+    "fichier": "Ain El Hadjadj عين الحجاج 02.jpg"
+  },
+  "55": {
+    "fichier": "Temacine lake Touggourt Algeria.jpg"
+  },
+  "58": {
+    "fichier": "El Goléa.1..jpg"
+  },
+  "59": {
+    "fichier": "Oued El Ghicha Laghouat.jpg"
+  },
+  "68": {
+    "fichier": "Bousaayel.jpg"
   }
 }
