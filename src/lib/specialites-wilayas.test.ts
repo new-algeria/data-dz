@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import couvertures from "./couvertures-wilayas.json";
 import specialites from "./specialites-wilayas.json";
-import { couvertureWilaya, specialitesWilaya } from "./specialites-wilayas";
+import { couvertureWilaya, specialitesIllustrees, specialitesWilaya } from "./specialites-wilayas";
 
 const verifierPhoto = (photo: { image: string; auteur: string; licence: string }, nom: string) => {
   expect(existsSync(`public${photo.image}`), `${nom} : ${photo.image}`).toBe(true);
@@ -46,5 +46,7 @@ describe("grandes photos et spécialités des wilayas", () => {
   it("ne renvoie rien pour une wilaya sans contenu", () => {
     expect(couvertureWilaya("99")).toBeNull();
     expect(specialitesWilaya("99")).toEqual([]);
+    expect(specialitesIllustrees("16")).toBe(true);
+    expect(specialitesIllustrees("43")).toBe(false);
   });
 });

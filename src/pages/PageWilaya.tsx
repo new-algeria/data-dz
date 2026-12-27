@@ -22,7 +22,7 @@ import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
 import { devinerUnite } from "@/lib/deviner-unite";
 import { urlIllustration } from "@/lib/illustrations";
 import { routes } from "@/lib/routes";
-import { couvertureWilaya } from "@/lib/specialites-wilayas";
+import { couvertureWilaya, specialitesIllustrees } from "@/lib/specialites-wilayas";
 import { themeDeLaDonnee } from "@/lib/themes-wilaya";
 import { texteTraduit } from "@/lib/traduction";
 import type { Categorie } from "@/lib/types";
@@ -77,6 +77,7 @@ const PageWilaya = () => {
 
   const nom = wilaya ? nomWilaya(wilaya, langue) : code;
   const couverture = couvertureWilaya(code);
+  const illustrees = specialitesIllustrees(code);
   // Avec une photo en en-tête, la carte passe dessous sur téléphone (une seule carte dessinée).
 
   const nombre = formateur(langue);
@@ -235,6 +236,8 @@ const PageWilaya = () => {
               <CarteWilayas surbrillance={code} />
             </div>
           )}
+          {/* Anecdotes sans photo : la galerie passe au-dessus, pour commencer par des images. */}
+          {!illustrees && <GaleriePhotosWilaya key={code} code={code} nom={nom} />}
           <SpecialitesWilaya code={code} nom={nom} />
           {isError ? (
             <div className="mt-10">
@@ -336,7 +339,7 @@ const Contenu = ({
         </section>
       )}
 
-      <GaleriePhotosWilaya code={code} nom={nom} />
+      {specialitesIllustrees(code) && <GaleriePhotosWilaya key={code} code={code} nom={nom} />}
 
       <section className="mt-12" aria-labelledby="titre-tout">
         <h2 id="titre-tout" className="text-2xl font-bold tracking-tight md:text-3xl">

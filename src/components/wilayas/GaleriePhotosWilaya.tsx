@@ -1,17 +1,24 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Camera, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { useDefilementAuto } from "@/hooks/use-defilement-auto";
 import { chargerPhotosWilaya, fichiersWilaya, type PhotoWilaya } from "@/lib/photos-wilayas";
 import { cn } from "@/lib/utils";
 
+const HAUTEUR = "h-56 md:h-72";
+
 /**
- * « {Wilaya} en images » : photos Wikimedia Commons de la wilaya et de son chef-lieu, en bande qui défile au doigt,
- * avec auteur et licence sur chaque photo (lien vers sa page Commons). Rien n'est affiché si la wilaya n'a pas de photo.
+ * « {Wilaya} en images » : photos Wikimedia Commons de la wilaya et de son chef-lieu, côte à côte sur toute la
+ * largeur (bande qui avance seule sur téléphone), avec auteur et licence sur chaque photo (lien vers sa page Commons). Rien n'est affiché si la wilaya n'a pas de photo.
  */
 export const GaleriePhotosWilaya = ({ code, nom }: { code: string; nom: string }) => {
   const { t } = useTranslation();
-  const aDesPhotos = fichiersWilaya(code).length > 0;
+  const fichiers = fichiersWilaya(code);
+  const aDesPhotos = fichiers.length > 0;
+  const section = useRef<HTMLElement>(null);
+  const piste = useRef<HTMLUListElement>(null);
+  useDefilementAuto(piste, section);
   // Photos qui n'ont pas pu se charger : si aucune ne reste, la section disparaît (pas de titre sur du vide).
   const [enEchec, setEnEchec] = useState<Set<string>>(() => new Set());
   const { data: photos } = useQuery({
@@ -24,45 +31,50 @@ export const GaleriePhotosWilaya = ({ code, nom }: { code: string; nom: string }
 
   if (!aDesPhotos || (photos && photos.every((photo) => enEchec.has(photo.fichier)))) return null;
 
+  const visibles = photos?.filter((photo) => !enEchec.has(photo.fichier));
+
   return (
-    <section className="mt-10" aria-labelledby="titre-photos">
+    <section ref={section} className="mt-12" aria-labelledby="titre-photos">
       <div className="flex items-end justify-between gap-3">
-        <h2 id="titre-photos" className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-          <Camera className="h-6 w-6 text-emerald-600" aria-hidden />
+        <h2 id="titre-photos" className="text-2xl font-bold tracking-tight md:text-3xl">
           {t("wilayas.photos.titre", { nom })}
         </h2>
-        <p className="hidden text-xs text-muted-foreground sm:block">{t("wilayas.photos.source")}</p>
+        <p className="hidden text-xs text-muted-foreground md:block">{t("wilayas.photos.source")}</p>
       </div>
-      <ul className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 scroll-px-4 overflow-x-auto px-4 pb-3 md:mx-0 md:scroll-px-0 md:px-0 [scrollbar-width:thin]">
-        {photos
-          ? photos.map((photo, indice) => (
-              <li key={photo.fichier} className="shrink-0 snap-start">
-                <CartePhoto photo={photo} nom={nom} premiere={indice === 0} onEchec={() => setEnEchec((avant) => new Set(avant).add(photo.fichier))} />
+      <ul
+        ref={piste}
+        className="-mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {visibles
+          ? visibles.map((photo, indice) => (
+              <li key={photo.fichier} className={cn("shrink-0 snap-start md:w-auto md:min-w-0 md:flex-1", visibles.length === 1 ? "w-full" : "w-[82%] sm:w-[46%]")}>
+                <CartePhoto photo={photo} nom={nom} premiere={indice === 0} seule={visibles.length === 1} onEchec={() => setEnEchec((avant) => new Set(avant).add(photo.fichier))} />
               </li>
             ))
-          : fichiersWilaya(code).map((fichier) => (
-              <li key={fichier} className="h-56 w-72 shrink-0 animate-pulse rounded-2xl bg-gray-200 md:h-72 md:w-96 dark:bg-white/10" aria-hidden />
-            ))}
+          : // Place gardée, sans rectangle gris : les photos apparaissent en fondu.
+            <li className={cn("w-full shrink-0", HAUTEUR, fichiers.length === 1 && "md:h-96")} aria-hidden />}
       </ul>
-      <p className="mt-1 text-xs text-muted-foreground sm:hidden">{t("wilayas.photos.source")}</p>
+      <p className="mt-1 text-xs text-muted-foreground md:hidden">{t("wilayas.photos.source")}</p>
     </section>
   );
 };
 
-const CartePhoto = ({ photo, nom, premiere, onEchec }: { photo: PhotoWilaya; nom: string; premiere: boolean; onEchec: () => void }) => {
+const CartePhoto = ({ photo, nom, premiere, seule, onEchec }: { photo: PhotoWilaya; nom: string; premiere: boolean; seule: boolean; onEchec: () => void }) => {
   const { t } = useTranslation();
   const [chargee, setChargee] = useState(false);
   const [erreur, setErreur] = useState(false);
   if (erreur) return null;
-  // Largeur suivant le format de la photo (bannières panoramiques plus larges), bornée pour l'écran.
-  const rapport = photo.largeur && photo.hauteur ? photo.largeur / photo.hauteur : 4 / 3;
-  const panoramique = rapport > 2.2;
+  // Une photo en hauteur, seule, serait coupée en bandeau : elle garde une largeur raisonnable.
+  const enHauteur = seule && Boolean(photo.largeur && photo.hauteur && photo.largeur < photo.hauteur * 1.2);
 
   return (
     <figure
       className={cn(
-        "relative h-56 overflow-hidden rounded-2xl bg-gray-200 shadow-sm md:h-72 dark:bg-white/10",
-        panoramique ? "w-[85vw] max-w-[640px] md:w-[640px]" : "w-72 md:w-96"
+        "relative overflow-hidden rounded-2xl transition-opacity duration-500",
+        chargee ? "opacity-100 shadow-sm" : "opacity-0",
+        HAUTEUR,
+        seule && !enHauteur && "md:h-96",
+        enHauteur && "md:max-w-md"
       )}
     >
       <a href={photo.page} target="_blank" rel="noopener noreferrer" className="group block h-full" aria-label={t("wilayas.photos.voir", { nom })}>
@@ -77,7 +89,7 @@ const CartePhoto = ({ photo, nom, premiere, onEchec }: { photo: PhotoWilaya; nom
             setErreur(true);
             onEchec();
           }}
-          className={cn("h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]", chargee ? "opacity-100" : "opacity-0")}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-8 text-[11px] text-white/90">
           <span className="min-w-0 truncate">
