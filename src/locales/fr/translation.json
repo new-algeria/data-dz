@@ -688,7 +688,7 @@
         {
           "id": "data",
           "titre": "Quelles données collectons-nous ?",
-          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs. Pour ne pas payer deux fois le même calcul, la réponse à une question générale peut être gardée 7 jours et resservie à d'autres membres, **sans votre compte ni le texte de votre question** (seulement une empreinte chiffrée). Sans compte, DjazAI répond seulement aux questions simples, calculées par notre serveur : elles ne sont ni enregistrées, ni envoyées à une IA. Dans la recherche du site, une question simple comme « pharmacies oran » est aussi calculée par notre serveur, sans IA et sans être enregistrée.\n- **Réponses DjazAI partagées** : si vous choisissez de partager une réponse, votre question et la réponse deviennent une page publique, **sans votre nom ni votre compte**, que toute personne ayant le lien peut lire. Les moteurs de recherche sont priés de ne pas l'afficher. Pour la faire retirer, écrivez-nous en indiquant le lien : son texte est alors effacé.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
+          "texte": "**Aucune donnée n'est demandée pour consulter ou télécharger les jeux de données.**\n\nSi vous créez un compte :\n\n- **Compte** : votre adresse email ; avec « Continuer avec Google, Facebook ou GitHub », votre nom et votre photo de profil chez ce service.\n- **Profil** (facultatif) : pseudo, nom affiché, bio, site web et avatar. À l'inscription, un pseudo est créé à partir du début de votre adresse email ; vous pouvez le changer à tout moment dans [Mon profil](/profile).\n- **École** (facultative) : l'établissement où vous étudiez ou avez étudié, si vous choisissez de l'indiquer ; il peut s'afficher sur votre page publique si vous le souhaitez et donne droit à plus de questions DjazAI. Vous pouvez le changer ou le retirer à tout moment dans [Mon profil](/profile).\n- **Participation** : vos votes, favoris, commentaires, propositions de données (et les fichiers que vous envoyez), vos idées et commentaires sur la boîte à idées de New Algeria, ainsi que vos notifications.\n- **DjazAI** : les questions que vous posez, envoyées pour obtenir une réponse, et le nombre de questions posées chaque jour. L'historique de vos conversations reste **dans votre navigateur** : il n'est pas conservé sur nos serveurs. Pour ne pas payer deux fois le même calcul, la réponse à une question générale peut être gardée 7 jours et resservie à d'autres membres, **sans votre compte ni le texte de votre question** (seulement une empreinte chiffrée). Sans compte, DjazAI répond seulement aux questions simples, calculées par notre serveur : elles ne sont ni enregistrées, ni envoyées à une IA. Dans la recherche du site, une question simple comme « pharmacies oran » est aussi calculée par notre serveur, sans IA et sans être enregistrée.\n- **Réponses DjazAI partagées** : si vous choisissez de partager une réponse, votre question et la réponse deviennent une page publique, **sans votre nom ni votre compte**, que toute personne ayant le lien peut lire. Les moteurs de recherche sont priés de ne pas l'afficher. Pour la faire retirer, écrivez-nous en indiquant le lien : son texte est alors effacé.\n- **Connecteur pour assistants IA** : si vous ajoutez data-dz à un assistant comme Claude ou ChatGPT, cet assistant nous envoie seulement ce qu'il cherche (un thème, une wilaya, une donnée). Nous ne l'enregistrons pas et nous ne recevons ni votre nom, ni votre compte. Votre conversation, elle, suit les règles de l'assistant que vous utilisez.\n- **Statistiques d'usage** : chaque consultation d'une fiche et chaque téléchargement sont enregistrés avec leur date, sans lien avec un compte, sauf pour un téléchargement fait depuis le site par un membre connecté, qui est rattaché à son compte. Seuls les administrateurs peuvent voir ces statistiques. Quelques jours après un tel téléchargement, le site peut aussi vous inviter, dans vos notifications (jamais par email), à montrer le projet que vous en avez tiré.\n- **Recherches sans résultat** : quand une recherche sur le site ne trouve aucune donnée, le terme cherché (en minuscules) et la langue de la page sont comptés par jour, **sans compte ni adresse IP**, pour savoir quelles données ajouter. Un terme qui ressemble à une adresse email ou à un numéro de téléphone n'est jamais enregistré.\n- **Modération** : si un administrateur bloque les téléchargements de votre compte (en cas d'abus, comme des téléchargements massifs automatisés), la date du blocage et son motif éventuel sont conservés jusqu'au déblocage. Vous voyez ce blocage quand vous essayez de télécharger ; seuls les administrateurs voient son motif.\n- **Projets (réutilisations)** : si vous proposez un projet fait avec nos données, son titre, sa description, ses liens (code, démo), les données utilisées, votre établissement, les noms des coauteurs que vous indiquez et la capture d'écran envoyée (stockée chez Supabase)."
         },
         {
           "id": "purpose",
@@ -1949,6 +1949,70 @@
       "millionsCourt": "{{valeur}} Mt",
       "source": "Chiffres officiels de {{debut}} à {{fin}}. Source : FAO",
       "note": "chiffres officiels"
+    },
+    "assistants": {
+      "titre": "Pose tes questions dans",
+      "titreLecteur": "Pose tes questions dans ton assistant IA",
+      "texte": "Colle une adresse dans ton assistant IA. Il vient lire nos données et te répond avec la source.",
+      "choix": "Choisis ton assistant",
+      "copier": "Copier l'adresse",
+      "ouvrir": "Ouvrir {{nom}}",
+      "ajouter": "Ajouter à {{nom}}",
+      "offres": {
+        "toutes": "Marche avec un compte gratuit",
+        "mistral": "Ouvert à tous les comptes",
+        "chatgpt": "Business, Enterprise et Edu ; autres comptes : à essayer",
+        "payant": "Comptes Pro, Max et Enterprise",
+        "essayer": "Gratuit ou payant : à essayer avec ton compte",
+        "usa": "Seulement aux États-Unis pour l'instant",
+        "editeur": "Pour coder avec les données"
+      },
+      "etapes": {
+        "claude": [
+          "Ouvre <b>Connecteurs</b> dans les réglages",
+          "<b>Ajouter un connecteur personnalisé</b>, puis colle l'adresse",
+          "Choisis <b>sans connexion</b> et pose ta question"
+        ],
+        "chatgpt": [
+          "Ouvre <b>Plugins</b>, puis le bouton <b>+</b>",
+          "<b>Add custom MCP server</b>, puis colle l'adresse",
+          "Choisis <b>No authentication</b> et pose ta question"
+        ],
+        "mistral": [
+          "Ouvre <b>Connecteurs</b>, puis <b>+ Add Connector</b>",
+          "<b>Custom MCP Connector</b> : un nom, puis colle l'adresse",
+          "Clique sur <b>Connect</b> et pose ta question"
+        ],
+        "perplexity": [
+          "Ouvre <b>Plugins</b>, puis <b>Add custom</b>",
+          "<b>Add MCP connector</b>, <b>Remote</b>, puis colle l'adresse",
+          "Authentification : <b>None</b>, et pose ta question"
+        ],
+        "grok": [
+          "Ouvre la page <b>Connectors</b>",
+          "<b>New Connector</b>, <b>Custom</b>, puis colle l'adresse",
+          "Active le connecteur et pose ta question"
+        ],
+        "gemini": [
+          "Sur ordinateur, ouvre les réglages des <b>applis connectées</b>",
+          "Ajoute une <b>appli personnalisée</b>, puis colle l'adresse",
+          "Pose ta question, aussi sur ton téléphone"
+        ],
+        "cursor": [
+          "Clique sur <b>Ajouter à Cursor</b>",
+          "Confirme l'installation dans Cursor",
+          "Demande une donnée pendant que tu codes"
+        ]
+      },
+      "questions": [
+        "Combien de mosquées à Oran ?",
+        "Compare la population d'Oran et de Sétif",
+        "Combien de pharmacies à Alger ?"
+      ],
+      "autres": "Essaie une autre question",
+      "lu": "Données lues sur data-dz",
+      "source": "Source : {{source}}",
+      "note": "Réponse calculée en direct par l'API. Chaque assistant la rédige à sa façon. Testé avec Claude ; ailleurs, les menus peuvent changer."
     },
     "chiffres": {
       "titre": "L'API en chiffres",

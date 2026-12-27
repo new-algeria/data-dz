@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { BookOpen, Braces, ExternalLink, FileJson } from "lucide-react";
+import { AssistantsApi } from "@/components/api/AssistantsApi";
 import { BoutonCopier } from "@/components/api/BoutonCopier";
 import { ChiffresApi } from "@/components/api/ChiffresApi";
 import { EssaiApi } from "@/components/api/EssaiApi";
@@ -25,7 +26,7 @@ const ROUTES_API = [
   { chemin: "/v1/stats", cle: "stats" },
 ] as const;
 
-/** Page /api : globe, essai en direct, outils et chiffres sur fond de nuit, puis adresse, routes et galerie des données. */
+/** Page /api : globe, essai en direct, outils, assistants IA et chiffres sur fond de nuit, puis adresse, routes et galerie des données. */
 const PageApi = () => {
   const { t } = useTranslation();
 
@@ -37,6 +38,7 @@ const PageApi = () => {
         <div className="ea-nuit">
           <EssaiApi />
           <OutilsApi />
+          <AssistantsApi />
           <ChiffresApi />
         </div>
         <div className="ea-aube" aria-hidden />
