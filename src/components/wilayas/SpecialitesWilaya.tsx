@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useDefilementAuto } from "@/hooks/use-defilement-auto";
 import { useLangue } from "@/hooks/use-langue";
 import { specialitesWilaya, type Specialite } from "@/lib/specialites-wilayas";
 import { texteTraduit } from "@/lib/traduction";
@@ -12,29 +13,48 @@ export const SpecialitesWilaya = ({ code, nom }: { code: string; nom: string }) 
   if (specialites.length === 0) return null;
   const avecPhotos = specialites.some((specialite) => specialite.photo);
   return (
-    <section className="mt-12" aria-labelledby="titre-specialites">
-      <h2 id="titre-specialites" className="text-2xl font-bold tracking-tight md:text-3xl">
-        {t("wilayas.specialites.titre", { nom })}
+    <SectionCarrousel id="titre-specialites" titre={t("wilayas.specialites.titre", { nom })} className="mt-12" grille={cn("md:gap-5", specialites.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2", specialites.length > 3 && "lg:grid-cols-4")}>
+      {specialites.map((specialite) => (
+        <CarteSpecialite key={specialite.id} specialite={specialite} aligner={avecPhotos} seule={specialites.length === 1} />
+      ))}
+    </SectionCarrousel>
+  );
+};
+
+/** Une section de cartes : carrousel qui avance seul sur téléphone, grille à partir de `md` (`grille` : ses colonnes). */
+export const SectionCarrousel = ({ id, titre, grille, className, children }: { id: string; titre: string; grille: string; className?: string; children: ReactNode }) => {
+  const section = useRef<HTMLElement>(null);
+  const piste = useRef<HTMLUListElement>(null);
+  useDefilementAuto(piste, section);
+  return (
+    <section ref={section} className={className} aria-labelledby={id}>
+      <h2 id={id} className="text-2xl font-bold tracking-tight md:text-3xl">
+        {titre}
       </h2>
-      <ul className={cn("mt-5 grid grid-cols-1 gap-5", specialites.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2", specialites.length > 3 && "lg:grid-cols-4")}>
-        {specialites.map((specialite) => (
-          <CarteSpecialite key={specialite.id} specialite={specialite} aligner={avecPhotos} />
-        ))}
+      <ul
+        ref={piste}
+        className={cn(
+          "-mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          "md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0",
+          grille
+        )}
+      >
+        {children}
       </ul>
     </section>
   );
 };
 
 /** `aligner` : une autre carte a une photo, donc celle qui n'en a pas montre son nom en grand à la place. */
-const CarteSpecialite = ({ specialite, aligner }: { specialite: Specialite; aligner: boolean }) => {
+const CarteSpecialite = ({ specialite, aligner, seule }: { specialite: Specialite; aligner: boolean; seule: boolean }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const [echec, setEchec] = useState(false);
   const { photo, source } = specialite;
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800">
+    <li className={cn("flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800 md:w-auto", seule ? "w-full" : "w-[82%]")}>
       {(!photo || echec) && aligner && (
-        <div className="hidden aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-3xl font-extrabold text-white md:flex" aria-hidden>
+        <div className="flex aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-3xl font-extrabold text-white" aria-hidden>
           <span lang={langue === "ar" ? "fr" : "ar"} dir="auto">
             {langue === "ar" ? specialite.titre.fr : specialite.titre.ar}
           </span>

@@ -13,7 +13,7 @@ import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CarteWilayas } from "@/components/wilayas/CarteWilayas";
 import { ClimatWilaya } from "@/components/wilayas/ClimatWilaya";
-import { CreditImage, SpecialitesWilaya } from "@/components/wilayas/SpecialitesWilaya";
+import { CreditImage, SectionCarrousel, SpecialitesWilaya } from "@/components/wilayas/SpecialitesWilaya";
 import { GaleriePhotosWilaya } from "@/components/wilayas/GaleriePhotosWilaya";
 import { useChiffresWilayas } from "@/hooks/use-wilayas";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -290,34 +290,29 @@ const Contenu = ({
       )}
 
       {faits.length > 0 && (
-        <section className="mt-10" aria-labelledby="titre-faits">
-          <h2 id="titre-faits" className="text-2xl font-bold tracking-tight md:text-3xl">
-            {t("wilayas.faitsMarquants")}
-          </h2>
-          <ul className={"mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4"}>
-            {faits.map((fait) => (
-              <li key={fait.donnee.slug}>
-                <Link
-                  to={routes.donnee(fait.donnee.slug)}
-                  className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-4 text-white shadow-sm transition-shadow hover:shadow-lg"
-                >
-                  <PhotoDonnee url={photos.get(fait.donnee.slug)} className="absolute inset-0 -z-10 h-full w-full transition-transform duration-500 group-hover:scale-105" />
-                  <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent" aria-hidden />
-                  <span className="absolute start-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold tabular-nums text-gray-900 shadow-sm">
-                    {t("wilayas.rangSur", { count: fait.rang, ordinal: true, total: NB_WILAYAS })}
-                  </span>
-                  <span className="text-3xl font-extrabold tabular-nums tracking-tight md:text-4xl">{formateur(langue).format(fait.nombre)}</span>
-                  <span className="font-semibold leading-snug">
-                    {titreDuFait(fait, langue)}
-                    {estimee(fait.donnee) && " "}
-                    {estimee(fait.donnee) && <span className="ms-1 text-xs font-normal text-white/80">({t("wilayas.estimes")})</span>}
-                  </span>
-                  <span className="mt-0.5 text-sm text-white/80">{t("wilayas.faitPart", { part: formateur(langue, { maximumFractionDigits: 1 }).format(fait.part) })}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <SectionCarrousel id="titre-faits" titre={t("wilayas.faitsMarquants")} className="mt-10" grille="md:grid-cols-4">
+          {faits.map((fait) => (
+            <li key={fait.donnee.slug} className="w-[62%] shrink-0 snap-start md:w-auto">
+              <Link
+                to={routes.donnee(fait.donnee.slug)}
+                className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-4 text-white shadow-sm transition-shadow hover:shadow-lg"
+              >
+                <PhotoDonnee url={photos.get(fait.donnee.slug)} className="absolute inset-0 -z-10 h-full w-full transition-transform duration-500 group-hover:scale-105" />
+                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent" aria-hidden />
+                <span className="absolute start-3 top-3 rounded-full bg-white px-2.5 py-1 text-xs font-bold tabular-nums text-gray-900 shadow-sm">
+                  {t("wilayas.rangSur", { count: fait.rang, ordinal: true, total: NB_WILAYAS })}
+                </span>
+                <span className="text-3xl font-extrabold tabular-nums tracking-tight md:text-4xl">{formateur(langue).format(fait.nombre)}</span>
+                <span className="font-semibold leading-snug">
+                  {titreDuFait(fait, langue)}
+                  {estimee(fait.donnee) && " "}
+                  {estimee(fait.donnee) && <span className="ms-1 text-xs font-normal text-white/80">({t("wilayas.estimes")})</span>}
+                </span>
+                <span className="mt-0.5 text-sm text-white/80">{t("wilayas.faitPart", { part: formateur(langue, { maximumFractionDigits: 1 }).format(fait.part) })}</span>
+              </Link>
+            </li>
+          ))}
+        </SectionCarrousel>
       )}
 
       <ClimatWilaya code={code} nom={nom} />
