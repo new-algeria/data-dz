@@ -2154,7 +2154,6 @@
     "sousTitre": "اختر ولايتك: مدارس، صيدليات، مكتبات، محطات… كل ما تعرفه data-dz عنها، ومرتبتها بين الولايات الـ69.",
     "metaTitre": "{{nom}} بالأرقام: مدارس، صحة، خدمات - data-dz",
     "metaDescription": "ما تقوله البيانات المفتوحة عن ولاية {{nom}}: السكان، المدارس، الصيدليات، المكتبات، المحطات… ومرتبتها بين ولايات الجزائر الـ69.",
-    "accroche": "ما تقوله بيانات data-dz المفتوحة عن {{nom}}، ومرتبتها بين الولايات الـ69.",
     "filAriane": "مسار التنقل",
     "carteLibelle": "خريطة ولايات الجزائر الـ69",
     "carteAide": "انقر على ولاية لعرض أرقامها.",
@@ -2166,11 +2165,9 @@
     "habitantsCourt": "{{valeur}} نسمة",
     "rangSur_ordinal_other": "{{count}} / {{total}}",
     "rangCourt_ordinal_other": "{{count}}",
-    "partPopulation": "{{part}}٪ من سكان البلاد",
     "partager": "شارك ولايتي",
     "lienCopie": "تم نسخ الرابط: أرسله لأصدقائك!",
     "faitsMarquants": "إحصاءات بارزة",
-    "faitDetail": "{{nombre}} على الخريطة، أي {{part}}٪ من البلاد",
     "essentiel": "أهم الأرقام في {{nom}}",
     "estimes": "تقديري",
     "pour100k": "{{valeur}} لكل 100 ألف نسمة (المعدل الوطني: {{national}})",
@@ -2221,7 +2218,37 @@
       "zoomEntier": "عرض كل الجزائر",
       "credits": "حقوق الصور (ويكيميديا كومنز، مقصوصة)"
     },
-    "creditSatellite": "صورة فضائية: Sentinel-2 cloudless 2016 من EOX IT Services (بيانات Copernicus Sentinel معدّلة)، CC BY 4.0"
+    "creditSatellite": "صورة فضائية: Sentinel-2 cloudless 2016 من EOX IT Services (بيانات Copernicus Sentinel معدّلة)، CC BY 4.0",
+    "specialites": {
+      "titre": "ما يميز {{nom}}",
+      "source": "المصدر: {{nom}}"
+    },
+    "climat": {
+      "titre": "المناخ هنا",
+      "graphique": "شهرا بشهر، من الليل إلى ما بعد الظهر",
+      "mois": "{{mois}}: {{nuit}} درجة ليلا، {{jour}} درجة بعد الظهر",
+      "chaud": "الأكثر حرا",
+      "chaudDetail": "بعد ظهر يوم من شهر {{mois}}",
+      "froid": "الأكثر بردا",
+      "froidDetail": "ليلة من شهر {{mois}}",
+      "mer": "البحر صيفا",
+      "merDetail": "على السطح، في عرض البحر",
+      "soleil": "الشمس",
+      "soleilDetail": "في السنة من لوح شمسي بقدرة 1 كيلوواط",
+      "pluie": "المطر",
+      "pluieDetail": "في السنة",
+      "sommet": "أعلى نقطة",
+      "sommetDetail": "بلدية {{commune}}",
+      "iftar": "أول إفطار {{annee}}",
+      "iftarApres": "بعد الجزائر العاصمة بـ {{minutes}} د",
+      "iftarAvant": "قبل الجزائر العاصمة بـ {{minutes}} د",
+      "iftarDate": "متوقع يوم {{date}}",
+      "iftarMeme": "في نفس توقيت الجزائر العاصمة",
+      "note": "متوسطات تقديرية في مقر الولاية، 1991–2020 لدرجات الحرارة. الإفطار: تاريخ متوقع وحساب تقريبي، يُؤكَّد بالرزنامة الرسمية."
+    },
+    "faitPart": "{{part}} % من البلاد",
+    "rangPopulation_ordinal_other": "المرتبة {{count}} من {{total}} في عدد السكان",
+    "nonRecenses": "لا مكان مسجل: {{liste}}."
   },
   "ia": {
     "libelle": "DjazAI",

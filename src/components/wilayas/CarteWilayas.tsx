@@ -155,7 +155,7 @@ export const CarteWilayas = memo(({ surbrillance, lien, nom, className }: CarteW
   return (
     <figure className={cn("w-full", className)}>
       <div className="relative">
-        <svg viewBox={`0 0 ${LARGEUR_CARTE} ${hauteur}`} className="h-auto w-full" role={lien ? "group" : "img"} aria-label={t("wilayas.carteLibelle")}>
+        <svg viewBox={`0 0 ${LARGEUR_CARTE} ${hauteur}`} className="h-auto w-full overflow-visible" role={lien ? "group" : "img"} aria-label={t("wilayas.carteLibelle")}>
           <Couches chemins={trace.chemins} hauteur={hauteur} id={id} choisie={choisie} lien={lien} nom={nom} principale repere={petite} />
         </svg>
         {/* Médaillon : la petite wilaya et ses voisines, agrandies, dans le coin vide du sud-ouest (à gauche aussi en arabe : le coin opposé est occupé). */}

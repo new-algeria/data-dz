@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fichiersWilaya, lirePhotosCommons, photoSimple, texteSansHtml, urlPageFichier, urlVignette } from "./photos-wilayas";
+import { fichiersDejaMontres } from "./specialites-wilayas";
 
 describe("photos des wilayas", () => {
   it("a des photos pour presque toutes les wilayas, 4 au plus", () => {
@@ -8,6 +9,14 @@ describe("photos des wilayas", () => {
     expect(avecPhotos.length).toBeGreaterThanOrEqual(60);
     expect(codes.every((code) => fichiersWilaya(code).length <= 4)).toBe(true);
     expect(fichiersWilaya("99")).toEqual([]);
+  });
+
+  it("ne répète pas en bas une photo déjà montrée en en-tête ou sur une carte", () => {
+    for (let i = 1; i <= 69; i++) {
+      const code = String(i).padStart(2, "0");
+      const montres = fichiersDejaMontres(code);
+      expect(fichiersWilaya(code).filter((fichier) => montres.includes(fichier)), code).toEqual([]);
+    }
   });
 
   it("construit les adresses Commons des fichiers", () => {

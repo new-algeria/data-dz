@@ -50,15 +50,15 @@ const SOURCES_ESTIMEES = new Set(["openstreetmap", "osm"]);
 export const DONNEES_ESSENTIELLES = [
   "ecoles",
   "pharmacies",
-  "cliniques",
   "sante",
   "mosquees",
   "bibliotheques",
   "enseignement-superieur",
-  "formation-professionnelle",
-  "gas-stations",
-  "banques",
   "sports",
+  "gas-stations",
+  "cliniques",
+  "formation-professionnelle",
+  "banques",
   "culture",
 ] as const;
 

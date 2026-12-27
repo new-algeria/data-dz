@@ -1,0 +1,2747 @@
+{
+  "01": [
+    {
+      "id": "foggara",
+      "titre": {
+        "fr": "Les foggaras",
+        "en": "The foggaras",
+        "ar": "الفقارة"
+      },
+      "texte": {
+        "fr": "Des galeries creusées sous le sable qui amènent l'eau jusqu'aux palmeraies. Le savoir de ceux qui la mesurent et la partagent est inscrit à l'UNESCO.",
+        "en": "Tunnels dug under the sand that carry water to the palm groves. The know-how of those who measure and share it is listed by UNESCO.",
+        "ar": "أنفاق محفورة تحت الرمال توصل الماء إلى الواحات. ومعارف من يكيلون الماء ويقسمونه مدرجة لدى اليونسكو."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Foggara"
+      },
+      "photo": null
+    },
+    {
+      "id": "manuscrits-tamentit",
+      "titre": {
+        "fr": "Les manuscrits de Tamentit",
+        "en": "The manuscripts of Tamentit",
+        "ar": "مخطوطات تمنطيط"
+      },
+      "texte": {
+        "fr": "Dans le vieux ksar de Tamentit, au cœur du Touat, la bibliothèque El-Bikriya garde plus de 3 000 manuscrits.",
+        "en": "In the old ksar of Tamentit, in the heart of Touat, the El-Bikriya library keeps more than 3,000 manuscripts.",
+        "ar": "في قصر تمنطيط العتيق بقلب توات، تحفظ خزانة البكرية أكثر من 3000 مخطوط."
+      },
+      "source": {
+        "nom": "Algérie 360",
+        "url": "https://www.algerie360.com/khizana-el-bikriya-patrimoine-ancestral-temoignant-dun-essor-scientifique-touat/"
+      },
+      "photo": null
+    }
+  ],
+  "02": [
+    {
+      "id": "labyrinthe",
+      "titre": {
+        "fr": "Le labyrinthe de Chlef",
+        "en": "The Chlef labyrinth",
+        "ar": "متاهة الشلف"
+      },
+      "texte": {
+        "fr": "Le plus ancien labyrinthe d'église connu au monde vient d'ici : une mosaïque de la basilique de Saint-Réparatus, bâtie en 324.",
+        "en": "The oldest known church labyrinth in the world comes from here: a mosaic in the basilica of Saint Reparatus, built in 324.",
+        "ar": "أقدم متاهة كنسية معروفة في العالم أصلها من هنا: فسيفساء في بازيليكا القديس ريباراتوس المشيدة سنة 324."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Labyrinthe"
+      },
+      "photo": null
+    },
+    {
+      "id": "tenes",
+      "titre": {
+        "fr": "Le Vieux Ténès",
+        "en": "Old Ténès",
+        "ar": "تنس القديمة"
+      },
+      "texte": {
+        "fr": "Une médina fondée au IXe siècle par des Andalous. Sa mosquée Sidi Maïza est l'une des plus anciennes du pays.",
+        "en": "A medina founded in the 9th century by Andalusians. Its Sidi Maïza mosque is one of the oldest in the country.",
+        "ar": "مدينة عتيقة أسسها أندلسيون في القرن التاسع. ومسجدها سيدي معيزة من أقدم مساجد البلاد."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/T%C3%A9n%C3%A8s"
+      },
+      "photo": null
+    }
+  ],
+  "03": [
+    {
+      "id": "porte-desert",
+      "titre": {
+        "fr": "La porte du désert",
+        "en": "Gateway to the desert",
+        "ar": "بوابة الصحراء"
+      },
+      "texte": {
+        "fr": "C'est le surnom de Laghouat : l'Atlas saharien, la palmeraie et le désert s'y rejoignent.",
+        "en": "That is Laghouat's nickname: the Saharan Atlas, the palm grove and the desert all meet here.",
+        "ar": "هذا لقب الأغواط: هنا يلتقي الأطلس الصحراوي والواحة والصحراء."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Laghouat"
+      },
+      "photo": null
+    },
+    {
+      "id": "tidjaniya",
+      "titre": {
+        "fr": "Aïn Madhi, berceau de la Tidjaniya",
+        "en": "Aïn Madhi, birthplace of the Tijaniyya",
+        "ar": "عين ماضي، مهد التيجانية"
+      },
+      "texte": {
+        "fr": "Ahmed Tijani est né ici. La confrérie soufie qu'il a fondée est aujourd'hui suivie jusqu'au Sénégal.",
+        "en": "Ahmad al-Tijani was born here. The Sufi order he founded is now followed as far away as Senegal.",
+        "ar": "هنا وُلد أحمد التيجاني، مؤسس طريقة صوفية يمتد أتباعها اليوم حتى السنغال."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Tijaniyyah"
+      },
+      "photo": null
+    }
+  ],
+  "04": [
+    {
+      "id": "flamants",
+      "titre": {
+        "fr": "Les flamants roses",
+        "en": "The flamingos",
+        "ar": "طيور النحام الوردي"
+      },
+      "texte": {
+        "fr": "Les lacs salés de la wilaya sont protégés par la convention de Ramsar. Des flamants roses viennent y nicher.",
+        "en": "The wilaya's salt lakes are protected by the Ramsar Convention. Flamingos come here to nest.",
+        "ar": "بحيرات الولاية المالحة محمية باتفاقية رامسار، وتأتي إليها طيور النحام الوردي لتعشش."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Wilaya_d'Oum_El_Bouaghi"
+      },
+      "photo": null
+    },
+    {
+      "id": "sigus",
+      "titre": {
+        "fr": "Les dolmens de Sigus",
+        "en": "The dolmens of Sigus",
+        "ar": "دولمنات سيقوس"
+      },
+      "texte": {
+        "fr": "Une vaste nécropole de pierre, plus ancienne que l'arrivée des Romains.",
+        "en": "A vast stone necropolis, older than the arrival of the Romans.",
+        "ar": "مقبرة حجرية شاسعة، أقدم من وصول الرومان."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Sigus"
+      },
+      "photo": null
+    }
+  ],
+  "05": [
+    {
+      "id": "timgad",
+      "titre": {
+        "fr": "Timgad",
+        "en": "Timgad",
+        "ar": "تيمقاد"
+      },
+      "texte": {
+        "fr": "Une ville romaine fondée par Trajan en l'an 100, dans les Aurès. Elle est inscrite au patrimoine mondial depuis 1982.",
+        "en": "A Roman city founded by Trajan in the year 100, in the Aurès. It has been a World Heritage site since 1982.",
+        "ar": "مدينة رومانية أسسها تراجان سنة 100 في الأوراس، وهي مدرجة في التراث العالمي منذ 1982."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Timgad"
+      },
+      "photo": null
+    },
+    {
+      "id": "medracen",
+      "titre": {
+        "fr": "Le Medracen",
+        "en": "The Medracen",
+        "ar": "إمدغاسن"
+      },
+      "texte": {
+        "fr": "Un mausolée royal numide de 59 mètres de diamètre, bâti environ 300 ans avant notre ère.",
+        "en": "A Numidian royal mausoleum 59 metres across, built around 300 BC.",
+        "ar": "ضريح ملكي نوميدي قطره 59 مترا، بُني نحو 300 سنة قبل الميلاد."
+      },
+      "source": {
+        "nom": "UNESCO",
+        "url": "https://whc.unesco.org/fr/listesindicatives/6832/"
+      },
+      "photo": null
+    }
+  ],
+  "06": [
+    {
+      "id": "bougie",
+      "titre": {
+        "fr": "Le mot « bougie »",
+        "en": "The word “bougie”",
+        "ar": "كلمة « بوجي »"
+      },
+      "texte": {
+        "fr": "Sa cire d'abeille était si réputée en Europe que les Français ont donné le nom de la ville aux chandelles.",
+        "en": "Its beeswax was so famous in Europe that the French named candles, “bougies”, after the town.",
+        "ar": "كان شمع نحلها مشهورا في أوروبا حتى سمى الفرنسيون الشمعة « بوجي » على اسم المدينة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/B%C3%A9ja%C3%AFa"
+      },
+      "photo": null
+    },
+    {
+      "id": "fibonacci",
+      "titre": {
+        "fr": "Fibonacci est passé par ici",
+        "en": "Fibonacci was here",
+        "ar": "فيبوناتشي مر من هنا"
+      },
+      "texte": {
+        "fr": "Le mathématicien italien a étudié à Béjaïa au Moyen Âge. La ville a aidé à faire connaître les chiffres arabes en Europe.",
+        "en": "The Italian mathematician studied in Béjaïa in the Middle Ages. The town helped spread Arabic numerals in Europe.",
+        "ar": "درس الرياضي الإيطالي في بجاية في العصور الوسطى، وساهمت المدينة في نشر الأرقام العربية في أوروبا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/B%C3%A9ja%C3%AFa"
+      },
+      "photo": null
+    }
+  ],
+  "07": [
+    {
+      "id": "deglet-nour",
+      "titre": {
+        "fr": "La deglet nour de Tolga",
+        "en": "Tolga's Deglet Nour dates",
+        "ar": "دقلة نور طولقة"
+      },
+      "texte": {
+        "fr": "La « datte de lumière », blonde et presque transparente. Celle de Tolga a sa propre indication géographique depuis 2016.",
+        "en": "The “date of light”, golden and almost see-through. Tolga's has had its own geographical indication since 2016.",
+        "ar": "تمرة ذهبية تكاد تكون شفافة. ولدقلة نور طولقة مؤشر جغرافي خاص بها منذ 2016."
+      },
+      "source": {
+        "nom": "OMPI",
+        "url": "https://www.wipo.int/fr/web/office-algeria/w/news/2024/valorisation-de-la-datte-deglet-nour-de-tolga-"
+      },
+      "photo": null
+    },
+    {
+      "id": "hammam-salihine",
+      "titre": {
+        "fr": "Hammam Salihine",
+        "en": "Hammam Salihine",
+        "ar": "حمام الصالحين"
+      },
+      "texte": {
+        "fr": "Une source d'eau chaude à plus de 40 °C, à quelques kilomètres de Biskra, connue depuis l'époque romaine.",
+        "en": "A hot spring at over 40 °C, a few kilometres from Biskra, known since Roman times.",
+        "ar": "منبع ماء ساخن تتجاوز حرارته 40 درجة، على بعد كيلومترات من بسكرة، معروف منذ العهد الروماني."
+      },
+      "source": {
+        "nom": "Zoom Algérie",
+        "url": "https://zoomalgerie.com/la-ville-de-biskra-en-algerie/"
+      },
+      "photo": null
+    }
+  ],
+  "08": [
+    {
+      "id": "taghit",
+      "titre": {
+        "fr": "Taghit",
+        "en": "Taghit",
+        "ar": "تاغيت"
+      },
+      "texte": {
+        "fr": "Une palmeraie de plus de 20 km au pied des dunes du Grand Erg occidental, avec des gravures rupestres tout près.",
+        "en": "A palm grove more than 20 km long at the foot of the Great Western Erg dunes, with rock engravings nearby.",
+        "ar": "واحة نخيل طولها أكثر من 20 كلم عند سفح كثبان العرق الغربي الكبير، وبالقرب منها نقوش صخرية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Taghit"
+      },
+      "photo": null
+    },
+    {
+      "id": "hasna-el-becharia",
+      "titre": {
+        "fr": "Hasna El Becharia",
+        "en": "Hasna El Becharia",
+        "ar": "حسناء البشارية"
+      },
+      "texte": {
+        "fr": "Première femme à jouer du guembri, elle a donné des concerts jusqu'en France et en Égypte. Un film lui est consacré : La Rockeuse du désert.",
+        "en": "The first woman to play the guembri, she gave concerts as far away as France and Egypt. A film tells her story: The Desert Rocker.",
+        "ar": "أول امرأة تعزف على القمبري، وأحيت حفلات وصلت إلى فرنسا ومصر. وقد خُصص لها فيلم وثائقي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Hasna_El-Bacharia"
+      },
+      "photo": null
+    }
+  ],
+  "09": [
+    {
+      "id": "roses",
+      "titre": {
+        "fr": "La ville des Roses",
+        "en": "The city of roses",
+        "ar": "مدينة الورود"
+      },
+      "texte": {
+        "fr": "C'est le surnom de Blida, au pied de l'Atlas. Un téléphérique monte de la ville vers Chréa.",
+        "en": "That is Blida's nickname, at the foot of the Atlas. A cable car climbs from the town to Chréa.",
+        "ar": "هذا لقب البليدة عند سفح الأطلس، ومنها يصعد التلفريك نحو الشريعة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Blida"
+      },
+      "photo": null
+    },
+    {
+      "id": "chrea",
+      "titre": {
+        "fr": "Les cèdres de Chréa",
+        "en": "The cedars of Chréa",
+        "ar": "أرز الشريعة"
+      },
+      "texte": {
+        "fr": "Des forêts de cèdres centenaires et une station de sports d'hiver, à une cinquantaine de kilomètres d'Alger.",
+        "en": "Forests of century-old cedars and a winter sports resort, about fifty kilometres from Algiers.",
+        "ar": "غابات من الأرز المعمّر ومحطة للرياضات الشتوية، على بعد نحو خمسين كيلومترا من العاصمة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Parc_national_de_Chr%C3%A9a"
+      },
+      "photo": null
+    }
+  ],
+  "10": [
+    {
+      "id": "tikjda",
+      "titre": {
+        "fr": "Tikjda",
+        "en": "Tikjda",
+        "ar": "تيكجدة"
+      },
+      "texte": {
+        "fr": "À 1 478 m, sur le versant sud du Djurdjura : la neige l'hiver, les randonnées l'été.",
+        "en": "At 1,478 m, on the southern side of the Djurdjura: snow in winter, hiking in summer.",
+        "ar": "على ارتفاع 1478 مترا في السفح الجنوبي لجرجرة: ثلج في الشتاء ونزهات جبلية في الصيف."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tikjda"
+      },
+      "photo": null
+    },
+    {
+      "id": "lalla-khedidja",
+      "titre": {
+        "fr": "Lalla Khedidja",
+        "en": "Lalla Khedidja",
+        "ar": "لالة خديجة"
+      },
+      "texte": {
+        "fr": "À 2 308 m, le point culminant du Djurdjura et de tout l'Atlas tellien.",
+        "en": "At 2,308 m, the highest point of the Djurdjura and of the whole Tell Atlas.",
+        "ar": "على ارتفاع 2308 أمتار، أعلى قمة في جرجرة وفي الأطلس التلي كله."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Lalla_Khedidja"
+      },
+      "photo": null
+    }
+  ],
+  "11": [
+    {
+      "id": "imzad",
+      "titre": {
+        "fr": "L'imzad",
+        "en": "The imzad",
+        "ar": "الإمزاد"
+      },
+      "texte": {
+        "fr": "Le violon touareg à une seule corde, joué uniquement par les femmes. Il est inscrit au patrimoine de l'UNESCO depuis 2013.",
+        "en": "The single-string Tuareg fiddle, played only by women. It has been on UNESCO's heritage list since 2013.",
+        "ar": "كمان الطوارق ذو الوتر الواحد، لا تعزف عليه إلا النساء. مدرج في تراث اليونسكو منذ 2013."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Imzad"
+      },
+      "photo": null
+    },
+    {
+      "id": "assekrem",
+      "titre": {
+        "fr": "L'Assekrem",
+        "en": "Assekrem",
+        "ar": "الأسكرام"
+      },
+      "texte": {
+        "fr": "Un plateau du Hoggar à près de 2 780 m, connu pour sa vue sur les pics volcaniques.",
+        "en": "A Hoggar plateau at about 2,780 m, known for its view over the volcanic peaks.",
+        "ar": "هضبة في الهقار على ارتفاع نحو 2780 مترا، مشهورة بإطلالتها على القمم البركانية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Assekrem"
+      },
+      "photo": null
+    }
+  ],
+  "12": [
+    {
+      "id": "caracalla",
+      "titre": {
+        "fr": "L'arc de Caracalla",
+        "en": "The Arch of Caracalla",
+        "ar": "قوس كركلا"
+      },
+      "texte": {
+        "fr": "Un arc de triomphe romain construit en 213, toujours debout. Les Anciens appelaient Tébessa la ville « aux cent portes ».",
+        "en": "A Roman triumphal arch built in 213, still standing. The ancients called Tébessa the city “of a hundred gates”.",
+        "ar": "قوس نصر روماني بني سنة 213 ولا يزال قائما. وكان القدماء يسمون تبسة المدينة « ذات المئة باب »."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/T%C3%A9bessa"
+      },
+      "photo": null
+    },
+    {
+      "id": "basilique",
+      "titre": {
+        "fr": "La basilique de Tébessa",
+        "en": "The basilica of Tébessa",
+        "ar": "بازيليكا تبسة"
+      },
+      "texte": {
+        "fr": "L'un des plus grands vestiges de basilique romaine d'Afrique du Nord, dédié à sainte Crispine, une Numide.",
+        "en": "One of the largest remains of a Roman basilica in North Africa, dedicated to Saint Crispina, a Numidian woman.",
+        "ar": "من أكبر بقايا البازيليكات الرومانية في شمال إفريقيا، مكرّسة للقديسة النوميدية كريسبينا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Tebessa_Basilica"
+      },
+      "photo": null
+    }
+  ],
+  "13": [
+    {
+      "id": "chedda",
+      "titre": {
+        "fr": "La chedda",
+        "en": "The chedda",
+        "ar": "الشدة"
+      },
+      "texte": {
+        "fr": "La tenue de mariée de Tlemcen, en velours et fils d'or, couverte de perles. Elle est inscrite au patrimoine de l'UNESCO depuis 2012.",
+        "en": "Tlemcen's bridal outfit, in velvet and gold thread, covered in pearls. On UNESCO's heritage list since 2012.",
+        "ar": "لباس العروس التلمسانية، من القطيفة وخيوط الذهب ومغطى باللؤلؤ. مدرج في تراث اليونسكو منذ 2012."
+      },
+      "source": {
+        "nom": "UNESCO",
+        "url": "https://ich.unesco.org/fr/RL/les-rites-et-les-savoir-faire-artisanaux-associes-a-la-tradition-du-costume-nuptial-de-tlemcen-00668"
+      },
+      "photo": {
+        "fichier": "Chedda de Tlemcen.jpg",
+        "cadrage": "center 12%",
+        "image": "/photos-wilayas/grandes/13-chedda.webp",
+        "auteur": "Dezedien",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Chedda_de_Tlemcen.jpg"
+      }
+    },
+    {
+      "id": "mansourah",
+      "titre": {
+        "fr": "Mansourah",
+        "en": "Mansourah",
+        "ar": "المنصورة"
+      },
+      "texte": {
+        "fr": "Une ville construite par les Mérinides pendant le long siège de Tlemcen, à partir de 1299. Il en reste un minaret d'environ 38 mètres.",
+        "en": "A city the Marinids built during the long siege of Tlemcen, from 1299. A minaret of about 38 metres still stands.",
+        "ar": "مدينة بناها المرينيون أثناء حصار تلمسان الطويل ابتداءً من 1299. بقيت منها مئذنة ارتفاعها نحو 38 مترا."
+      },
+      "source": {
+        "nom": "Archnet",
+        "url": "https://archnet.org/sites/9168"
+      },
+      "photo": {
+        "fichier": "Mansourah Tlemcen.jpg",
+        "image": "/photos-wilayas/grandes/13-mansourah.webp",
+        "auteur": "Kamila ould larbi",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Mansourah_Tlemcen.jpg"
+      }
+    }
+  ],
+  "14": [
+    {
+      "id": "ibn-khaldoun",
+      "titre": {
+        "fr": "Ibn Khaldoun",
+        "en": "Ibn Khaldun",
+        "ar": "ابن خلدون"
+      },
+      "texte": {
+        "fr": "C'est près de Frenda, dans le calme, que le grand historien a écrit la Muqaddima.",
+        "en": "It was near Frenda, in peace and quiet, that the great historian wrote the Muqaddimah.",
+        "ar": "بالقرب من فرندة، في هدوئها، كتب المؤرخ الكبير « المقدمة »."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Frenda"
+      },
+      "photo": null
+    },
+    {
+      "id": "djeddars",
+      "titre": {
+        "fr": "Les djeddars",
+        "en": "The djeddars",
+        "ar": "الأجدار"
+      },
+      "texte": {
+        "fr": "Treize grands tombeaux berbères en forme de pyramide à gradins, bâtis entre le IVe et le VIIe siècle.",
+        "en": "Thirteen great Berber tombs shaped like stepped pyramids, built between the 4th and 7th centuries.",
+        "ar": "ثلاثة عشر ضريحا أمازيغيا كبيرا على شكل أهرامات مدرجة، بنيت بين القرنين الرابع والسابع."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Djeddars"
+      },
+      "photo": null
+    }
+  ],
+  "15": [
+    {
+      "id": "beni-yenni",
+      "titre": {
+        "fr": "Les bijoux de Beni Yenni",
+        "en": "Beni Yenni jewellery",
+        "ar": "حلي بني يني"
+      },
+      "texte": {
+        "fr": "De l'argent, du corail et de l'émail bleu, vert et jaune : les bijoutiers de ce village travaillent encore à la main.",
+        "en": "Silver, coral and blue, green and yellow enamel: the jewellers of this village still work by hand.",
+        "ar": "فضة ومرجان ومينا زرقاء وخضراء وصفراء: صاغة هذه القرية ما زالوا يعملون باليد."
+      },
+      "source": {
+        "nom": "Algérie Eco",
+        "url": "https://algerie-eco.com/2025/08/05/de-lopulence-a-lelegance-contemporaine-le-bijou-dath-yenni-se-reinvente-sans-perdre-son-ame/"
+      },
+      "photo": null
+    },
+    {
+      "id": "djurdjura",
+      "titre": {
+        "fr": "Le Djurdjura",
+        "en": "The Djurdjura",
+        "ar": "جرجرة"
+      },
+      "texte": {
+        "fr": "Une montagne enneigée l'hiver, où vivent les singes magots. Son parc national est une réserve de biosphère de l'UNESCO depuis 1997.",
+        "en": "A mountain range, snowy in winter, home to Barbary macaques. Its national park has been a UNESCO biosphere reserve since 1997.",
+        "ar": "جبال تكسوها الثلوج شتاءً وتعيش فيها قردة الماغو. حظيرتها الوطنية محمية محيط حيوي لليونسكو منذ 1997."
+      },
+      "source": {
+        "nom": "UNESCO",
+        "url": "https://whc.unesco.org/fr/listesindicatives/6837/"
+      },
+      "photo": {
+        "fichier": "Lalla Khedidja.jpg",
+        "image": "/photos-wilayas/grandes/15-djurdjura.webp",
+        "auteur": "Hamza08eight",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Lalla_Khedidja.jpg"
+      }
+    }
+  ],
+  "16": [
+    {
+      "id": "casbah",
+      "titre": {
+        "fr": "La Casbah",
+        "en": "The Casbah",
+        "ar": "القصبة"
+      },
+      "texte": {
+        "fr": "La vieille ville d'Alger, avec ses ruelles et ses terrasses face à la mer. Elle est au patrimoine mondial depuis 1992.",
+        "en": "The old town of Algiers, with its alleys and terraces facing the sea. A World Heritage site since 1992.",
+        "ar": "المدينة العتيقة للجزائر العاصمة بأزقتها وسطوحها المطلة على البحر، مدرجة في التراث العالمي منذ 1992."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Casbah_d'Alger"
+      },
+      "photo": {
+        "fichier": "Terrasse casbah alger.jpg",
+        "image": "/photos-wilayas/grandes/16-casbah.webp",
+        "auteur": "Yves Jalabert",
+        "licence": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Terrasse_casbah_alger.jpg"
+      }
+    },
+    {
+      "id": "jardin-essai",
+      "titre": {
+        "fr": "Le Jardin d'Essai du Hamma",
+        "en": "The Hamma Test Garden",
+        "ar": "حديقة التجارب بالحامة"
+      },
+      "texte": {
+        "fr": "Un jardin botanique créé en 1832, face à la mer. Une partie du film Tarzan de 1932 y a été tournée.",
+        "en": "A botanical garden created in 1832, facing the sea. Part of the 1932 film Tarzan was shot there.",
+        "ar": "حديقة نباتية أُنشئت سنة 1832 قبالة البحر، وصُوّر فيها جزء من فيلم طرزان لسنة 1932."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Jardin_d%27essai_du_Hamma"
+      },
+      "photo": {
+        "fichier": "Jardin d'essai du Hamma, Alger , Algérie.jpg",
+        "image": "/photos-wilayas/grandes/16-jardin-essai.webp",
+        "auteur": "Sabi sabrwina",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Jardin_d'essai_du_Hamma,_Alger_,_Alg%C3%A9rie.jpg"
+      }
+    },
+    {
+      "id": "el-anka",
+      "titre": {
+        "fr": "El Hadj M'Hamed El Anka",
+        "en": "El Hadj M'Hamed El Anka",
+        "ar": "الحاج محمد العنقى"
+      },
+      "texte": {
+        "fr": "Né à la Casbah en 1907, il est considéré comme le père du chaâbi, la musique populaire d'Alger.",
+        "en": "Born in the Casbah in 1907, he is regarded as the father of chaabi, the popular music of Algiers.",
+        "ar": "وُلد في القصبة سنة 1907، ويُعد أبا الشعبي، موسيقى العاصمة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/El_Hadj_M%27Hamed_El_Anka"
+      },
+      "photo": {
+        "fichier": "El Hadj M'hamed El Anka.jpg",
+        "image": "/photos-wilayas/grandes/16-el-anka.webp",
+        "auteur": "Anonyme, 1955",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:El_Hadj_M'hamed_El_Anka.jpg"
+      }
+    },
+    {
+      "id": "djamaa-el-djazair",
+      "titre": {
+        "fr": "Djamaa El Djazaïr",
+        "en": "Djamaa El Djazaïr",
+        "ar": "جامع الجزائر"
+      },
+      "texte": {
+        "fr": "Son minaret de 265 mètres est le plus haut du monde.",
+        "en": "Its 265-metre minaret is the tallest in the world.",
+        "ar": "مئذنته التي يبلغ علوها 265 مترا هي الأعلى في العالم."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Djamaa_el_Djaza%C3%AFr"
+      },
+      "photo": {
+        "fichier": "Djamaâ El Djazaïr – The Great Mosque of Algiers 11.jpg",
+        "image": "/photos-wilayas/grandes/16-djamaa-el-djazair.webp",
+        "auteur": "Rachid Hamatou",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Djama%C3%A2_El_Djaza%C3%AFr_%E2%80%93_The_Great_Mosque_of_Algiers_11.jpg"
+      }
+    }
+  ],
+  "17": [
+    {
+      "id": "amoureux",
+      "titre": {
+        "fr": "Les Amoureux timides",
+        "en": "The Shy Lovers",
+        "ar": "العاشقان الخجولان"
+      },
+      "texte": {
+        "fr": "Une gravure préhistorique d'Aïn Naga : un homme et une femme, côte à côte, gravés dans la roche.",
+        "en": "A prehistoric engraving at Aïn Naga: a man and a woman, side by side, carved into the rock.",
+        "ar": "نقش من ما قبل التاريخ في عين الناقة: رجل وامرأة جنبا إلى جنب محفوران في الصخر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Gravures_rupestres_de_la_r%C3%A9gion_de_Djelfa"
+      },
+      "photo": null
+    },
+    {
+      "id": "mouton",
+      "titre": {
+        "fr": "Le mouton de Djelfa",
+        "en": "Djelfa lamb",
+        "ar": "خروف الجلفة"
+      },
+      "texte": {
+        "fr": "La wilaya est connue dans tout le pays pour la qualité de son mouton, élevé dans la steppe.",
+        "en": "The wilaya is known across the country for the quality of its lamb, raised on the steppe.",
+        "ar": "الولاية معروفة في كل البلاد بجودة خروفها الذي يرعى في السهوب."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Wilaya_de_Djelfa"
+      },
+      "photo": null
+    }
+  ],
+  "18": [
+    {
+      "id": "grottes",
+      "titre": {
+        "fr": "Les Grottes merveilleuses",
+        "en": "The Marvellous Caves",
+        "ar": "الكهوف العجيبة"
+      },
+      "texte": {
+        "fr": "Des stalactites de toutes les formes, découvertes en 1917 à Ziama Mansouriah, au bord de la corniche.",
+        "en": "Stalactites of every shape, discovered in 1917 at Ziama Mansouriah, along the coast road.",
+        "ar": "صواعد ونوازل بكل الأشكال، اكتشفت سنة 1917 في زيامة منصورية على حافة الكورنيش."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Grottes_merveilleuses"
+      },
+      "photo": null
+    },
+    {
+      "id": "sittelle",
+      "titre": {
+        "fr": "La sittelle kabyle",
+        "en": "The Algerian nuthatch",
+        "ar": "كاسر الجوز القبائلي"
+      },
+      "texte": {
+        "fr": "Le seul oiseau qui ne vit qu'en Algérie. Découvert en 1975, on le trouve aussi dans les forêts de Jijel.",
+        "en": "The only bird that lives nowhere but Algeria. Discovered in 1975, it is also found in the forests of Jijel.",
+        "ar": "الطائر الوحيد الذي لا يعيش إلا في الجزائر. اكتُشف سنة 1975، ويوجد أيضا في غابات جيجل."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Sittelle_kabyle"
+      },
+      "photo": null
+    }
+  ],
+  "19": [
+    {
+      "id": "ain-fouara",
+      "titre": {
+        "fr": "Aïn El Fouara",
+        "en": "Aïn El Fouara",
+        "ar": "عين الفوارة"
+      },
+      "texte": {
+        "fr": "La fontaine du centre-ville, sculptée par Francis de Saint-Vidal en 1898. C'est le rendez-vous des Sétifiens.",
+        "en": "The fountain in the town centre, sculpted by Francis de Saint-Vidal in 1898. It is where people of Sétif meet.",
+        "ar": "نافورة وسط المدينة، نحتها فرانسيس دو سان فيدال سنة 1898، وهي ملتقى أهل سطيف."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/S%C3%A9tif"
+      },
+      "photo": null
+    },
+    {
+      "id": "djemila",
+      "titre": {
+        "fr": "Djémila",
+        "en": "Djémila",
+        "ar": "جميلة"
+      },
+      "texte": {
+        "fr": "L'antique Cuicul, une ville romaine construite en pleine montagne. Elle est classée au patrimoine mondial.",
+        "en": "Ancient Cuicul, a Roman town built high in the mountains. It is a World Heritage site.",
+        "ar": "كويكول القديمة، مدينة رومانية شيدت وسط الجبال، ومصنفة في التراث العالمي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Dj%C3%A9mila"
+      },
+      "photo": null
+    }
+  ],
+  "20": [
+    {
+      "id": "eaux",
+      "titre": {
+        "fr": "La ville des eaux",
+        "en": "The city of waters",
+        "ar": "مدينة المياه"
+      },
+      "texte": {
+        "fr": "C'est le surnom de Saïda, grâce à ses sources. Son eau minérale est connue dans toute l'Algérie depuis 1967.",
+        "en": "That is Saïda's nickname, thanks to its springs. Its mineral water has been known across Algeria since 1967.",
+        "ar": "هذا لقب سعيدة بفضل ينابيعها، ومياهها المعدنية معروفة في كل الجزائر منذ 1967."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Sa%C3%AFda_(Alg%C3%A9rie)"
+      },
+      "photo": null
+    },
+    {
+      "id": "mouloudia",
+      "titre": {
+        "fr": "Le Mouloudia de Saïda",
+        "en": "Mouloudia de Saïda",
+        "ar": "مولودية سعيدة"
+      },
+      "texte": {
+        "fr": "Vainqueur de la Coupe d'Algérie en 1965, une première pour un club de l'Ouest.",
+        "en": "Winner of the Algerian Cup in 1965, a first for a club from the west of the country.",
+        "ar": "فاز بكأس الجزائر سنة 1965، وكان أول ناد من الغرب يحرزها."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/MC_Sa%C3%AFda"
+      },
+      "photo": null
+    }
+  ],
+  "21": [
+    {
+      "id": "fraise",
+      "titre": {
+        "fr": "La fraise de Skikda",
+        "en": "The Skikda strawberry",
+        "ar": "فراولة سكيكدة"
+      },
+      "texte": {
+        "fr": "La spécialité de la région a sa propre fête, chaque année au mois de mai.",
+        "en": "The region's speciality has its own festival, every year in May.",
+        "ar": "لمنتوج المنطقة عيد خاص به كل سنة في شهر ماي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Skikda"
+      },
+      "photo": null
+    },
+    {
+      "id": "collo",
+      "titre": {
+        "fr": "Collo",
+        "en": "Collo",
+        "ar": "القل"
+      },
+      "texte": {
+        "fr": "Une plage de sable fin entre la presqu'île d'El Djerda et un massif couvert de forêts.",
+        "en": "A fine sandy beach between the El Djerda peninsula and a forested massif.",
+        "ar": "شاطئ من الرمل الناعم بين شبه جزيرة الجردة وكتلة جبلية تغطيها الغابات."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Collo"
+      },
+      "photo": null
+    }
+  ],
+  "22": [
+    {
+      "id": "raina-rai",
+      "titre": {
+        "fr": "Raïna Raï",
+        "en": "Raïna Raï",
+        "ar": "راينا راي"
+      },
+      "texte": {
+        "fr": "Un pionnier du raï « électrique », créé en 1980 par quatre musiciens de Sidi Bel Abbès.",
+        "en": "A pioneer of “electric” raï, formed in 1980 by four musicians from Sidi Bel Abbès.",
+        "ar": "من رواد الراي « الكهربائي »، أسسها سنة 1980 أربعة موسيقيين من سيدي بلعباس."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ra%C3%AFna_Ra%C3%AF"
+      },
+      "photo": null
+    },
+    {
+      "id": "rimitti",
+      "titre": {
+        "fr": "Cheikha Rimitti",
+        "en": "Cheikha Rimitti",
+        "ar": "الشيخة الريميتي"
+      },
+      "texte": {
+        "fr": "Née à Tessala en 1923, on l'appelle « la mère du raï moderne ».",
+        "en": "Born in Tessala in 1923, she is called “the mother of modern raï”.",
+        "ar": "وُلدت في تسالة سنة 1923، وتُلقب بـ«أم الراي الحديث»."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Cheikha_Rimitti"
+      },
+      "photo": null
+    }
+  ],
+  "23": [
+    {
+      "id": "hippone",
+      "titre": {
+        "fr": "Hippone",
+        "en": "Hippo Regius",
+        "ar": "هيبون"
+      },
+      "texte": {
+        "fr": "La ville antique où vécut saint Augustin, l'un des grands penseurs de l'Antiquité. Ses ruines sont au pied de la basilique.",
+        "en": "The ancient city where Saint Augustine lived, one of antiquity's great thinkers. Its ruins lie below the basilica.",
+        "ar": "المدينة القديمة التي عاش فيها القديس أوغسطين، أحد كبار مفكري العصور القديمة. آثارها عند سفح البازيليكا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Hippone"
+      },
+      "photo": null
+    },
+    {
+      "id": "sidi-bou-merouane",
+      "titre": {
+        "fr": "La mosquée Sidi Bou Merouane",
+        "en": "The Sidi Bou Merouane mosque",
+        "ar": "مسجد سيدي أبي مروان"
+      },
+      "texte": {
+        "fr": "Bâtie en 1033, à l'époque des Zirides, elle a près de mille ans.",
+        "en": "Built in 1033, in the time of the Zirids, it is almost a thousand years old.",
+        "ar": "بُني سنة 1033 في عهد الزيريين، وعمره يقارب ألف سنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Annaba"
+      },
+      "photo": null
+    }
+  ],
+  "24": [
+    {
+      "id": "meskhoutine",
+      "titre": {
+        "fr": "Hammam Meskhoutine",
+        "en": "Hammam Meskhoutine",
+        "ar": "حمام المسخوطين"
+      },
+      "texte": {
+        "fr": "Une eau à 97 °C qui a formé, au fil des millénaires, une grande cascade de calcaire coloré.",
+        "en": "Water at 97 °C that has built up, over thousands of years, a great waterfall of coloured limestone.",
+        "ar": "مياه حرارتها 97 درجة شكلت عبر آلاف السنين شلالا كبيرا من الكلس الملون."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Hammam_Meskhoutine"
+      },
+      "photo": null
+    },
+    {
+      "id": "theatre-romain",
+      "titre": {
+        "fr": "Le théâtre romain",
+        "en": "The Roman theatre",
+        "ar": "المسرح الروماني"
+      },
+      "texte": {
+        "fr": "Offert à la ville par une femme, Annia Aelia Restituta, il y a environ 1 800 ans. Il a été reconstruit au début du XXe siècle.",
+        "en": "A gift to the town from a woman, Annia Aelia Restituta, about 1,800 years ago. It was rebuilt in the early 20th century.",
+        "ar": "أهدته إلى المدينة امرأة هي أنيا إيليا ريستيتوتا قبل نحو 1800 سنة، وأُعيد بناؤه في بداية القرن العشرين."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Calama_(Numidia)"
+      },
+      "photo": null
+    }
+  ],
+  "25": [
+    {
+      "id": "ponts",
+      "titre": {
+        "fr": "La ville des ponts",
+        "en": "The city of bridges",
+        "ar": "مدينة الجسور"
+      },
+      "texte": {
+        "fr": "Perché à 175 mètres au-dessus des gorges du Rhummel, le pont Sidi M'Cid a été le plus haut du monde de 1912 à 1929.",
+        "en": "Hanging 175 metres above the Rhummel gorge, the Sidi M'Cid bridge was the highest in the world from 1912 to 1929.",
+        "ar": "على ارتفاع 175 مترا فوق وادي الرمال، كان جسر سيدي مسيد أعلى جسر في العالم من 1912 إلى 1929."
+      },
+      "source": {
+        "nom": "Structurae",
+        "url": "https://structurae.net/en/structures/sidi-m-cid-suspension-bridge"
+      },
+      "photo": null
+    },
+    {
+      "id": "malouf",
+      "titre": {
+        "fr": "Le malouf",
+        "en": "Malouf music",
+        "ar": "المالوف"
+      },
+      "texte": {
+        "fr": "La musique arabo-andalouse de Constantine, portée par Mohamed Tahar Fergani, « le rossignol de Constantine ».",
+        "en": "Constantine's Arab-Andalusian music, carried by Mohamed Tahar Fergani, “the nightingale of Constantine”.",
+        "ar": "الموسيقى العربية الأندلسية لقسنطينة، ومن أعلامها محمد الطاهر الفرقاني، «عندليب قسنطينة»."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Mohamed_Tahar_Fergani"
+      },
+      "photo": null
+    }
+  ],
+  "26": [
+    {
+      "id": "titteri",
+      "titre": {
+        "fr": "La capitale du Titteri",
+        "en": "Capital of the Titteri",
+        "ar": "عاصمة التيطري"
+      },
+      "texte": {
+        "fr": "Une ville refondée au Xe siècle, à 981 m d'altitude. L'émir Abdelkader a vécu dans son palais, Dar El Bey, devenu un musée.",
+        "en": "A town refounded in the 10th century, at 981 m. Emir Abdelkader lived in its palace, Dar El Bey, now a museum.",
+        "ar": "مدينة أعيد تأسيسها في القرن العاشر على ارتفاع 981 مترا. أقام الأمير عبد القادر في قصرها دار الباي الذي صار متحفا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/M%C3%A9d%C3%A9a"
+      },
+      "photo": null
+    },
+    {
+      "id": "bencheneb",
+      "titre": {
+        "fr": "Mohammed Bencheneb",
+        "en": "Mohammed Bencheneb",
+        "ar": "محمد بن أبي شنب"
+      },
+      "texte": {
+        "fr": "Né ici en 1869, ce professeur parlait au moins neuf langues, dont le persan, le turc et le latin.",
+        "en": "Born here in 1869, this professor knew at least nine languages, including Persian, Turkish and Latin.",
+        "ar": "وُلد هنا سنة 1869، وكان هذا الأستاذ يتقن تسع لغات على الأقل، منها الفارسية والتركية واللاتينية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Mohammed_Bencheneb"
+      },
+      "photo": null
+    }
+  ],
+  "27": [
+    {
+      "id": "musiques",
+      "titre": {
+        "fr": "La ville des festivals",
+        "en": "The festival town",
+        "ar": "مدينة المهرجانات"
+      },
+      "texte": {
+        "fr": "Théâtre, chaâbi, musique andalouse, Aïssaoua : Mostaganem a accueilli de nombreux festivals.",
+        "en": "Theatre, chaâbi, Andalusian music, Aïssaoua: Mostaganem has hosted many festivals.",
+        "ar": "مسرح وشعبي وموسيقى أندلسية وعيساوة: احتضنت مستغانم مهرجانات عديدة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Mostaganem"
+      },
+      "photo": null
+    },
+    {
+      "id": "ben-khlouf",
+      "titre": {
+        "fr": "Sidi Lakhdar Ben Khlouf",
+        "en": "Sidi Lakhdar Ben Khlouf",
+        "ar": "سيدي لخضر بن خلوف"
+      },
+      "texte": {
+        "fr": "Un grand poète du XVIe siècle, l'un des saints patrons de la région. Le chaâbi chante encore ses textes.",
+        "en": "A great 16th-century poet and one of the region's patron saints. Chaabi singers still perform his poems.",
+        "ar": "شاعر كبير من القرن السادس عشر ومن أولياء المنطقة. ما زال مطربو الشعبي يغنون قصائده."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Lakhdar_Ben_Khlouf"
+      },
+      "photo": null
+    }
+  ],
+  "28": [
+    {
+      "id": "kalaa",
+      "titre": {
+        "fr": "La Kalâa des Béni Hammad",
+        "en": "The Qal'a of Beni Hammad",
+        "ar": "قلعة بني حماد"
+      },
+      "texte": {
+        "fr": "La capitale des Hammadides, fondée en 1007 dans la montagne. Elle est au patrimoine mondial depuis 1980.",
+        "en": "The capital of the Hammadids, founded in 1007 in the mountains. A World Heritage site since 1980.",
+        "ar": "عاصمة الحماديين، أسست سنة 1007 في الجبال، ومدرجة في التراث العالمي منذ 1980."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Kal%C3%A2a_des_B%C3%A9ni_Hammad"
+      },
+      "photo": null
+    },
+    {
+      "id": "chott-hodna",
+      "titre": {
+        "fr": "Le chott El Hodna",
+        "en": "Chott El Hodna",
+        "ar": "شط الحضنة"
+      },
+      "texte": {
+        "fr": "Un immense lac salé, le deuxième du pays, où l'on compte 119 espèces d'oiseaux.",
+        "en": "A vast salt lake, the country's second largest, home to 119 species of birds.",
+        "ar": "بحيرة مالحة شاسعة، ثاني أكبر بحيرة في البلاد، تضم 119 نوعا من الطيور."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Chott_el_Hodna"
+      },
+      "photo": null
+    }
+  ],
+  "29": [
+    {
+      "id": "emir",
+      "titre": {
+        "fr": "L'émir Abdelkader",
+        "en": "Emir Abdelkader",
+        "ar": "الأمير عبد القادر"
+      },
+      "texte": {
+        "fr": "Né tout près, à El Guettana, il est choisi comme chef en 1832 et fait de Mascara sa capitale.",
+        "en": "Born nearby in El Guettana, he was chosen as leader in 1832 and made Mascara his capital.",
+        "ar": "ولد بالقرب من هنا في القيطنة، وبويع قائدا سنة 1832 وجعل من معسكر عاصمته."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Mascara_(Alg%C3%A9rie)"
+      },
+      "photo": null
+    },
+    {
+      "id": "tighennif",
+      "titre": {
+        "fr": "L'homme de Tighennif",
+        "en": "Tighennif man",
+        "ar": "إنسان تيغنيف"
+      },
+      "texte": {
+        "fr": "Près de Mascara, on a trouvé les plus anciens fossiles humains connus d'Afrique du Nord : environ un million d'années.",
+        "en": "Near Mascara, the oldest known human fossils in North Africa were found: about one million years old.",
+        "ar": "قرب معسكر، عُثر على أقدم الحفريات البشرية المعروفة في شمال إفريقيا: نحو مليون سنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tighennif_(site_acheul%C3%A9en)"
+      },
+      "photo": null
+    }
+  ],
+  "30": [
+    {
+      "id": "hassi-messaoud",
+      "titre": {
+        "fr": "Hassi Messaoud",
+        "en": "Hassi Messaoud",
+        "ar": "حاسي مسعود"
+      },
+      "texte": {
+        "fr": "Un simple puits dans le désert, devenu la ville du pétrole algérien après la découverte de 1956.",
+        "en": "A simple well in the desert that became Algeria's oil town after the discovery of 1956.",
+        "ar": "بئر بسيطة في الصحراء صارت مدينة النفط الجزائري بعد اكتشاف 1956."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Hassi_Messaoud"
+      },
+      "photo": null
+    },
+    {
+      "id": "sedrata",
+      "titre": {
+        "fr": "Sédrata",
+        "en": "Sedrata",
+        "ar": "سدراتة"
+      },
+      "texte": {
+        "fr": "À 14 km de la ville, une ancienne cité ibadite presque entièrement recouverte par le sable.",
+        "en": "14 km from the city, a former Ibadi town almost entirely covered by the sand.",
+        "ar": "على بعد 14 كلم من المدينة، مدينة إباضية قديمة غطتها الرمال كلها تقريبا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/S%C3%A9drata_(Ouargla)"
+      },
+      "photo": null
+    }
+  ],
+  "31": [
+    {
+      "id": "karantika",
+      "titre": {
+        "fr": "La karantika",
+        "en": "Karantika",
+        "ar": "الكارانتيكا"
+      },
+      "texte": {
+        "fr": "Un flan de farine de pois chiches cuit au four, servi chaud dans du pain avec du cumin et de la harissa. Son nom viendrait de l'espagnol « calentita », « bien chaude ».",
+        "en": "A baked chickpea-flour flan, served hot in bread with cumin and harissa. Its name is said to come from the Spanish “calentita”, “nice and hot”.",
+        "ar": "فطيرة من دقيق الحمص تُطهى في الفرن وتُقدَّم ساخنة في الخبز مع الكمون والهريسة. ويُقال إن اسمها من الكلمة الإسبانية «calentita» أي «ساخنة»."
+      },
+      "source": {
+        "nom": "Le Petit Journal d'Alger",
+        "url": "https://lepetitjournal.com/alger/saveurs-dalgerie-ces-mets-venus-dailleurs-episode-1-la-garantita-298670"
+      },
+      "photo": {
+        "fichier": "Karantika Algerian.jpg",
+        "cadrage": "center 70%",
+        "image": "/photos-wilayas/grandes/31-karantika.webp",
+        "auteur": "Plwnt",
+        "licence": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Karantika_Algerian.jpg"
+      }
+    },
+    {
+      "id": "rai",
+      "titre": {
+        "fr": "Le raï",
+        "en": "Raï music",
+        "ar": "الراي"
+      },
+      "texte": {
+        "fr": "La musique de l'Ouest algérien, inscrite au patrimoine de l'humanité par l'UNESCO en 2022. Son premier festival s'est tenu ici, en 1985.",
+        "en": "The music of western Algeria, on UNESCO's intangible heritage list since 2022. Its first festival was held here in 1985.",
+        "ar": "موسيقى الغرب الجزائري، أدرجتها اليونسكو في التراث الثقافي للإنسانية سنة 2022. وقد أُقيم أول مهرجان لها هنا سنة 1985."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Oran"
+      },
+      "photo": {
+        "fichier": "Cheb Khaled performed in Oran on July 5th 2011.jpg",
+        "cadrage": "center 20%",
+        "image": "/photos-wilayas/grandes/31-rai.webp",
+        "auteur": "Magharebia",
+        "licence": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Cheb_Khaled_performed_in_Oran_on_July_5th_2011.jpg"
+      }
+    },
+    {
+      "id": "santa-cruz",
+      "titre": {
+        "fr": "Santa Cruz",
+        "en": "Santa Cruz",
+        "ar": "سانتا كروز"
+      },
+      "texte": {
+        "fr": "Un fort espagnol et une chapelle perchés sur le mont Murdjadjo. De là-haut, on voit toute la ville, le port et la mer.",
+        "en": "A Spanish fort and a chapel perched on Mount Murdjadjo. From up there you see the whole city, the port and the sea.",
+        "ar": "حصن إسباني وكنيسة صغيرة فوق جبل مرجاجو. من هناك ترى المدينة كلها والميناء والبحر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Fort_of_Santa_Cruz_(Oran)"
+      },
+      "photo": {
+        "fichier": "Vue sur Oran - Chapelle de Santa-Cruz.jpg",
+        "image": "/photos-wilayas/grandes/31-santa-cruz.webp",
+        "auteur": "R hakka",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Vue_sur_Oran_-_Chapelle_de_Santa-Cruz.jpg"
+      }
+    }
+  ],
+  "32": [
+    {
+      "id": "neige",
+      "titre": {
+        "fr": "La neige aux portes du Sahara",
+        "en": "Snow at the edge of the Sahara",
+        "ar": "الثلج على أبواب الصحراء"
+      },
+      "texte": {
+        "fr": "À 1 313 m d'altitude, El Bayadh voit souvent tomber la neige en hiver.",
+        "en": "At 1,313 m, El Bayadh often sees snow in winter.",
+        "ar": "على ارتفاع 1313 مترا، كثيرا ما تتساقط الثلوج على البيض في الشتاء."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Bayadh"
+      },
+      "photo": null
+    },
+    {
+      "id": "dinosaures",
+      "titre": {
+        "fr": "Des traces de dinosaures",
+        "en": "Dinosaur footprints",
+        "ar": "آثار الديناصورات"
+      },
+      "texte": {
+        "fr": "Des empreintes de dinosaures vieilles de 130 millions d'années ont été retrouvées dans la région.",
+        "en": "Dinosaur footprints 130 million years old have been found in the area.",
+        "ar": "عُثر في المنطقة على آثار أقدام ديناصورات عمرها 130 مليون سنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Bayadh"
+      },
+      "photo": null
+    }
+  ],
+  "33": [
+    {
+      "id": "oued-djerat",
+      "titre": {
+        "fr": "L'oued Djerat",
+        "en": "Oued Djerat",
+        "ar": "وادي جرات"
+      },
+      "texte": {
+        "fr": "À 12 km d'Illizi, une vallée du Tassili garde des centaines de peintures et gravures préhistoriques.",
+        "en": "Twelve kilometres from Illizi, a Tassili valley holds hundreds of prehistoric paintings and engravings.",
+        "ar": "على بعد 12 كلم من إليزي، واد في الطاسيلي يحفظ مئات الرسوم والنقوش من ما قبل التاريخ."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Illizi"
+      },
+      "photo": null
+    },
+    {
+      "id": "antonioni",
+      "titre": {
+        "fr": "Illizi au cinéma",
+        "en": "Illizi on film",
+        "ar": "إليزي في السينما"
+      },
+      "texte": {
+        "fr": "Le début du film « Profession : reporter », de Michelangelo Antonioni, y a été tourné en 1975.",
+        "en": "The opening of Michelangelo Antonioni's film “The Passenger” was shot here in 1975.",
+        "ar": "صُوّرت هنا سنة 1975 بداية فيلم «المهنة: مراسل» للمخرج مايكل أنجلو أنطونيوني."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Illizi"
+      },
+      "photo": null
+    }
+  ],
+  "34": [
+    {
+      "id": "electronique",
+      "titre": {
+        "fr": "La capitale de l'électronique",
+        "en": "The electronics capital",
+        "ar": "عاصمة الإلكترونيك"
+      },
+      "texte": {
+        "fr": "C'est le surnom de la ville : plusieurs marques algériennes d'électronique y ont leurs usines.",
+        "en": "That is the town's nickname: several Algerian electronics brands have their factories here.",
+        "ar": "هذا لقب المدينة: لعدة علامات جزائرية للإلكترونيك مصانع هنا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bordj_Bou_Arreridj"
+      },
+      "photo": null
+    },
+    {
+      "id": "el-mokrani",
+      "titre": {
+        "fr": "Cheikh El Mokrani",
+        "en": "Cheikh El Mokrani",
+        "ar": "الشيخ المقراني"
+      },
+      "texte": {
+        "fr": "Grande figure de l'insurrection de 1871. Sa statue se dresse au centre de Bordj Bou Arreridj.",
+        "en": "A leading figure of the 1871 uprising. His statue stands in the centre of Bordj Bou Arreridj.",
+        "ar": "من أبرز وجوه ثورة 1871. ينتصب تمثاله في وسط برج بوعريريج."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Cheikh_El_Mokrani"
+      },
+      "photo": null
+    }
+  ],
+  "35": [
+    {
+      "id": "dellys",
+      "titre": {
+        "fr": "La casbah de Dellys",
+        "en": "The Casbah of Dellys",
+        "ar": "قصبة دلس"
+      },
+      "texte": {
+        "fr": "Une vieille ville de pêcheurs face à la mer, avec sa haute casbah et le phare du cap Bengut.",
+        "en": "An old fishing town facing the sea, with its upper casbah and the Cape Bengut lighthouse.",
+        "ar": "مدينة عتيقة للصيادين تقابل البحر، بقصبتها العليا ومنارة رأس بنقوت."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Dellys"
+      },
+      "photo": null
+    },
+    {
+      "id": "rocher-noir",
+      "titre": {
+        "fr": "Rocher Noir",
+        "en": "Rocher Noir",
+        "ar": "الصخرة السوداء"
+      },
+      "texte": {
+        "fr": "C'était son ancien nom. En mars 1962, l'Exécutif provisoire s'y installe, juste avant l'indépendance.",
+        "en": "This was its former name. In March 1962, the Provisional Executive settled here, just before independence.",
+        "ar": "كان هذا اسمها القديم. في مارس 1962، استقرت فيها الهيئة التنفيذية المؤقتة قبيل الاستقلال."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Boumerd%C3%A8s"
+      },
+      "photo": null
+    }
+  ],
+  "36": [
+    {
+      "id": "el-kala",
+      "titre": {
+        "fr": "Le parc d'El Kala",
+        "en": "El Kala National Park",
+        "ar": "حظيرة القالة"
+      },
+      "texte": {
+        "fr": "Des lacs, des forêts et la mer au même endroit. C'est une réserve de biosphère de l'UNESCO depuis 1990, où vit le cerf de Barbarie.",
+        "en": "Lakes, forests and sea in one place. A UNESCO biosphere reserve since 1990, home to the Barbary stag.",
+        "ar": "بحيرات وغابات وبحر في مكان واحد. محمية محيط حيوي لليونسكو منذ 1990 يعيش فيها الأيل البربري."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Parc_national_d'El-Kala"
+      },
+      "photo": null
+    },
+    {
+      "id": "corail",
+      "titre": {
+        "fr": "Le corail d'El Kala",
+        "en": "El Kala coral",
+        "ar": "مرجان القالة"
+      },
+      "texte": {
+        "fr": "La ville est réputée pour son corail depuis le Moyen Âge.",
+        "en": "The town has been famous for its coral since the Middle Ages.",
+        "ar": "المدينة مشهورة بمرجانها منذ العصور الوسطى."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Kala"
+      },
+      "photo": null
+    }
+  ],
+  "37": [
+    {
+      "id": "gara-djebilet",
+      "titre": {
+        "fr": "Gara Djebilet",
+        "en": "Gara Djebilet",
+        "ar": "غار جبيلات"
+      },
+      "texte": {
+        "fr": "Au sud-est de Tindouf, un important gisement de fer en plein désert.",
+        "en": "South-east of Tindouf, a major iron deposit in the middle of the desert.",
+        "ar": "جنوب شرق تندوف، منجم حديد كبير في قلب الصحراء."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tindouf"
+      },
+      "photo": null
+    },
+    {
+      "id": "mouggar",
+      "titre": {
+        "fr": "Le mouggar",
+        "en": "The mouggar",
+        "ar": "الموقار"
+      },
+      "texte": {
+        "fr": "Une grande foire traditionnelle, organisée à Tindouf chaque année en mai.",
+        "en": "A large traditional fair held in Tindouf every May.",
+        "ar": "معرض تقليدي كبير يُقام في تندوف كل سنة في شهر ماي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tindouf"
+      },
+      "photo": null
+    }
+  ],
+  "38": [
+    {
+      "id": "cedres",
+      "titre": {
+        "fr": "Les cèdres de Theniet El Had",
+        "en": "The cedars of Theniet El Had",
+        "ar": "أرز ثنية الحد"
+      },
+      "texte": {
+        "fr": "Mille hectares de cèdres de l'Atlas dans un parc national de l'Ouarsenis, avec ses sentiers de randonnée.",
+        "en": "A thousand hectares of Atlas cedar in a national park of the Ouarsenis, with hiking trails.",
+        "ar": "ألف هكتار من أرز الأطلس في حظيرة وطنية بجبال الونشريس، مع مسالك للتنزه."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Parc_national_de_Theniet_El_Had"
+      },
+      "photo": null
+    },
+    {
+      "id": "oeil-du-monde",
+      "titre": {
+        "fr": "L'Œil du monde",
+        "en": "The Eye of the World",
+        "ar": "عين الدنيا"
+      },
+      "texte": {
+        "fr": "C'est le surnom que le géographe Onésime Reclus a donné au massif de l'Ouarsenis en 1902.",
+        "en": "That is the nickname geographer Onésime Reclus gave the Ouarsenis mountains in 1902.",
+        "ar": "هو اللقب الذي أطلقه الجغرافي أونزيم ركلو على جبال الونشريس سنة 1902."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ouarsenis"
+      },
+      "photo": null
+    }
+  ],
+  "39": [
+    {
+      "id": "coupoles",
+      "titre": {
+        "fr": "La ville aux mille coupoles",
+        "en": "The city of a thousand domes",
+        "ar": "مدينة الألف قبة"
+      },
+      "texte": {
+        "fr": "À El Oued, les toits sont des coupoles, construites avec le gypse et le plâtre de la région.",
+        "en": "In El Oued the roofs are domes, built with local gypsum and plaster.",
+        "ar": "في الوادي سقوف البيوت قباب مبنية من جبس المنطقة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Oued"
+      },
+      "photo": null
+    },
+    {
+      "id": "ghouts",
+      "titre": {
+        "fr": "Les ghouts",
+        "en": "The ghouts",
+        "ar": "الغيطان"
+      },
+      "texte": {
+        "fr": "Des palmeraies creusées dans le sable du Souf. La FAO les a inscrites au patrimoine agricole mondial.",
+        "en": "Palm groves dug into the sand of the Souf. The FAO has listed them as world agricultural heritage.",
+        "ar": "بساتين نخيل محفورة في رمال سوف. أدرجتها منظمة الأغذية والزراعة ضمن التراث الزراعي العالمي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ghout"
+      },
+      "photo": null
+    }
+  ],
+  "40": [
+    {
+      "id": "essalihine",
+      "titre": {
+        "fr": "Hammam Essalihine",
+        "en": "Hammam Essalihine",
+        "ar": "حمام الصالحين"
+      },
+      "texte": {
+        "fr": "Des bains romains toujours en service : on s'y baigne dans des piscines d'eau chaude, à 1 068 m d'altitude.",
+        "en": "Roman baths still in use: people bathe in hot spring pools, at 1,068 m.",
+        "ar": "حمامات رومانية لا تزال تعمل: يستحم الناس في أحواض مياه ساخنة على ارتفاع 1068 مترا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Khenchela"
+      },
+      "photo": null
+    },
+    {
+      "id": "fille-kahina",
+      "titre": {
+        "fr": "La fille de la Kahina",
+        "en": "The Kahina's daughter",
+        "ar": "ابنة الكاهنة"
+      },
+      "texte": {
+        "fr": "La ville porterait le nom de la fille de Dihya, la reine guerrière appelée la Kahina.",
+        "en": "The city is said to be named after the daughter of Dihya, the warrior queen known as the Kahina.",
+        "ar": "يُقال إن المدينة تحمل اسم ابنة ديهيا، الملكة المحاربة المعروفة بالكاهنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Khenchela"
+      },
+      "photo": null
+    }
+  ],
+  "41": [
+    {
+      "id": "madaure",
+      "titre": {
+        "fr": "Madaure",
+        "en": "Madauros",
+        "ar": "مادور"
+      },
+      "texte": {
+        "fr": "Une des premières universités d'Afrique. Apulée, l'auteur du roman « L'Âne d'or », y est né.",
+        "en": "One of Africa's first universities. Apuleius, author of the novel “The Golden Ass”, was born here.",
+        "ar": "من أوائل جامعات إفريقيا. هنا ولد أبوليوس صاحب رواية « الحمار الذهبي »."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Madaure"
+      },
+      "photo": null
+    },
+    {
+      "id": "thagaste",
+      "titre": {
+        "fr": "Thagaste",
+        "en": "Thagaste",
+        "ar": "طاغاست"
+      },
+      "texte": {
+        "fr": "L'ancien nom de Souk Ahras, la ville où est né saint Augustin.",
+        "en": "The ancient name of Souk Ahras, the town where Saint Augustine was born.",
+        "ar": "الاسم القديم لسوق أهراس، المدينة التي ولد فيها القديس أوغسطين."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Souk_Ahras"
+      },
+      "photo": null
+    }
+  ],
+  "42": [
+    {
+      "id": "noces",
+      "titre": {
+        "fr": "Les ruines face à la mer",
+        "en": "Ruins by the sea",
+        "ar": "آثار أمام البحر"
+      },
+      "texte": {
+        "fr": "Des ruines romaines au bord de l'eau. Albert Camus les a rendues célèbres dans « Noces à Tipasa ».",
+        "en": "Roman ruins at the water's edge. Albert Camus made them famous in “Nuptials at Tipasa”.",
+        "ar": "آثار رومانية على حافة الماء خلدها ألبير كامو في « أعراس في تيبازة »."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tipaza"
+      },
+      "photo": null
+    },
+    {
+      "id": "mausolee",
+      "titre": {
+        "fr": "Le mausolée royal de Maurétanie",
+        "en": "The Royal Mausoleum of Mauretania",
+        "ar": "الضريح الملكي الموريتاني"
+      },
+      "texte": {
+        "fr": "Un tombeau rond de 32 m de haut. Il est souvent attribué au roi Juba II et à Cléopâtre Séléné.",
+        "en": "A round tomb, 32 m high. It is often attributed to King Juba II and Cleopatra Selene.",
+        "ar": "ضريح دائري ارتفاعه 32 مترا، ينسب غالبا إلى الملك يوبا الثاني وكليوباترا سيليني."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Mausol%C3%A9e_royal_de_Maur%C3%A9tanie"
+      },
+      "photo": null
+    }
+  ],
+  "43": [
+    {
+      "id": "mosquee",
+      "titre": {
+        "fr": "La plus ancienne mosquée d'Algérie",
+        "en": "Algeria's oldest mosque",
+        "ar": "أقدم مسجد في الجزائر"
+      },
+      "texte": {
+        "fr": "Elle se trouve dans la vieille ville de Mila, encore entourée de son rempart byzantin.",
+        "en": "It stands in the old town of Mila, still ringed by its Byzantine wall.",
+        "ar": "يوجد في المدينة العتيقة لميلة التي لا يزال سورها البيزنطي يحيط بها."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Mila_(Alg%C3%A9rie)"
+      },
+      "photo": null
+    },
+    {
+      "id": "beni-haroun",
+      "titre": {
+        "fr": "Le barrage de Beni Haroun",
+        "en": "Beni Haroun Dam",
+        "ar": "سد بني هارون"
+      },
+      "texte": {
+        "fr": "La plus grande retenue d'eau du pays : 960 millions de mètres cubes.",
+        "en": "The largest reservoir in the country: 960 million cubic metres.",
+        "ar": "أكبر سد في البلاد: 960 مليون متر مكعب."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Barrage_de_Beni_Haroun"
+      },
+      "photo": null
+    }
+  ],
+  "44": [
+    {
+      "id": "cerises",
+      "titre": {
+        "fr": "Les cerises de Miliana",
+        "en": "Miliana cherries",
+        "ar": "كرز مليانة"
+      },
+      "texte": {
+        "fr": "Elles ont leur propre fête, dans une ville du Xe siècle accrochée au mont Zaccar.",
+        "en": "They have their own festival, in a 10th-century town on the slopes of Mount Zaccar.",
+        "ar": "له عيده الخاص في مدينة من القرن العاشر معلقة بجبل زكار."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Miliana"
+      },
+      "photo": null
+    },
+    {
+      "id": "pomme-de-terre",
+      "titre": {
+        "fr": "La pomme de terre",
+        "en": "Potatoes",
+        "ar": "البطاطا"
+      },
+      "texte": {
+        "fr": "La wilaya est l'une des grandes terres agricoles du pays, surtout connue pour sa pomme de terre.",
+        "en": "The wilaya is one of the country's great farming areas, best known for its potatoes.",
+        "ar": "الولاية من كبرى الأراضي الفلاحية في البلاد، وتشتهر خاصة بالبطاطا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Wilaya_d'A%C3%AFn_Defla"
+      },
+      "photo": null
+    }
+  ],
+  "45": [
+    {
+      "id": "tiout",
+      "titre": {
+        "fr": "Les gravures de Tiout",
+        "en": "The Tiout engravings",
+        "ar": "نقوش تيوت"
+      },
+      "texte": {
+        "fr": "Des dizaines de gravures préhistoriques à côté d'une oasis, au pied des monts des Ksour.",
+        "en": "Dozens of prehistoric engravings beside an oasis, at the foot of the Ksour mountains.",
+        "ar": "عشرات النقوش من ما قبل التاريخ بجوار واحة عند سفح جبال القصور."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tiout"
+      },
+      "photo": null
+    },
+    {
+      "id": "moghrar",
+      "titre": {
+        "fr": "Le ksar de Moghrar",
+        "en": "The ksar of Moghrar",
+        "ar": "قصر مغرار"
+      },
+      "texte": {
+        "fr": "Ce vieux ksar fut le fief de Cheikh Bouamama, grande figure de la résistance à la colonisation.",
+        "en": "This old ksar was the stronghold of Cheikh Bouamama, a great figure of the resistance to colonisation.",
+        "ar": "كان هذا القصر القديم معقل الشيخ بوعمامة، أحد كبار رموز المقاومة ضد الاستعمار."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Moghrar"
+      },
+      "photo": null
+    }
+  ],
+  "46": [
+    {
+      "id": "siga",
+      "titre": {
+        "fr": "Siga",
+        "en": "Siga",
+        "ar": "سيقا"
+      },
+      "texte": {
+        "fr": "La capitale du roi numide Syphax, près de l'embouchure de la Tafna.",
+        "en": "The capital of the Numidian king Syphax, near the mouth of the Tafna.",
+        "ar": "عاصمة الملك النوميدي سيفاكس بالقرب من مصب التافنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Siga"
+      },
+      "photo": null
+    },
+    {
+      "id": "medgaz",
+      "titre": {
+        "fr": "Medgaz",
+        "en": "Medgaz",
+        "ar": "ميدغاز"
+      },
+      "texte": {
+        "fr": "De Béni Saf, un gazoduc de 210 km rejoint Almería, en Espagne, jusqu'à 2 000 m sous la mer.",
+        "en": "From Béni Saf, a 210 km gas pipeline reaches Almería in Spain, down to 2,000 m under the sea.",
+        "ar": "من بني صاف، يصل أنبوب غاز طوله 210 كم إلى ألميريا في إسبانيا، على عمق يبلغ 2000 م تحت البحر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Medgaz"
+      },
+      "photo": null
+    }
+  ],
+  "47": [
+    {
+      "id": "mzab",
+      "titre": {
+        "fr": "La vallée du M'Zab",
+        "en": "The M'Zab valley",
+        "ar": "وادي ميزاب"
+      },
+      "texte": {
+        "fr": "Cinq villes fortifiées, fondées entre 1012 et 1350, classées à l'UNESCO en 1982. Leur architecture a inspiré Le Corbusier.",
+        "en": "Five fortified towns founded between 1012 and 1350, a World Heritage site since 1982. Their architecture inspired Le Corbusier.",
+        "ar": "خمسة قصور محصنة تأسست بين 1012 و1350، صنفتها اليونسكو سنة 1982. وقد ألهمت عمارتها لو كوربوزييه."
+      },
+      "source": {
+        "nom": "UNESCO",
+        "url": "https://whc.unesco.org/fr/list/188"
+      },
+      "photo": {
+        "fichier": "Ksar Beni Isguen 2.jpg",
+        "image": "/photos-wilayas/grandes/47-mzab.webp",
+        "auteur": "Camille Gillet",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Ksar_Beni_Isguen_2.jpg"
+      }
+    },
+    {
+      "id": "tapis",
+      "titre": {
+        "fr": "Le tapis de Ghardaïa",
+        "en": "Ghardaïa carpets",
+        "ar": "زربية غرداية"
+      },
+      "texte": {
+        "fr": "Tissé à la main en pure laine, avec des motifs propres à chaque ville de la vallée. Il a même sa fête nationale, au mois de mars.",
+        "en": "Hand-woven in pure wool, with patterns that change from one town to the next. It even has its own national festival, in March.",
+        "ar": "منسوجة يدويا من الصوف الخالص، بزخارف تختلف من مدينة إلى أخرى. ولها عيد وطني في شهر مارس."
+      },
+      "source": {
+        "nom": "OMPI",
+        "url": "https://www.wipo.int/fr/web/office-algeria/w/news/2026/preserving-the-art-of-the-gharda%C3%AFa-carpet-an-ancestral-craft-at-the-heart-of-algeria-s-cultural-heritage"
+      },
+      "photo": null
+    }
+  ],
+  "48": [
+    {
+      "id": "tapis-kalaa",
+      "titre": {
+        "fr": "Le tapis de Kalaa",
+        "en": "The Kalaa carpet",
+        "ar": "زربية القلعة"
+      },
+      "texte": {
+        "fr": "Un tapis tissé à la Kalaa des Beni Rached, un vieux village d'artisans dans les monts des Beni Chougrane.",
+        "en": "A carpet woven in Kalaa of the Beni Rached, an old village of craftspeople in the Beni Chougrane hills.",
+        "ar": "زربية تنسج في قلعة بني راشد، قرية حرفيين عتيقة في جبال بني شقران."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Kalaa"
+      },
+      "photo": null
+    },
+    {
+      "id": "mina",
+      "titre": {
+        "fr": "L'antique Mina",
+        "en": "Ancient Mina",
+        "ar": "مينا القديمة"
+      },
+      "texte": {
+        "fr": "Relizane est l'héritière de Mina, une ville de l'Antiquité.",
+        "en": "Relizane is the heir to Mina, a town of ancient times.",
+        "ar": "غليزان وريثة مينا، وهي مدينة من العصور القديمة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Relizane"
+      },
+      "photo": null
+    }
+  ],
+  "49": [
+    {
+      "id": "oasis-rouge",
+      "titre": {
+        "fr": "L'oasis rouge",
+        "en": "The red oasis",
+        "ar": "الواحة الحمراء"
+      },
+      "texte": {
+        "fr": "C'est le surnom de Timimoun : ses maisons ont la couleur de la terre locale.",
+        "en": "That is Timimoun's nickname: its houses are the colour of the local earth.",
+        "ar": "هذا لقب تيميمون: بيوتها بلون تربة المنطقة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Timimoun"
+      },
+      "photo": null
+    },
+    {
+      "id": "ahellil",
+      "titre": {
+        "fr": "L'ahellil",
+        "en": "Ahellil",
+        "ar": "أهليل"
+      },
+      "texte": {
+        "fr": "Des chants et des poèmes du Gourara, repris en chœur. L'UNESCO les a inscrits à son patrimoine en 2008.",
+        "en": "Songs and poems of the Gourara, sung together. UNESCO added them to its heritage list in 2008.",
+        "ar": "أناشيد وأشعار من قورارة تؤدى جماعيا، أدرجتها اليونسكو في تراثها سنة 2008."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ahellil"
+      },
+      "photo": null
+    }
+  ],
+  "50": [
+    {
+      "id": "tanezrouft",
+      "titre": {
+        "fr": "Le Tanezrouft",
+        "en": "The Tanezrouft",
+        "ar": "تنزروفت"
+      },
+      "texte": {
+        "fr": "L'une des régions les plus arides du Sahara, juste à côté. Son nom veut dire « désert » en tamazight.",
+        "en": "One of the most arid parts of the Sahara, right next door. Its name means “desert” in Tamazight.",
+        "ar": "من أشد مناطق الصحراء جفافا، على مقربة من هنا. ويعني اسمها « الصحراء » بالأمازيغية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tanezrouft"
+      },
+      "photo": null
+    },
+    {
+      "id": "badji-mokhtar",
+      "titre": {
+        "fr": "Un nom de héros",
+        "en": "A hero's name",
+        "ar": "اسم بطل"
+      },
+      "texte": {
+        "fr": "La ville porte le nom de Badji Mokhtar, l'un des premiers chefs indépendantistes, mort au combat en 1954.",
+        "en": "The town is named after Badji Mokhtar, one of the first independence leaders, killed in action in 1954.",
+        "ar": "تحمل المدينة اسم باجي مختار، أحد أوائل قادة الاستقلال، الذي استشهد في المعركة سنة 1954."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bordj_Badji_Mokhtar"
+      },
+      "photo": null
+    }
+  ],
+  "51": [
+    {
+      "id": "mouton",
+      "titre": {
+        "fr": "Le mouton Ouled Djellal",
+        "en": "The Ouled Djellal sheep",
+        "ar": "خروف أولاد جلال"
+      },
+      "texte": {
+        "fr": "La grande race blanche de la steppe algérienne porte le nom de la ville.",
+        "en": "The large white breed of the Algerian steppe is named after the town.",
+        "ar": "السلالة البيضاء الكبيرة في السهوب الجزائرية تحمل اسم المدينة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ouled_Djellal_(race_ovine)"
+      },
+      "photo": null
+    },
+    {
+      "id": "el-ouafi",
+      "titre": {
+        "fr": "Boughéra El Ouafi",
+        "en": "Boughera El Ouafi",
+        "ar": "بوقرة الوافي"
+      },
+      "texte": {
+        "fr": "Né à Ouled Djellal, il est devenu champion olympique du marathon à Amsterdam en 1928.",
+        "en": "Born in Ouled Djellal, he became Olympic marathon champion in Amsterdam in 1928.",
+        "ar": "وُلد في أولاد جلال، وأصبح بطلاً أولمبياً في الماراثون بأمستردام سنة 1928."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bough%C3%A9ra_El_Ouafi"
+      },
+      "photo": null
+    }
+  ],
+  "52": [
+    {
+      "id": "perle",
+      "titre": {
+        "fr": "La perle de la Saoura",
+        "en": "The pearl of the Saoura",
+        "ar": "لؤلؤة الساورة"
+      },
+      "texte": {
+        "fr": "Une palmeraie en forme de scorpion, dominée par une grande dune du Grand Erg occidental.",
+        "en": "A palm grove shaped like a scorpion, beneath a great dune of the Western Erg.",
+        "ar": "واحة نخيل على شكل عقرب تطل عليها كثبة كبيرة من العرق الغربي الكبير."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/B%C3%A9ni_Abb%C3%A8s"
+      },
+      "photo": null
+    },
+    {
+      "id": "mouloud",
+      "titre": {
+        "fr": "Le Mouloud",
+        "en": "The Mouloud",
+        "ar": "المولد"
+      },
+      "texte": {
+        "fr": "Chaque année, Béni Abbès célèbre la fête du Mouloud.",
+        "en": "Every year, Béni Abbès celebrates the Mouloud festival.",
+        "ar": "تحتفل بني عباس كل سنة بعيد المولد النبوي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/B%C3%A9ni_Abb%C3%A8s"
+      },
+      "photo": null
+    }
+  ],
+  "53": [
+    {
+      "id": "soleil",
+      "titre": {
+        "fr": "14 mm de pluie par an",
+        "en": "14 mm of rain a year",
+        "ar": "14 ملم من المطر في السنة"
+      },
+      "texte": {
+        "fr": "In Salah est l'une des villes les plus sèches du pays : certaines années, il n'y pleut pas du tout.",
+        "en": "In Salah is one of the driest towns in the country: some years it does not rain at all.",
+        "ar": "عين صالح من أكثر مدن البلاد جفافا: في بعض السنوات لا يسقط فيها المطر أبدا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/In_Salah"
+      },
+      "photo": null
+    },
+    {
+      "id": "manuscrits",
+      "titre": {
+        "fr": "Les manuscrits",
+        "en": "The manuscripts",
+        "ar": "المخطوطات"
+      },
+      "texte": {
+        "fr": "Une bibliothèque traditionnelle, la khizana, garde plus de 1 800 manuscrits anciens.",
+        "en": "A traditional library, the khizana, keeps more than 1,800 old manuscripts.",
+        "ar": "تحفظ مكتبة تقليدية تُسمى الخزانة أكثر من 1800 مخطوط قديم."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/In_Salah"
+      },
+      "photo": null
+    }
+  ],
+  "54": [
+    {
+      "id": "rn1",
+      "titre": {
+        "fr": "Au bout de la nationale 1",
+        "en": "At the end of national road 1",
+        "ar": "في نهاية الطريق الوطني رقم 1"
+      },
+      "texte": {
+        "fr": "La route qui part d'Alger traverse tout le pays et finit ici, à la frontière du Niger.",
+        "en": "The road that leaves Algiers crosses the whole country and ends here, at the Niger border.",
+        "ar": "الطريق الذي ينطلق من الجزائر العاصمة يعبر البلاد كلها وينتهي هنا عند حدود النيجر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/In_Guezzam"
+      },
+      "photo": null
+    },
+    {
+      "id": "source-lezard",
+      "titre": {
+        "fr": "La source au lézard",
+        "en": "The lizard's spring",
+        "ar": "عين السحلية"
+      },
+      "texte": {
+        "fr": "C'est le sens du nom d'In Guezzam en tamachek. La région garde aussi des peintures préhistoriques.",
+        "en": "That is what In Guezzam means in Tamashek. The area also has prehistoric rock paintings.",
+        "ar": "هذا معنى اسم إن قزام بالتماشق. وتحتفظ المنطقة أيضاً برسوم صخرية من عصور ما قبل التاريخ."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/In_Guezzam"
+      },
+      "photo": null
+    }
+  ],
+  "55": [
+    {
+      "id": "oued-righ",
+      "titre": {
+        "fr": "La capitale de l'Oued Righ",
+        "en": "Capital of the Oued Righ",
+        "ar": "عاصمة وادي ريغ"
+      },
+      "texte": {
+        "fr": "Une grande oasis au bord du Grand Erg oriental, longtemps gouvernée par ses propres rois, les Beni Djellab.",
+        "en": "A great oasis by the Eastern Erg, long ruled by its own kings, the Beni Djellab.",
+        "ar": "واحة كبيرة على حافة العرق الشرقي الكبير، حكمها طويلا ملوكها بنو جلاب."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Touggourt"
+      },
+      "photo": null
+    },
+    {
+      "id": "mestaoua",
+      "titre": {
+        "fr": "Le ksar de Mestaoua",
+        "en": "The ksar of Mestaoua",
+        "ar": "قصر مستاوة"
+      },
+      "texte": {
+        "fr": "Le cœur historique de Touggourt, bâti avant le XVe siècle.",
+        "en": "The historic heart of Touggourt, built before the 15th century.",
+        "ar": "القلب التاريخي لتقرت، بُني قبل القرن الخامس عشر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Touggourt"
+      },
+      "photo": null
+    }
+  ],
+  "56": [
+    {
+      "id": "sebeiba",
+      "titre": {
+        "fr": "La Sebeïba",
+        "en": "The Sebeïba",
+        "ar": "السبيبة"
+      },
+      "texte": {
+        "fr": "Une danse où deux quartiers de Djanet s'affrontent en costumes traditionnels. L'UNESCO l'a inscrite en 2014.",
+        "en": "A dance in which two communities of Djanet compete in traditional dress. UNESCO listed it in 2014.",
+        "ar": "رقصة يتبارى فيها حيان من جانت بالأزياء التقليدية، أدرجتها اليونسكو سنة 2014."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Sebiba"
+      },
+      "photo": null
+    },
+    {
+      "id": "tassili",
+      "titre": {
+        "fr": "Le Tassili n'Ajjer",
+        "en": "Tassili n'Ajjer",
+        "ar": "طاسيلي ناجر"
+      },
+      "texte": {
+        "fr": "Un plateau de pierre couvert d'art préhistorique, au patrimoine mondial depuis 1982.",
+        "en": "A stone plateau covered in prehistoric art, a World Heritage site since 1982.",
+        "ar": "هضبة صخرية يغطيها فن ما قبل التاريخ، مدرجة في التراث العالمي منذ 1982."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tassili_n'Ajjer"
+      },
+      "photo": null
+    }
+  ],
+  "57": [
+    {
+      "id": "melrhir",
+      "titre": {
+        "fr": "Le chott Melrhir",
+        "en": "Chott Melrhir",
+        "ar": "شط ملغيغ"
+      },
+      "texte": {
+        "fr": "Le plus grand lac d'Algérie, à 35 m sous le niveau de la mer. Il devient souvent un désert de sel.",
+        "en": "Algeria's largest lake, 35 m below sea level. It often turns into a desert of salt.",
+        "ar": "أكبر بحيرة في الجزائر، على عمق 35 مترا تحت مستوى البحر، وكثيرا ما تتحول إلى صحراء ملح."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Chott_Melrhir"
+      },
+      "photo": null
+    },
+    {
+      "id": "belgacem-haba",
+      "titre": {
+        "fr": "Belgacem Haba",
+        "en": "Belgacem Haba",
+        "ar": "بلقاسم حبة"
+      },
+      "texte": {
+        "fr": "Né à El M'Ghair en 1957, ce scientifique avait déjà déposé plus de 444 brevets en 2022, dans l'électronique.",
+        "en": "Born in El M'Ghair in 1957, this electronics scientist had already filed more than 444 patents by 2022.",
+        "ar": "وُلد في المغير سنة 1957، وكان هذا العالم في الإلكترونيك قد أودع أكثر من 444 براءة اختراع سنة 2022."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Belgacem_Haba"
+      },
+      "photo": null
+    }
+  ],
+  "58": [
+    {
+      "id": "ksar",
+      "titre": {
+        "fr": "Le vieux ksar",
+        "en": "The old ksar",
+        "ar": "القصر القديم"
+      },
+      "texte": {
+        "fr": "Un village fortifié bâti sur une colline en forme de pyramide, au-dessus de la palmeraie.",
+        "en": "A fortified village built on a pyramid-shaped hill above the palm grove.",
+        "ar": "قرية محصنة بنيت على تلة هرمية الشكل فوق واحة النخيل."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Meniaa"
+      },
+      "photo": null
+    },
+    {
+      "id": "dubuffet",
+      "titre": {
+        "fr": "Jean Dubuffet",
+        "en": "Jean Dubuffet",
+        "ar": "جان دوبوفي"
+      },
+      "texte": {
+        "fr": "Ce peintre de l'art brut a séjourné trois fois dans l'oasis entre 1947 et 1949.",
+        "en": "This painter of “art brut” stayed in the oasis three times between 1947 and 1949.",
+        "ar": "أقام رسام «الفن الخام» في الواحة ثلاث مرات بين 1947 و1949."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Menia"
+      },
+      "photo": null
+    }
+  ],
+  "59": [
+    {
+      "id": "tapis",
+      "titre": {
+        "fr": "Le tapis du Djebel Amour",
+        "en": "The Djebel Amour carpet",
+        "ar": "زربية جبل عمور"
+      },
+      "texte": {
+        "fr": "Aflou, à 1 400 m d'altitude, a son marché aux tapis, au cœur du Djebel Amour.",
+        "en": "Aflou, at 1,400 m, has its own carpet market in the heart of the Djebel Amour.",
+        "ar": "لآفلو، على ارتفاع 1400 متر، سوقها للزرابي في قلب جبل عمور."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Aflou"
+      },
+      "photo": null
+    },
+    {
+      "id": "djebel-amour",
+      "titre": {
+        "fr": "La capitale du Djebel Amour",
+        "en": "The capital of the Djebel Amour",
+        "ar": "عاصمة جبل عمور"
+      },
+      "texte": {
+        "fr": "Aflou domine le massif le mieux arrosé de l'Atlas saharien.",
+        "en": "Aflou stands in the best-watered range of the Saharan Atlas.",
+        "ar": "تقع أفلو في أكثر جبال الأطلس الصحراوي أمطاراً."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Aflou"
+      },
+      "photo": null
+    }
+  ],
+  "60": [
+    {
+      "id": "tobna",
+      "titre": {
+        "fr": "Tobna",
+        "en": "Tobna",
+        "ar": "طبنة"
+      },
+      "texte": {
+        "fr": "À quatre kilomètres de Barika, les ruines de l'ancienne capitale du Zab, une étape entre Kairouan et Sijilmassa.",
+        "en": "Four kilometres from Barika lie the ruins of the old capital of the Zab, a stop between Kairouan and Sijilmasa.",
+        "ar": "على بعد أربعة كيلومترات من بريكة آثار عاصمة الزاب القديمة، محطة بين القيروان وسجلماسة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tobna"
+      },
+      "photo": null
+    },
+    {
+      "id": "ababsa",
+      "titre": {
+        "fr": "Abdelhamid Ababsa",
+        "en": "Abdelhamid Ababsa",
+        "ar": "عبد الحميد عبابسة"
+      },
+      "texte": {
+        "fr": "Né à Barika en 1918, il a chanté « Hiziya », un grand poème d'amour algérien.",
+        "en": "Born in Barika in 1918, he sang “Hiziya”, a great Algerian love poem.",
+        "ar": "وُلد في بريكة سنة 1918، وغنّى «حيزية»، إحدى أشهر قصائد الحب الجزائرية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Abdelhamid_Ababsa"
+      },
+      "photo": null
+    }
+  ],
+  "61": [
+    {
+      "id": "gorges",
+      "titre": {
+        "fr": "Les gorges d'El Kantara",
+        "en": "The El Kantara gorges",
+        "ar": "مضيق القنطرة"
+      },
+      "texte": {
+        "fr": "Un passage étroit entre la montagne et la plaine du Sud, avec son pont romain classé en 1900.",
+        "en": "A narrow pass between the mountains and the southern plain, with a Roman bridge listed in 1900.",
+        "ar": "ممر ضيق بين الجبل وسهل الجنوب، وفيه جسر روماني مصنف منذ 1900."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Wilaya_d'El_Kantara"
+      },
+      "photo": null
+    },
+    {
+      "id": "palmyre",
+      "titre": {
+        "fr": "Les archers de Palmyre",
+        "en": "The archers of Palmyra",
+        "ar": "رماة تدمر"
+      },
+      "texte": {
+        "fr": "À l'époque romaine, des archers venus de Palmyre, en Syrie, étaient postés ici.",
+        "en": "In Roman times, archers from Palmyra, in Syria, were stationed here.",
+        "ar": "في العهد الروماني، كان يرابط هنا رماة قدموا من تدمر في سوريا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Kantara_(Alg%C3%A9rie)"
+      },
+      "photo": null
+    }
+  ],
+  "62": [
+    {
+      "id": "aterien",
+      "titre": {
+        "fr": "L'Atérien",
+        "en": "The Aterian",
+        "ar": "العاترية"
+      },
+      "texte": {
+        "fr": "Une culture préhistorique de toute l'Afrique du Nord porte le nom de Bir El Ater, où elle a été décrite en 1922.",
+        "en": "A prehistoric culture found all over North Africa is named after Bir El Ater, where it was described in 1922.",
+        "ar": "ثقافة من ما قبل التاريخ في كل شمال إفريقيا تحمل اسم بئر العاتر حيث وصفت سنة 1922."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/At%C3%A9rien"
+      },
+      "photo": null
+    },
+    {
+      "id": "huilerie",
+      "titre": {
+        "fr": "Une huilerie romaine",
+        "en": "A Roman oil mill",
+        "ar": "معصرة زيت رومانية"
+      },
+      "texte": {
+        "fr": "Au nord de la ville, les ruines d'une grande huilerie romaine tiennent encore sur deux étages.",
+        "en": "North of the town, the ruins of a large Roman oil mill still stand two storeys high.",
+        "ar": "شمال المدينة، لا تزال أطلال معصرة زيت رومانية كبيرة قائمة على طابقين."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bir_el-Ater"
+      },
+      "photo": null
+    }
+  ],
+  "63": [
+    {
+      "id": "dayet-el-ferd",
+      "titre": {
+        "fr": "Dayet El Ferd",
+        "en": "Dayet El Ferd",
+        "ar": "ضاية الفرد"
+      },
+      "texte": {
+        "fr": "Un lac au milieu de la steppe, classé zone humide d'importance mondiale depuis 2004. Le tadorne casarca, un canard roux, y vit toute l'année.",
+        "en": "A lake in the middle of the steppe, listed as a wetland of international importance since 2004. The ruddy shelduck, a russet duck, lives there all year round.",
+        "ar": "بحيرة وسط السهوب، مصنفة منطقة رطبة ذات أهمية عالمية منذ 2004. ويعيش فيها طوال السنة الشهرمان الأحمر، وهو نوع من البط."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Liste_des_sites_Ramsar_en_Alg%C3%A9rie"
+      },
+      "photo": null
+    },
+    {
+      "id": "tamaris",
+      "titre": {
+        "fr": "Le nom du tamaris",
+        "en": "Named after the tamarisk",
+        "ar": "اسم شجرة الأثل"
+      },
+      "texte": {
+        "fr": "El Aricha tient son nom d'un mot berbère zénète qui désigne le tamaris, un arbre qui résiste à la sécheresse.",
+        "en": "El Aricha takes its name from a Zenati Berber word for the tamarisk, a tree that withstands drought.",
+        "ar": "تأخذ العريشة اسمها من كلمة أمازيغية زناتية تعني الأثل، وهي شجرة تقاوم الجفاف."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Aricha"
+      },
+      "photo": null
+    }
+  ],
+  "64": [
+    {
+      "id": "tapis",
+      "titre": {
+        "fr": "Le tapis de Chellala",
+        "en": "The Chellala carpet",
+        "ar": "زربية الشلالة"
+      },
+      "texte": {
+        "fr": "La ville a même une fête pour lui : El Zarbia.",
+        "en": "The town even has a festival for it: El Zarbia.",
+        "ar": "للمدينة عيد خاص بها: الزربية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ksar_Chellala"
+      },
+      "photo": null
+    },
+    {
+      "id": "messali",
+      "titre": {
+        "fr": "Messali Hadj",
+        "en": "Messali Hadj",
+        "ar": "مصالي الحاج"
+      },
+      "texte": {
+        "fr": "Cette figure du mouvement national y a été placée en résidence surveillée en 1944 et 1945.",
+        "en": "This leader of the national movement was held here under house arrest in 1944 and 1945.",
+        "ar": "وُضع هذا الرمز من رموز الحركة الوطنية هنا تحت الإقامة الجبرية بين 1944 و1945."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Messali_Hadj"
+      },
+      "photo": null
+    }
+  ],
+  "65": [
+    {
+      "id": "zehrez-chergui",
+      "titre": {
+        "fr": "Le Zehrez Chergui",
+        "en": "Zehrez Chergui",
+        "ar": "زهرز الشرقي"
+      },
+      "texte": {
+        "fr": "Un immense lac salé au sud de Had Sahary, environ 50 000 hectares classés zone humide d'importance mondiale depuis 2003.",
+        "en": "A vast salt lake south of Had Sahary: about 50,000 hectares listed as a wetland of international importance since 2003.",
+        "ar": "بحيرة مالحة شاسعة جنوب حد الصحاري، نحو 50000 هكتار مصنفة منطقة رطبة ذات أهمية عالمية منذ 2003."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Liste_des_sites_Ramsar_en_Alg%C3%A9rie"
+      },
+      "photo": null
+    },
+    {
+      "id": "source-route-du-sud",
+      "titre": {
+        "fr": "La source sur la route du Sud",
+        "en": "The spring on the road south",
+        "ar": "النبع على طريق الجنوب"
+      },
+      "texte": {
+        "fr": "Avant la ville, il y avait une source, une halte sur la route de Laghouat. Aujourd'hui, la Transsaharienne y passe toujours.",
+        "en": "Before the town there was a spring, a stop on the road to Laghouat. Today the Trans-Saharan Highway still passes through.",
+        "ar": "قبل المدينة كان هناك نبع، ومحطة على طريق الأغواط. واليوم لا يزال الطريق العابر للصحراء يمر من هنا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/A%C3%AFn_Oussera"
+      },
+      "photo": null
+    }
+  ],
+  "66": [
+    {
+      "id": "burnous",
+      "titre": {
+        "fr": "Le burnous de Messaad",
+        "en": "The Messaad burnous",
+        "ar": "برنوس مسعد"
+      },
+      "texte": {
+        "fr": "Un burnous brun en poil de dromadaire, appelé louabri, tissé par les artisans de la ville.",
+        "en": "A brown burnous made of camel hair, called louabri, woven by the town's craftspeople.",
+        "ar": "برنوس بني من وبر الجمل يسمى الوبري، ينسجه حرفيو المدينة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Messaad"
+      },
+      "photo": null
+    },
+    {
+      "id": "dimmidi",
+      "titre": {
+        "fr": "Castellum Dimmidi",
+        "en": "Castellum Dimmidi",
+        "ar": "كاستلوم ديميدي"
+      },
+      "texte": {
+        "fr": "Une place forte avancée de l'Afrique romaine, occupée de 198 à 238.",
+        "en": "An advanced stronghold of Roman Africa, occupied from 198 to 238.",
+        "ar": "حصن متقدم لإفريقيا الرومانية، شُغل من سنة 198 إلى 238."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Messaad"
+      },
+      "photo": null
+    }
+  ],
+  "67": [
+    {
+      "id": "achir",
+      "titre": {
+        "fr": "Achir, première capitale des Zirides",
+        "en": "Achir, first capital of the Zirids",
+        "ar": "أشير، أول عاصمة للزيريين"
+      },
+      "texte": {
+        "fr": "Ziri ibn Menad la fait bâtir vers 935, à environ 1 400 m d'altitude. Ses vestiges sont à Kef Lakhdar.",
+        "en": "Ziri ibn Manad had it built around 935, at about 1,400 m above sea level. Its remains are in Kef Lakhdar.",
+        "ar": "بناها زيري بن مناد نحو سنة 935، على ارتفاع يقارب 1400 متر. وتوجد آثارها في الكاف الأخضر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Achir"
+      },
+      "photo": null
+    },
+    {
+      "id": "boubagra",
+      "titre": {
+        "fr": "Boubagra",
+        "en": "Boubagra",
+        "ar": "بوبقرة"
+      },
+      "texte": {
+        "fr": "Le paysan plein de bon sens qui a fait rire l'Algérie, dans plus de trente films. Son interprète, Hassan El-Hassani, est né ici, en 1916.",
+        "en": "The peasant full of common sense who made Algeria laugh, in more than thirty films. The actor who played him, Hassan El-Hassani, was born here in 1916.",
+        "ar": "الفلاح الحكيم الذي أضحك الجزائر في أكثر من ثلاثين فيلما. وُلد الممثل حسن الحسني، صاحب الشخصية، هنا سنة 1916."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Hassan_El-Hassani"
+      },
+      "photo": null
+    }
+  ],
+  "68": [
+    {
+      "id": "dinet",
+      "titre": {
+        "fr": "Étienne Dinet",
+        "en": "Étienne Dinet",
+        "ar": "إتيان دينيه"
+      },
+      "texte": {
+        "fr": "Le peintre est tombé amoureux de Bou Saâda, « la cité du bonheur ». Un musée porte son nom.",
+        "en": "The painter fell in love with Bou Saâda, “the city of happiness”. A museum bears his name.",
+        "ar": "وقع الرسام في حب بوسعادة، « مدينة السعادة »، ويحمل متحف اسمه."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bou_Sa%C3%A2da"
+      },
+      "photo": null
+    },
+    {
+      "id": "zviti",
+      "titre": {
+        "fr": "La zviti",
+        "en": "Zviti",
+        "ar": "الزفيطي"
+      },
+      "texte": {
+        "fr": "Le plat piquant de Bou Saâda : de la galette, des piments, de l'ail, des tomates et de la coriandre.",
+        "en": "Bou Saâda's spicy dish: flatbread, chillies, garlic, tomatoes and coriander.",
+        "ar": "الطبق الحار لبوسعادة: كسرة وفلفل حار وثوم وطماطم وكزبرة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Zviti"
+      },
+      "photo": null
+    }
+  ],
+  "69": [
+    {
+      "id": "rakb",
+      "titre": {
+        "fr": "Le pèlerinage de Sidi Cheikh",
+        "en": "The Sidi Cheikh pilgrimage",
+        "ar": "ركب سيدي الشيخ"
+      },
+      "texte": {
+        "fr": "Chaque année, un grand pèlerinage réunit les fidèles autour du mausolée. L'UNESCO l'a inscrit en 2013.",
+        "en": "Every year a great pilgrimage brings the faithful together around the mausoleum. UNESCO listed it in 2013.",
+        "ar": "كل سنة يجمع موسم كبير المريدين حول الضريح. أدرجته اليونسكو سنة 2013."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Abiodh_Sidi_Cheikh"
+      },
+      "photo": null
+    },
+    {
+      "id": "deux-lieux",
+      "titre": {
+        "fr": "Deux lieux classés",
+        "en": "Two listed sites",
+        "ar": "معلمان مصنفان"
+      },
+      "texte": {
+        "fr": "Le mausolée de Sidi Cheikh et la chapelle catholique sont tous deux classés au patrimoine culturel.",
+        "en": "The mausoleum of Sidi Cheikh and the Catholic chapel are both listed as cultural heritage.",
+        "ar": "ضريح سيدي الشيخ والكنيسة الكاثوليكية الصغيرة مصنفان معاً ضمن التراث الثقافي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Abiodh_Sidi_Cheikh"
+      },
+      "photo": null
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import photosParWilaya from "./photos-wilayas.json";
+import { fichiersDejaMontres } from "./specialites-wilayas";
 
 /**
  * Photos des wilayas : fichiers Wikimedia Commons choisis sur Wikidata (bannière et image principale de la wilaya
@@ -23,9 +24,11 @@ export const LARGEUR_VIGNETTE = 1280;
 
 const nomCommons = (fichier: string) => fichier.replace(/ /g, "_");
 
-/** Fichiers Commons retenus pour une wilaya (vide si aucun). */
-export const fichiersWilaya = (code: string): string[] =>
-  (photosParWilaya as Record<string, { photos?: string[] }>)[code]?.photos ?? [];
+/** Fichiers Commons retenus pour la galerie d'une wilaya, sans ceux déjà montrés plus haut dans la page (vide si aucun). */
+export const fichiersWilaya = (code: string): string[] => {
+  const dejaMontres = fichiersDejaMontres(code);
+  return ((photosParWilaya as Record<string, { photos?: string[] }>)[code]?.photos ?? []).filter((fichier) => !dejaMontres.includes(fichier));
+};
 
 export const urlVignette = (fichier: string, largeur = LARGEUR_VIGNETTE) =>
   `${COMMONS}/wiki/Special:FilePath/${encodeURIComponent(nomCommons(fichier))}?width=${largeur}`;
