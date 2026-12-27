@@ -7,7 +7,7 @@ import type { Fichier } from "./types";
 // Tout est pur : aucune requête, aucun accès au DOM. Le chargement des fichiers est fait par les hooks.
 
 /** Au-delà, un fichier n'est jamais téléchargé pour le visuel (ni sur la fiche, ni dans le catalogue). */
-export const TAILLE_MAX_VISUEL = 5 * 1024 * 1024;
+export const TAILLE_MAX_VISUEL = 8 * 1024 * 1024;
 /** Nombre maximal de séries proposées dans le sélecteur (colonnes catégorie) ; les wilayas vont jusqu'à 69. */
 export const MAX_SERIES = 50;
 export const MAX_SERIES_WILAYAS = 69;
@@ -57,13 +57,13 @@ export const visuelParDefaut = (detection: DetectionVisuel): "carte" | "graphiqu
 const formatDe = (fichier: Fichier) => fichier.format.toLowerCase();
 const utilisable = (fichier: Fichier) => fichier.taille_octets === null || fichier.taille_octets <= TAILLE_MAX_VISUEL;
 
-/** GeoJSON de la carte : le principal, sinon le premier (fichiers de plus de 5 Mo ignorés). */
+/** GeoJSON de la carte : le principal, sinon le premier (fichiers de plus de 8 Mo ignorés). */
 export function choisirFichierCarte(fichiers: Fichier[]): Fichier | null {
   const candidats = fichiers.filter((fichier) => formatDe(fichier) === "geojson" && utilisable(fichier));
   return candidats.find((fichier) => fichier.principal) ?? candidats[0] ?? null;
 }
 
-/** JSON du graphique : le principal, sinon le plus léger (fichiers de plus de 5 Mo ignorés). */
+/** JSON du graphique : le principal, sinon le plus léger (fichiers de plus de 8 Mo ignorés). */
 export function choisirFichierGraphique(fichiers: Fichier[]): Fichier | null {
   const candidats = fichiers.filter((fichier) => formatDe(fichier) === "json" && utilisable(fichier));
   const principal = candidats.find((fichier) => fichier.principal);
@@ -127,7 +127,7 @@ const NOMS_UNITE = new Set(["unite", "unit", "unites", "units", "unite_mesure"])
 const NOMS_TYPE = new Set(["type", "statut", "nature", "type_valeur", "type_donnee", "type_observation"]);
 const NOMS_VALEUR = new Set(["valeur", "value", "val", "montant", "total", "effectif"]);
 // Jamais tracées : identifiants, codes, coordonnées.
-const MOTIF_EXCLU = /^(id|fid|gid|objectid|ogc_fid|osm_id|uuid|x|y|lat|lng|lon|long|latitude|longitude)$|(^|_)(id|code|codes|cle|key|ref|refs|iso|iso2|iso3|matricule)(_|$)/;
+const MOTIF_EXCLU = /^(id|fid|gid|ordre|objectid|ogc_fid|osm_id|uuid|x|y|lat|lng|lon|long|latitude|longitude)$|(^|_)(id|code|codes|cle|key|ref|refs|iso|iso2|iso3|matricule)(_|$)/;
 // Textes libres, jamais pris comme catégorie.
 const MOTIF_TEXTE_LIBRE = /(^|_)(description|note|notes|commentaire|commentaires|remarque|source|sources|url|lien|liens|adresse|address|email|telephone|phone)(_|$)/;
 

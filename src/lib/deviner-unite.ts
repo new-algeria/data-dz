@@ -106,6 +106,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "horaires-priere-ramadan": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "reserves-eau-grace": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "animaux-algerie": { fr: "animaux", en: "animals", ar: "حيوانًا" },
+  "darija-algerienne": { fr: "textes", en: "texts", ar: "نص" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },
   "equipe-algerie-foot-m": { fr: "matchs", en: "matches", ar: "مباراة" },

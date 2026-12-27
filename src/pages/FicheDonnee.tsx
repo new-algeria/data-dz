@@ -167,7 +167,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
   });
   // Tous les fichiers spatiaux : la carte propose de choisir lequel afficher, ou de les superposer.
   const fichiersGeojson = fichiers.filter((fichier) => fichier.format.toLowerCase() === "geojson");
-  // Les GeoJSON de plus de 5 Mo ne passent pas dans le visuel du haut : ils gardent leur carte plus bas (chargée sur demande).
+  // Les GeoJSON de plus de 8 Mo ne passent pas dans le visuel du haut : ils gardent leur carte plus bas (chargée sur demande).
   const globeSepare = fichiersGeojson.length > 0 && !choisirFichierCarte(fichiers);
   const colonnes = Array.isArray(version?.colonnes) ? version.colonnes : [];
   const formatDate = (style: "medium" | "long") =>
