@@ -5,6 +5,7 @@ import { ChiffresApi } from "@/components/api/ChiffresApi";
 import { EssaiApi } from "@/components/api/EssaiApi";
 import { GalerieApi } from "@/components/api/GalerieApi";
 import { HeroApi } from "@/components/api/HeroApi";
+import { OutilsApi } from "@/components/api/OutilsApi";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ const ROUTES_API = [
   { chemin: "/v1/stats", cle: "stats" },
 ] as const;
 
-/** Page /api : globe, essai en direct et chiffres sur fond de nuit, puis adresse, routes et galerie des données. */
+/** Page /api : globe, essai en direct, outils et chiffres sur fond de nuit, puis adresse, routes et galerie des données. */
 const PageApi = () => {
   const { t } = useTranslation();
 
@@ -35,6 +36,7 @@ const PageApi = () => {
         <HeroApi urlDocs={URL_DOCS} />
         <div className="ea-nuit">
           <EssaiApi />
+          <OutilsApi />
           <ChiffresApi />
         </div>
         <div className="ea-aube" aria-hidden />

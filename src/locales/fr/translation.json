@@ -1924,6 +1924,32 @@
         }
       }
     },
+    "outils": {
+      "titre": "Branche l'API dans",
+      "titreLecteur": "Branche l'API dans tes outils",
+      "texte": "Pas besoin de savoir coder. Copie, colle dans ton outil, et les données arrivent.",
+      "choix": "Choisis ton outil",
+      "copier": {
+        "adresse": "Copier l'adresse",
+        "formule": "Copier la formule",
+        "code": "Copier le code"
+      },
+      "recettes": {
+        "excel": "<b>Données</b> → <b>À partir du web</b>, puis colle l'adresse",
+        "sheets": "Colle la formule dans une case vide, le tableau se remplit",
+        "powerbi": "<b>Obtenir les données</b> → <b>Web</b>, puis colle l'adresse",
+        "python": "Colle le code dans ton notebook : ni clé, ni compte",
+        "r": "Colle le code dans RStudio : ni clé, ni compte"
+      },
+      "courbe": "Dattes produites en Algérie, en tonnes",
+      "barres": "Dattes, en millions de tonnes",
+      "enAnnee": "Dattes en {{annee}}",
+      "depuis": "Depuis {{annee}}",
+      "millions": "{{valeur}} Mt",
+      "millionsCourt": "{{valeur}} Mt",
+      "source": "Chiffres officiels de {{debut}} à {{fin}}. Source : FAO",
+      "note": "chiffres officiels"
+    },
     "chiffres": {
       "titre": "L'API en chiffres",
       "donnees": "jeux de données",
