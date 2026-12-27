@@ -14,10 +14,18 @@
     "page": "https://commons.wikimedia.org/wiki/File:Mus%C3%A9_Communal_de_Laghouat.jpg"
   },
   "04": {
-    "fichier": "Les hautes plaines sous la neige1.jpg"
+    "fichier": "Les hautes plaines sous la neige1.jpg",
+    "image": "/photos-wilayas/grandes/04.webp",
+    "auteur": "Vikoula5",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Les_hautes_plaines_sous_la_neige1.jpg"
   },
   "05": {
-    "fichier": "Timgad vue globale.jpg"
+    "fichier": "Timgad vue globale.jpg",
+    "image": "/photos-wilayas/grandes/05.webp",
+    "auteur": "Zenstar",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Timgad_vue_globale.jpg"
   },
   "06": {
     "fichier": "Béjaia بجاية 11.jpg"
