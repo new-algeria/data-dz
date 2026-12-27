@@ -1,0 +1,3 @@
+Logos des assistants IA montrés sur la page /api, seulement pour les nommer (data-dz n'est pas lié à ces marques).
+Tous : lobehub/lobe-icons (licence MIT).
+Les marques appartiennent à leurs propriétaires.

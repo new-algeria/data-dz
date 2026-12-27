@@ -688,7 +688,7 @@
         {
           "id": "data",
           "titre": "What data do we collect?",
-          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers. To avoid paying twice for the same computation, the answer to a general question may be kept for 7 days and served to other members, **without your account or the text of your question** (only a hashed fingerprint). Without an account, DjazAI only answers simple questions, computed by our server: they are neither stored nor sent to an AI. In the site search, a simple question such as “pharmacies oran” is also calculated by our server, without AI and without being stored.\n- **Shared DjazAI answers**: if you choose to share an answer, your question and the answer become a public page, **without your name or account**, that anyone with the link can read. Search engines are asked not to list it. To have it removed, write to us with the link: its text is then erased.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
+          "texte": "**No data is required to browse or download datasets.**\n\nIf you create an account:\n\n- **Account**: your email address; with “Continue with Google, Facebook or GitHub”, your name and profile picture from that service.\n- **Profile** (optional): username, display name, bio, website and avatar. On sign-up, a username is created from the beginning of your email address; you can change it at any time in [My profile](/profile).\n- **School** (optional): the institution where you study or studied, if you choose to give it; it can be shown on your public page if you wish and gives you more DjazAI questions. You can change or remove it at any time in [My profile](/profile).\n- **Participation**: your votes, favourites, comments, dataset submissions (and the files you upload), your ideas and comments on the New Algeria idea box, and your notifications.\n- **DjazAI**: the questions you ask, sent to get an answer, and the number of questions asked each day. Your conversation history stays **in your browser**: it is not kept on our servers. To avoid paying twice for the same computation, the answer to a general question may be kept for 7 days and served to other members, **without your account or the text of your question** (only a hashed fingerprint). Without an account, DjazAI only answers simple questions, computed by our server: they are neither stored nor sent to an AI. In the site search, a simple question such as “pharmacies oran” is also calculated by our server, without AI and without being stored.\n- **Shared DjazAI answers**: if you choose to share an answer, your question and the answer become a public page, **without your name or account**, that anyone with the link can read. Search engines are asked not to list it. To have it removed, write to us with the link: its text is then erased.\n- **Connector for AI assistants**: if you add data-dz to an assistant such as Claude or ChatGPT, that assistant only sends us what it is looking for (a topic, a wilaya, a dataset). We do not record it, and we receive neither your name nor your account. Your conversation itself follows the rules of the assistant you use.\n- **Usage statistics**: each dataset page view and each download is recorded with its date, without any link to an account, except for downloads made from the site by a signed-in member, which are linked to their account. Only administrators can see these statistics. A few days after such a download, the site may also invite you, in your notifications (never by email), to show the project you made with it.\n- **Searches with no results**: when a search on the site finds no dataset, the search term (in lower case) and the page language are counted per day, **with no account and no IP address**, so we know which data to add. A term that looks like an email address or a phone number is never recorded.\n- **Moderation**: if an administrator blocks downloads for your account (in case of abuse, such as automated bulk downloads), the date of the block and its optional reason are kept until it is lifted. You see the block when you try to download; only administrators see its reason.\n- **Projects (reuses)**: if you submit a project built with our data, its title, description, links (code, demo), the datasets used, your school, the co-author names you enter and the screenshot you upload (stored with Supabase)."
         },
         {
           "id": "purpose",
@@ -1949,6 +1949,70 @@
       "millionsCourt": "{{valeur}} Mt",
       "source": "Official figures from {{debut}} to {{fin}}. Source: FAO",
       "note": "official figures"
+    },
+    "assistants": {
+      "titre": "Ask your questions in",
+      "titreLecteur": "Ask your questions in your AI assistant",
+      "texte": "Paste one address into your AI assistant. It reads our data and answers with the source.",
+      "choix": "Pick your assistant",
+      "copier": "Copy the address",
+      "ouvrir": "Open {{nom}}",
+      "ajouter": "Add to {{nom}}",
+      "offres": {
+        "toutes": "Works with a free account",
+        "mistral": "Open to all accounts",
+        "chatgpt": "Business, Enterprise and Edu; other accounts: give it a try",
+        "payant": "Pro, Max and Enterprise accounts",
+        "essayer": "Free or paid: try it with your account",
+        "usa": "US only for now",
+        "editeur": "To code with the data"
+      },
+      "etapes": {
+        "claude": [
+          "Open <b>Connectors</b> in settings",
+          "<b>Add custom connector</b>, then paste the address",
+          "Choose <b>No sign-in</b> and ask your question"
+        ],
+        "chatgpt": [
+          "Open <b>Plugins</b>, then the <b>+</b> button",
+          "<b>Add custom MCP server</b>, then paste the address",
+          "Choose <b>No authentication</b> and ask your question"
+        ],
+        "mistral": [
+          "Open <b>Connectors</b>, then <b>+ Add Connector</b>",
+          "<b>Custom MCP Connector</b>: a name, then paste the address",
+          "Click <b>Connect</b> and ask your question"
+        ],
+        "perplexity": [
+          "Open <b>Plugins</b>, then <b>Add custom</b>",
+          "<b>Add MCP connector</b>, <b>Remote</b>, then paste the address",
+          "Authentication: <b>None</b>, and ask your question"
+        ],
+        "grok": [
+          "Open the <b>Connectors</b> page",
+          "<b>New Connector</b>, <b>Custom</b>, then paste the address",
+          "Turn the connector on and ask your question"
+        ],
+        "gemini": [
+          "On a computer, open the <b>Connected Apps</b> settings",
+          "Add a <b>custom app</b>, then paste the address",
+          "Ask your question, on your phone too"
+        ],
+        "cursor": [
+          "Click <b>Add to Cursor</b>",
+          "Confirm the installation in Cursor",
+          "Ask for data while you code"
+        ]
+      },
+      "questions": [
+        "How many mosques in Oran?",
+        "Compare the population of Oran and Sétif",
+        "How many pharmacies in Algiers?"
+      ],
+      "autres": "Try another question",
+      "lu": "Data read on data-dz",
+      "source": "Source: {{source}}",
+      "note": "Answer computed live by the API. Each assistant words it its own way. Tested with Claude; elsewhere, menus may change."
     },
     "chiffres": {
       "titre": "The API in numbers",
