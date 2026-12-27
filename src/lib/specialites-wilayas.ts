@@ -43,6 +43,9 @@ export const specialitesWilaya = (code: string): Specialite[] => {
   return liste.every(({ photo }) => photo) ? liste : liste.map((specialite) => ({ ...specialite, photo: null }));
 };
 
+/** Les anecdotes de cette wilaya ont-elles leurs photos ? Sinon, la galerie passe au-dessus d'elles. */
+export const specialitesIllustrees = (code: string): boolean => specialitesWilaya(code).some(({ photo }) => photo);
+
 /** Fichiers Commons déjà montrés en en-tête ou sur une carte : la galerie du bas ne les répète pas. */
 export const fichiersDejaMontres = (code: string): string[] =>
   [couvertureWilaya(code), ...specialitesWilaya(code).map(({ photo }) => photo)].flatMap((photo) => photo?.fichier ?? []);
