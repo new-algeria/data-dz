@@ -13,12 +13,14 @@ import {
   faitsMarquants,
   filtrerWilayas,
   identifiantWilaya,
+  NB_WILAYAS,
   nomWilaya,
   populationDeLaWilaya,
   rangDe,
   slugTexte,
   titreSansPays,
   voisines,
+  WILAYAS_CONNUES,
   type ChiffresWilayas,
   type DonneeParWilaya,
   type WilayaChiffres,
@@ -54,6 +56,12 @@ const chiffres: ChiffresWilayas = {
 };
 
 describe("Ma wilaya en chiffres", () => {
+  it("connaît le nom des 69 wilayas sans l'API", () => {
+    expect(WILAYAS_CONNUES).toHaveLength(NB_WILAYAS);
+    expect(WILAYAS_CONNUES.every(({ nom }) => nom.fr && nom.ar)).toBe(true);
+    expect(identifiantWilaya(WILAYAS_CONNUES[15])).toBe("16-alger");
+  });
+
   it("fabrique des identifiants d'URL lisibles", () => {
     expect(slugTexte("Bordj Bou Arréridj")).toBe("bordj-bou-arreridj");
     expect(slugTexte("Aïn Témouchent")).toBe("ain-temouchent");

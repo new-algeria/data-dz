@@ -1,4 +1,12 @@
 {
+  "01": {
+    "fichier": "Adrar Algeria.jpg",
+    "image": "/photos-wilayas/grandes/01.webp",
+    "auteur": "Karim CHERIFI",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Adrar_Algeria.jpg",
+    "cadrage": "52% 30%"
+  },
   "02": {
     "fichier": "Pont Baarge de Oued Fooda.jpg",
     "image": "/photos-wilayas/grandes/02.webp",
@@ -64,6 +72,14 @@
     "licence": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Hoggar_dpuis_assekrem.jpg",
     "cadrage": "30% 95%"
+  },
+  "12": {
+    "fichier": "Basilique de Tébessa - الكنيسة الرومانية.jpg",
+    "image": "/photos-wilayas/grandes/12.webp",
+    "auteur": "sofiane mohammed amri",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Basilique_de_T%C3%A9bessa_-_%D8%A7%D9%84%D9%83%D9%86%D9%8A%D8%B3%D8%A9_%D8%A7%D9%84%D8%B1%D9%88%D9%85%D8%A7%D9%86%D9%8A%D8%A9.jpg",
+    "cadrage": "25% 30%"
   },
   "13": {
     "fichier": "Vue sur Tlemcen depuis les hauteurs de Lalla Setti.jpg",
@@ -157,6 +173,14 @@
     "page": "https://commons.wikimedia.org/wiki/File:M%C3%A9d%C3%A9a_32_(6147241859).jpg",
     "cadrage": "50% 45%"
   },
+  "27": {
+    "fichier": "Mostaganem vue du Djebel Diss.jpg",
+    "image": "/photos-wilayas/grandes/27.webp",
+    "auteur": "BessenouciIslem",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mostaganem_vue_du_Djebel_Diss.jpg",
+    "cadrage": "30% 60%"
+  },
   "28": {
     "fichier": "Kalaa des Beni Hammad, M'sila.jpg",
     "image": "/photos-wilayas/grandes/28.webp",
@@ -204,6 +228,14 @@
     "licence": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Vue_d'un_village_de_Timezrit.JPG",
     "cadrage": "55% 55%"
+  },
+  "36": {
+    "fichier": "El tarf الطارف - مقر الولاية.jpg",
+    "image": "/photos-wilayas/grandes/36.webp",
+    "auteur": "Habib kaki",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:El_tarf_%D8%A7%D9%84%D8%B7%D8%A7%D8%B1%D9%81_-_%D9%85%D9%82%D8%B1_%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A9.jpg",
+    "cadrage": "50% 80%"
   },
   "37": {
     "fichier": "Tindouf تندوف 2.jpg",
