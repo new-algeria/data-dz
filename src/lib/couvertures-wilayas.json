@@ -50,6 +50,14 @@
     "licence": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Dattes_de_Deglet_nour_%C3%A0_Tolga_(Wilaya_de_Biskra).jpg"
   },
+  "08": {
+    "fichier": "Taghit - Bechar.jpg",
+    "image": "/photos-wilayas/grandes/08.webp",
+    "auteur": "Yane Casouf",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Taghit_-_Bechar.jpg",
+    "cadrage": "50% 100%"
+  },
   "09": {
     "fichier": "Blida centre.jpg",
     "image": "/photos-wilayas/grandes/09.webp",
@@ -133,6 +141,14 @@
     "licence": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Roman_Ruins_of_Djemila_in_S%C3%A9tif,_Algeria.jpg"
   },
+  "20": {
+    "fichier": "Ville de Saida مدينة سعيدة - panoramio (3).jpg",
+    "image": "/photos-wilayas/grandes/20.webp",
+    "auteur": "habib kaki",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ville_de_Saida_%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%B3%D8%B9%D9%8A%D8%AF%D8%A9_-_panoramio_(3).jpg",
+    "cadrage": "50% 60%"
+  },
   "21": {
     "fichier": "Skikda3.jpg",
     "image": "/photos-wilayas/grandes/21.webp",
@@ -140,6 +156,14 @@
     "licence": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Skikda3.jpg",
     "cadrage": "55% 25%"
+  },
+  "22": {
+    "fichier": "Sidi Belabes 1 سيدي بلعباس - panoramio.jpg",
+    "image": "/photos-wilayas/grandes/22.webp",
+    "auteur": "habib kaki",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sidi_Belabes_1_%D8%B3%D9%8A%D8%AF%D9%8A_%D8%A8%D9%84%D8%B9%D8%A8%D8%A7%D8%B3_-_panoramio.jpg",
+    "cadrage": "50% 45%"
   },
   "23": {
     "fichier": "Hippone.JPG",
@@ -253,6 +277,14 @@
     "page": "https://commons.wikimedia.org/wiki/File:Ouarsenis_2012,_Wilaya_de_Tissemsilt_(Alg%C3%A9rie).jpg",
     "cadrage": "35% 60%"
   },
+  "39": {
+    "fichier": "Siège de la wilaya d'El Oued مقر ولاية الوادي.jpg",
+    "image": "/photos-wilayas/grandes/39.webp",
+    "auteur": "Habib kaki",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Si%C3%A8ge_de_la_wilaya_d%27El_Oued_%D9%85%D9%82%D8%B1_%D9%88%D9%84%D8%A7%D9%8A%D8%A9_%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%8A.jpg",
+    "cadrage": "50% 70%"
+  },
   "40": {
     "fichier": "Atlas Cedar Forest in Mount Chelia.jpg",
     "image": "/photos-wilayas/grandes/40.webp",
@@ -285,6 +317,14 @@
     "page": "https://commons.wikimedia.org/wiki/File:N47,_Tiout,_Alg%C3%A9rie_-_panoramio_(15).jpg",
     "cadrage": "50% 15%"
   },
+  "46": {
+    "fichier": "Aïn Temouchent.JPG",
+    "image": "/photos-wilayas/grandes/46.webp",
+    "auteur": "Yelles",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:A%C3%AFn_Temouchent.JPG",
+    "cadrage": "50% 60%"
+  },
   "47": {
     "fichier": "Ksar Ghardaia place marché 1.jpg",
     "image": "/photos-wilayas/grandes/47.webp",
@@ -293,6 +333,14 @@
     "page": "https://commons.wikimedia.org/wiki/File:Ksar_Ghardaia_place_march%C3%A9_1.jpg",
     "cadrage": "90% 45%"
   },
+  "48": {
+    "fichier": "Ville de Relizane.jpg",
+    "image": "/photos-wilayas/grandes/48.webp",
+    "auteur": "Kerkacheyassine",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ville_de_Relizane.jpg",
+    "cadrage": "50% 45%"
+  },
   "49": {
     "fichier": "Le ksar d'ighzer.jpg",
     "image": "/photos-wilayas/grandes/49.webp",
@@ -300,6 +348,14 @@
     "licence": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Le_ksar_d'ighzer.jpg",
     "cadrage": "70% 35%"
+  },
+  "51": {
+    "fichier": "Col de Chaïba.JPG",
+    "image": "/photos-wilayas/grandes/51.webp",
+    "auteur": "Yelles",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Col_de_Cha%C3%AFba.JPG",
+    "cadrage": "50% 35%"
   },
   "52": {
     "fichier": "Béni-Abbés Oued saoura.JPG",
@@ -317,6 +373,14 @@
     "page": "https://commons.wikimedia.org/wiki/File:Ain_El_Hadjadj_%D8%B9%D9%8A%D9%86_%D8%A7%D9%84%D8%AD%D8%AC%D8%A7%D8%AC_02.jpg",
     "cadrage": "45% 60%"
   },
+  "54": {
+    "fichier": "ASC Leiden - van Achterberg Collection - 01 - 05 - La rue principale d'In Guezzam, le dernier endroit avant la frontière avec le Niger - Guezzam, dans la province de Tamanrasset (wilaya), en Algérie, février 1985.tif",
+    "image": "/photos-wilayas/grandes/54.webp",
+    "auteur": "Angeline A. van Achterberg",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_01_-_05_-_La_rue_principale_d%27In_Guezzam,_le_dernier_endroit_avant_la_fronti%C3%A8re_avec_le_Niger_-_Guezzam,_dans_la_province_de_Tamanrasset_(wilaya),_en_Alg%C3%A9rie,_f%C3%A9vrier_1985.tif",
+    "cadrage": "50% 60%"
+  },
   "55": {
     "fichier": "Temacine lake Touggourt Algeria.jpg",
     "image": "/photos-wilayas/grandes/55.webp",
@@ -324,6 +388,14 @@
     "licence": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Temacine_lake_Touggourt_Algeria.jpg",
     "cadrage": "80% 0%"
+  },
+  "57": {
+    "fichier": "The desert of albarqajia elmeghaier.jpg",
+    "image": "/photos-wilayas/grandes/57.webp",
+    "auteur": "Kouider91",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_desert_of_albarqajia_elmeghaier.jpg",
+    "cadrage": "50% 80%"
   },
   "58": {
     "fichier": "El Goléa.1..jpg",
@@ -340,6 +412,14 @@
     "licence": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Oued_El_Ghicha_Laghouat.jpg",
     "cadrage": "40% 55%"
+  },
+  "61": {
+    "fichier": "Calceus Herculis.JPG",
+    "image": "/photos-wilayas/grandes/61.webp",
+    "auteur": "Yelles",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Calceus_Herculis.JPG",
+    "cadrage": "50% 70%"
   },
   "68": {
     "fichier": "Bousaayel.jpg",
