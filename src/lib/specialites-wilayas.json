@@ -1300,6 +1300,24 @@
         "url": "https://fr.wikipedia.org/wiki/El_Bayadh"
       },
       "photo": null
+    },
+    {
+      "id": "dinosaures",
+      "titre": {
+        "fr": "Des traces de dinosaures",
+        "en": "Dinosaur footprints",
+        "ar": "آثار الديناصورات"
+      },
+      "texte": {
+        "fr": "Des empreintes de dinosaures vieilles de 130 millions d'années ont été retrouvées dans la région.",
+        "en": "Dinosaur footprints 130 million years old have been found in the area.",
+        "ar": "عُثر في المنطقة على آثار أقدام ديناصورات عمرها 130 مليون سنة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Bayadh"
+      },
+      "photo": null
     }
   ],
   "33": [
@@ -1314,6 +1332,24 @@
         "fr": "À 12 km d'Illizi, une vallée du Tassili garde des centaines de peintures et gravures préhistoriques.",
         "en": "Twelve kilometres from Illizi, a Tassili valley holds hundreds of prehistoric paintings and engravings.",
         "ar": "على بعد 12 كلم من إليزي، واد في الطاسيلي يحفظ مئات الرسوم والنقوش من ما قبل التاريخ."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Illizi"
+      },
+      "photo": null
+    },
+    {
+      "id": "antonioni",
+      "titre": {
+        "fr": "Illizi au cinéma",
+        "en": "Illizi on film",
+        "ar": "إليزي في السينما"
+      },
+      "texte": {
+        "fr": "Le début du film « Profession : reporter », de Michelangelo Antonioni, y a été tourné en 1975.",
+        "en": "The opening of Michelangelo Antonioni's film “The Passenger” was shot here in 1975.",
+        "ar": "صُوّرت هنا سنة 1975 بداية فيلم «المهنة: مراسل» للمخرج مايكل أنجلو أنطونيوني."
       },
       "source": {
         "nom": "Wikipédia",
@@ -1454,6 +1490,24 @@
         "url": "https://fr.wikipedia.org/wiki/Tindouf"
       },
       "photo": null
+    },
+    {
+      "id": "mouggar",
+      "titre": {
+        "fr": "Le mouggar",
+        "en": "The mouggar",
+        "ar": "الموقار"
+      },
+      "texte": {
+        "fr": "Une grande foire traditionnelle, organisée à Tindouf chaque année en mai.",
+        "en": "A large traditional fair held in Tindouf every May.",
+        "ar": "معرض تقليدي كبير يُقام في تندوف كل سنة في شهر ماي."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Tindouf"
+      },
+      "photo": null
     }
   ],
   "38": [
@@ -1472,6 +1526,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Parc_national_de_Theniet_El_Had"
+      },
+      "photo": null
+    },
+    {
+      "id": "oeil-du-monde",
+      "titre": {
+        "fr": "L'Œil du monde",
+        "en": "The Eye of the World",
+        "ar": "عين الدنيا"
+      },
+      "texte": {
+        "fr": "C'est le surnom que le géographe Onésime Reclus a donné au massif de l'Ouarsenis en 1902.",
+        "en": "That is the nickname geographer Onésime Reclus gave the Ouarsenis mountains in 1902.",
+        "ar": "هو اللقب الذي أطلقه الجغرافي أونزيم ركلو على جبال الونشريس سنة 1902."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Ouarsenis"
       },
       "photo": null
     }
@@ -1526,6 +1598,24 @@
         "fr": "Des bains romains toujours en service : on s'y baigne dans des piscines d'eau chaude, à 1 068 m d'altitude.",
         "en": "Roman baths still in use: people bathe in hot spring pools, at 1,068 m.",
         "ar": "حمامات رومانية لا تزال تعمل: يستحم الناس في أحواض مياه ساخنة على ارتفاع 1068 مترا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Khenchela"
+      },
+      "photo": null
+    },
+    {
+      "id": "fille-kahina",
+      "titre": {
+        "fr": "La fille de la Kahina",
+        "en": "The Kahina's daughter",
+        "ar": "ابنة الكاهنة"
+      },
+      "texte": {
+        "fr": "La ville porterait le nom de la fille de Dihya, la reine guerrière appelée la Kahina.",
+        "en": "The city is said to be named after the daughter of Dihya, the warrior queen known as the Kahina.",
+        "ar": "يُقال إن المدينة تحمل اسم ابنة ديهيا، الملكة المحاربة المعروفة بالكاهنة."
       },
       "source": {
         "nom": "Wikipédia",
@@ -1704,6 +1794,24 @@
         "url": "https://fr.wikipedia.org/wiki/Tiout"
       },
       "photo": null
+    },
+    {
+      "id": "moghrar",
+      "titre": {
+        "fr": "Le ksar de Moghrar",
+        "en": "The ksar of Moghrar",
+        "ar": "قصر مغرار"
+      },
+      "texte": {
+        "fr": "Ce vieux ksar fut le fief de Cheikh Bouamama, grande figure de la résistance à la colonisation.",
+        "en": "This old ksar was the stronghold of Cheikh Bouamama, a great figure of the resistance to colonisation.",
+        "ar": "كان هذا القصر القديم معقل الشيخ بوعمامة، أحد كبار رموز المقاومة ضد الاستعمار."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Moghrar"
+      },
+      "photo": null
     }
   ],
   "46": [
@@ -1722,6 +1830,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Siga"
+      },
+      "photo": null
+    },
+    {
+      "id": "medgaz",
+      "titre": {
+        "fr": "Medgaz",
+        "en": "Medgaz",
+        "ar": "ميدغاز"
+      },
+      "texte": {
+        "fr": "De Béni Saf, un gazoduc de 210 km rejoint Almería, en Espagne, jusqu'à 2 000 m sous la mer.",
+        "en": "From Béni Saf, a 210 km gas pipeline reaches Almería in Spain, down to 2,000 m under the sea.",
+        "ar": "من بني صاف، يصل أنبوب غاز طوله 210 كم إلى ألميريا في إسبانيا، على عمق يبلغ 2000 م تحت البحر."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Medgaz"
       },
       "photo": null
     }
@@ -1788,6 +1914,24 @@
         "url": "https://fr.wikipedia.org/wiki/Kalaa"
       },
       "photo": null
+    },
+    {
+      "id": "mina",
+      "titre": {
+        "fr": "L'antique Mina",
+        "en": "Ancient Mina",
+        "ar": "مينا القديمة"
+      },
+      "texte": {
+        "fr": "Relizane est l'héritière de Mina, une ville de l'Antiquité.",
+        "en": "Relizane is the heir to Mina, a town of ancient times.",
+        "ar": "غليزان وريثة مينا، وهي مدينة من العصور القديمة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Relizane"
+      },
+      "photo": null
     }
   ],
   "49": [
@@ -1846,6 +1990,24 @@
         "url": "https://fr.wikipedia.org/wiki/Tanezrouft"
       },
       "photo": null
+    },
+    {
+      "id": "badji-mokhtar",
+      "titre": {
+        "fr": "Un nom de héros",
+        "en": "A hero's name",
+        "ar": "اسم بطل"
+      },
+      "texte": {
+        "fr": "La ville porte le nom de Badji Mokhtar, l'un des premiers chefs indépendantistes, mort au combat en 1954.",
+        "en": "The town is named after Badji Mokhtar, one of the first independence leaders, killed in action in 1954.",
+        "ar": "تحمل المدينة اسم باجي مختار، أحد أوائل قادة الاستقلال، الذي استشهد في المعركة سنة 1954."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bordj_Badji_Mokhtar"
+      },
+      "photo": null
     }
   ],
   "51": [
@@ -1866,6 +2028,24 @@
         "url": "https://fr.wikipedia.org/wiki/Ouled_Djellal_(race_ovine)"
       },
       "photo": null
+    },
+    {
+      "id": "el-ouafi",
+      "titre": {
+        "fr": "Boughéra El Ouafi",
+        "en": "Boughera El Ouafi",
+        "ar": "بوقرة الوافي"
+      },
+      "texte": {
+        "fr": "Né à Ouled Djellal, il est devenu champion olympique du marathon à Amsterdam en 1928.",
+        "en": "Born in Ouled Djellal, he became Olympic marathon champion in Amsterdam in 1928.",
+        "ar": "وُلد في أولاد جلال، وأصبح بطلاً أولمبياً في الماراثون بأمستردام سنة 1928."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bough%C3%A9ra_El_Ouafi"
+      },
+      "photo": null
     }
   ],
   "52": [
@@ -1880,6 +2060,24 @@
         "fr": "Une palmeraie en forme de scorpion, dominée par une grande dune du Grand Erg occidental.",
         "en": "A palm grove shaped like a scorpion, beneath a great dune of the Western Erg.",
         "ar": "واحة نخيل على شكل عقرب تطل عليها كثبة كبيرة من العرق الغربي الكبير."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/B%C3%A9ni_Abb%C3%A8s"
+      },
+      "photo": null
+    },
+    {
+      "id": "mouloud",
+      "titre": {
+        "fr": "Le Mouloud",
+        "en": "The Mouloud",
+        "ar": "المولد"
+      },
+      "texte": {
+        "fr": "Chaque année, Béni Abbès célèbre la fête du Mouloud.",
+        "en": "Every year, Béni Abbès celebrates the Mouloud festival.",
+        "ar": "تحتفل بني عباس كل سنة بعيد المولد النبوي."
       },
       "source": {
         "nom": "Wikipédia",
@@ -1906,6 +2104,24 @@
         "url": "https://fr.wikipedia.org/wiki/In_Salah"
       },
       "photo": null
+    },
+    {
+      "id": "manuscrits",
+      "titre": {
+        "fr": "Les manuscrits",
+        "en": "The manuscripts",
+        "ar": "المخطوطات"
+      },
+      "texte": {
+        "fr": "Une bibliothèque traditionnelle, la khizana, garde plus de 1 800 manuscrits anciens.",
+        "en": "A traditional library, the khizana, keeps more than 1,800 old manuscripts.",
+        "ar": "تحفظ مكتبة تقليدية تُسمى الخزانة أكثر من 1800 مخطوط قديم."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/In_Salah"
+      },
+      "photo": null
     }
   ],
   "54": [
@@ -1926,6 +2142,24 @@
         "url": "https://fr.wikipedia.org/wiki/In_Guezzam"
       },
       "photo": null
+    },
+    {
+      "id": "source-lezard",
+      "titre": {
+        "fr": "La source au lézard",
+        "en": "The lizard's spring",
+        "ar": "عين السحلية"
+      },
+      "texte": {
+        "fr": "C'est le sens du nom d'In Guezzam en tamachek. La région garde aussi des peintures préhistoriques.",
+        "en": "That is what In Guezzam means in Tamashek. The area also has prehistoric rock paintings.",
+        "ar": "هذا معنى اسم إن قزام بالتماشق. وتحتفظ المنطقة أيضاً برسوم صخرية من عصور ما قبل التاريخ."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/In_Guezzam"
+      },
+      "photo": null
     }
   ],
   "55": [
@@ -1940,6 +2174,24 @@
         "fr": "Une grande oasis au bord du Grand Erg oriental, longtemps gouvernée par ses propres rois, les Beni Djellab.",
         "en": "A great oasis by the Eastern Erg, long ruled by its own kings, the Beni Djellab.",
         "ar": "واحة كبيرة على حافة العرق الشرقي الكبير، حكمها طويلا ملوكها بنو جلاب."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Touggourt"
+      },
+      "photo": null
+    },
+    {
+      "id": "mestaoua",
+      "titre": {
+        "fr": "Le ksar de Mestaoua",
+        "en": "The ksar of Mestaoua",
+        "ar": "قصر مستاوة"
+      },
+      "texte": {
+        "fr": "Le cœur historique de Touggourt, bâti avant le XVe siècle.",
+        "en": "The historic heart of Touggourt, built before the 15th century.",
+        "ar": "القلب التاريخي لتقرت، بُني قبل القرن الخامس عشر."
       },
       "source": {
         "nom": "Wikipédia",
@@ -2004,6 +2256,24 @@
         "url": "https://fr.wikipedia.org/wiki/Chott_Melrhir"
       },
       "photo": null
+    },
+    {
+      "id": "belgacem-haba",
+      "titre": {
+        "fr": "Belgacem Haba",
+        "en": "Belgacem Haba",
+        "ar": "بلقاسم حبة"
+      },
+      "texte": {
+        "fr": "Né à El M'Ghair en 1957, ce scientifique avait déjà déposé plus de 444 brevets en 2022, dans l'électronique.",
+        "en": "Born in El M'Ghair in 1957, this electronics scientist had already filed more than 444 patents by 2022.",
+        "ar": "وُلد في المغير سنة 1957، وكان هذا العالم في الإلكترونيك قد أودع أكثر من 444 براءة اختراع سنة 2022."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Belgacem_Haba"
+      },
+      "photo": null
     }
   ],
   "58": [
@@ -2024,6 +2294,24 @@
         "url": "https://fr.wikipedia.org/wiki/El_Meniaa"
       },
       "photo": null
+    },
+    {
+      "id": "dubuffet",
+      "titre": {
+        "fr": "Jean Dubuffet",
+        "en": "Jean Dubuffet",
+        "ar": "جان دوبوفي"
+      },
+      "texte": {
+        "fr": "Ce peintre de l'art brut a séjourné trois fois dans l'oasis entre 1947 et 1949.",
+        "en": "This painter of “art brut” stayed in the oasis three times between 1947 and 1949.",
+        "ar": "أقام رسام «الفن الخام» في الواحة ثلاث مرات بين 1947 و1949."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Menia"
+      },
+      "photo": null
     }
   ],
   "59": [
@@ -2038,6 +2326,24 @@
         "fr": "Aflou, à 1 400 m d'altitude, a son marché aux tapis, au cœur du Djebel Amour.",
         "en": "Aflou, at 1,400 m, has its own carpet market in the heart of the Djebel Amour.",
         "ar": "لآفلو، على ارتفاع 1400 متر، سوقها للزرابي في قلب جبل عمور."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Aflou"
+      },
+      "photo": null
+    },
+    {
+      "id": "djebel-amour",
+      "titre": {
+        "fr": "La capitale du Djebel Amour",
+        "en": "The capital of the Djebel Amour",
+        "ar": "عاصمة جبل عمور"
+      },
+      "texte": {
+        "fr": "Aflou domine le massif le mieux arrosé de l'Atlas saharien.",
+        "en": "Aflou stands in the best-watered range of the Saharan Atlas.",
+        "ar": "تقع أفلو في أكثر جبال الأطلس الصحراوي أمطاراً."
       },
       "source": {
         "nom": "Wikipédia",
@@ -2064,6 +2370,24 @@
         "url": "https://fr.wikipedia.org/wiki/Tobna"
       },
       "photo": null
+    },
+    {
+      "id": "ababsa",
+      "titre": {
+        "fr": "Abdelhamid Ababsa",
+        "en": "Abdelhamid Ababsa",
+        "ar": "عبد الحميد عبابسة"
+      },
+      "texte": {
+        "fr": "Né à Barika en 1918, il a chanté « Hiziya », un grand poème d'amour algérien.",
+        "en": "Born in Barika in 1918, he sang “Hiziya”, a great Algerian love poem.",
+        "ar": "وُلد في بريكة سنة 1918، وغنّى «حيزية»، إحدى أشهر قصائد الحب الجزائرية."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Abdelhamid_Ababsa"
+      },
+      "photo": null
     }
   ],
   "61": [
@@ -2084,6 +2408,24 @@
         "url": "https://fr.wikipedia.org/wiki/Wilaya_d'El_Kantara"
       },
       "photo": null
+    },
+    {
+      "id": "palmyre",
+      "titre": {
+        "fr": "Les archers de Palmyre",
+        "en": "The archers of Palmyra",
+        "ar": "رماة تدمر"
+      },
+      "texte": {
+        "fr": "À l'époque romaine, des archers venus de Palmyre, en Syrie, étaient postés ici.",
+        "en": "In Roman times, archers from Palmyra, in Syria, were stationed here.",
+        "ar": "في العهد الروماني، كان يرابط هنا رماة قدموا من تدمر في سوريا."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Kantara_(Alg%C3%A9rie)"
+      },
+      "photo": null
     }
   ],
   "62": [
@@ -2102,6 +2444,24 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/At%C3%A9rien"
+      },
+      "photo": null
+    },
+    {
+      "id": "huilerie",
+      "titre": {
+        "fr": "Une huilerie romaine",
+        "en": "A Roman oil mill",
+        "ar": "معصرة زيت رومانية"
+      },
+      "texte": {
+        "fr": "Au nord de la ville, les ruines d'une grande huilerie romaine tiennent encore sur deux étages.",
+        "en": "North of the town, the ruins of a large Roman oil mill still stand two storeys high.",
+        "ar": "شمال المدينة، لا تزال أطلال معصرة زيت رومانية كبيرة قائمة على طابقين."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Bir_el-Ater"
       },
       "photo": null
     }
@@ -2162,6 +2522,24 @@
         "url": "https://fr.wikipedia.org/wiki/Ksar_Chellala"
       },
       "photo": null
+    },
+    {
+      "id": "messali",
+      "titre": {
+        "fr": "Messali Hadj",
+        "en": "Messali Hadj",
+        "ar": "مصالي الحاج"
+      },
+      "texte": {
+        "fr": "Cette figure du mouvement national y a été placée en résidence surveillée en 1944 et 1945.",
+        "en": "This leader of the national movement was held here under house arrest in 1944 and 1945.",
+        "ar": "وُضع هذا الرمز من رموز الحركة الوطنية هنا تحت الإقامة الجبرية بين 1944 و1945."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Messali_Hadj"
+      },
+      "photo": null
     }
   ],
   "65": [
@@ -2214,6 +2592,24 @@
         "fr": "Un burnous brun en poil de dromadaire, appelé louabri, tissé par les artisans de la ville.",
         "en": "A brown burnous made of camel hair, called louabri, woven by the town's craftspeople.",
         "ar": "برنوس بني من وبر الجمل يسمى الوبري، ينسجه حرفيو المدينة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Messaad"
+      },
+      "photo": null
+    },
+    {
+      "id": "dimmidi",
+      "titre": {
+        "fr": "Castellum Dimmidi",
+        "en": "Castellum Dimmidi",
+        "ar": "كاستلوم ديميدي"
+      },
+      "texte": {
+        "fr": "Une place forte avancée de l'Afrique romaine, occupée de 198 à 238.",
+        "en": "An advanced stronghold of Roman Africa, occupied from 198 to 238.",
+        "ar": "حصن متقدم لإفريقيا الرومانية، شُغل من سنة 198 إلى 238."
       },
       "source": {
         "nom": "Wikipédia",
@@ -2278,6 +2674,24 @@
         "url": "https://fr.wikipedia.org/wiki/Bou_Sa%C3%A2da"
       },
       "photo": null
+    },
+    {
+      "id": "zviti",
+      "titre": {
+        "fr": "La zviti",
+        "en": "Zviti",
+        "ar": "الزفيطي"
+      },
+      "texte": {
+        "fr": "Le plat piquant de Bou Saâda : de la galette, des piments, de l'ail, des tomates et de la coriandre.",
+        "en": "Bou Saâda's spicy dish: flatbread, chillies, garlic, tomatoes and coriander.",
+        "ar": "الطبق الحار لبوسعادة: كسرة وفلفل حار وثوم وطماطم وكزبرة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Zviti"
+      },
+      "photo": null
     }
   ],
   "69": [
@@ -2292,6 +2706,24 @@
         "fr": "Chaque année, un grand pèlerinage réunit les fidèles autour du mausolée. L'UNESCO l'a inscrit en 2013.",
         "en": "Every year a great pilgrimage brings the faithful together around the mausoleum. UNESCO listed it in 2013.",
         "ar": "كل سنة يجمع موسم كبير المريدين حول الضريح. أدرجته اليونسكو سنة 2013."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/El_Abiodh_Sidi_Cheikh"
+      },
+      "photo": null
+    },
+    {
+      "id": "deux-lieux",
+      "titre": {
+        "fr": "Deux lieux classés",
+        "en": "Two listed sites",
+        "ar": "معلمان مصنفان"
+      },
+      "texte": {
+        "fr": "Le mausolée de Sidi Cheikh et la chapelle catholique sont tous deux classés au patrimoine culturel.",
+        "en": "The mausoleum of Sidi Cheikh and the Catholic chapel are both listed as cultural heritage.",
+        "ar": "ضريح سيدي الشيخ والكنيسة الكاثوليكية الصغيرة مصنفان معاً ضمن التراث الثقافي."
       },
       "source": {
         "nom": "Wikipédia",
