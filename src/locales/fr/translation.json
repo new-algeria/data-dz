@@ -2043,6 +2043,7 @@
       "iftar": "Premier iftar {{annee}}",
       "iftarApres": "{{minutes}} min après Alger",
       "iftarAvant": "{{minutes}} min avant Alger",
+      "iftarDate": "prévu le {{date}}",
       "iftarMeme": "à la même heure qu'à Alger",
       "note": "Moyennes estimées au chef-lieu, 1991–2020 pour les températures. Iftar : date prévue et calcul indicatif, à confirmer avec le calendrier officiel."
     },

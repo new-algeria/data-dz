@@ -23,6 +23,16 @@ export const ClimatWilaya = ({ code, nom }: { code: string; nom: string }) => {
   const { chaud, froid } = moisExtremes(climat);
   const ramadan = ramadanAVenir(ramadans, code);
   const ecart = ramadan?.decalage_iftar_alger_minutes ?? 0;
+  const detailIftar = () => {
+    // À Alger, l'écart avec Alger n'a pas de sens : on donne la date prévue.
+    if (Number(code) === 16 && ramadan) {
+      return t("wilayas.climat.iftarDate", {
+        date: new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(ramadan.premier_jour)),
+      });
+    }
+    if (ecart === 0) return t("wilayas.climat.iftarMeme");
+    return t(ecart > 0 ? "wilayas.climat.iftarApres" : "wilayas.climat.iftarAvant", { minutes: nombre.format(Math.abs(ecart)) });
+  };
 
   return (
     <section className="mt-12" aria-labelledby="titre-climat">
@@ -84,7 +94,7 @@ export const ClimatWilaya = ({ code, nom }: { code: string; nom: string }) => {
               valeur={ramadan.iftar_premier_jour}
               lien={routes.donnee("horaires-priere-ramadan")}
             >
-              {ecart === 0 ? t("wilayas.climat.iftarMeme") : t(ecart > 0 ? "wilayas.climat.iftarApres" : "wilayas.climat.iftarAvant", { minutes: nombre.format(Math.abs(ecart)) })}
+              {detailIftar()}
             </Repere>
           ) : climat.mer !== null ? (
             <Repere titre={t("wilayas.climat.soleil")} valeur={`${nombre.format(climat.soleil)} kWh`} lien={routes.donnee("potentiel-solaire-wilayas")}>

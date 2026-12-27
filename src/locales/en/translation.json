@@ -2047,6 +2047,7 @@
       "iftar": "First iftar {{annee}}",
       "iftarApres": "{{minutes}} min after Algiers",
       "iftarAvant": "{{minutes}} min before Algiers",
+      "iftarDate": "expected on {{date}}",
       "iftarMeme": "same time as Algiers",
       "note": "Estimated averages at the main town, 1991–2020 for temperatures. Iftar: expected date and indicative calculation, to be confirmed with the official calendar."
     },
