@@ -1924,6 +1924,32 @@
         }
       }
     },
+    "outils": {
+      "titre": "Plug the API into",
+      "titreLecteur": "Plug the API into your tools",
+      "texte": "No coding needed. Copy, paste into your tool, and the data comes in.",
+      "choix": "Pick your tool",
+      "copier": {
+        "adresse": "Copy the URL",
+        "formule": "Copy the formula",
+        "code": "Copy the code"
+      },
+      "recettes": {
+        "excel": "<b>Data</b> → <b>From Web</b>, then paste the URL",
+        "sheets": "Paste the formula into an empty cell and the table fills up",
+        "powerbi": "<b>Get data</b> → <b>Web</b>, then paste the URL",
+        "python": "Paste the code into your notebook: no key, no account",
+        "r": "Paste the code into RStudio: no key, no account"
+      },
+      "courbe": "Dates produced in Algeria, in tonnes",
+      "barres": "Dates, in million tonnes",
+      "enAnnee": "Dates in {{annee}}",
+      "depuis": "Since {{annee}}",
+      "millions": "{{valeur}} Mt",
+      "millionsCourt": "{{valeur}} Mt",
+      "source": "Official figures from {{debut}} to {{fin}}. Source: FAO",
+      "note": "official figures"
+    },
     "chiffres": {
       "titre": "The API in numbers",
       "donnees": "datasets",
