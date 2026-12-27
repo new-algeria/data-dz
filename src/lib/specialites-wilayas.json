@@ -593,7 +593,9 @@
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Casbah_d'Alger"
       },
-      "photo": null
+      "photo": {
+        "fichier": "Terrasse casbah alger.jpg"
+      }
     },
     {
       "id": "jardin-essai",
@@ -610,6 +612,44 @@
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Jardin_d%27essai_du_Hamma"
+      },
+      "photo": {
+        "fichier": "Jardin d'essai du Hamma, Alger , Algérie.jpg"
+      }
+    },
+    {
+      "id": "el-anka",
+      "titre": {
+        "fr": "El Hadj M'Hamed El Anka",
+        "en": "El Hadj M'Hamed El Anka",
+        "ar": "الحاج محمد العنقى"
+      },
+      "texte": {
+        "fr": "Né à la Casbah en 1907, il est considéré comme le père du chaâbi, la musique populaire d'Alger.",
+        "en": "Born in the Casbah in 1907, he is regarded as the father of chaabi, the popular music of Algiers.",
+        "ar": "وُلد في القصبة سنة 1907، ويُعد أبا الشعبي، موسيقى العاصمة."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/El_Hadj_M%27Hamed_El_Anka"
+      },
+      "photo": null
+    },
+    {
+      "id": "djamaa-el-djazair",
+      "titre": {
+        "fr": "Djamaa El Djazaïr",
+        "en": "Djamaa El Djazaïr",
+        "ar": "جامع الجزائر"
+      },
+      "texte": {
+        "fr": "Son minaret de 265 mètres est le plus haut du monde.",
+        "en": "Its 265-metre minaret is the tallest in the world.",
+        "ar": "مئذنته التي يبلغ علوها 265 مترا هي الأعلى في العالم."
+      },
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://en.wikipedia.org/wiki/Djamaa_el_Djaza%C3%AFr"
       },
       "photo": null
     }

@@ -16,7 +16,7 @@ export const SpecialitesWilaya = ({ code, nom }: { code: string; nom: string }) 
       <h2 id="titre-specialites" className="text-2xl font-bold tracking-tight md:text-3xl">
         {t("wilayas.specialites.titre", { nom })}
       </h2>
-      <ul className={cn("mt-5 grid grid-cols-1 gap-5", specialites.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2")}>
+      <ul className={cn("mt-5 grid grid-cols-1 gap-5", specialites.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2", specialites.length > 3 && "lg:grid-cols-4")}>
         {specialites.map((specialite) => (
           <CarteSpecialite key={specialite.id} specialite={specialite} aligner={avecPhotos} />
         ))}
@@ -34,7 +34,7 @@ const CarteSpecialite = ({ specialite, aligner }: { specialite: Specialite; alig
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800">
       {(!photo || echec) && aligner && (
-        <div className="hidden aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-4xl font-extrabold text-white md:flex" aria-hidden>
+        <div className="hidden aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-3xl font-extrabold text-white md:flex" aria-hidden>
           <span lang={langue === "ar" ? "fr" : "ar"} dir="auto">
             {langue === "ar" ? specialite.titre.fr : specialite.titre.ar}
           </span>
