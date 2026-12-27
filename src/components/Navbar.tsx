@@ -18,6 +18,7 @@ import { useSection } from "@/hooks/use-section";
 import { VERT_DATA_DZ, type Section } from "@/lib/sections";
 import { useDepasse } from "@/hooks/use-depasse";
 import { RappelTitre, type DonneeRappelee } from "./fiche/RappelTitre";
+import { RappelWilaya, type WilayaRappelee } from "./wilayas/RappelWilaya";
 
 /** Nom à côté du logo : « data-dz » (vert), « data-dz/api » (API, violet) ou « DjazAI » (bleu). */
 const NomSection = ({ section }: { section: Section }) => {
@@ -42,8 +43,9 @@ const NomSection = ({ section }: { section: Section }) => {
 /**
  * `donnee` : donnée de la fiche affichée. Sur téléphone, sa miniature et son titre prennent la place du logo
  * dès que le titre de la page est passé sous l'en-tête (à partir de `md`, c'est `NavigationFiche` qui les montre).
+ * `wilaya` : wilaya de la page affichée. Sa photo et son nom viennent à côté du logo une fois le titre passé.
  */
-export const Navbar = ({ donnee }: { donnee?: DonneeRappelee }) => {
+export const Navbar = ({ donnee, wilaya }: { donnee?: DonneeRappelee; wilaya?: WilayaRappelee }) => {
   const { theme, toggleTheme } = useTheme();
   const { t } = useTranslation();
   const { session, chargement } = useAuth();
@@ -53,6 +55,9 @@ export const Navbar = ({ donnee }: { donnee?: DonneeRappelee }) => {
   const [defile, setDefile] = useState(false);
   const [rechercheOuverte, setRechercheOuverte] = useState(false);
   const rappel = useDepasse("titre-fiche", Boolean(donnee)) && donnee ? donnee : null;
+  const rappelWilaya = useDepasse("titre-wilaya", Boolean(wilaya)) && wilaya ? wilaya : null;
+  // Titre rappelé dans l'en-tête : sur téléphone, le thème et « Se connecter » lui laissent la place.
+  const compact = Boolean(rappel || rappelWilaya);
 
   useEffect(() => {
     const surDefilement = () => setDefile(window.scrollY > 8);
@@ -78,15 +83,21 @@ export const Navbar = ({ donnee }: { donnee?: DonneeRappelee }) => {
             classeTitre="line-clamp-2 text-[13px] leading-tight"
           />
         )}
-        <div className={cn("flex shrink-0 items-center gap-2", rappel && "max-md:hidden")} dir="ltr">
-          <Link to={routes.accueil} className="group flex shrink-0 items-center gap-2.5" aria-label="data-dz">
+        <div className={cn("flex min-w-0 items-center gap-2", rappel && "max-md:hidden", !rappelWilaya && "shrink-0")}>
+          <Link to={routes.accueil} dir="ltr" className="group flex shrink-0 items-center gap-2.5" aria-label="data-dz">
             <img
               src={section.logo}
               alt=""
               className="h-9 w-9 transition-transform duration-500 group-hover:rotate-[20deg]"
             />
-            <NomSection section={section} />
+            {/* Téléphone : l'emblème seul, pour que le nom de la wilaya tienne. */}
+            <span className={cn("flex", rappelWilaya && "max-sm:hidden")}>
+              <NomSection section={section} />
+            </span>
           </Link>
+          {rappelWilaya && (
+            <RappelWilaya {...rappelWilaya} className="max-w-[260px] animate-in fade-in slide-in-from-bottom-3 duration-200 motion-reduce:animate-none md:max-w-[210px] xl:max-w-[320px]" />
+          )}
         </div>
         <div className="hidden shrink-0 md:block lg:ms-2">
           <MenuExplorer />
@@ -109,7 +120,7 @@ export const Navbar = ({ donnee }: { donnee?: DonneeRappelee }) => {
           </div>
           {/* Visiteur sur téléphone : le thème passe dans le menu pour laisser la place à « Se connecter »,
               comme sur une fiche dont le titre est affiché. */}
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t("theme.basculer")} className={visiteur || rappel ? "max-md:hidden" : undefined}>
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t("theme.basculer")} className={visiteur || compact ? "max-md:hidden" : undefined}>
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
           {session && <ClocheNotifications />}
@@ -122,13 +133,13 @@ export const Navbar = ({ donnee }: { donnee?: DonneeRappelee }) => {
               size="sm"
               className={cn(
                 "h-9 gap-1.5 rounded-full bg-emerald-700 px-3.5 font-semibold text-white shadow-sm hover:bg-emerald-800 md:hidden max-[359px]:w-9 max-[359px]:px-0",
-                // Titre de la donnée affiché : le bouton se réduit à son icône pour lui laisser la place.
-                rappel && "w-9 px-0"
+                // Titre rappelé : le bouton se réduit à son icône pour lui laisser la place.
+                compact && "w-9 px-0"
               )}
             >
               <Link to={avecSuite(routes.connexion, `${pathname}${search}`)} aria-label={t("auth.seConnecter")}>
                 <LogIn className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
-                <span className={cn("max-[359px]:sr-only", rappel && "sr-only")}>{t("auth.seConnecter")}</span>
+                <span className={cn("max-[359px]:sr-only", compact && "sr-only")}>{t("auth.seConnecter")}</span>
               </Link>
             </Button>
           )}

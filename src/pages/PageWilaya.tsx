@@ -10,12 +10,11 @@ import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
 import { jsonLdWilaya } from "@/lib/donnees-structurees";
 import { EtatErreur } from "@/components/EtatErreur";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
-import { Skeleton } from "@/components/ui/skeleton";
 import { CarteWilayas } from "@/components/wilayas/CarteWilayas";
 import { ClimatWilaya } from "@/components/wilayas/ClimatWilaya";
 import { CreditImage, SectionCarrousel, SpecialitesWilaya } from "@/components/wilayas/SpecialitesWilaya";
 import { GaleriePhotosWilaya } from "@/components/wilayas/GaleriePhotosWilaya";
-import { useChiffresWilayas } from "@/hooks/use-wilayas";
+import { useChiffresWilayas, useContoursWilayas } from "@/hooks/use-wilayas";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLangue } from "@/hooks/use-langue";
 import { URL_API } from "@/lib/api";
@@ -41,6 +40,7 @@ import {
   populationDeLaWilaya,
   titreSansPays,
   voisines,
+  WILAYAS_CONNUES,
   type ChiffreWilaya,
 } from "@/lib/wilayas";
 
@@ -57,13 +57,16 @@ const PageWilaya = () => {
   const naviguer = useNavigate();
   const code = codeDepuisIdentifiant(identifiant);
   const mobile = useIsMobile();
+  // Même requête que la carte : elle n'apparaît, en fondu, qu'une fois dessinée.
+  const { data: contours } = useContoursWilayas();
   const { data: chiffres, isPending, isError, refetch } = useChiffresWilayas();
   const { data: categories } = useQuery({ queryKey: ["categories"], queryFn: chargerCategories, staleTime: 60 * 60 * 1000 });
 
-  const wilaya = chiffres?.wilayas.find((w) => w.code === code);
+  // Noms fournis avec le site : le titre et les wilayas voisines s'affichent tout de suite, sans attendre l'API.
+  const wilaya = WILAYAS_CONNUES.find((w) => w.code === code);
   const liste = useMemo(() => (chiffres && code ? chiffresDeLaWilaya(chiffres, code) : []), [chiffres, code]);
   const population = chiffres && code ? populationDeLaWilaya(chiffres, code) : null;
-  const autour = chiffres && code ? voisines(chiffres.wilayas, code) : null;
+  const autour = code ? voisines(WILAYAS_CONNUES, code) : null;
 
   // Une URL incomplète ou ancienne (« /wilayas/16 ») passe à l'identifiant lisible (« /wilayas/16-alger »).
   useEffect(() => {
@@ -108,7 +111,7 @@ const PageWilaya = () => {
             : undefined
         }
       />
-      <Navbar />
+      <Navbar wilaya={{ code, nom }} />
       <main className="flex-1 pb-36 pt-16">
         {/* En-tête : grande photo de la wilaya si on en a une belle, sinon fond clair ; nom, population, carte de situation. */}
         <section
@@ -160,10 +163,7 @@ const PageWilaya = () => {
                     </span>
                   )}
                 </div>
-                {isPending ? (
-                  <Skeleton className="mt-4 h-12 w-2/3" />
-                ) : (
-                  <h1 className={cn("mt-4 text-5xl font-extrabold tracking-tight md:text-7xl", couverture ? OMBRE_TEXTE : "text-gray-900 dark:text-white")}>
+                  <h1 id="titre-wilaya" className={cn("mt-4 text-5xl font-extrabold tracking-tight md:text-7xl", couverture ? OMBRE_TEXTE : "text-gray-900 dark:text-white")}>
                     {nom}
                     {/* Espace : sans lui, le titre lu par les moteurs colle les deux noms (« Algerالجزائر »). */}
                     {wilaya?.nom.ar && langue !== "ar" && " "}
@@ -175,6 +175,11 @@ const PageWilaya = () => {
                       </span>
                     )}
                   </h1>
+                {/* Place gardée pendant le chargement : rien ne bouge quand le chiffre arrive. */}
+                {isPending && (
+                  <p className="invisible mt-4 text-base md:text-lg" aria-hidden>
+                    0
+                  </p>
                 )}
                 {population && (
                   <p className={cn("mt-4 text-base md:text-lg", couverture ? cn("text-white/95", OMBRE_TEXTE) : "text-muted-foreground")}>
@@ -213,7 +218,8 @@ const PageWilaya = () => {
               </div>
               <div
                 className={cn(
-                  "mx-auto w-full max-w-[300px] md:max-w-none",
+                  "mx-auto w-full max-w-[300px] transition-opacity duration-500 md:max-w-none",
+                  !contours && "opacity-0",
                   couverture && "hidden rounded-2xl bg-white/90 p-4 shadow-xl backdrop-blur md:block dark:bg-gray-900/85",
                 )}
               >
@@ -225,7 +231,7 @@ const PageWilaya = () => {
 
         <div className="container mx-auto max-w-6xl px-4">
           {couverture && mobile && (
-            <div className="mx-auto mt-8 max-w-[300px]">
+            <div className={cn("mx-auto mt-8 min-h-[345px] max-w-[300px] transition-opacity duration-500", !contours && "opacity-0")}>
               <CarteWilayas surbrillance={code} />
             </div>
           )}
@@ -235,11 +241,8 @@ const PageWilaya = () => {
               <EtatErreur message={t("wilayas.erreur")} onReessayer={() => void refetch()} />
             </div>
           ) : isPending ? (
-            <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {Array.from({ length: 8 }, (_, i) => (
-                <Skeleton key={i} className="h-40 rounded-2xl" />
-              ))}
-            </div>
+            // Rien à la place des chiffres : des rectangles vides donnaient l'impression d'un bug.
+            <div className="min-h-screen" role="status" aria-label={t("chargement.aria")} />
           ) : (
             <Contenu liste={liste} categories={categories ?? []} nom={nom} code={code} identifiant={wilaya ? identifiantWilaya(wilaya) : code} complet={chiffres.complet} />
           )}
@@ -295,7 +298,7 @@ const Contenu = ({
       {faits.length > 0 && (
         <SectionCarrousel id="titre-faits" titre={t("wilayas.faitsMarquants")} className="mt-10" grille="md:grid-cols-4">
           {faits.map((fait) => (
-            <li key={fait.donnee.slug} className="w-[62%] shrink-0 snap-start md:w-auto">
+            <li key={fait.donnee.slug} className="w-[62%] shrink-0 snap-start sm:w-[31%] md:w-auto">
               <Link
                 to={routes.donnee(fait.donnee.slug)}
                 className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-4 text-white shadow-sm transition-shadow hover:shadow-lg"
@@ -325,7 +328,7 @@ const Contenu = ({
           <h2 id="titre-essentiel" className="text-2xl font-bold tracking-tight md:text-3xl">
             {t("wilayas.essentiel", { nom })}
           </h2>
-          <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
             {essentiels.map((chiffre) => (
               <CarteChiffre key={chiffre.donnee.slug} chiffre={chiffre} photo={photos.get(chiffre.donnee.slug)} identifiant={identifiant} />
             ))}

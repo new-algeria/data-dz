@@ -1,4 +1,5 @@
 import { appelerApi } from "./api";
+import noms from "./noms-wilayas.json";
 import type { TexteMultilingue } from "./types";
 
 /**
@@ -110,6 +111,11 @@ export function titreSansPays(titre: string): string {
 /** Nom affiché d'une wilaya : arabe en arabe (s'il existe), sinon le nom français (repris en anglais). */
 export const nomWilaya = (wilaya: Pick<WilayaChiffres, "nom">, langue: string) =>
   langue === "ar" && wilaya.nom.ar ? wilaya.nom.ar : wilaya.nom.fr;
+
+/** Les 69 wilayas et leurs noms, fournis avec le site : une page affiche son titre sans attendre l'API. */
+export const WILAYAS_CONNUES: WilayaChiffres[] = Object.entries(noms)
+  .map(([code, nom]) => ({ code, nom, population: null }))
+  .sort((a, b) => Number(a.code) - Number(b.code));
 
 /** Rang parmi les 69 wilayas (1 = la plus grande valeur ; ex æquo = même rang ; une wilaya absente vaut 0). */
 export function rangDe(valeurs: Record<string, number>, code: string, codes: string[]): number {
