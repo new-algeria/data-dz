@@ -37,8 +37,11 @@ const photoPrete = (photo: PhotoHebergee | null | undefined): PhotoHebergee | nu
 
 export const couvertureWilaya = (code: string): PhotoHebergee | null => photoPrete((couvertures as unknown as Record<string, PhotoHebergee>)[code]);
 
-export const specialitesWilaya = (code: string): Specialite[] =>
-  ((specialites as unknown as Record<string, Specialite[]>)[code] ?? []).map((specialite) => ({ ...specialite, photo: photoPrete(specialite.photo) }));
+/** Des photos sur toutes les cartes d'une wilaya, ou sur aucune : jamais de mélange sur la même page. */
+export const specialitesWilaya = (code: string): Specialite[] => {
+  const liste = ((specialites as unknown as Record<string, Specialite[]>)[code] ?? []).map((specialite) => ({ ...specialite, photo: photoPrete(specialite.photo) }));
+  return liste.every(({ photo }) => photo) ? liste : liste.map((specialite) => ({ ...specialite, photo: null }));
+};
 
 /** Fichiers Commons déjà montrés en en-tête ou sur une carte : la galerie du bas ne les répète pas. */
 export const fichiersDejaMontres = (code: string): string[] =>

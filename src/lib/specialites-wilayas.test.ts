@@ -35,6 +35,14 @@ describe("grandes photos et spécialités des wilayas", () => {
     }
   });
 
+  it("montre des photos sur toutes les cartes d'une wilaya, ou sur aucune", () => {
+    for (const code of Object.keys(specialites)) {
+      const avecPhoto = specialitesWilaya(code).filter(({ photo }) => photo).length;
+      expect([0, specialitesWilaya(code).length], code).toContain(avecPhoto);
+    }
+    expect(specialitesWilaya("16").every(({ photo }) => photo)).toBe(true);
+  });
+
   it("ne renvoie rien pour une wilaya sans contenu", () => {
     expect(couvertureWilaya("99")).toBeNull();
     expect(specialitesWilaya("99")).toEqual([]);

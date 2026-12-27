@@ -11,11 +11,12 @@ export const SpecialitesWilaya = ({ code, nom }: { code: string; nom: string }) 
   const { t } = useTranslation();
   const specialites = specialitesWilaya(code);
   if (specialites.length === 0) return null;
-  const avecPhotos = specialites.some((specialite) => specialite.photo);
+  // Cinq cartes : deux grandes, puis trois. Sinon, une seule rangée.
+  const cinq = specialites.length === 5;
   return (
-    <SectionCarrousel id="titre-specialites" titre={t("wilayas.specialites.titre", { nom })} className="mt-12" grille={cn("md:gap-5", specialites.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2", specialites.length > 3 && "lg:grid-cols-4")}>
-      {specialites.map((specialite) => (
-        <CarteSpecialite key={specialite.id} specialite={specialite} aligner={avecPhotos} seule={specialites.length === 1} />
+    <SectionCarrousel id="titre-specialites" titre={t("wilayas.specialites.titre", { nom })} className="mt-12" grille={cn("md:gap-5", cinq ? "md:grid-cols-6" : specialites.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2", specialites.length === 4 && "lg:grid-cols-4")}>
+      {specialites.map((specialite, rang) => (
+        <CarteSpecialite key={specialite.id} specialite={specialite} seule={specialites.length === 1} grande={cinq && rang < 2} className={cinq ? (rang < 2 ? "md:col-span-3" : "md:col-span-2") : undefined} />
       ))}
     </SectionCarrousel>
   );
@@ -45,23 +46,23 @@ export const SectionCarrousel = ({ id, titre, grille, className, children }: { i
   );
 };
 
-/** `aligner` : une autre carte a une photo, donc celle qui n'en a pas montre son nom en grand à la place. */
-const CarteSpecialite = ({ specialite, aligner, seule }: { specialite: Specialite; aligner: boolean; seule: boolean }) => {
+/** Une photo qui ne se charge pas laisse la place au nom, en grand, dans l'autre écriture. `grande` : carte deux fois plus large. */
+const CarteSpecialite = ({ specialite, seule, grande, className }: { specialite: Specialite; seule: boolean; grande: boolean; className?: string }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const [echec, setEchec] = useState(false);
   const { photo, source } = specialite;
   return (
-    <li className={cn("flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800 md:w-auto", seule ? "w-full" : "w-[82%]")}>
-      {(!photo || echec) && aligner && (
-        <div className="flex aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-3xl font-extrabold text-white" aria-hidden>
+    <li className={cn("flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800 md:w-auto", seule ? "w-full" : "w-[82%]", className)}>
+      {photo && echec && (
+        <div className={cn("flex aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-3xl font-extrabold text-white", grande && "md:aspect-[2/1]")} aria-hidden>
           <span lang={langue === "ar" ? "fr" : "ar"} dir="auto">
             {langue === "ar" ? specialite.titre.fr : specialite.titre.ar}
           </span>
         </div>
       )}
       {photo && !echec && (
-        <figure className="relative aspect-[4/3] overflow-hidden bg-gray-200 dark:bg-white/10">
+        <figure className={cn("relative aspect-[4/3] overflow-hidden bg-gray-200 dark:bg-white/10", grande && "md:aspect-[2/1]")}>
           <img
             src={photo.image}
             alt={texteTraduit(specialite.titre, langue)}
