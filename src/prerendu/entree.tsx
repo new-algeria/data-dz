@@ -45,13 +45,15 @@ export function rendre(chemin: string, langue: Langue): Promise<PageRendue> {
   const contexte: { helmet?: HelmetServerState } = {};
   const erreurs: string[] = [];
   return new Promise((resoudre, rejeter) => {
-    let html = "";
+    const morceaux: Buffer[] = [];
     const sortie = new Writable({
       write(morceau, _encodage, suite) {
-        html += morceau;
+        morceaux.push(Buffer.from(morceau));
         suite();
       },
       final(suite) {
+        // React 18 laisse des caractères nuls quand un accent ou une lettre arabe tombe au bord de son tampon de 2 Ko.
+        const html = Buffer.concat(morceaux).toString("utf8").split("\0").join("");
         resoudre({ html, helmet: contexte.helmet!, erreurs });
         suite();
       },

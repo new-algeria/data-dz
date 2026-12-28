@@ -52,3 +52,14 @@ it("la fiche contient ses textes et sa documentation", async () => {
   expect(html).toContain("Pharmacies d&#x27;Algérie");
   expect(html).toContain("Documentation lisible");
 });
+
+it("aucun caractère nul ni lettre coupée, même quand un accent tombe au bord du tampon de React", async () => {
+  await changerLangue("ar");
+  // Un décalage d'un octet à chaque essai : l'un d'eux tombe forcément au milieu d'une lettre.
+  for (let decalage = 0; decalage < 12; decalage++) {
+    clientRequetes.setQueryData(["fiche", "essai"], { ...donnee, slug: "essai", titre: { ar: `${"x".repeat(decalage)}${"صيدليات 📈 ".repeat(400)}` }, categories: null, licences: null });
+    const { html } = await rendre("/datasets/essai", "ar");
+    expect(html).not.toMatch(/[\0\uFFFD]/);
+    expect(html).toContain("صيدليات 📈 ".repeat(400).trim());
+  }
+});
