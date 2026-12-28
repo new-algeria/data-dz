@@ -26,7 +26,8 @@ export const MiseEnPage = ({ titre, sousTitre, titreMeta, description, donneesSt
   <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
     <CustomMetaTags title={titreMeta ?? `${titre} - data-dz`} description={description ?? sousTitre ?? titre} path={chemin} donneesStructurees={donneesStructurees} />
     <Navbar />
-    <main className={cn("container mx-auto flex-1 px-4 pb-16 pt-24", largeur === "etroite" ? "max-w-3xl" : "max-w-6xl")}>
+    {/* Marge basse : la hauteur du fennec du pied de page, qui sinon couvre les derniers boutons. */}
+    <main className={cn("container mx-auto flex-1 px-4 pb-40 pt-24", largeur === "etroite" ? "max-w-3xl" : "max-w-6xl")}>
       {avant && <div className="mb-4">{avant}</div>}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">

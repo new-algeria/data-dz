@@ -215,6 +215,10 @@ export default function PageActivites() {
             return t("activites.equipe.commentaireAffiche", { cible, donnee });
           case "projet_decision":
             return t("activites.equipe.projet", { cible, titre: String(d.titre ?? ""), decision: t(`activites.decisions.${String(d.decision)}`) });
+          case "projet_modification":
+            return t("activites.equipe.projetModifie", { cible, titre: String(d.titre ?? "") });
+          case "projet_suppression":
+            return t("activites.equipe.projetSupprime", { cible, titre: String(d.titre ?? "") });
           case "proposition_decision":
             return t("activites.equipe.proposition", { cible, titre: String(d.titre ?? ""), decision: t(`activites.decisions.${String(d.decision)}`) });
           default:

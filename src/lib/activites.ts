@@ -114,7 +114,7 @@ export function lienActivite(a: Activite): string | null {
     case "equipe":
       if (a.titre === "proposition_decision" && a.objet_id) return routes.moderationProposition(a.objet_id);
       if (a.titre?.startsWith("commentaire_") && a.dataset_slug && a.objet_id) return `${routes.donnee(a.dataset_slug)}#comment-${a.objet_id}`;
-      if (a.titre === "projet_decision") return routes.moderationReutilisations;
+      if (["projet_decision", "projet_modification"].includes(a.titre ?? "") && a.objet_id) return routes.moderationReutilisation(a.objet_id);
       return null;
     default:
       return null;

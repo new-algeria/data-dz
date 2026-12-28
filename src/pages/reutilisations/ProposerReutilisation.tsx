@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -8,6 +8,8 @@ import { Carte, MiseEnPage } from "@/components/MiseEnPage";
 import { MessageAuth } from "@/components/auth/MessageAuth";
 import { Fenetre } from "@/components/profil/Fenetre";
 import { ApercuProjet3D, CarteApercu } from "@/components/reutilisations/ApercuProjet";
+import { BadgeStatutReutilisation } from "@/components/reutilisations/BadgeStatutReutilisation";
+import { AvatarMembre } from "@/components/AvatarMembre";
 import { LogoPlateforme } from "@/components/reutilisations/LogoPlateforme";
 import { MiniatureDonnee } from "@/components/MiniatureDonnee";
 import { Button } from "@/components/ui/button";
@@ -21,6 +23,7 @@ import { chargerCategories } from "@/lib/catalogue";
 import { useCatalogueParId, useEtablissements } from "@/hooks/use-reutilisations";
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { regrouperParFamille } from "@/lib/etablissements";
+import { usePermissions } from "@/hooks/use-roles";
 import { useLangue } from "@/hooks/use-langue";
 import { useDefis } from "@/hooks/use-defis";
 import { defisOuverts } from "@/lib/defis";
@@ -40,6 +43,7 @@ import {
   ETABLISSEMENT_AUTRE,
   LIMITE_EN_ATTENTE,
   modifierReutilisation,
+  modifierReutilisationEquipe,
   plateformeCode,
   plateformeDemo,
   problemeImage,
@@ -102,8 +106,9 @@ const ChampLien = ({ plateforme, children }: { plateforme: Plateforme | null; ch
  * /reuses/submit : un membre propose un projet fait avec les données (lien du code obligatoire, en https), ou modifie
  * le sien avec ?edit=<id> tant qu'il n'est ni publié ni refusé. ?dataset=<slug> précoche une donnée (lien de la fiche).
  * Aperçu de la carte pendant la saisie : à droite, penché en 3D, à partir de `lg` ; en dessous, un bouton l'ouvre.
+ * /moderation/reuses/:id (`equipe`) : le même formulaire pour l'équipe, sur le projet d'un membre, quel que soit son statut.
  */
-const ProposerReutilisation = () => {
+const ProposerReutilisation = ({ equipe = false }: { equipe?: boolean }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const [envoye, setEnvoye] = useState(false);
@@ -111,7 +116,9 @@ const ProposerReutilisation = () => {
   const client = useQueryClient();
   const { utilisateur, profil } = useAuth();
   const [parametres] = useSearchParams();
-  const idModifie = parametres.get("edit");
+  const { id: idEquipe } = useParams();
+  const { admin } = usePermissions();
+  const idModifie = equipe ? idEquipe ?? null : parametres.get("edit");
   const slugDemande = parametres.get("dataset");
   const defiDemande = parametres.get("challenge");
 
@@ -121,7 +128,7 @@ const ProposerReutilisation = () => {
   const mesProjets = useQuery({
     queryKey: ["mes-reutilisations", utilisateur?.id],
     queryFn: () => chargerMesReutilisations(utilisateur!.id),
-    enabled: Boolean(utilisateur),
+    enabled: Boolean(utilisateur) && !equipe,
   });
   const existant = useQuery({
     queryKey: ["reutilisation", idModifie],
@@ -231,11 +238,11 @@ const ProposerReutilisation = () => {
     setEnvoi(true);
     let nouvelleImage: string | null = null;
     try {
-      if (image) nouvelleImage = await envoyerImage(utilisateur.id, image.blob);
+      if (image) nouvelleImage = await envoyerImage(existant.data?.auteur_id ?? utilisateur.id, image.blob);
       const ancienne = existant.data?.image_url ?? null;
       const imageFinale = nouvelleImage ?? (imageRetiree ? null : ancienne);
       if (existant.data) {
-        await modifierReutilisation(existant.data, valeurs, imageFinale);
+        await (equipe ? modifierReutilisationEquipe : modifierReutilisation)(existant.data, valeurs, imageFinale);
         if (ancienne && ancienne !== imageFinale) await supprimerImage(ancienne).catch(() => undefined);
       } else {
         await creerReutilisation(valeurs, imageFinale);
@@ -243,11 +250,12 @@ const ProposerReutilisation = () => {
       await Promise.all([
         client.invalidateQueries({ queryKey: ["mes-reutilisations"] }),
         client.invalidateQueries({ queryKey: ["reutilisation"] }),
+        client.invalidateQueries({ queryKey: ["reutilisations"] }),
         client.invalidateQueries({ queryKey: ["moderation"] }),
       ]);
       if (existant.data) {
         toast.success(t("reutilisations.formulaire.modifie"));
-        navigate(routes.mesReutilisations);
+        navigate(equipe ? routes.moderationReutilisations : routes.mesReutilisations);
       } else {
         // Nouveau projet : écran de remerciement (et confettis) plutôt qu'un simple message éphémère.
         setEnvoye(true);
@@ -263,14 +271,14 @@ const ProposerReutilisation = () => {
   };
 
   const retour = (
-    <Link to={routes.mesReutilisations} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+    <Link to={equipe ? routes.moderationReutilisations : routes.mesReutilisations} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
       <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
-      {t("reutilisations.mesTitre")}
+      {t(equipe ? "reutilisations.moderation.titre" : "reutilisations.mesTitre")}
     </Link>
   );
-  const titre = t(idModifie ? "reutilisations.formulaire.titreModifier" : "reutilisations.formulaire.titre");
+  const titre = t(equipe ? "reutilisations.moderation.titreModifier" : idModifie ? "reutilisations.formulaire.titreModifier" : "reutilisations.formulaire.titre");
   const page = (contenu: ReactNode, largeur?: "large") => (
-    <MiseEnPage largeur={largeur} titre={titre} sousTitre={t("reutilisations.formulaire.sousTitre")} chemin={routes.proposerReutilisation} avant={retour}>
+    <MiseEnPage largeur={largeur} titre={titre} sousTitre={t(equipe ? "reutilisations.moderation.sousTitreModifier" : "reutilisations.formulaire.sousTitre")} chemin={equipe ? routes.moderationReutilisations : routes.proposerReutilisation} avant={retour}>
       {contenu}
     </MiseEnPage>
   );
@@ -295,14 +303,16 @@ const ProposerReutilisation = () => {
     );
   }
 
-  if ((idModifie && existant.isPending) || mesProjets.isPending) {
+  if ((idModifie && existant.isPending) || (!equipe && mesProjets.isPending)) {
     return page(<Skeleton className="h-[32rem] rounded-2xl" />);
   }
   if (idModifie) {
     const r = existant.data;
     if (existant.isError) return page(<MessageAuth type="erreur">{t(cleErreur(existant.error))}</MessageAuth>);
-    if (!r || r.auteur_id !== utilisateur?.id) return page(<MessageAuth type="erreur">{t("reutilisations.formulaire.introuvable")}</MessageAuth>);
-    if (!STATUTS_MODIFIABLES.includes(r.statut)) return page(<MessageAuth type="info">{t("reutilisations.formulaire.nonModifiable")}</MessageAuth>);
+    // Comme dans la base : un modérateur ne passe pas par ici pour son propre projet.
+    const permis = equipe ? admin || r?.auteur_id !== utilisateur?.id : r?.auteur_id === utilisateur?.id;
+    if (!r || !permis) return page(<MessageAuth type="erreur">{t("reutilisations.formulaire.introuvable")}</MessageAuth>);
+    if (!equipe && !STATUTS_MODIFIABLES.includes(r.statut)) return page(<MessageAuth type="info">{t("reutilisations.formulaire.nonModifiable")}</MessageAuth>);
   } else {
     const enCours = mesProjets.data?.filter((r) => STATUTS_MODIFIABLES.includes(r.statut)).length ?? 0;
     if (enCours >= LIMITE_EN_ATTENTE) {
@@ -316,7 +326,7 @@ const ProposerReutilisation = () => {
   const defiChoisi = valeurs.defi ? defis.parId.get(valeurs.defi) : undefined;
   const apercu = {
     reutilisation: apercuReutilisation(valeurs, {
-      profil,
+      profil: equipe ? existant.data?.profils ?? null : profil,
       etablissements: etablissements.data ?? [],
       image: apercuImage,
       textes: { titre: t("reutilisations.vide.exemple.titre"), description: t("reutilisations.vide.exemple.texte") },
@@ -329,14 +339,25 @@ const ProposerReutilisation = () => {
   return page(
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_330px] lg:gap-10 xl:gap-14">
       <form onSubmit={envoyer} noValidate className="min-w-0 space-y-5">
-        {commentaire && (
+        {equipe && existant.data && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-gray-200/80 bg-white p-4 text-sm shadow-sm dark:border-white/10 dark:bg-gray-800">
+            <BadgeStatutReutilisation statut={existant.data.statut} />
+            {existant.data.profils && (
+              <Link to={routes.membre(existant.data.profils.pseudo)} className="flex items-center gap-2 font-medium hover:underline">
+                <AvatarMembre profil={existant.data.profils} className="h-6 w-6 text-[10px]" />
+                <span dir="ltr">@{existant.data.profils.pseudo}</span>
+              </Link>
+            )}
+          </div>
+        )}
+        {!equipe && commentaire && (
           <MessageAuth type="info">
             <span className="font-semibold">{t("reutilisations.motEquipe")} </span>
             <span dir="auto">{commentaire}</span>
           </MessageAuth>
         )}
 
-        <Carte titre={t("reutilisations.formulaire.projet")}>
+        <Carte titre={t(equipe ? "reutilisations.moderation.projet" : "reutilisations.formulaire.projet")}>
           <div className="space-y-4">
             <Champ id="reutilisation-titre" label={t("reutilisations.formulaire.champTitre")} erreur={texteErreur("titre")}>
               <Input
@@ -616,7 +637,7 @@ const ProposerReutilisation = () => {
         {erreurEnvoi && <MessageAuth type="erreur">{erreurEnvoi}</MessageAuth>}
 
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-muted-foreground">{t("reutilisations.formulaire.relecture")}</p>
+          <p className="text-xs text-muted-foreground">{t(equipe ? "reutilisations.moderation.auteurPrevenu" : "reutilisations.formulaire.relecture")}</p>
           <Button type="submit" disabled={envoi} className={cn("gap-2 bg-emerald-700 text-white hover:bg-emerald-800", envoi && "opacity-80")}>
             {envoi && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
             {t(existant.data ? "reutilisations.formulaire.enregistrer" : "reutilisations.formulaire.envoyer")}
@@ -628,13 +649,13 @@ const ProposerReutilisation = () => {
         <figure className="sticky top-24">
           <figcaption className="mb-6 flex items-center gap-2 text-sm font-semibold">
             <Eye className="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden />
-            {t("reutilisations.formulaire.apercu")}
+            {t(equipe ? "reutilisations.moderation.apercu" : "reutilisations.formulaire.apercu")}
           </figcaption>
           <ApercuProjet3D {...apercu} />
         </figure>
       </aside>
 
-      <Fenetre ouverte={apercuOuvert} onFermer={() => setApercuOuvert(false)} titre={t("reutilisations.formulaire.apercu")}>
+      <Fenetre ouverte={apercuOuvert} onFermer={() => setApercuOuvert(false)} titre={t(equipe ? "reutilisations.moderation.apercu" : "reutilisations.formulaire.apercu")}>
         <CarteApercu {...apercu} />
       </Fenetre>
     </div>,

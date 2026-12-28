@@ -57,6 +57,8 @@ export const routes = {
   modifierReutilisation: (id: string) => `/reuses/submit?edit=${encodeURIComponent(id)}`,
   mesReutilisations: "/my-reuses",
   moderationReutilisations: "/moderation/reuses",
+  /** L'équipe modifie le projet d'un membre. */
+  moderationReutilisation: (id: string) => `/moderation/reuses/${encodeURIComponent(id)}`,
   adminEtablissements: "/admin/schools",
   /** Défis data-dz pour les écoles : le défi en cours (ou le prochain, ou le dernier), puis un défi précis. */
   defis: "/challenges",

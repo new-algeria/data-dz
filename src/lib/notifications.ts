@@ -136,7 +136,7 @@ export function texteNotification(n: Notification, langue: string): { cle: strin
     case "nouvelle_reutilisation":
       return { cle: "notifications.types.nouvelle_reutilisation", valeurs: { titre } };
     case "reutilisation": {
-      const decision = ["publiee", "modifications_demandees", "refusee"].includes(n.donnees.decision ?? "") ? n.donnees.decision : "refusee";
+      const decision = ["publiee", "modifications_demandees", "refusee", "modification"].includes(n.donnees.decision ?? "") ? n.donnees.decision : "refusee";
       return { cle: `notifications.types.reutilisation.${decision}`, valeurs: { titre } };
     }
     case "invitation_reutilisation":

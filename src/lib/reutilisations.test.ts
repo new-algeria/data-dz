@@ -14,6 +14,7 @@ import {
   plateformeCode,
   plateformeDemo,
   problemeImage,
+  projetsAGerer,
   urlValide,
   validerReutilisation,
   valeursDepuis,
@@ -207,5 +208,25 @@ describe("images", () => {
     expect(cheminImage("https://x.supabase.co/storage/v1/object/public/reutilisations/u1/projet-1.webp")).toBe("u1/projet-1.webp");
     expect(cheminImage("https://autre.site/image.png")).toBeNull();
     expect(cheminImage(null)).toBeNull();
+  });
+});
+
+describe("projetsAGerer", () => {
+  const liste = [
+    projet({ id: "publie", cree_le: "2026-12-20T09:00:00Z" }),
+    projet({ id: "attente", titre: "Écoles de Béjaïa", statut: "en_attente", cree_le: "2026-12-01T09:00:00Z", profils: { pseudo: "sofiane", nom_affiche: null, avatar_url: null } }),
+    projet({ id: "refuse", statut: "refusee", cree_le: "2026-12-25T09:00:00Z", etablissement_autre: "Université de Béjaïa" }),
+  ];
+  const ids = (statut: Reutilisation["statut"] | null, terme = "") => projetsAGerer(liste, statut, terme).map((r) => r.id);
+
+  it("montre tout, les projets à relire d'abord puis les plus récents", () => expect(ids(null)).toEqual(["attente", "refuse", "publie"]));
+  it("filtre par statut, publié et refusé compris", () => {
+    expect(ids("publiee")).toEqual(["publie"]);
+    expect(ids("refusee")).toEqual(["refuse"]);
+  });
+  it("cherche sans accents dans le titre, l'auteur et l'école", () => {
+    expect(ids(null, "bejaia")).toEqual(["attente", "refuse"]);
+    expect(ids(null, "SOFIANE ecoles")).toEqual(["attente"]);
+    expect(ids("publiee", "bejaia")).toEqual([]);
   });
 });

@@ -186,6 +186,11 @@ export const SectionAdministration = () => {
               {t("navbar.moderation")}
             </Lien>
           )}
+          {moderateur && (
+            <Lien vers={routes.moderationReutilisations} icone={FolderGit2}>
+              {t("reutilisations.moderation.titre")}
+            </Lien>
+          )}
           {a("membres.gerer") && (
             <Lien vers={routes.adminMembres} icone={UsersRound}>
               {t("admin.titre")}
