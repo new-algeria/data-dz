@@ -107,8 +107,12 @@ export async function changerMotDePasse(motDePasse: string) {
   if (error) throw error;
 }
 
+/**
+ * Ce navigateur et ce site seulement. Par défaut, Supabase ferme toutes les sessions du compte : les autres appareils, et
+ * New Algeria, qui partage les mêmes comptes. Changer de mot de passe, lui, déconnecte toujours les autres appareils.
+ */
 export async function deconnecter() {
-  const { error } = await supabase.auth.signOut();
+  const { error } = await supabase.auth.signOut({ scope: "local" });
   if (error) throw error;
 }
 
