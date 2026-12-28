@@ -5,7 +5,9 @@ import type { Topology, GeometryCollection } from "topojson-specification";
 import type { Feature, FeatureCollection } from "geojson";
 import { useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { affichageImmediat } from "@/lib/page-prete";
 import { useModeSombre } from "@/hooks/use-mode-sombre";
+import { ALGERIE_FIXE, GRATICULE_FIXE, TERRES_FIXES } from "./globe-fixe";
 
 // Quelques chefs-lieux de wilaya, pour situer le pays sur le globe (décor, pas des données du catalogue).
 const villes: [number, number][] = [
@@ -60,18 +62,57 @@ const palettes = {
   },
 };
 
+const versSvg = geoOrthographic().clipAngle(90).rotate([-CENTRE[0], -CENTRE[1] + 10]).translate([500, 500]).scale(420);
+/** Points de taille fixe à l'écran : un trait de longueur nulle à bouts ronds, dont l'épaisseur ne suit pas l'échelle. */
+const POINTS_VILLES = villes.map((ville) => `M${versSvg(ville)!.map((n) => Math.round(n)).join(" ")}h0`).join("");
+
+/**
+ * Le même globe, vu de face et immobile, en SVG : il est dans la page dès son arrivée. Le globe animé part de cette
+ * position exacte et prend sa place, sans que rien ne bouge. Mêmes couleurs que `palettes`.
+ */
+const GlobeFixe = () => (
+  <svg viewBox="0 0 1000 1000" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+    <defs>
+      <radialGradient id="globe-halo" gradientUnits="userSpaceOnUse" cx="500" cy="500" r="495.6">
+        <stop offset="0.805" className="[stop-color:#10b981] [stop-opacity:.35] dark:[stop-opacity:.3]" />
+        <stop offset="1" className="[stop-color:#10b981] [stop-opacity:0]" />
+      </radialGradient>
+      <radialGradient id="globe-ocean" gradientUnits="userSpaceOnUse" cx="500" cy="500" r="420" fx="353" fy="353" fr="42">
+        <stop offset="0" className="[stop-color:#ecfdf5] dark:[stop-color:#0b2e24]" />
+        <stop offset="1" className="[stop-color:#a7f3d0] dark:[stop-color:#03140f]" />
+      </radialGradient>
+    </defs>
+    <circle cx="500" cy="500" r="495.6" fill="url(#globe-halo)" />
+    <circle cx="500" cy="500" r="420" fill="url(#globe-ocean)" />
+    <path d={GRATICULE_FIXE} fill="none" strokeWidth="0.6" vectorEffect="non-scaling-stroke" className="stroke-[rgba(4,120,87,0.12)] dark:stroke-[rgba(110,231,183,0.10)]" />
+    <path d={TERRES_FIXES} className="fill-[#cbd5e1] dark:fill-[#1f3b33]" />
+    <path
+      d={ALGERIE_FIXE}
+      strokeWidth="1"
+      vectorEffect="non-scaling-stroke"
+      className="fill-[#059669] stroke-[#065f46] [filter:drop-shadow(0_0_9px_#059669)] dark:fill-[#10b981] dark:stroke-[#6ee7b7] dark:[filter:drop-shadow(0_0_9px_#10b981)]"
+    />
+    <path d={POINTS_VILLES} fill="none" stroke="#dc2626" strokeWidth="4.4" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+  </svg>
+);
+
 export const GlobeAccueil = () => {
   const { t } = useTranslation();
   const sombre = useModeSombre();
   const mouvementReduit = useReducedMotion();
   const canevas = useRef<HTMLCanvasElement>(null);
   const [monde, setMonde] = useState<Monde | null>(null);
+  const [anime, setAnime] = useState(false);
+  const fixe = useRef<HTMLDivElement>(null);
+  /** Début du balancement : gardé quand le thème change, pour que le globe ne saute pas. */
+  const depart = useRef<number | null>(null);
   const glissement = useRef<{ depart: number; decalage: number } | null>(null);
   const decalageManuel = useRef(0);
 
   useEffect(() => {
     let actif = true;
-    chargerMonde().then((resultat) => actif && setMonde(resultat));
+    // Sans la carte du monde (réseau coupé), le globe immobile reste.
+    chargerMonde().then((resultat) => actif && setMonde(resultat)).catch(() => {});
     return () => {
       actif = false;
     };
@@ -101,8 +142,10 @@ export const GlobeAccueil = () => {
     window.addEventListener("resize", redimensionner);
 
     const dessiner = (temps: number) => {
-      // Balancement doux autour de l'Algérie, plus la rotation faite à la souris.
-      const balancement = mouvementReduit ? 0 : Math.sin(temps / 4000) * 40;
+      // Balancement doux autour de l'Algérie, à partir de la position du globe immobile, plus la rotation faite à la souris.
+      // Tant que la page préparée est à l'écran, il reste dans cette position : il prendra sa place sans saut.
+      if (depart.current === null || affichageImmediat()) depart.current = temps;
+      const balancement = mouvementReduit ? 0 : Math.sin((temps - depart.current) / 4000) * 40;
       projection.rotate([-CENTRE[0] + balancement + decalageManuel.current, -CENTRE[1] + 10]);
 
       const rayon = projection.scale();
@@ -175,7 +218,12 @@ export const GlobeAccueil = () => {
     let image = 0;
     let visible = true;
     const boucle = (temps: number) => {
-      if (visible) dessiner(temps);
+      if (visible) {
+        dessiner(temps);
+        // Caché dans la même image que le premier dessin : les deux halos ne se superposent jamais.
+        if (fixe.current) fixe.current.style.visibility = "hidden";
+        setAnime(true);
+      }
       image = requestAnimationFrame(boucle);
     };
     image = requestAnimationFrame(boucle);
@@ -185,7 +233,6 @@ export const GlobeAccueil = () => {
       visible = entree.isIntersecting;
     });
     observateur.observe(element);
-    element.style.opacity = "1";
 
     return () => {
       cancelAnimationFrame(image);
@@ -208,11 +255,16 @@ export const GlobeAccueil = () => {
   return (
     <div className="relative aspect-square w-full max-w-[560px] mx-auto">
       <div className="absolute inset-[15%] rounded-full bg-emerald-400/25 dark:bg-emerald-500/15 blur-3xl animate-halo" aria-hidden />
+      {!anime && (
+        <div ref={fixe}>
+          <GlobeFixe />
+        </div>
+      )}
       <canvas
         ref={canevas}
         role="img"
         aria-label={t("accueil.globe")}
-        className="relative h-full w-full cursor-grab active:cursor-grabbing touch-pan-y opacity-0 transition-opacity duration-1000"
+        className="relative h-full w-full cursor-grab active:cursor-grabbing touch-pan-y"
         onPointerDown={(event) => commencer(event.clientX)}
         onPointerMove={(event) => deplacer(event.clientX)}
         onPointerUp={terminer}

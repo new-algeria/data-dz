@@ -1,5 +1,6 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { changerLangue, chargerLangues, clientRequetes, pagesAPreparer, rendre } from "./entree";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { supabase } from "@/lib/supabase";
+import { changerLangue, chargerCommunaute, chargerLangues, clientRequetes, pagesAPreparer, rendre } from "./entree";
 import type { ResumeDonnee } from "@/lib/types";
 
 /**
@@ -62,4 +63,19 @@ it("aucun caractère nul ni lettre coupée, même quand un accent tombe au bord 
     expect(html).not.toMatch(/[\0\uFFFD]/);
     expect(html).toContain("صيدليات 📈 ".repeat(400).trim());
   }
+});
+
+it("l'accueil arrive avec le globe et la ligne des membres, sans la photo de personne", async () => {
+  await changerLangue("fr");
+  const sansReponse = await rendre("/", "fr");
+  expect(sansReponse.html).toContain('id="globe-ocean"');
+
+  const reponse = { nb_membres: 771, visages: ["1", "2", "3"].map((n) => `https://photos.test/${n}.webp`), ecoles: [{ sigle: "ESI", nom: "École supérieure d'informatique", logo_url: "https://logos.test/esi.webp" }] };
+  vi.spyOn(supabase, "rpc").mockResolvedValue({ data: reponse, error: null } as never);
+  await chargerCommunaute();
+  const { html } = await rendre("/", "fr");
+  expect(html).toContain(">771</strong>");
+  expect(html).toContain("https://logos.test/esi.webp");
+  expect(html).toContain("data-communaute=");
+  expect(html).not.toContain("photos.test");
 });
