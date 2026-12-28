@@ -31,3 +31,7 @@ export function thematiquesDuCatalogue(categories: Categorie[], catalogue: Resum
     .filter((thematique) => thematique.nb > 0)
     .sort((a, b) => b.nb - a.nb || a.categorie.ordre - b.categorie.ordre);
 }
+
+/** Données d'une thématique, les plus téléchargées d'abord (à égalité, la plus récente). */
+export const donneesParPopularite = (donnees: ResumeDonnee[]): ResumeDonnee[] =>
+  [...donnees].sort((a, b) => (b.nb_telechargements ?? 0) - (a.nb_telechargements ?? 0) || dateDe(b).localeCompare(dateDe(a)));

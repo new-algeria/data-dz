@@ -326,7 +326,7 @@ const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) =
         aria-autocomplete="list"
         autoComplete="off"
         value={terme}
-        placeholder={t(window.matchMedia("(max-width: 1023px)").matches ? "wilayas.rechercherCourt" : "wilayas.rechercher")}
+        placeholder={t(typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches ? "wilayas.rechercherCourt" : "wilayas.rechercher")}
         onChange={(evenement) => {
           setTerme(evenement.target.value);
           setActif(0);

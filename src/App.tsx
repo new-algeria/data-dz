@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams, type Params } from "react-router-dom";
 import { Toaster } from "sonner";
 import { useTranslation } from "react-i18next";
+import { SansEntree } from "./components/SansEntree";
 import ScrollToTop from "./components/ScrollToTop";
 import { LimiteErreurParPage } from "./components/LimiteErreur";
 import { BulleIA } from "./components/BulleIA";
@@ -43,6 +44,7 @@ const PageActivites = lazyAvecRechargement(() => import("./pages/admin/PageActiv
 const PageDonneesIA = lazyAvecRechargement(() => import("./pages/PageDonneesIA"));
 const PageApi = lazyAvecRechargement(() => import("./pages/PageApi"));
 const PageThematiques = lazyAvecRechargement(() => import("./pages/PageThematiques"));
+const PageThematique = lazyAvecRechargement(() => import("./pages/PageThematique"));
 const PageReponseDjazAI = lazyAvecRechargement(() => import("./pages/PageReponseDjazAI"));
 const PageDjazAI = lazyAvecRechargement(() => import("./pages/PageDjazAI"));
 const PageWilayas = lazyAvecRechargement(() => import("./pages/PageWilayas"));
@@ -84,10 +86,11 @@ const moderateur = (page: ReactNode) => (
   </RouteProtegee>
 );
 
-function App() {
+/** Tout le site, sans le routeur : le navigateur l'affiche avec `BrowserRouter`, la build avec `StaticRouter` (src/prerendu/). */
+export function ContenuSite() {
   const { i18n } = useTranslation();
   return (
-    <Router>
+    <SansEntree>
       <ScrollToTop />
       <FaviconSection />
       <BulleIA />
@@ -203,6 +206,7 @@ function App() {
             <Route path={routes.api} element={<PageApi />} />
             <Route path={routes.donneesIA} element={<PageDonneesIA />} />
             <Route path={routes.thematiques} element={<PageThematiques />} />
+            <Route path="/themes/:categorie" element={<PageThematique />} />
             <Route path={routes.djazai} element={<PageDjazAI />} />
             <Route path="/djazai/answers/:id" element={<PageReponseDjazAI />} />
             <Route path={routes.wilayas} element={<PageWilayas />} />
@@ -241,8 +245,14 @@ function App() {
           </Routes>
         </Suspense>
       </LimiteErreurParPage>
-    </Router>
+    </SansEntree>
   );
 }
+
+const App = () => (
+  <Router>
+    <ContenuSite />
+  </Router>
+);
 
 export default App;

@@ -1,0 +1,54 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { changerLangue, chargerLangues, clientRequetes, pagesAPreparer, rendre } from "./entree";
+import type { ResumeDonnee } from "@/lib/types";
+
+/**
+ * Chaque page publique doit pouvoir s'écrire sans navigateur : un `window` ou un `document` lu pendant l'affichage
+ * (hors effet) la ferait disparaître des pages préparées sans que rien ne casse à l'écran.
+ */
+const donnee = {
+  id: "1",
+  slug: "pharmacies",
+  titre: { fr: "Pharmacies d'Algérie", en: "Algeria pharmacies", ar: "صيدليات الجزائر" },
+  description: { fr: "Les pharmacies.", en: "Pharmacies.", ar: "الصيدليات." },
+  categorie_slug: "sante",
+  mots_cles: [],
+  mis_a_jour_le: "2026-12-01T00:00:00Z",
+  licence_code: "ODbL-1.0",
+  sources: { slug: "geoalgeria", nom: "GeoAlgeria", url: "https://geoalgeria.com" },
+  versions: { numero: "1.0.0", nb_lignes: 3807, publie_le: "2026-12-01T00:00:00Z", colonnes: [{ nom: "lat", type: "number" }, { nom: "lon", type: "number" }], apercu: [{ lat: 36, lon: 3 }], fichiers: [] },
+  ressources: [],
+  readme: "# Documentation lisible",
+} as unknown as ResumeDonnee;
+const categorie = { slug: "sante", nom: { fr: "Santé", en: "Health", ar: "الصحة" }, icone: "heart-pulse", ordre: 1 };
+
+beforeAll(async () => {
+  await chargerLangues();
+  clientRequetes.setQueryData(["catalogue", "", null], [donnee]);
+  clientRequetes.setQueryData(["categories"], [categorie]);
+  clientRequetes.setQueryData(["fiche", "pharmacies"], { ...donnee, categories: categorie, licences: null });
+});
+afterAll(() => clientRequetes.clear());
+
+// Une page de chaque sorte : les 69 wilayas partagent le même composant.
+const parModule = new Map(pagesAPreparer([donnee]).map((page) => [page.module ?? page.chemin, page.chemin]));
+
+describe.each(["fr", "en", "ar"] as const)("rendu sans navigateur (%s)", (langue) => {
+  it.each([...parModule.values()])("%s", async (chemin) => {
+    await changerLangue(langue);
+    const { html, helmet, erreurs } = await rendre(chemin, langue);
+    expect(erreurs).toEqual([]);
+    expect(html).toContain("<h1");
+    expect(helmet.title.toString()).toMatch(/<title[^>]*>[^<]{8,}/);
+    if (!/noindex/.test(helmet.meta.toString())) expect(helmet.link.toString()).toContain(`${chemin}?lng=${langue}`);
+    // Un contenu en opacité nulle serait invisible sans JavaScript.
+    expect(html.match(/style="[^"]*opacity:0[;"]/g) ?? []).toEqual([]);
+  });
+});
+
+it("la fiche contient ses textes et sa documentation", async () => {
+  await changerLangue("fr");
+  const { html } = await rendre("/datasets/pharmacies", "fr");
+  expect(html).toContain("Pharmacies d&#x27;Algérie");
+  expect(html).toContain("Documentation lisible");
+});

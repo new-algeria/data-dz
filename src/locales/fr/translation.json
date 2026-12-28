@@ -2038,6 +2038,14 @@
     "metaTitre": "API gratuite : les données de l'Algérie en JSON | data-dz"
   },
   "thematiques": {
+    "page": {
+      "titre": "{{nom}} en Algérie",
+      "metaTitre": "{{nom}} en Algérie : données gratuites, cartes, Excel | data-dz",
+      "sousTitre": "gratuits, à voir en ligne ou à télécharger en Excel, CSV ou JSON.",
+      "description": "{{nom}} en Algérie : {{exemples}}… Cartes, chiffres et fichiers gratuits à télécharger en Excel, CSV ou JSON.",
+      "autres": "Les autres thématiques",
+      "filAriane": "Fil d'Ariane"
+    },
     "titre": "Thématiques",
     "sousTitrePage": "Toutes les thématiques du catalogue, avec leurs données les plus récentes.",
     "nbDonnees_one": "{{count}} jeu de données",

@@ -50,7 +50,7 @@ const HAUTEUR_AXE = 30;
 const LARGEUR_ANNEE = 60;
 
 /** Repères affichés d'office à partir de md ; sur téléphone, ils prendraient trop de place. */
-const reperesAuDepart = () => window.matchMedia("(min-width: 768px)").matches;
+const reperesAuDepart = () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
 
 interface GraphiqueVisuelProps {
   visuel: Exclude<VisuelGraphique, { genre: "prix" | "animaux" }>;

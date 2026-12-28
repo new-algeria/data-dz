@@ -23,7 +23,7 @@ async function chargerDonneesPubliees() {
   const url = lireVariable("VITE_SUPABASE_URL");
   const cle = lireVariable("VITE_SUPABASE_PUBLISHABLE_KEY");
   if (!url || !cle) throw new Error("VITE_SUPABASE_URL ou VITE_SUPABASE_PUBLISHABLE_KEY manquant");
-  const reponse = await fetch(`${url}/rest/v1/datasets?select=slug,mis_a_jour_le&statut=eq.publie&order=slug`, {
+  const reponse = await fetch(`${url}/rest/v1/datasets?select=slug,mis_a_jour_le,categorie_slug&statut=eq.publie&order=slug`, {
     headers: { apikey: cle, Authorization: `Bearer ${cle}` },
     signal: AbortSignal.timeout(10_000),
   });
@@ -90,10 +90,17 @@ try {
 }
 
 const wilayas = await chargerIdentifiantsWilayas();
+// Une page par thématique (/themes/sante), datée de sa donnée la plus récente.
+const thematiques = new Map();
+for (const { categorie_slug: slug, mis_a_jour_le: date } of donnees) {
+  if (slug && (date ?? "") >= (thematiques.get(slug) ?? "")) thematiques.set(slug, date ?? "");
+}
+
 const pagesThemes = await chargerPagesThemes(wilayas);
 
 const entrees = [
   ...PAGES_FIXES.map((chemin) => ({ loc: `${URL_SITE}${chemin}` })),
+  ...[...thematiques].map(([slug, date]) => ({ loc: `${URL_SITE}/themes/${encodeURIComponent(slug)}`, lastmod: date.slice(0, 10) || undefined })),
   ...wilayas.map((identifiant) => ({ loc: `${URL_SITE}/wilayas/${identifiant}` })),
   ...pagesThemes.map((chemin) => ({ loc: `${URL_SITE}${chemin}` })),
   ...donnees.map((d) => ({

@@ -1,0 +1,91 @@
+import { Writable } from "node:stream";
+import { renderToPipeableStream } from "react-dom/server";
+import { StaticRouter } from "react-router-dom/server";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
+import i18n, { i18nPret, languesDisponibles, type Langue } from "@/i18n";
+import { ContenuSite } from "@/App";
+import { FournisseurAuth } from "@/contexte/FournisseurAuth";
+import { estPreparee } from "@/lib/page-prete";
+import { ErreurApi } from "@/lib/api";
+
+/**
+ * Rendu des pages pendant la build : les mêmes composants que le site, avec `StaticRouter` et les données publiques
+ * de l'API déjà chargées. Utilisé par scripts/preparer-pages.mjs ; rien de ce dossier ne part dans le navigateur.
+ */
+
+export { pagesAPreparer } from "./pages";
+
+export const clientRequetes = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: Infinity,
+      gcTime: Infinity,
+      retry: (essais, erreur) => essais < (erreur instanceof ErreurApi && erreur.statut === 429 ? 5 : 2),
+      // L'API accepte 120 appels par minute : on attend qu'elle réponde de nouveau.
+      retryDelay: (_essai, erreur) => (erreur instanceof ErreurApi && erreur.statut === 429 ? 20_000 : 1_000),
+    },
+  },
+});
+
+export const chargerLangues = async () => {
+  await i18nPret;
+  await i18n.loadLanguages([...languesDisponibles]);
+};
+
+export const changerLangue = (langue: Langue) => i18n.changeLanguage(langue);
+
+export interface PageRendue {
+  html: string;
+  helmet: HelmetServerState;
+  erreurs: string[];
+}
+
+export function rendre(chemin: string, langue: Langue): Promise<PageRendue> {
+  const contexte: { helmet?: HelmetServerState } = {};
+  const erreurs: string[] = [];
+  return new Promise((resoudre, rejeter) => {
+    let html = "";
+    const sortie = new Writable({
+      write(morceau, _encodage, suite) {
+        html += morceau;
+        suite();
+      },
+      final(suite) {
+        resoudre({ html, helmet: contexte.helmet!, erreurs });
+        suite();
+      },
+    });
+    const flux = renderToPipeableStream(
+      <QueryClientProvider client={clientRequetes}>
+        <FournisseurAuth>
+          <HelmetProvider context={contexte}>
+            <StaticRouter location={`${chemin}?lng=${langue}`}>
+              <ContenuSite />
+            </StaticRouter>
+          </HelmetProvider>
+        </FournisseurAuth>
+      </QueryClientProvider>,
+      {
+        onAllReady: () => flux.pipe(sortie),
+        onShellError: rejeter,
+        onError: (erreur) => {
+          erreurs.push(erreur instanceof Error ? (erreur.stack ?? erreur.message) : String(erreur));
+        },
+      }
+    );
+  });
+}
+
+/** Charge les données publiques demandées par une page (jusqu'à 3 passages : une donnée peut en appeler une autre). */
+export async function chargerDonneesDe(chemin: string, langue: Langue) {
+  for (let passage = 0; passage < 3; passage++) {
+    await rendre(chemin, langue);
+    const attendues = clientRequetes
+      .getQueryCache()
+      .getAll()
+      .filter((requete) => estPreparee(requete.queryKey) && requete.state.status === "pending" && requete.options.queryFn);
+    if (attendues.length === 0) return;
+    await Promise.all(attendues.map((requete) => requete.fetch()));
+  }
+}

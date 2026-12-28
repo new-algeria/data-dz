@@ -2038,6 +2038,14 @@
     "metaTitre": "Free API: Algeria's data in JSON | data-dz"
   },
   "thematiques": {
+    "page": {
+      "titre": "{{nom}} in Algeria",
+      "metaTitre": "{{nom}} in Algeria: free data, maps, Excel files | data-dz",
+      "sousTitre": "free to explore online or download as Excel, CSV or JSON.",
+      "description": "{{nom}} in Algeria: {{exemples}}… Maps, figures and free files to download as Excel, CSV or JSON.",
+      "autres": "Other themes",
+      "filAriane": "Breadcrumb"
+    },
     "titre": "Themes",
     "sousTitrePage": "Every theme in the catalogue, with its latest datasets.",
     "nbDonnees_one": "{{count}} dataset",

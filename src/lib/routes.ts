@@ -35,6 +35,8 @@ export const routes = {
   api: "/api",
   donneesIA: "/ai-datasets",
   thematiques: "/themes",
+  /** Page d'une thématique : toutes les données d'une catégorie. */
+  thematique: (slug: string) => `/themes/${encodeURIComponent(slug)}`,
   djazai: "/djazai",
   /** Réponse de DjazAI partagée par un lien public. */
   reponsePartagee: (id: string) => `/djazai/answers/${encodeURIComponent(id)}`,

@@ -15,19 +15,6 @@
       "continue": true
     },
     {
-      "handle": "filesystem"
-    },
-    {
-      "src": "/assets/(.*)",
-      "status": 404,
-      "headers": { "cache-control": "no-store" }
-    },
-    { "src": "/donnees/([^/]+)/?", "status": 308, "headers": { "Location": "/datasets/$1" } },
-    { "src": "/dataset/([^/]+)/?", "status": 308, "headers": { "Location": "/datasets/$1" } },
-    { "src": "/membres/([^/]+)/?", "status": 308, "headers": { "Location": "/members/$1" } },
-    { "src": "/confidentialite/?", "status": 308, "headers": { "Location": "/privacy" } },
-    { "src": "/conditions/?", "status": 308, "headers": { "Location": "/terms" } },
-    {
       "src": "/datasets/([^/]+)/?",
       "has": [{ "type": "header", "key": "user-agent", "value": ".*(facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|SkypeUriPreview|MicrosoftPreview|Pinterest|redditbot|Embedly|vkShare|Mastodon|Bluesky|Iframely|Snapchat|Viber).*" }],
       "dest": "https://api.data-dz.com/v1/datasets/$1/share"
@@ -52,10 +39,38 @@
       "has": [{ "type": "header", "key": "user-agent", "value": ".*(facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|TelegramBot|SkypeUriPreview|MicrosoftPreview|Pinterest|redditbot|Embedly|vkShare|Mastodon|Bluesky|Iframely|Snapchat|Viber).*" }],
       "dest": "/partage/walk.html"
     },
+    { "src": "/", "has": [{ "type": "query", "key": "lng", "value": "fr" }], "dest": "/pages-pretes/fr/accueil.html", "continue": true },
+    { "src": "/(themes(?:/[^/]+)?|djazai|api|ai-datasets|support|brand|reuses|wilayas(?:/0?(?:[1-9]|[1-6][0-9])(?:-[^/]*)?(?:/(?:pharmacies|schools|hospitals|mosques|gas-stations))?)?|datasets/[^/]+|privacy|terms)", "has": [{ "type": "query", "key": "lng", "value": "fr" }], "dest": "/pages-pretes/fr/$1.html", "continue": true },
+    { "src": "/", "has": [{ "type": "query", "key": "lng", "value": "en" }], "dest": "/pages-pretes/en/accueil.html", "continue": true },
+    { "src": "/(themes(?:/[^/]+)?|djazai|api|ai-datasets|support|brand|reuses|wilayas(?:/0?(?:[1-9]|[1-6][0-9])(?:-[^/]*)?(?:/(?:pharmacies|schools|hospitals|mosques|gas-stations))?)?|datasets/[^/]+|privacy|terms)", "has": [{ "type": "query", "key": "lng", "value": "en" }], "dest": "/pages-pretes/en/$1.html", "continue": true },
+    { "src": "/", "has": [{ "type": "query", "key": "lng", "value": "ar" }], "dest": "/pages-pretes/ar/accueil.html", "continue": true },
+    { "src": "/(themes(?:/[^/]+)?|djazai|api|ai-datasets|support|brand|reuses|wilayas(?:/0?(?:[1-9]|[1-6][0-9])(?:-[^/]*)?(?:/(?:pharmacies|schools|hospitals|mosques|gas-stations))?)?|datasets/[^/]+|privacy|terms)", "has": [{ "type": "query", "key": "lng", "value": "ar" }], "dest": "/pages-pretes/ar/$1.html", "continue": true },
+    { "src": "/", "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }, { "type": "header", "key": "accept-language" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/defaut/accueil.html", "continue": true },
+    { "src": "/(themes(?:/[^/]+)?|djazai|api|ai-datasets|support|brand|reuses|wilayas(?:/0?(?:[1-9]|[1-6][0-9])(?:-[^/]*)?(?:/(?:pharmacies|schools|hospitals|mosques|gas-stations))?)?|datasets/[^/]+|privacy|terms)", "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }, { "type": "header", "key": "accept-language" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/defaut/$1.html", "continue": true },
+    { "src": "/", "has": [{ "type": "header", "key": "accept-language", "value": "en.*" }], "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/en/accueil.html", "continue": true },
+    { "src": "/(themes(?:/[^/]+)?|djazai|api|ai-datasets|support|brand|reuses|wilayas(?:/0?(?:[1-9]|[1-6][0-9])(?:-[^/]*)?(?:/(?:pharmacies|schools|hospitals|mosques|gas-stations))?)?|datasets/[^/]+|privacy|terms)", "has": [{ "type": "header", "key": "accept-language", "value": "en.*" }], "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/en/$1.html", "continue": true },
+    { "src": "/", "has": [{ "type": "header", "key": "accept-language", "value": "ar.*" }], "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/ar/accueil.html", "continue": true },
+    { "src": "/(themes(?:/[^/]+)?|djazai|api|ai-datasets|support|brand|reuses|wilayas(?:/0?(?:[1-9]|[1-6][0-9])(?:-[^/]*)?(?:/(?:pharmacies|schools|hospitals|mosques|gas-stations))?)?|datasets/[^/]+|privacy|terms)", "has": [{ "type": "header", "key": "accept-language", "value": "ar.*" }], "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/ar/$1.html", "continue": true },
+    { "src": "/", "has": [{ "type": "header", "key": "accept-language" }], "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }, { "type": "header", "key": "accept-language", "value": "(en|ar).*" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/fr/accueil.html", "continue": true },
+    { "src": "/(themes(?:/[^/]+)?|djazai|api|ai-datasets|support|brand|reuses|wilayas(?:/0?(?:[1-9]|[1-6][0-9])(?:-[^/]*)?(?:/(?:pharmacies|schools|hospitals|mosques|gas-stations))?)?|datasets/[^/]+|privacy|terms)", "has": [{ "type": "header", "key": "accept-language" }], "missing": [{ "type": "query", "key": "lng", "value": "(fr|en|ar)" }, { "type": "header", "key": "accept-language", "value": "(en|ar).*" }], "headers": { "vary": "Accept-Language" }, "dest": "/pages-pretes/fr/$1.html", "continue": true },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/assets/(.*)",
+      "status": 404,
+      "headers": { "cache-control": "no-store" }
+    },
+    { "src": "/donnees/([^/]+)/?", "status": 308, "headers": { "Location": "/datasets/$1" } },
+    { "src": "/dataset/([^/]+)/?", "status": 308, "headers": { "Location": "/datasets/$1" } },
+    { "src": "/membres/([^/]+)/?", "status": 308, "headers": { "Location": "/members/$1" } },
+    { "src": "/confidentialite/?", "status": 308, "headers": { "Location": "/privacy" } },
+    { "src": "/conditions/?", "status": 308, "headers": { "Location": "/terms" } },
     { "src": "/([^/\\\\].*[^/])/+", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "/pages-pretes/(fr|en|ar|defaut)/.+", "dest": "/index.html" },
     { "src": "/", "dest": "/index.html" },
     { "src": "/(themes|djazai|api|ai-datasets|walk|constellation|support|brand|reuses|challenges|wilayas|privacy|terms)", "dest": "/index.html" },
-    { "src": "/(datasets|members|challenges|djazai/answers)/[^/]+", "dest": "/index.html" },
+    { "src": "/(datasets|members|challenges|themes|djazai/answers)/[^/]+", "dest": "/index.html" },
     { "src": "/wilayas/0?([1-9]|[1-6][0-9])(-[^/]*)?(/(pharmacies|schools|hospitals|mosques|gas-stations))?", "dest": "/index.html" },
     { "src": "/(login|signup|forgot-password|reset-password|auth/callback|profile|favorites|submit|my-reuses|reuses/submit)", "dest": "/index.html" },
     { "src": "/my-submissions(/[^/]+)?", "dest": "/index.html" },

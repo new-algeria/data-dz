@@ -72,6 +72,8 @@ export const ChargementDataDz = ({ taille = "page", message, messagesTournants, 
   return (
     <div
       role="status"
+      // Page encore en route : la page préparée pendant la build reste à l'écran (src/lib/page-prete.ts).
+      data-attente-page={taille === "page" ? "" : undefined}
       aria-live="polite"
       className={cn(
         "flex flex-col items-center justify-center gap-4 text-center",

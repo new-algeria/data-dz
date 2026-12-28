@@ -17,7 +17,7 @@
   <meta property="og:title" data-rh="true" content="Données de l'Algérie : cartes, chiffres et fichiers gratuits | data-dz" />
   <meta property="og:description" data-rh="true"
     content="Pharmacies, écoles, climat… Cherche, visualise et télécharge gratuitement les données de ta wilaya. Open source, fait par des Algériens." />
-  <meta property="og:site_name" content="data-dz" />
+  <meta property="og:site_name" data-rh="true" content="data-dz" />
   <meta property="og:image" data-rh="true" content="https://www.data-dz.com/og-data-dz-v2.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -71,7 +71,10 @@
     Évite le « flash » au premier affichage : thème et langue sont appliqués avant le chargement de React,
     avec les mêmes règles que src/hooks/use-theme.tsx et i18next (?lng=, choix mémorisé, langue de l'appareil, sinon fr).
   -->
-  <style>html.dark { background-color: #020817; color-scheme: dark; }</style>
+  <style>
+    html.dark { background-color: #020817; color-scheme: dark; }
+    html.sans-page-prete #page-prete { display: none; }
+  </style>
   <script>
     (function () {
       var racine = document.documentElement;
@@ -81,6 +84,15 @@
         theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       if (theme === "dark") racine.classList.add("dark");
+
+      // Page préparée pendant la build (scripts/preparer-pages.mjs) : langue dans laquelle elle est écrite.
+      var prete = racine.getAttribute("data-page-prete");
+      try {
+        // Recherche, filtre, zone… : la page demandée n'est pas celle qui a été préparée.
+        new URLSearchParams(location.search).forEach(function (_, cle) {
+          if (!/^(lng|utm_.*|fbclid|gclid|ref)$/.test(cle)) racine.classList.add("sans-page-prete");
+        });
+      } catch (e) {}
 
       var langues = ["fr", "en", "ar"];
       var candidats = [];
@@ -92,6 +104,7 @@
         if (langues.indexOf(code) !== -1) {
           racine.lang = code;
           racine.dir = code === "ar" ? "rtl" : "ltr";
+          if (prete !== code) racine.classList.add("sans-page-prete");
           return;
         }
       }

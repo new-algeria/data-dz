@@ -3,14 +3,14 @@ import { ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apparenceCategorie } from "@/lib/apparence";
-import { catalogueParCategorie, routes } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import type { Thematique } from "@/lib/thematiques";
 import { useLangue } from "@/hooks/use-langue";
 import { cn } from "@/lib/utils";
 
 /**
- * Carte d'une thématique : icône aux couleurs de la catégorie, nom, nombre de données ; mène au catalogue filtré.
+ * Carte d'une thématique : icône aux couleurs de la catégorie, nom, nombre de données ; mène à la page de la thématique.
  * `detaillee` (page des thématiques) ajoute quelques données de la catégorie.
  */
 export const CarteThematique = ({
@@ -46,7 +46,7 @@ export const CarteThematique = ({
   if (!detaillee) {
     return (
       <Link
-        to={catalogueParCategorie(categorie.slug)}
+        to={routes.thematique(categorie.slug)}
         tabIndex={copie ? -1 : undefined}
         className={cn(
           "group flex items-center gap-3 rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-white/10 dark:bg-gray-900",
@@ -74,7 +74,7 @@ export const CarteThematique = ({
         </ul>
       )}
       <Link
-        to={catalogueParCategorie(categorie.slug)}
+        to={routes.thematique(categorie.slug)}
         className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
       >
         {t("thematiques.voirDonnees", { count: nb })}
