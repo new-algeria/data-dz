@@ -282,24 +282,77 @@ export function urlValide(url: string): boolean {
   }
 }
 
-/** Hébergeurs de code reconnus : on l'affiche (icône, nom), sans refuser les autres. */
-const HEBERGEURS: [RegExp, string][] = [
-  [/(^|\.)github\.com$/i, "GitHub"],
-  [/(^|\.)gitlab\.com$/i, "GitLab"],
-  [/(^|\.)kaggle\.com$/i, "Kaggle"],
-  [/(^|\.)huggingface\.co$/i, "Hugging Face"],
-  [/(^|\.)colab\.research\.google\.com$/i, "Google Colab"],
-  [/(^|\.)observablehq\.com$/i, "Observable"],
-  [/(^|\.)codeberg\.org$/i, "Codeberg"],
+/** Plateforme reconnue d'après l'adresse d'un lien ; `id` = nom du logo dans `public/logos/plateformes/`. */
+export interface Plateforme {
+  id: string;
+  nom: string;
+}
+
+/** Hébergeurs de code reconnus : on affiche leur nom et leur logo, sans refuser les autres. */
+const HEBERGEURS: [RegExp, string, string][] = [
+  [/(^|\.)github\.com$/i, "github", "GitHub"],
+  [/(^|\.)gitlab\.com$/i, "gitlab", "GitLab"],
+  [/(^|\.)kaggle\.com$/i, "kaggle", "Kaggle"],
+  [/(^|\.)huggingface\.co$/i, "hugging-face", "Hugging Face"],
+  [/(^|\.)colab\.research\.google\.com$/i, "google-colab", "Google Colab"],
+  [/(^|\.)observablehq\.com$/i, "observable", "Observable"],
+  [/(^|\.)codeberg\.org$/i, "codeberg", "Codeberg"],
+  [/(^|\.)bitbucket\.org$/i, "bitbucket", "Bitbucket"],
 ];
 
-export function hebergeurCode(url: string): string | null {
+/** Sites où l'on met une démo en ligne, en plus des hébergeurs de code. */
+const DEMOS: [RegExp, string, string][] = [
+  [/(^|\.)(youtube\.com|youtu\.be)$/i, "youtube", "YouTube"],
+  [/\.hf\.space$/i, "hugging-face", "Hugging Face"],
+  [/\.streamlit\.app$/i, "streamlit", "Streamlit"],
+  [/\.github\.io$/i, "github", "GitHub Pages"],
+  [/\.vercel\.app$/i, "vercel", "Vercel"],
+  [/\.netlify\.app$/i, "netlify", "Netlify"],
+];
+
+function reconnaitre(url: string, liste: [RegExp, string, string][]): Plateforme | null {
   try {
-    const hote = new URL(url).hostname;
-    return HEBERGEURS.find(([motif]) => motif.test(hote))?.[1] ?? null;
+    const hote = new URL(url.trim()).hostname;
+    const trouvee = liste.find(([motif]) => motif.test(hote));
+    return trouvee ? { id: trouvee[1], nom: trouvee[2] } : null;
   } catch {
     return null;
   }
+}
+
+export const plateformeCode = (url: string) => reconnaitre(url, HEBERGEURS);
+export const plateformeDemo = (url: string) => reconnaitre(url, [...DEMOS, ...HEBERGEURS]);
+
+/** Ce que l'aperçu montre tant que le titre et la description sont vides. */
+export interface TextesApercu {
+  titre: string;
+  description: string;
+}
+
+/** Le projet en cours de saisie, tel que sa carte le montrera une fois publié (aperçu du formulaire). */
+export function apercuReutilisation(
+  v: ValeursReutilisation,
+  { profil, etablissements, image, textes }: { profil: Reutilisation["profils"]; etablissements: Etablissement[]; image: string | null; textes: TextesApercu }
+): Reutilisation {
+  const colonnesSaisies = versColonnes(v, image);
+  return {
+    ...colonnesSaisies,
+    id: "apercu",
+    auteur_id: "",
+    titre: colonnesSaisies.titre || textes.titre,
+    description: colonnesSaisies.description || textes.description,
+    // Une démo à moitié tapée n'a pas encore son bouton.
+    url_demo: urlValide(v.urlDemo) ? colonnesSaisies.url_demo : null,
+    statut: "en_attente",
+    commentaire_moderation: null,
+    revue_le: null,
+    publie_le: null,
+    cree_le: "",
+    mis_a_jour_le: "",
+    etablissements: etablissements.find((e) => e.id === colonnesSaisies.etablissement_id) ?? null,
+    profils: profil,
+    donnees: v.donnees.map((dataset_id) => ({ dataset_id })),
+  };
 }
 
 export type ChampReutilisation = "titre" | "description" | "urlCode" | "urlDemo" | "etablissementAutre" | "auteurs" | "donnees";

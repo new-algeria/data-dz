@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ArrowLeft, Code2, ExternalLink, GraduationCap, Inbox, Loader2, PencilLine, Rocket, Users, XCircle } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
+import { LogoPlateforme } from "@/components/reutilisations/LogoPlateforme";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { EtatErreur } from "@/components/EtatErreur";
 import { BadgeStatutReutilisation } from "@/components/reutilisations/BadgeStatutReutilisation";
@@ -20,8 +21,8 @@ import { localeNombres } from "@/lib/fichiers";
 import {
   chargerFileReutilisations,
   deciderReutilisation,
-  hebergeurCode,
   nomEtablissement,
+  plateformeCode,
   STATUTS_REUTILISATION,
   tableAbsente,
   type DecisionReutilisation,
@@ -45,7 +46,7 @@ const ProjetAModerer = ({ r }: { r: Reutilisation }) => {
   const [enCours, setEnCours] = useState<DecisionReutilisation | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const etablissement = nomEtablissement(r);
-  const hebergeur = hebergeurCode(r.url_code);
+  const hebergeur = plateformeCode(r.url_code);
   const formatDate = new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "medium", timeStyle: "short" });
 
   const decider = async (decision: DecisionReutilisation) => {
@@ -121,8 +122,8 @@ const ProjetAModerer = ({ r }: { r: Reutilisation }) => {
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="outline" className="gap-1.5">
               <a href={r.url_code} target="_blank" rel="noopener noreferrer">
-                <Code2 className="h-4 w-4" aria-hidden />
-                {hebergeur ? t("reutilisations.codeSur", { hebergeur }) : t("reutilisations.code")}
+                {hebergeur ? <LogoPlateforme plateforme={hebergeur} /> : <Code2 className="h-4 w-4" aria-hidden />}
+                {hebergeur ? t("reutilisations.codeSur", { hebergeur: hebergeur.nom }) : t("reutilisations.code")}
               </a>
             </Button>
             {r.url_demo && (

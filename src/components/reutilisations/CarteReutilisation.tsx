@@ -6,7 +6,8 @@ import { AvatarMembre } from "@/components/AvatarMembre";
 import { useLangue } from "@/hooks/use-langue";
 import { urlIllustration } from "@/lib/illustrations";
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
-import { hebergeurCode, nomEtablissement, type Reutilisation } from "@/lib/reutilisations";
+import { LogoPlateforme } from "@/components/reutilisations/LogoPlateforme";
+import { nomEtablissement, plateformeCode, plateformeDemo, type Reutilisation } from "@/lib/reutilisations";
 import type { PrixDefi } from "@/lib/defis";
 import type { TexteMultilingue } from "@/lib/types";
 import { routes } from "@/lib/routes";
@@ -30,17 +31,19 @@ interface CarteReutilisationProps {
 }
 
 /**
- * Carte d'un projet publié : capture (sinon l'illustration de la première donnée), type, titre, résumé, établissement
+ * Carte d'un projet publié : capture (sinon l'illustration de la première donnée, sinon le fennec codeur), type, titre, résumé, établissement
  * (logo déposé par un admin, sinon sigle), auteurs, données utilisées et liens vers le code et la démo (nouvel onglet).
  */
 export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = false, defi, prix, className }: CarteReutilisationProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
-  const [imageCassee, setImageCassee] = useState(false);
+  // Adresse de l'image illisible : une autre image (aperçu du formulaire) a de nouveau sa chance.
+  const [imageCassee, setImageCassee] = useState<string | null>(null);
   const donnees = r.donnees.map((d) => catalogue.get(d.dataset_id)).filter((d): d is ResumeDonnee => Boolean(d));
   const image = r.image_url ?? (donnees[0] ? urlIllustration(donnees[0], "petite") : null);
   const etablissement = nomEtablissement(r);
-  const hebergeur = hebergeurCode(r.url_code);
+  const hebergeur = plateformeCode(r.url_code);
+  const siteDemo = r.url_demo ? plateformeDemo(r.url_demo) : null;
 
   return (
     <article
@@ -51,11 +54,11 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
       )}
     >
       <div className="relative aspect-[5/3] bg-gray-100 dark:bg-gray-900">
-        {image && !imageCassee ? (
-          <img src={image} alt="" loading="lazy" className="h-full w-full object-cover" onError={() => setImageCassee(true)} />
+        {image && imageCassee !== image ? (
+          <img src={image} alt="" loading="lazy" className="h-full w-full object-cover" onError={() => setImageCassee(image)} />
         ) : (
-          <div className="flex h-full items-center justify-center text-emerald-700/40" aria-hidden>
-            <Code2 className="h-12 w-12" />
+          <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-br from-emerald-200 via-emerald-100 to-teal-50 dark:from-emerald-800 dark:via-emerald-900 dark:to-gray-900" aria-hidden>
+            <img src="/mascotte/fennec-codeur.webp" alt="" loading="lazy" className="h-[88%] w-auto drop-shadow-md" />
           </div>
         )}
         <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-gray-800 shadow-sm">
@@ -76,10 +79,10 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
 
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="space-y-1.5">
-          <h3 className="text-lg font-bold leading-snug" dir="auto">
+          <h3 className="break-words text-lg font-bold leading-snug" dir="auto">
             {r.titre}
           </h3>
-          <p className="line-clamp-3 text-sm text-muted-foreground" dir="auto">
+          <p className="line-clamp-3 break-words text-sm text-muted-foreground" dir="auto">
             {r.description}
           </p>
           {prix?.mot_jury && (
@@ -115,7 +118,7 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
           {r.profils && (
             <Link to={routes.membre(r.profils.pseudo)} className="flex w-fit items-center gap-2 text-muted-foreground hover:text-foreground">
               <AvatarMembre profil={r.profils} className="h-6 w-6 text-[10px]" />
-              <span className="truncate">{r.profils.nom_affiche || `@${r.profils.pseudo}`}</span>
+              <span className="truncate" dir="auto">{r.profils.nom_affiche || `@${r.profils.pseudo}`}</span>
             </Link>
           )}
           {r.auteurs && (
@@ -154,8 +157,8 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl bg-gray-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
           >
-            <Code2 className="h-4 w-4" aria-hidden />
-            {hebergeur ? t("reutilisations.codeSur", { hebergeur }) : t("reutilisations.code")}
+            {hebergeur ? <LogoPlateforme plateforme={hebergeur} /> : <Code2 className="h-4 w-4" aria-hidden />}
+            {hebergeur ? t("reutilisations.codeSur", { hebergeur: hebergeur.nom }) : t("reutilisations.code")}
           </a>
           {r.url_demo && (
             <a
@@ -164,7 +167,7 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 px-3.5 py-2 text-sm font-semibold hover:bg-gray-50 dark:border-white/20 dark:hover:bg-white/5"
             >
-              <ExternalLink className="h-4 w-4" aria-hidden />
+              {siteDemo ? <LogoPlateforme plateforme={siteDemo} /> : <ExternalLink className="h-4 w-4" aria-hidden />}
               {t("reutilisations.demo")}
             </a>
           )}
