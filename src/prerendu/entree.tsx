@@ -6,6 +6,7 @@ import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import i18n, { i18nPret, languesDisponibles, type Langue } from "@/i18n";
 import { ContenuSite } from "@/App";
 import { FournisseurAuth } from "@/contexte/FournisseurAuth";
+import { chargerCommunauteAccueil, sansPhotos } from "@/lib/accueil-communaute";
 import { estPreparee } from "@/lib/page-prete";
 import { ErreurApi } from "@/lib/api";
 
@@ -77,6 +78,12 @@ export function rendre(chemin: string, langue: Langue): Promise<PageRendue> {
       }
     );
   });
+}
+
+/** « Rejoins N membres venus de … » : nombre et écoles seulement, les photos des membres n'entrent jamais dans une page préparée. */
+export async function chargerCommunaute() {
+  const communaute = await chargerCommunauteAccueil();
+  clientRequetes.setQueryData(["accueil-communaute"], communaute && sansPhotos(communaute));
 }
 
 /** Charge les données publiques demandées par une page (jusqu'à 3 passages : une donnée peut en appeler une autre). */

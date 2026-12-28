@@ -51,6 +51,7 @@ async function preparer() {
 
   // Données : d'abord ce qui est commun (l'accueil demande tout le catalogue), puis chaque page.
   await site.chargerDonneesDe("/", "fr");
+  await site.chargerCommunaute().catch((erreur) => console.warn(`⚠️  ligne des membres non préparée : ${erreur.message ?? erreur}`));
   const catalogue = site.clientRequetes.getQueryData(["catalogue", "", null]);
   if (!catalogue) throw new Error("catalogue injoignable, aucune page préparée");
   const pages = site.pagesAPreparer(catalogue);

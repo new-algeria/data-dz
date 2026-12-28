@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./supabase", () => ({ supabase: {} }));
 
-import { listeEcoles, nettoyerCommunaute, nombreCompact, visagesAffiches } from "./accueil-communaute";
+import { communauteEnJson, communautePreparee, listeEcoles, nettoyerCommunaute, nombreCompact, sansPhotos, visagesAffiches } from "./accueil-communaute";
 
 const logo = (sigle: string) => ({ sigle, nom: `École ${sigle}`, logo_url: `https://www.data-dz.com/etablissements/${sigle}.webp` });
 
@@ -43,6 +43,31 @@ describe("visagesAffiches", () => {
   it("aucune photo sous 3", () => {
     expect(visagesAffiches({ nbMembres: 5, visages: ["https://a/1", "https://a/2"], ecoles: [] })).toEqual([]);
     expect(visagesAffiches({ nbMembres: 5, visages: ["https://a/1", "https://a/2", "https://a/3"], ecoles: [] })).toHaveLength(3);
+  });
+  it("photos pas encore connues : cinq places gardées", () => {
+    expect(visagesAffiches({ nbMembres: 5, visages: null, ecoles: [] })).toEqual([null, null, null, null, null]);
+  });
+});
+
+describe("ligne de la page préparée", () => {
+  const complete = { nbMembres: 771, visages: ["https://a.test/membre.webp"], ecoles: [logo("ENP"), logo("ESI")] };
+  const avecPage = (json?: string) => vi.stubGlobal("document", { querySelector: () => (json === undefined ? null : { dataset: { communaute: json } }) });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("ne contient jamais la photo d'un membre", () => {
+    expect(sansPhotos(complete).visages).toBeNull();
+    expect(communauteEnJson(complete)).not.toContain("membre.webp");
+  });
+  it("est relue telle quelle, places des photos comprises", () => {
+    avecPage(communauteEnJson(complete));
+    expect(communautePreparee()).toEqual({ ...complete, visages: null });
+  });
+  it("absente ou abîmée : rien", () => {
+    expect(communautePreparee()).toBeNull();
+    for (const json of [undefined, "", "{", "null"]) {
+      avecPage(json);
+      expect(communautePreparee()).toBeNull();
+    }
   });
 });
 

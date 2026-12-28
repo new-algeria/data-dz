@@ -1,3 +1,4 @@
+import { ID_PAGE_PRETE } from "./page-prete";
 import { supabase } from "./supabase";
 
 /**
@@ -13,7 +14,8 @@ export interface EcoleAccueil {
 
 export interface CommunauteAccueil {
   nbMembres: number;
-  visages: string[];
+  /** `null` : pas encore connues (page préparée pendant la build, qui ne contient jamais de photo de membre). */
+  visages: string[] | null;
   ecoles: EcoleAccueil[];
 }
 
@@ -40,9 +42,30 @@ export function nettoyerCommunaute(brut: unknown): CommunauteAccueil | null {
   return { nbMembres: Math.floor(nbMembres), visages, ecoles };
 }
 
-/** Photos à montrer : aucune sous `MIN_VISAGES` (une ou deux photos seules font vide). */
-export const visagesAffiches = (communaute: CommunauteAccueil) =>
-  communaute.visages.length >= MIN_VISAGES ? communaute.visages : [];
+/**
+ * Photos à montrer : aucune sous `MIN_VISAGES` (une ou deux photos seules font vide). Pas encore connues : des ronds
+ * neutres (`null`) gardent leur place.
+ */
+export const visagesAffiches = (communaute: CommunauteAccueil): (string | null)[] =>
+  communaute.visages === null ? Array(MAX_VISAGES).fill(null) : communaute.visages.length >= MIN_VISAGES ? communaute.visages : [];
+
+/** Ce que la page préparée peut contenir : le nombre de membres et les écoles, jamais les photos. */
+export const sansPhotos = (communaute: CommunauteAccueil): CommunauteAccueil => ({ ...communaute, visages: null });
+
+/** Relit la ligne écrite dans la page préparée : React l'affiche tout de suite, sans attendre la base. */
+export function communautePreparee(): CommunauteAccueil | null {
+  if (typeof document === "undefined") return null;
+  const json = document.querySelector<HTMLElement>(`#${ID_PAGE_PRETE} [data-communaute]`)?.dataset.communaute;
+  try {
+    const communaute = json ? nettoyerCommunaute(JSON.parse(json)) : null;
+    return communaute && sansPhotos(communaute);
+  } catch {
+    return null;
+  }
+}
+
+/** Même forme que la réponse de la base, relue par `nettoyerCommunaute()`. */
+export const communauteEnJson = ({ nbMembres, ecoles }: CommunauteAccueil) => JSON.stringify({ nb_membres: nbMembres, ecoles });
 
 /** 610 → « 610 » ; 5 605 → « 5,6 k » (fr), « 5.6K » (en). */
 export function nombreCompact(valeur: number, langue: string): string {
