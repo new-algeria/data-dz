@@ -27,27 +27,29 @@ npx supabase functions deploy envoyer-email --no-verify-jwt
 ## Mise en route (une seule fois)
 
 1. **Resend** : créer un compte gratuit sur https://resend.com (3 000 emails par mois), vérifier le domaine `data-dz.com` (enregistrements DNS) et créer une clé d'API.
-2. **Déployer la fonction** :
+2. **Clé secrète** : Supabase → Settings → API Keys → *Secret keys* → créer `data_dz_emails_production`. Rien à copier : Supabase la fournit à la fonction dans `SUPABASE_SECRET_KEYS` (lue par `cle.ts`). Une clé par usage : on peut la remplacer sans toucher à l'API. Les anciennes clés `anon` et `service_role` ne servent plus.
+3. **Déployer la fonction** :
    ```bash
    npx supabase functions deploy envoyer-email --no-verify-jwt
    ```
-3. **Secrets de la fonction** (le secret partagé est une longue chaîne aléatoire, par exemple `openssl rand -hex 32`) :
+4. **Secrets de la fonction** (le secret partagé est une longue chaîne aléatoire, par exemple `openssl rand -hex 32`) :
    ```bash
    npx supabase secrets set EMAILS_SECRET=<secret> RESEND_API_KEY=<clé Resend> \
      EMAIL_EXPEDITEUR="data-dz <notifications@data-dz.com>" URL_SITE=https://data-dz.com
    ```
-4. **Migration** `20261024000008_revue_moderateurs.sql` dans le SQL Editor (elle active `pg_net`).
-5. **Secrets Vault** (SQL Editor, à ne jamais commiter) :
+5. **Migration** `20261024000008_revue_moderateurs.sql` dans le SQL Editor (elle active `pg_net`).
+6. **Secrets Vault** (SQL Editor, à ne jamais commiter) :
    ```sql
    select vault.create_secret('https://<projet>.supabase.co/functions/v1/envoyer-email', 'emails_url');
    select vault.create_secret('<secret>', 'emails_secret');
    ```
 
-Tant que l'étape 5 n'est pas faite, le trigger ne fait rien : les notifications du site continuent de marcher, sans email.
+Tant que l'étape 6 n'est pas faite, le trigger ne fait rien : les notifications du site continuent de marcher, sans email.
 
 ## Vérifier
 
 - Appels envoyés par la base : `select id, status_code, content from net._http_response order by created desc limit 10;`
+- `500` avec « clé secrète absente » : la clé `data_dz_emails_production` n'existe pas dans le projet (étape 2).
 - Journaux de la fonction : Supabase → Edge Functions → `envoyer-email` → Logs.
 - Envois : tableau de bord Resend → Emails.
 
