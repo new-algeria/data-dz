@@ -53,7 +53,7 @@ const CarteSpecialite = ({ specialite, seule, grande, className }: { specialite:
   const [echec, setEchec] = useState(false);
   const { photo, source } = specialite;
   return (
-    <li className={cn("flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800 md:w-auto", seule ? "w-full" : "w-[82%] sm:w-[46%]", className)}>
+    <li className={cn("flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800 md:w-auto", seule ? "w-full" : "w-[72%] min-[480px]:w-[46%]", className)}>
       {photo && echec && (
         <div className={cn("flex aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-3xl font-extrabold text-white", grande && "md:aspect-[2/1]")} aria-hidden>
           <span lang={langue === "ar" ? "fr" : "ar"} dir="auto">
@@ -87,8 +87,8 @@ const CarteSpecialite = ({ specialite, seule, grande, className }: { specialite:
 };
 
 /** Auteur et licence, en petit dans le coin de la photo (obligatoire pour les licences libres). */
-export const CreditImage = ({ auteur, licence, page, className }: { auteur: string; licence: string; page: string | null; className?: string }) => {
-  const texte = `${licence === "Public domain" ? "" : "© "}${auteur} · ${licence}`;
+export const CreditImage = ({ auteur, licence, page, className }: { auteur: string; licence: string | null; page: string | null; className?: string }) => {
+  const texte = `${licence === "Public domain" ? "" : "© "}${auteur}${licence ? ` · ${licence}` : ""}`;
   const classes = cn("absolute bottom-2 right-2 rtl:left-2 rtl:right-auto max-w-[80%] truncate rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white/90", className);
   return page ? (
     <a href={page} dir="ltr" target="_blank" rel="noopener noreferrer" className={cn(classes, "hover:bg-black/70")}>

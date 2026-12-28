@@ -10,7 +10,8 @@ import type { TexteMultilingue } from "./types";
 
 export interface CreditPhoto {
   auteur: string;
-  licence: string;
+  /** `null` : aucune licence libre connue, le nom de l'auteur seul est affiché (choix du responsable, accord à obtenir). */
+  licence: string | null;
   /** Page d'origine de la photo (Wikimedia Commons…), ou `null` si elle a été confiée à data-dz. */
   page: string | null;
 }
