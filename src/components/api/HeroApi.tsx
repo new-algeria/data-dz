@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexte/ContexteAuth";
+import { affichageImmediat } from "@/lib/page-prete";
 import { LANGUES } from "@/lib/langues";
 import { routes } from "@/lib/routes";
 import logoViolet from "@/assets/img/data-dz-logo-api-violet.png";
@@ -43,7 +44,7 @@ export const HeroApi = ({ urlDocs }: Props) => {
   const menu = useRef<HTMLDivElement>(null);
   const [menuOuvert, setMenuOuvert] = useState(false);
   // Lu une seule fois, avant le premier dessin : avec « réduire les animations », aucune classe d'entrée n'est posée.
-  const [entree] = useState(() => !mouvementReduit());
+  const [entree] = useState(() => !mouvementReduit() && !affichageImmediat());
 
   // Entrée : « go » une fois les polices prêtes (900 ms au plus), puis retrait des classes à la fin du dernier bouton.
   useLayoutEffect(() => {

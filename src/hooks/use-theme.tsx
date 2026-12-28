@@ -5,6 +5,8 @@ const CLE_THEME = "theme";
 
 /** Thème choisi (mémorisé), sinon thème actuel de la page, sinon réglage du système. */
 function themeInitial(): Theme {
+  // Page préparée pendant la build : le script de index.html pose le thème du visiteur sur <html>.
+  if (typeof document === "undefined") return "light";
   try {
     const memorise = localStorage.getItem(CLE_THEME);
     if (memorise === "light" || memorise === "dark") return memorise;

@@ -22,7 +22,7 @@ import { InvitationSoutien } from "@/components/soutien/InvitationSoutien";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { cleErreurTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
 import type { Donnee, Ressource } from "@/lib/types";
-import { catalogueParCategorie, routes } from "@/lib/routes";
+import { routes } from "@/lib/routes";
 import { DialogueTelechargement } from "./DialogueTelechargement";
 import { ObtenirPaquet } from "./ObtenirPaquet";
 import { ProposePar } from "./ProposePar";
@@ -238,7 +238,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
           {donnee.categories && nomCategorie && (
             <>
               <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
-              <Link to={catalogueParCategorie(donnee.categories.slug)} className="hover:text-foreground">
+              <Link to={routes.thematique(donnee.categories.slug)} className="hover:text-foreground">
                 {nomCategorie}
               </Link>
             </>
@@ -272,7 +272,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               {donnee.categories && (
-                <Link to={catalogueParCategorie(donnee.categories.slug)} className="transition-opacity hover:opacity-80">
+                <Link to={routes.thematique(donnee.categories.slug)} className="transition-opacity hover:opacity-80">
                   <BadgeCategorie nom={donnee.categories.nom} icone={donnee.categories.icone} taille="md" />
                 </Link>
               )}

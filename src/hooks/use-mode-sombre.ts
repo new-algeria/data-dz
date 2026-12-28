@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const estSombre = () => document.documentElement.classList.contains("dark");
+const estSombre = () => typeof document !== "undefined" && document.documentElement.classList.contains("dark");
 
 /** Suit la classe `dark` posée sur <html> par le bouton de thème. */
 export function useModeSombre(): boolean {

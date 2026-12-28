@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { thematiquesDuCatalogue } from "./thematiques";
+import { donneesParPopularite, thematiquesDuCatalogue } from "./thematiques";
 import type { Categorie, ResumeDonnee } from "./types";
 
 const categorie = (slug: string, ordre: number) => ({ slug, nom: { fr: slug }, icone: null, ordre }) as Categorie;
@@ -34,4 +34,10 @@ describe("thématiques du catalogue", () => {
   it("ne renvoie rien sans catalogue", () => {
     expect(thematiquesDuCatalogue(categories, [])).toEqual([]);
   });
+});
+
+it("range les données d'une thématique par téléchargements, puis par date", () => {
+  const avec = (slug: string, nb_telechargements: number | undefined, date: string) => ({ ...donnee(slug, "sante", date), nb_telechargements }) as ResumeDonnee;
+  const donnees = [avec("a", undefined, "2026-01-01"), avec("b", 5, "2026-01-01"), avec("c", 5, "2026-02-01"), avec("d", 9, "2025-01-01")];
+  expect(donneesParPopularite(donnees).map(({ slug }) => slug)).toEqual(["d", "c", "b", "a"]);
 });

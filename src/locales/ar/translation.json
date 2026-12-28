@@ -2227,6 +2227,14 @@
     "metaTitre": "واجهة برمجية مجانية: بيانات الجزائر بصيغة JSON | data-dz"
   },
   "thematiques": {
+    "page": {
+      "titre": "{{nom}} في الجزائر",
+      "metaTitre": "{{nom}} في الجزائر: بيانات مجانية وخرائط وملفات Excel | data-dz",
+      "sousTitre": "مجانية، للتصفح على الموقع أو للتحميل بصيغة Excel أو CSV أو JSON.",
+      "description": "{{nom}} في الجزائر: {{exemples}}… خرائط وأرقام وملفات مجانية للتحميل بصيغة Excel أو CSV أو JSON.",
+      "autres": "مواضيع أخرى",
+      "filAriane": "مسار التنقل"
+    },
     "titre": "المواضيع",
     "sousTitrePage": "كل مواضيع الفهرس مع أحدث بياناتها.",
     "nbDonnees_zero": "لا توجد مجموعات بيانات",

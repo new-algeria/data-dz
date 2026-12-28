@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import { formaterNombre } from "@/lib/fichiers";
+import { affichageImmediat } from "@/lib/page-prete";
 import { useLangue } from "@/hooks/use-langue";
 
 /** Nombre qui défile de 0 à `valeur` quand il devient visible. */
@@ -9,11 +10,13 @@ export const NombreAnime = ({ valeur, format = formaterNombre }: { valeur: numbe
   const reference = useRef<HTMLSpanElement>(null);
   const visible = useInView(reference, { once: true });
   const mouvementReduit = useReducedMotion();
-  const [affiche, setAffiche] = useState(0);
+  const [affiche, setAffiche] = useState(() => (affichageImmediat() ? valeur : 0));
+  // Déjà écrit dans la page préparée pendant la build : pas de retour à zéro sous les yeux du visiteur.
+  const [immediat] = useState(affichageImmediat);
 
   useEffect(() => {
     if (!visible) return;
-    if (mouvementReduit) {
+    if (mouvementReduit || immediat) {
       setAffiche(valeur);
       return;
     }
@@ -23,7 +26,7 @@ export const NombreAnime = ({ valeur, format = formaterNombre }: { valeur: numbe
       onUpdate: (courant) => setAffiche(Math.round(courant)),
     });
     return () => animation.stop();
-  }, [visible, valeur, mouvementReduit]);
+  }, [visible, valeur, mouvementReduit, immediat]);
 
   return (
     <span ref={reference} className="tabular-nums">

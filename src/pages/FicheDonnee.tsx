@@ -189,7 +189,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
           url: `${URL_SITE_PUBLIC}${routes.donnee(donnee.slug)}`,
           image: urlIllustration(donnee),
           langue,
-        }), jsonLdFilAriane([{ nom: t("catalogue.titre"), chemin: routes.accueil }, { nom: titre, chemin: routes.donnee(donnee.slug) }])]}
+        }), jsonLdFilAriane([{ nom: t("catalogue.titre"), chemin: routes.accueil }, ...(donnee.categories ? [{ nom: texteTraduit(donnee.categories.nom, langue), chemin: routes.thematique(donnee.categories.slug) }] : []), { nom: titre, chemin: routes.donnee(donnee.slug) }])]}
       />
 
       <EnTeteFiche donnee={donnee} nombreEvenementsCalendrier={nombreEvenementsCalendrier} nombreVues={nombreVues} />
@@ -281,8 +281,9 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
                 <TabsContent value="colonnes">
                   <TableauColonnes colonnes={colonnes} />
                 </TabsContent>
+                {/* Toujours dans la page, masquée hors de son onglet : les moteurs de recherche lisent la documentation. */}
                 {donnee.readme && (
-                  <TabsContent value="documentation">
+                  <TabsContent value="documentation" forceMount className="data-[state=inactive]:hidden">
                     <div className="prose dark:prose-invert max-w-none" dir="auto">
                       <CustomMarkdown content={donnee.readme} />
                     </div>

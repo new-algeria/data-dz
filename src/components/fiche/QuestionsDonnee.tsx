@@ -166,7 +166,7 @@ const ChampQuestion = ({ conversation, champRef, className }: { conversation: Co
 export const QuestionsDonnee = ({ donnee }: { donnee: Donnee }) => {
   const { t } = useTranslation();
   const telephone = useIsMobile();
-  const conversation = useQuestionsDonnee(donnee, !telephone && !window.matchMedia("(max-width: 767px)").matches);
+  const conversation = useQuestionsDonnee(donnee, !telephone && typeof window !== "undefined" && !window.matchMedia("(max-width: 767px)").matches);
   const { messages, quota, question } = conversation;
   const filRef = useRef<HTMLDivElement>(null);
   const champRef = useRef<HTMLInputElement>(null);

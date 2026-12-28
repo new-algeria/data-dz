@@ -91,7 +91,7 @@ const Catalogue = () => {
   const wilayaRecherche = useMemo(() => analyserRecherche(terme).wilaya, [terme]);
   // Retour depuis une fiche (bouton « Précédent ») : même nombre de cartes et même défilement qu'au départ.
   const typeNavigation = useNavigationType();
-  const [positionRetour] = useState(() => (typeNavigation === "POP" ? positionNotee(window.location.search) : null));
+  const [positionRetour] = useState(() => (typeNavigation === "POP" && typeof window !== "undefined" ? positionNotee(window.location.search) : null));
   const [nbVisibles, setNbVisibles] = useState(() => Math.max(TAILLE_PAGE, positionRetour?.nbVisibles ?? 0));
   const vue = parametres.get(PARAMETRE_VUE);
   const [toutesRangees, setToutesRangees] = useState(false);
