@@ -57,6 +57,7 @@ function fichiersDe(slug: string, ressources: Ressource[]): Fichier[] {
       taille_octets: fichier.taille_octets,
       url: fichier.url,
       url_telechargement: urlTelechargement(slug, ressource.nom, fichier.format),
+      tileset: fichier.tileset,
     }))
   );
 }

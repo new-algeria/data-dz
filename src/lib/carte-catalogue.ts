@@ -56,9 +56,10 @@ export const compteurVisible = (nombre: number | null | undefined): nombre is nu
 
 export const estRestreinte = (donnee: { diffusion_restreinte?: boolean }) => donnee.diffusion_restreinte === true;
 
-export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versions" | "diffusion_restreinte">): "carte" | "graphique" | "calendrier" | "prix" | "animaux" | null {
+export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versions" | "diffusion_restreinte">): "carte" | "graphique" | "calendrier" | "prix" | "animaux" | "3d" | null {
   // Rien à montrer sans les fichiers.
   if (estRestreinte(donnee)) return null;
+  if ((donnee.ressources ?? []).some((ressource) => ressource.fichiers.some((fichier) => fichier.format.toLowerCase() === "3tz"))) return "3d";
   if ((donnee.ressources ?? []).some((ressource) => ressource.fichiers.some((fichier) =>
     ["ics", "text/calendar", "application/ics", "application/icalendar+xml"].includes(fichier.format.toLowerCase().split(";")[0].trim()) ||
     ["text/calendar", "application/ics", "application/icalendar+xml"].includes(fichier.type_mime?.toLowerCase().split(";")[0].trim() ?? "")

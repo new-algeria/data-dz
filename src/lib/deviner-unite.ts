@@ -90,6 +90,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "emissions-gaz-effet-de-serre-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
   "antennes-mobiles-algerie": { fr: "cellules mobiles", en: "mobile cells", ar: "خلية هاتف نقال" },
   "production-miniere-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
+  "batiments-3d": { fr: "bâtiments en 3D", en: "buildings in 3D", ar: "مبنى بالأبعاد الثلاثية" },
   "batiments-communes": { fr: "bâtiments", en: "buildings", ar: "مبنى" },
   "climat-futur-wilayas": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
   "acces-villes-communes": { fr: "communes", en: "municipalities", ar: "بلدية" },

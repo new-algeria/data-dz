@@ -29,6 +29,7 @@ export const LIENS_DONNEES: LienDonnees[] = [
     "acces-soins-communes",
     "acces-villes-communes",
     "batiments-communes",
+    "batiments-3d",
     "routes-algerie",
     "relief-wilayas",
     "sols-wilayas",

@@ -192,7 +192,8 @@
       "telechargements_many": "تنزيلًا",
       "telechargements_other": "تنزيل",
       "prix": "عرض الأسعار",
-      "animaux": "شاهد الحيوانات"
+      "animaux": "شاهد الحيوانات",
+      "voir3d": "شاهد بالأبعاد الثلاثية"
     },
     "titre": "فهرس البيانات",
     "recherche": "ابحث (مثلا: صيدليات، ولايات، مدارس…)",
@@ -283,6 +284,10 @@
       "aviation": {
         "routes": "الرحلات الدولية",
         "airports": "المطارات"
+      },
+      "batiments-3d": {
+        "hauteurs-communes": "الارتفاعات حسب البلدية",
+        "contours-agglomerations": "حدود التجمعات الحضرية"
       }
     },
     "sources": {
@@ -358,10 +363,12 @@
         "graphique": "المخطط",
         "calendrier": "التقويم",
         "prix": "الأسعار",
-        "animaux": "الحيوانات"
+        "animaux": "الحيوانات",
+        "3d": "3D"
       },
       "voirPrix": "عرض الأسعار",
-      "voirAnimaux": "شاهد الحيوانات"
+      "voirAnimaux": "شاهد الحيوانات",
+      "voir3d": "شاهد بالأبعاد الثلاثية"
     },
     "developpeurs": {
       "titre": "للمطوّرين",
@@ -478,7 +485,8 @@
       "fichiers": "الملفات",
       "commentaires": "التعليقات",
       "prix": "الأسعار",
-      "animaux": "الحيوانات"
+      "animaux": "الحيوانات",
+      "3d": "3D"
     },
     "djazai": {
       "titre": "اسأل هذه البيانات",
@@ -1675,6 +1683,10 @@
       "parquet": {
         "nom": "Parquet",
         "aide": "تحليل البيانات الضخمة (Python وR وDuckDB)"
+      },
+      "3tz": {
+        "nom": "نموذج ثلاثي الأبعاد (3TZ)",
+        "aide": "3D Tiles لـ CesiumJS وUnreal وUnity"
       }
     },
     "formatsCourts": {
@@ -1682,7 +1694,8 @@
       "xlsx": "Excel",
       "json": "JSON",
       "geojson": "GeoJSON",
-      "parquet": "Parquet"
+      "parquet": "Parquet",
+      "3tz": "3D Tiles"
     },
     "connexion": {
       "titre": "سجّل الدخول للتحميل",
@@ -3922,5 +3935,45 @@
     "seule": "تأتي هذه البيانات مباشرة من مصدرها: لم تُستعمل أي بيانات أخرى من الموقع في حسابها.",
     "erreur": "تعذر تحميل السماء.",
     "reessayer": "أعد المحاولة"
+  },
+  "modele3d": {
+    "titre": "{{ville}} بالأبعاد الثلاثية",
+    "choisirVille": "اختر مدينة",
+    "villes": {
+      "alger": "الجزائر العاصمة",
+      "oran": "وهران",
+      "constantine": "قسنطينة"
+    },
+    "explorer": "استكشف {{ville}} بالأبعاد الثلاثية",
+    "explorerCourt": "استكشف بالأبعاد الثلاثية",
+    "chargement": "جارٍ بناء المدينة…",
+    "erreur": "تعذّر عرض المشهد ثلاثي الأبعاد على هذا الجهاز.",
+    "reessayer": "أعد المحاولة",
+    "aide": "اسحب للتنقل، وCtrl مع السحب للإمالة، وانقر على مبنى لمعرفة ارتفاعه.",
+    "aideTactile": "إصبع واحد للتنقل، وإصبعان للتكبير والإمالة، والمس مبنى لمعرفة ارتفاعه.",
+    "zoomer": "تكبير",
+    "dezoomer": "تصغير",
+    "tourner": "تدوير المشهد",
+    "arreter": "إيقاف التدوير",
+    "recentrer": "العودة إلى المشهد الأول",
+    "pleinEcran": "ملء الشاشة",
+    "quitterPleinEcran": "الخروج من ملء الشاشة",
+    "hauteur": "ارتفاعه ≈ {{hauteur}} م",
+    "hauteurInconnue": "ارتفاع غير معروف",
+    "etages_zero": "حوالي {{count}} طابق",
+    "etages_one": "حوالي طابق واحد",
+    "etages_two": "حوالي طابقين",
+    "etages_few": "حوالي {{count}} طوابق",
+    "etages_many": "حوالي {{count}} طابقًا",
+    "etages_other": "حوالي {{count}} طابق",
+    "surface": "{{surface}} م² على الأرض",
+    "fermer": "إغلاق",
+    "legende": "الارتفاع المقدّر",
+    "moins": "أقل من {{max}} م",
+    "entre": "من {{min}} إلى {{max}} م",
+    "plus": "{{min}} م فأكثر",
+    "inconnue": "غير معروف",
+    "note": "ارتفاعات مقدّرة بالأقمار الصناعية سنة 2023، بفارق 4 م في المتوسط. أحجام مبسّطة وأرض مستوية.",
+    "credits": "خريطة الأساس: © مساهمو OpenStreetMap"
   }
 }

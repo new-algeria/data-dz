@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ListePrix } from "./ListePrix";
 import { useVisuel, type VueVisuel } from "@/hooks/use-visuel";
+import { modeles3D } from "@/lib/batiments-3d";
 import type { Fichier } from "@/lib/types";
 import { useLangue } from "@/hooks/use-langue";
 import { devinerUnite } from "@/lib/deviner-unite";
@@ -18,6 +19,7 @@ const CarteDepuisLignes = lazyAvecRechargement(() => import("./CarteDepuisLignes
 const GraphiqueVisuel = lazyAvecRechargement(() => import("./GraphiqueVisuel"));
 const GalerieAnimaux = lazyAvecRechargement(() => import("./GalerieAnimaux").then((module) => ({ default: module.GalerieAnimaux })));
 const CalendrierICS = lazyAvecRechargement(() => import("./CalendrierICS"));
+const Visionneuse3D = lazyAvecRechargement(() => import("@/components/fiche/visuel3d/Visionneuse3D"));
 const AUCUN_FICHIER: Fichier[] = [];
 
 const estFichierICS = (fichier: Fichier) => {
@@ -66,8 +68,9 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
   const rechercheZone = useMemo(() => ({ unite: devinerUnite(titre, langue, slug), estimee }), [titre, langue, slug, estimee]);
   const [vueDemandee, setVueDemandee] = useState<VueVisuel | null>(null);
   const fichierICS = useMemo(() => fichiers.find(estFichierICS) ?? null, [fichiers]);
-  // Un calendrier est prioritaire et ne déclenche aucun téléchargement du JSON pour carte/graphique.
-  const etat = useVisuel(slug, fichierICS ? AUCUN_FICHIER : fichiers, vueDemandee);
+  const modeles = useMemo(() => modeles3D(fichiers), [fichiers]);
+  // Un calendrier ou un modèle 3D est prioritaire et ne déclenche aucun téléchargement du JSON pour carte/graphique.
+  const etat = useVisuel(slug, fichierICS || modeles.length > 0 ? AUCUN_FICHIER : fichiers, vueDemandee);
 
   if (fichierICS) {
     return (
@@ -82,6 +85,17 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
           <CalendrierICS fichier={fichierICS} source={source} sourceUrl={sourceUrl} onNombreEvenementsChange={onNombreEvenementsChange} />
         </Suspense>
       </motion.section>
+    );
+  }
+
+  if (modeles.length > 0) {
+    // Pas d'animation d'entrée ici : une transformation CSS empêcherait le plein écran de couvrir la page.
+    return (
+      <section aria-label={t("visuel.titre")} className="relative rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm md:p-5 dark:border-white/10 dark:bg-gray-800">
+        <Suspense fallback={<Squelette />}>
+          <Visionneuse3D modeles={modeles} source={source} />
+        </Suspense>
+      </section>
     );
   }
 

@@ -20,6 +20,7 @@ const TYPES_MIME: Record<string, string> = {
   geojson: "application/geo+json",
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   parquet: "application/vnd.apache.parquet",
+  "3tz": "application/vnd.maxar.archive.3tz+zip",
 };
 
 /** Texte brut : sans Markdown ni liens, espaces regroupés. */
