@@ -31,7 +31,7 @@ interface CarteReutilisationProps {
 }
 
 /**
- * Carte d'un projet publié : capture (sinon l'illustration de la première donnée), type, titre, résumé, établissement
+ * Carte d'un projet publié : capture (sinon l'illustration de la première donnée, sinon le fennec codeur), type, titre, résumé, établissement
  * (logo déposé par un admin, sinon sigle), auteurs, données utilisées et liens vers le code et la démo (nouvel onglet).
  */
 export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = false, defi, prix, className }: CarteReutilisationProps) => {
@@ -57,8 +57,8 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
         {image && imageCassee !== image ? (
           <img src={image} alt="" loading="lazy" className="h-full w-full object-cover" onError={() => setImageCassee(image)} />
         ) : (
-          <div className="flex h-full items-center justify-center text-emerald-700/40" aria-hidden>
-            <Code2 className="h-12 w-12" />
+          <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-br from-emerald-200 via-emerald-100 to-teal-50 dark:from-emerald-800 dark:via-emerald-900 dark:to-gray-900" aria-hidden>
+            <img src="/mascotte/fennec-codeur.webp" alt="" loading="lazy" className="h-[88%] w-auto drop-shadow-md" />
           </div>
         )}
         <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-gray-800 shadow-sm">
