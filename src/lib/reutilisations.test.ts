@@ -1,15 +1,18 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("./supabase", () => ({ supabase: {} }));
 
 import {
+  apercuReutilisation,
   cheminImage,
   chiffresReutilisations,
   ETABLISSEMENT_AUTRE,
   etablissementsPresents,
   filtrerReutilisations,
-  hebergeurCode,
   nomEtablissement,
+  plateformeCode,
+  plateformeDemo,
   problemeImage,
   urlValide,
   validerReutilisation,
@@ -63,13 +66,56 @@ describe("urlValide", () => {
   });
 });
 
-describe("hebergeurCode", () => {
-  it("reconnaît les hébergeurs courants", () => {
-    expect(hebergeurCode("https://github.com/a/b")).toBe("GitHub");
-    expect(hebergeurCode("https://www.kaggle.com/code/x")).toBe("Kaggle");
-    expect(hebergeurCode("https://colab.research.google.com/drive/1")).toBe("Google Colab");
-    expect(hebergeurCode("https://exemple.dz/projet")).toBeNull();
-    expect(hebergeurCode("pas une url")).toBeNull();
+describe("plateformes", () => {
+  it("reconnaît les hébergeurs de code", () => {
+    expect(plateformeCode("https://github.com/a/b")).toEqual({ id: "github", nom: "GitHub" });
+    expect(plateformeCode(" https://www.kaggle.com/code/x ")?.nom).toBe("Kaggle");
+    expect(plateformeCode("https://huggingface.co/a/b")?.id).toBe("hugging-face");
+    expect(plateformeCode("https://colab.research.google.com/drive/1")?.nom).toBe("Google Colab");
+    expect(plateformeCode("https://exemple.dz/projet")).toBeNull();
+    expect(plateformeCode("https://fauxgithub.com/a")).toBeNull();
+    expect(plateformeCode("pas une url")).toBeNull();
+  });
+
+  it("reconnaît les sites de démo, qui ne sont pas du code", () => {
+    expect(plateformeDemo("https://youtu.be/x")?.id).toBe("youtube");
+    expect(plateformeDemo("https://a-b.hf.space")?.nom).toBe("Hugging Face");
+    expect(plateformeDemo("https://moi.github.io/carte")?.nom).toBe("GitHub Pages");
+    expect(plateformeDemo("https://github.com/a/b")?.id).toBe("github");
+    expect(plateformeCode("https://youtu.be/x")).toBeNull();
+  });
+
+  it("a un logo pour chaque plateforme", () => {
+    const adresses = ["github.com", "gitlab.com", "kaggle.com", "huggingface.co", "colab.research.google.com", "observablehq.com", "codeberg.org", "bitbucket.org", "youtube.com", "a.hf.space", "a.streamlit.app", "a.github.io", "a.vercel.app", "a.netlify.app"];
+    for (const adresse of adresses) {
+      const plateforme = plateformeDemo(`https://${adresse}/x`);
+      expect(plateforme && existsSync(`public/logos/plateformes/${plateforme.id}.svg`), adresse).toBe(true);
+    }
+  });
+});
+
+describe("apercuReutilisation", () => {
+  const options = {
+    profil: { pseudo: "amine", nom_affiche: "Amine", avatar_url: null },
+    etablissements: [{ id: "e1", nom: "École nationale", sigle: "ENP", ville: null, actif: true }],
+    image: null,
+    textes: { titre: "Ton projet ici", description: "Une analyse…" },
+  };
+
+  it("montre des textes d'attente et l'auteur tant que rien n'est saisi", () => {
+    const r = apercuReutilisation(valeursVides(), options);
+    expect(r).toMatchObject({ titre: "Ton projet ici", description: "Une analyse…", url_demo: null, image_url: null, donnees: [] });
+    expect(r.profils?.nom_affiche).toBe("Amine");
+    expect(nomEtablissement(r)).toBeNull();
+  });
+
+  it("reprend la saisie, et la démo seulement si son adresse est complète", () => {
+    const v = { ...valeursVides(), titre: " Ma carte ", etablissement: "e1", donnees: ["d1"], urlDemo: "https://you" };
+    const r = apercuReutilisation(v, { ...options, image: "blob:x" });
+    expect(r).toMatchObject({ titre: "Ma carte", url_demo: null, image_url: "blob:x", donnees: [{ dataset_id: "d1" }] });
+    expect(nomEtablissement(r)?.court).toBe("ENP");
+    expect(apercuReutilisation({ ...v, urlDemo: "https://youtu.be/x" }, options).url_demo).toBe("https://youtu.be/x");
+    expect(nomEtablissement(apercuReutilisation({ ...v, etablissement: ETABLISSEMENT_AUTRE, etablissementAutre: "USTO" }, options))?.court).toBe("USTO");
   });
 });
 

@@ -1,0 +1,5 @@
+Logos des plateformes où les membres déposent leur code ou leur démo, seulement pour les nommer (data-dz n'est pas lié à ces marques).
+- gitlab.svg, hugging-face.svg, youtube.svg, bitbucket.svg, netlify.svg : gilbarbara/logos (CC0)
+- github.svg, vercel.svg, observable.svg, google-colab.svg, codeberg.svg, streamlit.svg : simple-icons (CC0)
+- kaggle.svg : Font Awesome Free (CC BY 4.0), couleur de la marque ajoutée
+Les marques appartiennent à leurs propriétaires.

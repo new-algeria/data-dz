@@ -2967,6 +2967,8 @@
       }
     },
     "formulaire": {
+      "apercu": "Aperçu de ta carte",
+      "voirApercu": "Voir l'aperçu de ma carte",
       "titre": "Proposer mon projet",
       "titreModifier": "Modifier mon projet",
       "sousTitre": "Un projet open source fait avec les données de data-dz. L'équipe le relit avant de le publier.",

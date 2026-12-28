@@ -2969,6 +2969,8 @@
       }
     },
     "formulaire": {
+      "apercu": "Preview of your card",
+      "voirApercu": "Preview my card",
       "titre": "Submit my project",
       "titreModifier": "Edit my project",
       "sousTitre": "An open source project built with data-dz data. The team reviews it before publishing.",
