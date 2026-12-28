@@ -4,10 +4,13 @@ import couvertures from "./couvertures-wilayas.json";
 import specialites from "./specialites-wilayas.json";
 import { couvertureWilaya, specialitesIllustrees, specialitesWilaya } from "./specialites-wilayas";
 
-const verifierPhoto = (photo: { image: string; auteur: string; licence: string }, nom: string) => {
+/** Photos choisies par le responsable sans licence libre : auteur affiché, accord à obtenir. N'en ajouter aucune sans sa demande. */
+const SANS_LICENCE = ["31-rai"];
+
+const verifierPhoto = (photo: { image: string; auteur: string; licence: string | null }, nom: string) => {
   expect(existsSync(`public${photo.image}`), `${nom} : ${photo.image}`).toBe(true);
   expect(photo.auteur, nom).toBeTruthy();
-  expect(photo.licence, nom).toBeTruthy();
+  if (!SANS_LICENCE.includes(nom)) expect(photo.licence, nom).toBeTruthy();
 };
 
 describe("grandes photos et spécialités des wilayas", () => {

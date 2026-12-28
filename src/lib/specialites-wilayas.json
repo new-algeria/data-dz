@@ -1252,21 +1252,20 @@
         "ar": "الراي"
       },
       "texte": {
-        "fr": "La musique de l'Ouest algérien, inscrite au patrimoine de l'humanité par l'UNESCO en 2022. Son premier festival s'est tenu ici, en 1985.",
-        "en": "The music of western Algeria, on UNESCO's intangible heritage list since 2022. Its first festival was held here in 1985.",
-        "ar": "موسيقى الغرب الجزائري، أدرجتها اليونسكو في التراث الثقافي للإنسانية سنة 2022. وقد أُقيم أول مهرجان لها هنا سنة 1985."
+        "fr": "La musique de l'Ouest algérien, inscrite au patrimoine de l'humanité par l'UNESCO en 2022. Son premier festival s'est tenu ici, en 1985. En photo : Disco Maghreb, la maison de disques du raï.",
+        "en": "The music of western Algeria, on UNESCO's intangible heritage list since 2022. Its first festival was held here in 1985. Pictured: Disco Maghreb, the home of raï records.",
+        "ar": "موسيقى الغرب الجزائري، أدرجتها اليونسكو في التراث الثقافي للإنسانية سنة 2022. وقد أُقيم أول مهرجان لها هنا سنة 1985. في الصورة: ديسكو مغرب، دار إنتاج أغاني الراي."
       },
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Oran"
       },
       "photo": {
-        "fichier": "Cheb Khaled performed in Oran on July 5th 2011.jpg",
-        "cadrage": "center 20%",
-        "image": "/photos-wilayas/grandes/31-rai.webp",
-        "auteur": "Magharebia",
-        "licence": "CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Cheb_Khaled_performed_in_Oran_on_July_5th_2011.jpg"
+        "cadrage": "left center",
+        "image": "/photos-wilayas/grandes/31-disco-maghreb.webp",
+        "auteur": "@bl3d_Runner",
+        "licence": null,
+        "page": null
       }
     },
     {
