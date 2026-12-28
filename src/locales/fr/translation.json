@@ -1116,7 +1116,8 @@
       "reutilisation": {
         "publiee": "Ton projet « {{titre}} » est publié 🎉",
         "modifications_demandees": "L'équipe demande des modifications sur ton projet « {{titre}} ».",
-        "refusee": "Ton projet « {{titre}} » n'a pas été retenu."
+        "refusee": "Ton projet « {{titre}} » n'a pas été retenu.",
+        "modification": "L'équipe a corrigé ton projet « {{titre}} »."
       },
       "invitation_reutilisation": "Merci d'avoir téléchargé « {{titre}} » ! Tu en as fait quelque chose ? Montre ton projet 💚",
       "invitation_ecole": "Tu fais ou as fait des études ? Ajoute ton école : un badge sur ton profil et {{questions}} questions DjazAI par jour 🎓",
@@ -3059,8 +3060,8 @@
     },
     "moderation": {
       "lien": "Réutilisations",
-      "titre": "Réutilisations à relire",
-      "sousTitre": "Vérifie que le lien mène bien à un code public qui utilise les données, et que le contenu est correct.",
+      "titre": "Gestion des réutilisations",
+      "sousTitre": "Tous les projets des membres : relis, corrige, publie, retire ou supprime. L'auteur est prévenu quand tu changes son projet.",
       "horsListe": "hors liste",
       "dernierCommentaire": "Dernier commentaire :",
       "sansCapture": "Pas de capture",
@@ -3075,7 +3076,19 @@
         "publiee": "Projet publié 🎉",
         "modifications_demandees": "Demande envoyée à l'auteur.",
         "refusee": "Projet refusé."
-      }
+      },
+      "tous": "Tous",
+      "rechercher": "Rechercher un titre, un membre, une école…",
+      "aucun": "Aucun projet ne correspond.",
+      "modifier": "Modifier",
+      "changerStatut": "Changer le statut",
+      "supprimer": "Supprimer",
+      "supprimerTexte": "« {{titre}} » sera effacé pour de bon, avec sa capture. L'auteur n'est pas prévenu : pour lui expliquer pourquoi, retire plutôt le projet avec un commentaire.",
+      "titreModifier": "Modifier le projet",
+      "sousTitreModifier": "Tu corriges le projet d'un membre. Son statut ne change pas.",
+      "auteurPrevenu": "L'auteur verra dans sa cloche que l'équipe a corrigé son projet.",
+      "projet": "Le projet",
+      "apercu": "Aperçu de la carte"
     },
     "etablissements": {
       "titre": "Établissements",
@@ -3329,7 +3342,9 @@
       "commentaireMasque": "a masqué un commentaire de {{cible}} sur « {{donnee}} »",
       "commentaireAffiche": "a réaffiché un commentaire de {{cible}} sur « {{donnee}} »",
       "projet": "projet « {{titre}} » de {{cible}} : {{decision}}",
-      "proposition": "proposition « {{titre}} » de {{cible}} : {{decision}}"
+      "proposition": "proposition « {{titre}} » de {{cible}} : {{decision}}",
+      "projetModifie": "a modifié le projet « {{titre}} » de {{cible}}",
+      "projetSupprime": "a supprimé le projet « {{titre}} » de {{cible}}"
     },
     "decisions": {
       "publiee": "publié",

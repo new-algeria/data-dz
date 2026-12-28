@@ -121,6 +121,7 @@ export function ContenuSite() {
             <Route path="/moderation/submissions/:id" element={moderateur(<RevueProposition />)} />
             <Route path={routes.moderationDatasets} element={moderateur(<ModerationDatasets />)} />
             <Route path={routes.moderationReutilisations} element={moderateur(<ModerationReutilisations />)} />
+            <Route path="/moderation/reuses/:id" element={moderateur(<ProposerReutilisation equipe />)} />
             <Route
               path={routes.adminDefis}
               element={

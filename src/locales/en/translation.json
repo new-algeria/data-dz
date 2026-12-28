@@ -1116,7 +1116,8 @@
       "reutilisation": {
         "publiee": "Your project “{{titre}}” is published 🎉",
         "modifications_demandees": "The team requests changes on your project “{{titre}}”.",
-        "refusee": "Your project “{{titre}}” was not accepted."
+        "refusee": "Your project “{{titre}}” was not accepted.",
+        "modification": "The team corrected your project “{{titre}}”."
       },
       "invitation_reutilisation": "Thanks for downloading “{{titre}}”! Did you build something with it? Show your project 💚",
       "invitation_ecole": "Are you or were you a student? Add your school: a badge on your profile and {{questions}} DjazAI questions a day 🎓",
@@ -3061,8 +3062,8 @@
     },
     "moderation": {
       "lien": "Reuses",
-      "titre": "Reuses to review",
-      "sousTitre": "Check that the link leads to public code that uses the data, and that the content is accurate.",
+      "titre": "Manage reuses",
+      "sousTitre": "All members' projects: review, correct, publish, take down or delete. The author is told when you change their project.",
       "horsListe": "not in the list",
       "dernierCommentaire": "Last comment:",
       "sansCapture": "No screenshot",
@@ -3077,7 +3078,19 @@
         "publiee": "Project published 🎉",
         "modifications_demandees": "Request sent to the author.",
         "refusee": "Project declined."
-      }
+      },
+      "tous": "All",
+      "rechercher": "Search a title, a member, a school…",
+      "aucun": "No matching project.",
+      "modifier": "Edit",
+      "changerStatut": "Change status",
+      "supprimer": "Delete",
+      "supprimerTexte": "“{{titre}}” will be erased for good, with its screenshot. The author is not told: to explain why, take the project down with a comment instead.",
+      "titreModifier": "Edit the project",
+      "sousTitreModifier": "You are correcting a member's project. Its status does not change.",
+      "auteurPrevenu": "The author will see in their notifications that the team corrected their project.",
+      "projet": "The project",
+      "apercu": "Card preview"
     },
     "etablissements": {
       "titre": "Schools",
@@ -3331,7 +3344,9 @@
       "commentaireMasque": "hid a comment by {{cible}} on “{{donnee}}”",
       "commentaireAffiche": "showed again a comment by {{cible}} on “{{donnee}}”",
       "projet": "project “{{titre}}” by {{cible}}: {{decision}}",
-      "proposition": "submission “{{titre}}” by {{cible}}: {{decision}}"
+      "proposition": "submission “{{titre}}” by {{cible}}: {{decision}}",
+      "projetModifie": "edited the project “{{titre}}” by {{cible}}",
+      "projetSupprime": "deleted the project “{{titre}}” by {{cible}}"
     },
     "decisions": {
       "publiee": "published",

@@ -1243,7 +1243,8 @@
       "reutilisation": {
         "publiee": "نُشر مشروعك «{{titre}}» 🎉",
         "modifications_demandees": "يطلب الفريق تعديلات على مشروعك «{{titre}}».",
-        "refusee": "لم يُقبل مشروعك «{{titre}}»."
+        "refusee": "لم يُقبل مشروعك «{{titre}}».",
+        "modification": "صحّح الفريق مشروعك «{{titre}}»."
       },
       "invitation_reutilisation": "شكرًا على تحميل «{{titre}}»! هل أنجزت بها شيئًا؟ اعرض مشروعك 💚",
       "invitation_ecole": "هل تدرس أو درست؟ أضف مؤسستك: شارة على ملفك و{{questions}} أسئلة لـ DjazAI يوميًا 🎓",
@@ -3278,8 +3279,8 @@
     },
     "moderation": {
       "lien": "إعادة الاستخدام",
-      "titre": "مشاريع للمراجعة",
-      "sousTitre": "تحقق من أن الرابط يؤدي إلى شيفرة عمومية تستعمل البيانات، وأن المحتوى صحيح.",
+      "titre": "إدارة المشاريع",
+      "sousTitre": "كل مشاريع الأعضاء: راجع، صحّح، انشر، أزل أو احذف. يصل إشعار إلى المؤلف عندما تغيّر مشروعه.",
       "horsListe": "خارج القائمة",
       "dernierCommentaire": "آخر تعليق:",
       "sansCapture": "بدون لقطة شاشة",
@@ -3294,7 +3295,19 @@
         "publiee": "نُشر المشروع 🎉",
         "modifications_demandees": "أُرسل الطلب إلى المؤلف.",
         "refusee": "رُفض المشروع."
-      }
+      },
+      "tous": "الكل",
+      "rechercher": "ابحث عن عنوان أو عضو أو مؤسسة…",
+      "aucun": "لا يوجد مشروع مطابق.",
+      "modifier": "تعديل",
+      "changerStatut": "تغيير الحالة",
+      "supprimer": "حذف",
+      "supprimerTexte": "سيُحذف «{{titre}}» نهائياً مع لقطة الشاشة. لن يصل إشعار إلى المؤلف: لشرح السبب له، أزل المشروع من الصفحة مع تعليق.",
+      "titreModifier": "تعديل المشروع",
+      "sousTitreModifier": "أنت تصحّح مشروع عضو. لا تتغير حالته.",
+      "auteurPrevenu": "سيرى المؤلف في إشعاراته أن الفريق صحّح مشروعه.",
+      "projet": "المشروع",
+      "apercu": "معاينة البطاقة"
     },
     "etablissements": {
       "titre": "المؤسسات",
@@ -3585,7 +3598,9 @@
       "commentaireMasque": "أخفى تعليقًا لـ{{cible}} في «{{donnee}}»",
       "commentaireAffiche": "أظهر من جديد تعليقًا لـ{{cible}} في «{{donnee}}»",
       "projet": "مشروع «{{titre}}» لـ{{cible}}: {{decision}}",
-      "proposition": "اقتراح «{{titre}}» لـ{{cible}}: {{decision}}"
+      "proposition": "اقتراح «{{titre}}» لـ{{cible}}: {{decision}}",
+      "projetModifie": "عدّل مشروع «{{titre}}» لـ{{cible}}",
+      "projetSupprime": "حذف مشروع «{{titre}}» لـ{{cible}}"
     },
     "decisions": {
       "publiee": "منشور",

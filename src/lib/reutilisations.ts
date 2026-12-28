@@ -193,13 +193,9 @@ export async function chargerReutilisation(id: string): Promise<Reutilisation | 
   return data as unknown as Reutilisation | null;
 }
 
-/** File de modération : projets d'un statut, les plus anciens d'abord. */
-export async function chargerFileReutilisations(statut: StatutReutilisation): Promise<Reutilisation[]> {
-  const { data, error } = await avecRepli((c) => supabase
-    .from("reutilisations")
-    .select(c)
-    .eq("statut", statut)
-    .order("cree_le", { ascending: statut !== "publiee" }));
+/** Tous les projets, quel que soit leur statut (équipe de modération : la RLS décide). */
+export async function chargerToutesReutilisations(): Promise<Reutilisation[]> {
+  const { data, error } = await avecRepli((c) => supabase.from("reutilisations").select(c).order("cree_le", { ascending: false }));
   if (error) throw error;
   return (data ?? []) as unknown as Reutilisation[];
 }
@@ -470,6 +466,16 @@ export async function modifierReutilisation(r: Reutilisation, v: ValeursReutilis
   await enregistrerDonnees(r.id, r.donnees.map((d) => d.dataset_id), v.donnees);
 }
 
+/** Modification par l'équipe, même sur un projet publié ou refusé : le statut ne change pas, l'auteur est prévenu (migration 20270115000085). */
+export async function modifierReutilisationEquipe(r: Pick<Reutilisation, "id">, v: ValeursReutilisation, imageUrl: string | null): Promise<void> {
+  const { error } = await supabase.rpc("modifier_reutilisation_equipe", {
+    p_reutilisation_id: r.id,
+    p_contenu: versColonnes(v, imageUrl),
+    p_donnees: v.donnees,
+  });
+  if (error) throw error;
+}
+
 /** Supprime le projet (l'auteur, ou l'équipe) puis sa capture. */
 export async function supprimerReutilisation(r: Pick<Reutilisation, "id" | "image_url">): Promise<void> {
   const { error } = await supabase.from("reutilisations").delete().eq("id", r.id);
@@ -532,6 +538,24 @@ export async function changerLogoEtablissement(id: string, logoUrl: string | nul
 export async function supprimerEtablissement(id: string): Promise<void> {
   const { error } = await supabase.from("etablissements").delete().eq("id", id);
   if (error) throw error;
+}
+
+// ---------------------------------------------------------------------------
+// Gestion par l'équipe (/moderation/reuses)
+// ---------------------------------------------------------------------------
+
+const sansAccents = (texte: string) => texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** Projets d'un statut (null = tous) dont le titre, le texte, l'auteur, l'école ou un lien contient chaque mot cherché ; ceux à relire d'abord. */
+export function projetsAGerer(liste: Reutilisation[], statut: StatutReutilisation | null, terme: string): Reutilisation[] {
+  const mots = sansAccents(terme).split(/\s+/).filter(Boolean);
+  const contient = (r: Reutilisation) => {
+    const ecole = nomEtablissement(r);
+    const texte = sansAccents([r.titre, r.description, r.auteurs, r.profils?.pseudo, r.profils?.nom_affiche, ecole?.court, ecole?.complet, r.url_code, r.url_demo].filter(Boolean).join(" "));
+    return mots.every((mot) => texte.includes(mot));
+  };
+  const aRelire = (r: Reutilisation) => (r.statut === "en_attente" ? 0 : 1);
+  return liste.filter((r) => (!statut || r.statut === statut) && contient(r)).sort((a, b) => aRelire(a) - aRelire(b) || b.cree_le.localeCompare(a.cree_le));
 }
 
 // ---------------------------------------------------------------------------
