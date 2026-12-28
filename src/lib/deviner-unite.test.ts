@@ -24,6 +24,7 @@ describe("unité des données connues (table par identifiant)", () => {
     ["alimentation-algerie", "aliments", "foods", "مادة غذائية"],
     ["diplomes-superieur-algerie", "domaines d'études", "fields of study", "مجالات دراسية"],
     ["emploi-secteurs-algerie", "secteurs d'activité", "economic sectors", "قطاع نشاط"],
+    ["salaires-algerie", "secteurs d'activité", "economic sectors", "قطاع نشاط"],
     ["recherche-scientifique-algerie", "publications scientifiques", "scientific publications", "منشورًا علميًا"],
   ])("%s", (slug, fr, en, ar) => {
     expect(devinerUnite("peu importe", "fr", slug)).toBe(fr);
@@ -31,8 +32,8 @@ describe("unité des données connues (table par identifiant)", () => {
     expect(devinerUnite("أي", "ar", slug)).toBe(ar);
   });
 
-  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation, barrages, solaire, éolien, lumières de la nuit, végétation, Barrage vert, recherche scientifique, population par âge, mer, alimentation, diplômés, emploi, animaux et darija", () => {
-    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(96);
+  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation, barrages, solaire, éolien, lumières de la nuit, végétation, Barrage vert, recherche scientifique, population par âge, mer, alimentation, diplômés, emploi, animaux, darija et salaires", () => {
+    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(97);
     for (const unites of Object.values(UNITES_PAR_SLUG)) {
       expect(unites.fr && unites.en && unites.ar).toBeTruthy();
     }
