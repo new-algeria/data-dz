@@ -37,6 +37,28 @@ export function pagePreteUtilisable(): HTMLElement | null {
   return null;
 }
 
+/**
+ * Les animations CSS de React (bandeau des sources, ligne des membres…) reprennent là où en sont celles de la page
+ * préparée, au lieu de repartir de zéro. Associées par nom et par ordre dans la page : les deux pages sont les mêmes.
+ */
+export function reprendreAnimations(page: HTMLElement, racine: HTMLElement) {
+  const parNom = (element: HTMLElement) => {
+    const groupes = new Map<string, Animation[]>();
+    for (const animation of element.getAnimations?.({ subtree: true }) ?? []) {
+      const nom = (animation as CSSAnimation).animationName;
+      if (nom) groupes.set(nom, [...(groupes.get(nom) ?? []), animation]);
+    }
+    return groupes;
+  };
+  const dejaLancees = parNom(page);
+  for (const [nom, animations] of parNom(racine)) {
+    animations.forEach((animation, i) => {
+      const debut = dejaLancees.get(nom)?.[i]?.startTime;
+      if (debut != null) animation.startTime = debut;
+    });
+  }
+}
+
 /** Attend que React ait affiché la même page (données comprises), puis retire la page préparée. */
 export function remplacerPagePrete(page: HTMLElement, racine: HTMLElement, cache: QueryCache) {
   const debut = Date.now();
@@ -49,6 +71,7 @@ export function remplacerPagePrete(page: HTMLElement, racine: HTMLElement, cache
       window.setTimeout(verifier, 40);
       return;
     }
+    reprendreAnimations(page, racine);
     page.remove();
     racine.classList.remove("en-attente");
     window.dispatchEvent(new Event(EVENEMENT_PAGE_REMPLACEE));
