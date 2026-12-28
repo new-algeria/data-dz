@@ -53,7 +53,7 @@ const CarteSpecialite = ({ specialite, seule, grande, className }: { specialite:
   const [echec, setEchec] = useState(false);
   const { photo, source } = specialite;
   return (
-    <li className={cn("flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800 md:w-auto", seule ? "w-full" : "w-[82%] sm:w-[46%]", className)}>
+    <li className={cn("flex shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800 md:w-auto", seule ? "w-full" : "w-[72%] min-[480px]:w-[46%]", className)}>
       {photo && echec && (
         <div className={cn("flex aspect-[4/3] items-center justify-center bg-emerald-900 p-6 text-center text-3xl font-extrabold text-white", grande && "md:aspect-[2/1]")} aria-hidden>
           <span lang={langue === "ar" ? "fr" : "ar"} dir="auto">

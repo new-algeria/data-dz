@@ -303,7 +303,7 @@ const Contenu = ({
       {faits.length > 0 && (
         <SectionCarrousel id="titre-faits" titre={t("wilayas.faitsMarquants")} className="mt-10" grille="md:grid-cols-4">
           {faits.map((fait) => (
-            <li key={fait.donnee.slug} className="w-[62%] shrink-0 snap-start sm:w-[31%] md:w-auto">
+            <li key={fait.donnee.slug} className="w-[52%] shrink-0 snap-start min-[480px]:w-[31%] md:w-auto">
               <Link
                 to={routes.donnee(fait.donnee.slug)}
                 className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-2xl bg-gray-800 p-4 text-white shadow-sm transition-shadow hover:shadow-lg"
@@ -333,7 +333,7 @@ const Contenu = ({
           <h2 id="titre-essentiel" className="text-2xl font-bold tracking-tight md:text-3xl">
             {t("wilayas.essentiel", { nom })}
           </h2>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 min-[480px]:grid-cols-3 md:gap-4 lg:grid-cols-4">
             {essentiels.map((chiffre) => (
               <CarteChiffre key={chiffre.donnee.slug} chiffre={chiffre} photo={photos.get(chiffre.donnee.slug)} identifiant={identifiant} />
             ))}

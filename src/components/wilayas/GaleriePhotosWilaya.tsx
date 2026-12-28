@@ -48,7 +48,7 @@ export const GaleriePhotosWilaya = ({ code, nom }: { code: string; nom: string }
       >
         {visibles
           ? visibles.map((photo, indice) => (
-              <li key={photo.fichier} className={cn("shrink-0 snap-start md:w-auto md:min-w-0 md:flex-1", visibles.length === 1 ? "w-full" : "w-[82%] sm:w-[46%]")}>
+              <li key={photo.fichier} className={cn("shrink-0 snap-start md:w-auto md:min-w-0 md:flex-1", visibles.length === 1 ? "w-full" : "w-[72%] min-[480px]:w-[46%]")}>
                 <CartePhoto photo={photo} nom={nom} premiere={indice === 0} seule={visibles.length === 1} onEchec={() => setEnEchec((avant) => new Set(avant).add(photo.fichier))} />
               </li>
             ))
