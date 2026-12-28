@@ -360,6 +360,7 @@ describe("série affichée à l'ouverture", () => {
     expect(serieParDefaut(aliments, "alimentation-algerie")).toBe("Farine et semoule de blé");
     expect(serieParDefaut(aliments, "production-agricole-algerie")).toBe("Abricots");
     expect(serieParDefaut(options(["Construction", "Tous les secteurs"]), "emploi-secteurs-algerie")).toBe("Tous les secteurs");
+    expect(serieParDefaut(options(["Banques et assurances", "Tous les salariés"]), "salaires-algerie")).toBe("Tous les salariés");
     expect(serieParDefaut(options(["Agriculture et vétérinaire", "Informatique et numérique"]), "diplomes-superieur-algerie")).toBe("Informatique et numérique");
   });
 

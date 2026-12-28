@@ -103,6 +103,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "education-algerie": { fr: "indicateurs", en: "indicators", ar: "مؤشرات" },
   "diplomes-superieur-algerie": { fr: "domaines d'études", en: "fields of study", ar: "مجالات دراسية" },
   "emploi-secteurs-algerie": { fr: "secteurs d'activité", en: "economic sectors", ar: "قطاع نشاط" },
+  "salaires-algerie": { fr: "secteurs d'activité", en: "economic sectors", ar: "قطاع نشاط" },
   "horaires-priere-ramadan": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "reserves-eau-grace": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "animaux-algerie": { fr: "animaux", en: "animals", ar: "حيوانًا" },
