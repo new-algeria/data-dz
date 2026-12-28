@@ -145,7 +145,10 @@ export const GlobeAccueil = () => {
       // Balancement doux autour de l'Algérie, à partir de la position du globe immobile, plus la rotation faite à la souris.
       // Tant que la page préparée est à l'écran, il reste dans cette position : il prendra sa place sans saut.
       if (depart.current === null || affichageImmediat()) depart.current = temps;
-      const balancement = mouvementReduit ? 0 : Math.sin((temps - depart.current) / 4000) * 40;
+      const ecoule = temps - depart.current;
+      // Démarrage en douceur : parti à pleine vitesse, il donnait l'impression que la page venait de se débloquer.
+      const elan = Math.min(ecoule / 2500, 1);
+      const balancement = mouvementReduit ? 0 : Math.sin(ecoule / 4000) * 40 * elan * elan * (3 - 2 * elan);
       projection.rotate([-CENTRE[0] + balancement + decalageManuel.current, -CENTRE[1] + 10]);
 
       const rayon = projection.scale();
@@ -217,9 +220,12 @@ export const GlobeAccueil = () => {
 
     let image = 0;
     let visible = true;
+    let dessine = false;
     const boucle = (temps: number) => {
-      if (visible) {
+      // Derrière la page préparée, un seul dessin suffit : le refaire à chaque image retardait l'arrivée de la vraie page.
+      if (visible && !(dessine && affichageImmediat())) {
         dessiner(temps);
+        dessine = true;
         // Caché dans la même image que le premier dessin : les deux halos ne se superposent jamais.
         if (fixe.current) fixe.current.style.visibility = "hidden";
         setAnime(true);

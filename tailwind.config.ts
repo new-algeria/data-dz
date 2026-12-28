@@ -35,6 +35,9 @@ export default {
         flotter: "flotter 18s ease-in-out infinite",
         "flotter-lent": "flotter 26s ease-in-out infinite reverse",
         halo: "halo 6s ease-in-out infinite",
+        "entree-rond": "entree-rond .5s cubic-bezier(.34,1.56,.64,1) both",
+        "entree-texte": "entree-texte .5s cubic-bezier(.16,1,.3,1) both",
+        "pose-photo": "pose-photo .55s cubic-bezier(.34,1.56,.64,1) both",
       },
       colors: {
         border: "hsl(var(--border))",
@@ -142,6 +145,20 @@ export default {
         },
       },
       keyframes: {
+        // `translate` et `scale` plutôt que `transform` : les effets de survol restent libres.
+        "entree-rond": {
+          from: { opacity: "0", translate: "0 10px", scale: "0.5" },
+          to: { opacity: "1", translate: "0 0", scale: "1" },
+        },
+        "entree-texte": {
+          from: { opacity: "0", translate: "0 8px" },
+          to: { opacity: "1", translate: "0 0" },
+        },
+        "pose-photo": {
+          from: { opacity: "0", scale: "0.3" },
+          "60%": { opacity: "1" },
+          to: { opacity: "1", scale: "1" },
+        },
         flotter: {
           "0%, 100%": { transform: "translate(0, 0) scale(1)" },
           "33%": { transform: "translate(6%, -8%) scale(1.08)" },

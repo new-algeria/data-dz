@@ -4,6 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
 import { CarteReponseRecherche } from "@/components/djazai/ReponseRecherche";
 import { useReponseRecherche } from "@/hooks/use-reponse-recherche";
+import { chargerLicencesApi } from "@/lib/admin-donnees";
 import { versDjazai } from "@/lib/djazai";
 import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { motion } from "framer-motion";
@@ -143,6 +144,8 @@ const Catalogue = () => {
 
   // Même clé que les tuiles de chiffres : une seule requête pour les deux.
   const { data: statistiques } = useQuery({ queryKey: ["statistiques"], queryFn: chargerStatistiques });
+  // Lues par les cartes : demandées en même temps que le catalogue, pas après lui.
+  useQuery({ queryKey: ["licences-api"], queryFn: chargerLicencesApi, staleTime: 60 * 60 * 1000 });
 
   const rechercherDepuisHero = (valeur: string) => {
     setSaisie(valeur);
