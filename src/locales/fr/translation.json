@@ -1686,6 +1686,7 @@
       "frequence": "Fréquence de mise à jour",
       "lignes": "Nombre de lignes",
       "readme": "Documentation",
+      "detailsSource": "Informations complémentaires de la source",
       "fichiers": "Fichiers de la version courante",
       "aucunFichier": "Aucun fichier n’est associé à la version courante.",
       "pasRenseigne": "Non renseigné",
@@ -3045,6 +3046,9 @@
     "annuler": "Annuler",
     "migrationAbsente": "Les réutilisations ne sont pas encore activées : la migration 20261220000059 doit être appliquée.",
     "etapes": {
+      "titre": "Proposer ton projet",
+      "texte": "Ton code reste chez toi (GitHub, GitLab, Kaggle, Colab…) : on publie juste une fiche qui pointe vers lui.",
+      "compte": "Il suffit d'un compte data-dz, gratuit.",
       "0": {
         "titre": "Publie ton code",
         "texte": "Mets ton projet en accès public, avec un README qui cite data-dz comme source des données."
@@ -3056,10 +3060,7 @@
       "2": {
         "titre": "On relit et on publie",
         "texte": "L'équipe vérifie le lien et le contenu, puis ton projet apparaît ici, sur la fiche des données et sur ton profil."
-      },
-      "titre": "Proposer ton projet",
-      "texte": "Ton code reste chez toi (GitHub, GitLab, Kaggle, Colab…) : on publie juste une fiche qui pointe vers lui.",
-      "compte": "Il suffit d'un compte data-dz, gratuit."
+      }
     },
     "formulaire": {
       "apercu": "Aperçu de ta carte",
@@ -3533,6 +3534,7 @@
     "commentParticiper": "Comment participer",
     "laureats": "Lauréats",
     "etapes": {
+      "titre": "En 4 étapes",
       "0": {
         "titre": "Choisis tes données",
         "texte": "Pars d'une ou plusieurs données du catalogue (conseillées ou non)."
@@ -3548,8 +3550,7 @@
       "3": {
         "titre": "Le jury délibère",
         "texte": "L'équipe data-dz relit les projets publiés et désigne lauréats et mentions."
-      },
-      "titre": "En 4 étapes"
+      }
     },
     "regles": "Règles",
     "recompenses": {

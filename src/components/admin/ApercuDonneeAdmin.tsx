@@ -104,6 +104,9 @@ const FichierApercu = ({
             {principal && <span> · {t("adminDonnees.apercuPrive.principal")}</span>}
           </p>
         </div>
+        {tropLourd && !ouvert && (
+          <p className="text-xs text-muted-foreground">{t("adminDonnees.apercuPrive.taille")}</p>
+        )}
         {supporte && !tropLourd && (
           <Button
             type="button"
@@ -229,6 +232,15 @@ export const ApercuDonneeAdmin = ({ donnee, ouvert, onFermer }: ApercuDonneeAdmi
                 {active.versions?.nb_lignes != null ? active.versions.nb_lignes.toLocaleString(localeNombres(langue)) : t("adminDonnees.apercuPrive.pasRenseigne")}
               </Champ>
             </dl>
+
+            {active.infos_source && Object.keys(active.infos_source).length > 0 && (
+              <section className="space-y-2">
+                <h3 className="font-semibold">{t("adminDonnees.apercuPrive.detailsSource")}</h3>
+                <pre className="max-h-72 overflow-auto rounded-xl border bg-muted/30 p-4 text-xs" dir="auto">
+                  {JSON.stringify(active.infos_source, null, 2)}
+                </pre>
+              </section>
+            )}
 
             {active.readme && (
               <section className="space-y-2">
