@@ -29,6 +29,8 @@ export const routes = {
   adminMembresEcole: (id: string) => `/admin/users?school=${encodeURIComponent(id)}`,
   adminRoles: "/admin/roles",
   adminDonnees: "/admin/datasets",
+  /** Prévisualisation privée d’une donnée non publiée. */
+  adminDonneeApercu: (slug: string) => `/admin/datasets/${encodeURIComponent(slug)}/preview`,
   adminSynchros: "/admin/sync",
   adminAnalytics: "/admin/analytics",
   adminActivites: "/admin/activity",
