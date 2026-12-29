@@ -2735,7 +2735,7 @@
     "titre": "data-dz media kit",
     "texte": "Logos, colours, mascot and ready-to-use text to talk about data-dz in an article, a presentation or a post.",
     "toutTelecharger": "Download the full kit (.zip)",
-    "contenuArchive": "Logos, mascot, share images and usage rules",
+    "contenuArchive": "Logos, stories, mascot, share images and usage rules",
     "contactPresse": "Press contact",
     "copier": "Copy",
     "copie": "Copied",
@@ -2824,6 +2824,26 @@
       "logoAnimeClair": {
         "nom": "Animated logo for dark backgrounds",
         "usage": "On a dark video or a photo."
+      },
+      "storyPharmacies": {
+        "nom": "“Pharmacies” story",
+        "usage": "To make people look up their wilaya (text in French)."
+      },
+      "storyEtudes": {
+        "nom": "“Studies” story",
+        "usage": "For pupils and students (text in French)."
+      },
+      "storyArabe": {
+        "nom": "Story in Arabic",
+        "usage": "The same message, in Arabic."
+      },
+      "post": {
+        "nom": "Instagram post",
+        "usage": "1080 × 1350 image (text in French)."
+      },
+      "sticker": {
+        "nom": "Sticker",
+        "usage": "Transparent background, to place on your video."
       }
     },
     "couleurs": {
@@ -2890,6 +2910,17 @@
       "titre": "A question, an interview?",
       "texte": "Journalists, schools, partners: write to us.",
       "sujet": "Press - data-dz"
+    },
+    "reseaux": {
+      "titre": "Stories and social media",
+      "texte": "Images ready to post. In a story, add the “Link” sticker to data-dz.com and mention @newalgeria_org."
+    },
+    "album": {
+      "enregistrer": "Save",
+      "tout": "Save all {{nombre}} images",
+      "aide": "Choose “Save Image” in the menu: it goes to your photos.",
+      "refaire": "Ready, tap the button once more",
+      "erreur": "The image could not be saved. Press and hold it to add it to your photos."
     }
   },
   "reutilisations": {

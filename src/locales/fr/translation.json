@@ -2733,7 +2733,7 @@
     "titre": "Kit média de data-dz",
     "texte": "Logos, couleurs, mascotte et textes prêts à l'emploi pour parler de data-dz dans un article, une présentation ou un post.",
     "toutTelecharger": "Télécharger tout le kit (.zip)",
-    "contenuArchive": "Logos, mascotte, images de partage et règles d'usage",
+    "contenuArchive": "Logos, stories, mascotte, images de partage et règles d'usage",
     "contactPresse": "Contact presse",
     "copier": "Copier",
     "copie": "Copié",
@@ -2822,6 +2822,26 @@
       "logoAnimeClair": {
         "nom": "Logo animé pour fond sombre",
         "usage": "Sur une vidéo sombre ou une photo."
+      },
+      "storyPharmacies": {
+        "nom": "Story « pharmacies »",
+        "usage": "Pour donner envie de chercher sa wilaya."
+      },
+      "storyEtudes": {
+        "nom": "Story « études »",
+        "usage": "Pour les élèves et les étudiants."
+      },
+      "storyArabe": {
+        "nom": "Story en arabe",
+        "usage": "Le même message, en arabe."
+      },
+      "post": {
+        "nom": "Post Instagram",
+        "usage": "Image au format 1080 × 1350."
+      },
+      "sticker": {
+        "nom": "Sticker",
+        "usage": "Fond transparent, à poser sur ta vidéo."
       }
     },
     "couleurs": {
@@ -2888,6 +2908,17 @@
       "titre": "Une question, une interview ?",
       "texte": "Journalistes, écoles, partenaires : écrivez-nous.",
       "sujet": "Presse - data-dz"
+    },
+    "reseaux": {
+      "titre": "Stories et réseaux",
+      "texte": "Des images prêtes à publier. En story, ajoute le sticker « Lien » vers data-dz.com et mentionne @newalgeria_org."
+    },
+    "album": {
+      "enregistrer": "Enregistrer",
+      "tout": "Enregistrer les {{nombre}} images",
+      "aide": "Choisis « Enregistrer l'image » dans le menu : elle va dans tes photos.",
+      "refaire": "C'est prêt, touche encore une fois le bouton",
+      "erreur": "Impossible d'enregistrer l'image. Garde le doigt appuyé dessus pour l'ajouter à tes photos."
     }
   },
   "reutilisations": {

@@ -36,6 +36,12 @@ COPIES = {
     "apercu-api.jpg": "public/og-api-v2.jpg",
     "apercu-djazai.jpg": "public/og-djazai.jpg",
     "apercu-balade.jpg": "public/og-balade.jpg",
+    # Stories, post et sticker : images finies, gardées dans scripts/kit-media/.
+    "story-pharmacies.jpg": "scripts/kit-media/story-pharmacies.jpg",
+    "story-etudes.jpg": "scripts/kit-media/story-etudes.jpg",
+    "story-arabe.jpg": "scripts/kit-media/story-arabe.jpg",
+    "post-data-dz.jpg": "scripts/kit-media/post-data-dz.jpg",
+    "sticker-data-dz.png": "scripts/kit-media/sticker-data-dz.png",
 }
 
 MASCOTTE = {
@@ -63,6 +69,11 @@ Couleurs
 - Vert du site : #10B981
 - Violet de l'API : #8B5CF6
 - Bleu de DjazAI : #2F80ED
+
+Réseaux sociaux : 3 stories (1080 × 1920), un post (1080 × 1350) et un sticker à fond transparent.
+Liens à mettre en story : https://data-dz.com ou https://data-dz.com/wilayas (story des pharmacies).
+Compte à mentionner sur Instagram et TikTok : @newalgeria_org.
+data-dz est un projet indépendant : ne pas le présenter comme un site officiel de l'État.
 
 Règles : ne pas déformer, recolorer ni retoucher les logos ; laisser de l'air autour ;
 sur un fond sombre, prendre data-dz-logo-clair.png.
@@ -185,6 +196,18 @@ def animer_logo(mise_en_page: MiseEnPage, encre: str, vert: str, cible: str) -> 
     return [webm, mov]
 
 
+def ranger_archive() -> int:
+    """Range tout le dossier dans data-dz-kit-media.zip ; rend le nombre de fichiers du kit."""
+    cible = SORTIE / "data-dz-kit-media.zip"
+    fichiers = sorted(p for p in SORTIE.iterdir() if p.is_file() and p != cible)
+    with zipfile.ZipFile(cible, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("data-dz-kit-media/LISEZMOI.txt", LISEZMOI)
+        for fichier in fichiers:
+            if fichier.suffix != ".mov":  # ProRes trop lourd pour le zip : téléchargé à part sur la page
+                archive.write(fichier, f"data-dz-kit-media/{fichier.name}")
+    return len(fichiers)
+
+
 def main() -> None:
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
@@ -198,13 +221,8 @@ def main() -> None:
     for nom, source in MASCOTTE.items():
         Image.open(RACINE / source).convert("RGBA").save(SORTIE / nom, optimize=True)
 
-    fichiers = sorted(p for p in SORTIE.iterdir() if p.is_file())
-    with zipfile.ZipFile(SORTIE / "data-dz-kit-media.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("data-dz-kit-media/LISEZMOI.txt", LISEZMOI)
-        for fichier in fichiers:
-            if fichier.suffix != ".mov":  # ProRes trop lourd pour le zip : téléchargé à part sur la page
-                archive.write(fichier, f"data-dz-kit-media/{fichier.name}")
-    print(f"{len(fichiers)} fichiers et data-dz-kit-media.zip dans {SORTIE.relative_to(RACINE)}")
+    nombre = ranger_archive()
+    print(f"{nombre} fichiers et data-dz-kit-media.zip dans {SORTIE.relative_to(RACINE)}")
 
 
 if __name__ == "__main__":

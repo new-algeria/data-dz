@@ -1,6 +1,6 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Check, Copy, Download, Mail, Package, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Check, Copy, Download, ImageDown, Mail, Package, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Navbar } from "@/components/Navbar";
@@ -9,6 +9,7 @@ import { CustomMetaTags } from "@/components/MetaTags";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
 import { chargerStatistiques } from "@/lib/catalogue";
 import { EMAIL_CONTACT } from "@/lib/contact";
+import { albumPossible, enregistrerDansAlbum } from "@/lib/enregistrer-images";
 import { routes } from "@/lib/routes";
 import {
   APERCUS,
@@ -16,6 +17,7 @@ import {
   COULEURS,
   LOGOS,
   MASCOTTE,
+  RESEAUX,
   VIDEOS,
   encreSur,
   formatFichier,
@@ -60,6 +62,46 @@ function useCopie() {
   return { copie, copier };
 }
 
+/**
+ * iPhone et iPad : enregistre des images dans Photos par le menu de partage d'Apple (« Enregistrer l'image »).
+ * `possible` reste faux ailleurs, où le lien de téléchargement ordinaire suffit.
+ */
+function useAlbum() {
+  const { t } = useTranslation();
+  const [possible, setPossible] = useState(false);
+  useEffect(() => setPossible(albumPossible()), []);
+  const enregistrer = async (fichiers: FichierMarque[]) => {
+    const resultat = await enregistrerDansAlbum(fichiers.map(({ fichier }) => ({ url: urlMarque(fichier), nom: fichier })));
+    if (resultat === "a-refaire") toast(t("marque.album.refaire"));
+    if (resultat === "impossible") toast.error(t("marque.album.erreur"));
+  };
+  return { possible, enregistrer };
+}
+
+type Album = ReturnType<typeof useAlbum>;
+
+/** « Télécharger », ou « Enregistrer » dans Photos sur iPhone et iPad. */
+const BoutonImage = ({ fichier, album, className = "" }: { fichier: FichierMarque; album: Album; className?: string }) => {
+  const { t } = useTranslation();
+  const Icone = album.possible ? ImageDown : Download;
+  const surClic = (evenement: MouseEvent) => {
+    if (!album.possible) return;
+    evenement.preventDefault();
+    void album.enregistrer([fichier]);
+  };
+  return (
+    <a
+      href={urlMarque(fichier.fichier)}
+      download={fichier.fichier}
+      onClick={surClic}
+      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-foreground px-3 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${className}`}
+    >
+      <Icone className="h-4 w-4" aria-hidden />
+      {t(album.possible ? "marque.album.enregistrer" : "marque.telecharger")}
+    </a>
+  );
+};
+
 const BoutonCopier = ({ actif, onClick, libelle }: { actif: boolean; onClick: () => void; libelle?: string }) => {
   const { t } = useTranslation();
   const Icone = actif ? Check : Copy;
@@ -76,7 +118,7 @@ const BoutonCopier = ({ actif, onClick, libelle }: { actif: boolean; onClick: ()
 };
 
 /** Carte d'un fichier du kit : aperçu sur son fond, nom, usage, taille et bouton de téléchargement. */
-const CarteFichier = ({ fichier, large = false }: { fichier: FichierMarque; large?: boolean }) => {
+const CarteFichier = ({ fichier, album, large = false }: { fichier: FichierMarque; album: Album; large?: boolean }) => {
   const { t } = useTranslation();
   const url = urlMarque(fichier.fichier);
   return (
@@ -103,15 +145,35 @@ const CarteFichier = ({ fichier, large = false }: { fichier: FichierMarque; larg
           <span className="text-xs tabular-nums text-muted-foreground" dir="ltr">
             {formatFichier(fichier.fichier)} · {fichier.largeur} × {fichier.hauteur} px
           </span>
-          <a
-            href={url}
-            download={fichier.fichier}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-foreground px-3 text-sm font-medium text-background transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
-          >
-            <Download className="h-4 w-4" aria-hidden />
-            {t("marque.telecharger")}
-          </a>
+          <BoutonImage fichier={fichier} album={album} />
         </div>
+      </figcaption>
+    </figure>
+  );
+};
+
+/** Carte d'une story, du post ou du sticker : image entière au format d'une story, bouton sur toute la largeur. */
+const CarteReseau = ({ fichier, album }: { fichier: FichierMarque; album: Album }) => {
+  const { t } = useTranslation();
+  const nom = t(`marque.fichiers.${fichier.id}.nom`);
+  return (
+    <figure className="flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+      <div className="flex aspect-[9/16] items-center justify-center border-b border-border bg-muted" style={fichier.fond === "damier" ? DAMIER : undefined}>
+        <img
+          src={urlMarque(fichier.fichier)}
+          alt={nom}
+          loading="lazy"
+          width={fichier.largeur}
+          height={fichier.hauteur}
+          className={`h-full w-full object-contain ${fichier.fond === "damier" ? "p-4" : ""}`}
+        />
+      </div>
+      <figcaption className="flex flex-1 flex-col gap-3 p-4">
+        <div className="flex-1">
+          <p className="font-semibold leading-snug text-foreground">{nom}</p>
+          <p className="mt-1 text-sm leading-snug text-muted-foreground">{t(`marque.fichiers.${fichier.id}.usage`)}</p>
+        </div>
+        <BoutonImage fichier={fichier} album={album} className="w-full" />
       </figcaption>
     </figure>
   );
@@ -220,6 +282,7 @@ const ChiffresDuJour = () => {
 const PageMarque = () => {
   const { t } = useTranslation();
   const { copie, copier } = useCopie();
+  const album = useAlbum();
   const faire = t("marque.regles.faire.liste", { returnObjects: true }) as string[];
   const eviter = t("marque.regles.eviter.liste", { returnObjects: true }) as string[];
   const lienContact = `mailto:${EMAIL_CONTACT}?subject=${encodeURIComponent(t("marque.contact.sujet"))}`;
@@ -294,7 +357,30 @@ const PageMarque = () => {
             <EnTeteSection id="marque-logos" titre={t("marque.logos.titre")} texte={t("marque.logos.texte")} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {LOGOS.map((fichier) => (
-                <CarteFichier key={fichier.id} fichier={fichier} />
+                <CarteFichier key={fichier.id} fichier={fichier} album={album} />
+              ))}
+            </div>
+          </section>
+
+          {/* Stories, post et sticker */}
+          <section id="stories" aria-labelledby="marque-reseaux" className="scroll-mt-24">
+            <EnTeteSection id="marque-reseaux" titre={t("marque.reseaux.titre")} texte={t("marque.reseaux.texte")} />
+            {album.possible && (
+              <div className="-mt-2 mb-6">
+                <button
+                  type="button"
+                  onClick={() => void album.enregistrer(RESEAUX)}
+                  className="inline-flex h-11 items-center gap-2 rounded-2xl bg-emerald-700 px-5 font-semibold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                >
+                  <ImageDown className="h-5 w-5" aria-hidden />
+                  {t("marque.album.tout", { nombre: RESEAUX.length })}
+                </button>
+                <p className="mt-2 text-sm text-muted-foreground">{t("marque.album.aide")}</p>
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+              {RESEAUX.map((fichier) => (
+                <CarteReseau key={fichier.id} fichier={fichier} album={album} />
               ))}
             </div>
           </section>
@@ -371,7 +457,7 @@ const PageMarque = () => {
             <EnTeteSection id="marque-mascotte" titre={t("marque.mascotte.titre")} texte={t("marque.mascotte.texte")} />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {MASCOTTE.map((fichier) => (
-                <CarteFichier key={fichier.id} fichier={fichier} />
+                <CarteFichier key={fichier.id} fichier={fichier} album={album} />
               ))}
             </div>
           </section>
@@ -381,7 +467,7 @@ const PageMarque = () => {
             <EnTeteSection id="marque-apercus" titre={t("marque.apercus.titre")} texte={t("marque.apercus.texte")} />
             <div className="grid gap-4 md:grid-cols-2">
               {APERCUS.map((fichier) => (
-                <CarteFichier key={fichier.id} fichier={fichier} large />
+                <CarteFichier key={fichier.id} fichier={fichier} album={album} large />
               ))}
             </div>
           </section>
