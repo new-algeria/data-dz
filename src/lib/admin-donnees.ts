@@ -1,6 +1,7 @@
 import { appelerApi, URL_API } from "./api";
 import { supabase } from "./supabase";
 import type { TexteMultilingue } from "./types";
+import type { Modele3D } from "./batiments-3d";
 
 /**
  * Gestion des données par les administrateurs : tout passe par l'API (`/v1/admin`), qui vérifie le rôle
@@ -85,6 +86,16 @@ export async function chargerDonneesAdmin(terme: string, statut: StatutDonnee | 
 
 /** Une donnée, quel que soit son statut (bouton « Modifier » de la fiche). */
 export const chargerDonneeAdmin = (slug: string) => appelerApi<DonneeAdmin>(`/v1/admin/datasets/${encodeURIComponent(slug)}`, { authentifie: true });
+
+/** Modèles 3D de la version courante, via les routes privées réservées aux administrateurs. */
+export async function chargerModeles3DAdmin(slug: string): Promise<(Modele3D & { headers: Record<string, string> })[]> {
+  const resultat = await appelerApi<{ data: Modele3D[] }>("/v1/admin/datasets/" + encodeURIComponent(slug) + "/3d", { authentifie: true });
+  const { data: session } = await supabase.auth.getSession();
+  const jeton = session.session?.access_token;
+  if (!jeton) throw new Error("Session administrateur absente.");
+  return resultat.data.map((modele) => ({ ...modele, headers: { Authorization: "Bearer " + jeton } }));
+}
+
 
 /**
  * Lit un fichier de la version courante, même si la donnée est en brouillon ou archivée.

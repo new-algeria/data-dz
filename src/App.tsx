@@ -38,6 +38,7 @@ const Favoris = lazyAvecRechargement(() => import("./pages/communaute/Favoris"))
 const GestionMembres = lazyAvecRechargement(() => import("./pages/admin/GestionMembres"));
 const GestionRoles = lazyAvecRechargement(() => import("./pages/admin/GestionRoles"));
 const GestionDonnees = lazyAvecRechargement(() => import("./pages/admin/GestionDonnees"));
+const ApercuDonneeAdmin = lazyAvecRechargement(() => import("./components/admin/ApercuDonneeAdmin").then((module) => ({ default: module.ApercuDonneeAdmin })));
 const GestionSynchros = lazyAvecRechargement(() => import("./pages/admin/GestionSynchros"));
 const PageAnalytics = lazyAvecRechargement(() => import("./pages/admin/PageAnalytics"));
 const PageActivites = lazyAvecRechargement(() => import("./pages/admin/PageActivites"));
@@ -169,6 +170,17 @@ export function ContenuSite() {
                 <RouteProtegee>
                   <RouteAdmin permission="donnees.gerer">
                     <GestionDonnees />
+                  </RouteAdmin>
+                </RouteProtegee>
+              }
+            />
+
+            <Route
+              path="/admin/datasets/:slug/preview"
+              element={
+                <RouteProtegee>
+                  <RouteAdmin permission="donnees.gerer">
+                    <ApercuDonneeAdmin />
                   </RouteAdmin>
                 </RouteProtegee>
               }

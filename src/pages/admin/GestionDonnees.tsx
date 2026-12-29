@@ -7,7 +7,6 @@ import { Eye, EyeOff, ExternalLink, FileSearch, Loader2, Pencil, Plus, Search, T
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { EtatErreur } from "@/components/EtatErreur";
 import { DialogueDonnee } from "@/components/admin/DialogueDonnee";
-import { ApercuDonneeAdmin } from "@/components/admin/ApercuDonneeAdmin";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -49,7 +48,6 @@ const GestionDonnees = () => {
   const terme = useValeurDifferee(saisie.trim(), 300);
   const [filtre, setFiltre] = useState<StatutDonnee | typeof TOUS>(TOUS);
   const [edition, setEdition] = useState<{ donnee: DonneeAdmin | null } | null>(null);
-  const [apercu, setApercu] = useState<DonneeAdmin | null>(null);
   const [aSupprimer, setASupprimer] = useState<DonneeAdmin | null>(null);
   const [confirmation, setConfirmation] = useState("");
   const [enCours, setEnCours] = useState<string | null>(null);
@@ -184,14 +182,10 @@ const GestionDonnees = () => {
                 <div className="col-span-2 flex flex-wrap items-center justify-end gap-1 sm:col-auto">
                   {enCours === donnee.id && <Loader2 className="me-1 h-4 w-4 animate-spin text-muted-foreground" aria-hidden />}
                   {donnee.statut !== "publie" && (
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      title={t("adminDonnees.apercuPrive.ouvrir")}
-                      onClick={() => setApercu(donnee)}
-                    >
-                      <FileSearch className="h-4 w-4" aria-hidden />
-                      <span className="sr-only">{t("adminDonnees.apercuPrive.ouvrir")}</span>
+                    <Button asChild size="icon" variant="ghost" title={t("adminDonnees.apercuPrive.ouvrir")}>
+                      <Link to={routes.adminDonneeApercu(donnee.slug)} aria-label={t("adminDonnees.apercuPrive.ouvrir")}>
+                        <FileSearch className="h-4 w-4" aria-hidden />
+                      </Link>
                     </Button>
                   )}
                   {donnee.statut === "publie" && (
@@ -233,12 +227,6 @@ const GestionDonnees = () => {
           })}
         </ul>
       )}
-
-      <ApercuDonneeAdmin
-        donnee={apercu}
-        ouvert={apercu !== null}
-        onFermer={() => setApercu(null)}
-      />
 
       <DialogueDonnee
         ouvert={edition !== null}

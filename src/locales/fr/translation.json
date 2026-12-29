@@ -1699,7 +1699,13 @@
       "complet": "{{nombre}} lignes affichées.",
       "taille": "Fichier trop volumineux pour être prévisualisé dans l’interface.",
       "nonPrisEnCharge": "L’aperçu n’est pas disponible pour ce format.",
-      "fichierSansNom": "Fichier sans nom"
+      "fichierSansNom": "Fichier sans nom",
+      "banniereTitre": "Aperçu — donnée non publiée",
+      "retour": "Retour à la gestion des données",
+      "informations": "Informations sur la donnée",
+      "publieLe": "Date de publication de la version",
+      "visuel3D": "Modèle 3D",
+      "erreurModele3D": "Impossible de charger le modèle 3D privé. Vérifie que le fichier 3TZ et son tileset sont disponibles."
     }
   },
   "visuel": {

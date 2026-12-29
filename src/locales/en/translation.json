@@ -1699,7 +1699,13 @@
       "complet": "{{nombre}} rows displayed.",
       "taille": "This file is too large to preview in the interface.",
       "nonPrisEnCharge": "Preview is not available for this format.",
-      "fichierSansNom": "Unnamed file"
+      "fichierSansNom": "Unnamed file",
+      "banniereTitre": "Preview — unpublished dataset",
+      "retour": "Back to dataset management",
+      "informations": "Dataset information",
+      "publieLe": "Version publication date",
+      "visuel3D": "3D model",
+      "erreurModele3D": "The private 3D model could not be loaded. Check that the 3TZ file and its tileset are available."
     }
   },
   "visuel": {
