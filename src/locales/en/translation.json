@@ -1672,6 +1672,33 @@
       "aucune": "No free image found. Try other keywords, preferably in English.",
       "erreur": "Wikimedia Commons is not responding right now. Try again in a few seconds.",
       "aide": "Wikimedia Commons photos free of rights (CC0 or public domain): no credit to display."
+    },
+    "apercuPrive": {
+      "ouvrir": "Preview (unpublished)",
+      "titre": "Private preview",
+      "indication": "This preview is only visible to the team. The dataset is not published and remains hidden from the public catalogue.",
+      "categorie": "Category",
+      "source": "Source",
+      "licence": "Licence",
+      "urlSource": "Source page",
+      "motsCles": "Keywords",
+      "wilayas": "Wilayas covered",
+      "frequence": "Update frequency",
+      "lignes": "Number of rows",
+      "readme": "Documentation",
+      "fichiers": "Current version files",
+      "aucunFichier": "No files are attached to the current version.",
+      "pasRenseigne": "Not provided",
+      "principal": "Main file",
+      "apercuFichier": "Preview",
+      "charger": "Loading preview…",
+      "erreur": "Couldn't load this file preview.",
+      "vide": "This file contains no rows to display.",
+      "limite": "Preview limited to the first {{nombre}} rows.",
+      "complet": "{{nombre}} rows displayed.",
+      "taille": "This file is too large to preview in the interface.",
+      "nonPrisEnCharge": "Preview is not available for this format.",
+      "fichierSansNom": "Unnamed file"
     }
   },
   "visuel": {
@@ -3020,9 +3047,6 @@
     "annuler": "Cancel",
     "migrationAbsente": "Reuses are not enabled yet: migration 20261220000059 must be applied.",
     "etapes": {
-      "titre": "Submit your project",
-      "texte": "Your code stays where it is (GitHub, GitLab, Kaggle, Colab…): we only publish a card that links to it.",
-      "compte": "All you need is a free data-dz account.",
       "0": {
         "titre": "Publish your code",
         "texte": "Make your project public, with a README that credits data-dz as the data source."
@@ -3034,7 +3058,10 @@
       "2": {
         "titre": "We review and publish",
         "texte": "The team checks the link and content, then your project shows up here, on the dataset pages and on your profile."
-      }
+      },
+      "titre": "Submit your project",
+      "texte": "Your code stays where it is (GitHub, GitLab, Kaggle, Colab…): we only publish a card that links to it.",
+      "compte": "All you need is a free data-dz account."
     },
     "formulaire": {
       "apercu": "Preview of your card",
@@ -3508,7 +3535,6 @@
     "commentParticiper": "How to take part",
     "laureats": "Winners",
     "etapes": {
-      "titre": "In 4 steps",
       "0": {
         "titre": "Pick your data",
         "texte": "Start from one or more datasets in the catalogue (suggested or not)."
@@ -3524,7 +3550,8 @@
       "3": {
         "titre": "The jury decides",
         "texte": "The data-dz team reviews published projects and names winners and honourable mentions."
-      }
+      },
+      "titre": "In 4 steps"
     },
     "regles": "Rules",
     "recompenses": {

@@ -136,9 +136,8 @@ export function apercuDepuisJson(donnees: unknown): Apercu {
   };
 }
 
-/** Télécharge (partiellement pour un CSV) et met en forme l'aperçu d'un fichier depuis son lien signé. */
-export async function chargerApercu(url: string, format: string): Promise<Apercu> {
-  const reponse = await fetch(url);
+/** Analyse une réponse déjà téléchargée (URL publique ou redirection admin vers un fichier privé). */
+export async function analyserReponseApercu(reponse: Response, format: string): Promise<Apercu> {
   if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
 
   if (format === "csv") {
@@ -156,4 +155,9 @@ export async function chargerApercu(url: string, format: string): Promise<Apercu
   }
 
   return apercuDepuisJson(await reponse.json());
+}
+
+/** Télécharge (partiellement pour un CSV) et met en forme l'aperçu d'un fichier depuis son lien signé. */
+export async function chargerApercu(url: string, format: string): Promise<Apercu> {
+  return analyserReponseApercu(await fetch(url), format);
 }

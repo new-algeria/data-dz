@@ -1,4 +1,5 @@
-import { appelerApi } from "./api";
+import { appelerApi, URL_API } from "./api";
+import { supabase } from "./supabase";
 import type { TexteMultilingue } from "./types";
 
 /**
@@ -9,12 +10,23 @@ import type { TexteMultilingue } from "./types";
 export const STATUTS_DONNEE = ["publie", "brouillon", "archive"] as const;
 export type StatutDonnee = (typeof STATUTS_DONNEE)[number] | "en_revue";
 
+export interface FichierDonneeAdmin {
+  nom: string | null;
+  format: string;
+  principal: boolean;
+  taille_octets: number | null;
+}
+
 export interface DonneeAdmin {
   id: string;
   slug: string;
   titre: TexteMultilingue;
   description: TexteMultilingue | null;
   readme: string | null;
+  wilayas?: string[] | null;
+  frequence_maj?: string | null;
+  infos_source?: Record<string, unknown> | null;
+  publie_le?: string | null;
   statut: StatutDonnee;
   categorie_slug: string | null;
   licence_code: string | null;
@@ -27,7 +39,8 @@ export interface DonneeAdmin {
   versions: {
     numero: string;
     nb_lignes: number | null;
-    fichiers: { nom: string | null; format: string; principal: boolean; taille_octets: number | null }[] | null;
+    publie_le?: string | null;
+    fichiers: FichierDonneeAdmin[] | null;
   } | null;
 }
 
@@ -72,6 +85,27 @@ export async function chargerDonneesAdmin(terme: string, statut: StatutDonnee | 
 
 /** Une donnée, quel que soit son statut (bouton « Modifier » de la fiche). */
 export const chargerDonneeAdmin = (slug: string) => appelerApi<DonneeAdmin>(`/v1/admin/datasets/${encodeURIComponent(slug)}`, { authentifie: true });
+
+/**
+ * Lit un fichier de la version courante, même si la donnée est en brouillon ou archivée.
+ * L'API admin contrôle la session puis redirige vers une URL R2 signée temporaire.
+ */
+export async function chargerFichierAdmin(slug: string, nom: string, format: string): Promise<Response> {
+  const { data } = await supabase.auth.getSession();
+  const jeton = data.session?.access_token;
+  if (!jeton) throw new Error("Session administrateur absente.");
+
+  const params = new URLSearchParams({ format });
+  const url = `${URL_API}/v1/admin/datasets/${encodeURIComponent(slug)}/files/${encodeURIComponent(nom)}?${params}`;
+  const reponse = await fetch(url, {
+    headers: { Authorization: `Bearer ${jeton}`, Accept: "*/*" },
+  });
+  if (!reponse.ok) {
+    const corps = await reponse.clone().json().catch(() => null);
+    throw new Error(corps?.title ?? corps?.message ?? `HTTP ${reponse.status}`);
+  }
+  return reponse;
+}
 
 /** Sources sans le cache CDN d'une heure de `/v1/sources` : une source créée apparaît tout de suite. */
 export const chargerSourcesAdmin = async () => (await appelerApi<{ data: SourceApi[] }>("/v1/admin/sources", { authentifie: true })).data;
