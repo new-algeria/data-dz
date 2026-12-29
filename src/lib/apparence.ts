@@ -1,4 +1,5 @@
 import {
+  Box,
   Antenna,
   Braces,
   Brackets,
@@ -73,6 +74,7 @@ const apparencesFormats: Record<string, Apparence> = {
   xml: { icone: FileCode, couleurs: "bg-orange-100 text-orange-800 dark:bg-orange-400/15 dark:text-orange-300" },
   zip: { icone: FileArchive, couleurs: "bg-slate-200 text-slate-800 dark:bg-slate-400/15 dark:text-slate-300" },
   parquet: { icone: Columns3, couleurs: "bg-indigo-100 text-indigo-800 dark:bg-indigo-400/15 dark:text-indigo-300" },
+  "3tz": { icone: Box, couleurs: "bg-teal-100 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300" },
 };
 
 export function apparenceFormat(format: string): Apparence {

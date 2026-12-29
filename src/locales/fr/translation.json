@@ -164,7 +164,8 @@
       "telechargements_one": "téléchargement",
       "telechargements_other": "téléchargements",
       "prix": "Voir les prix",
-      "animaux": "Voir les animaux"
+      "animaux": "Voir les animaux",
+      "voir3d": "Voir en 3D"
     },
     "titre": "Catalogue des données",
     "recherche": "Rechercher (ex. pharmacies, wilayas, écoles…)",
@@ -228,6 +229,10 @@
       "aviation": {
         "routes": "Vols internationaux",
         "airports": "Aéroports"
+      },
+      "batiments-3d": {
+        "hauteurs-communes": "Hauteurs par commune",
+        "contours-agglomerations": "Contours des agglomérations"
       }
     },
     "sources": {
@@ -275,10 +280,12 @@
         "graphique": "Graphique",
         "calendrier": "Calendrier",
         "prix": "Prix",
-        "animaux": "Animaux"
+        "animaux": "Animaux",
+        "3d": "3D"
       },
       "voirPrix": "Voir les prix",
-      "voirAnimaux": "Voir les animaux"
+      "voirAnimaux": "Voir les animaux",
+      "voir3d": "Voir en 3D"
     },
     "developpeurs": {
       "titre": "Pour les développeurs",
@@ -391,7 +398,8 @@
       "fichiers": "Fichiers",
       "commentaires": "Commentaires",
       "prix": "Prix",
-      "animaux": "Animaux"
+      "animaux": "Animaux",
+      "3d": "3D"
     },
     "djazai": {
       "titre": "Demande à cette donnée",
@@ -1521,6 +1529,10 @@
       "parquet": {
         "nom": "Parquet",
         "aide": "Analyse de gros volumes (Python, R, DuckDB)"
+      },
+      "3tz": {
+        "nom": "Modèle 3D (3TZ)",
+        "aide": "3D Tiles pour CesiumJS, Unreal, Unity"
       }
     },
     "formatsCourts": {
@@ -1528,7 +1540,8 @@
       "xlsx": "Excel",
       "json": "JSON",
       "geojson": "GeoJSON",
-      "parquet": "Parquet"
+      "parquet": "Parquet",
+      "3tz": "3D Tiles"
     },
     "connexion": {
       "titre": "Connectez-vous pour télécharger",
@@ -3664,5 +3677,41 @@
     "seule": "Cette donnée vient directement de sa source : aucune autre donnée du site n'a servi à la calculer.",
     "erreur": "Le ciel n'a pas pu se charger.",
     "reessayer": "Réessayer"
+  },
+  "modele3d": {
+    "titre": "{{ville}} en 3D",
+    "choisirVille": "Choisir une ville",
+    "villes": {
+      "alger": "Alger",
+      "oran": "Oran",
+      "constantine": "Constantine"
+    },
+    "explorer": "Explorer {{ville}} en 3D",
+    "explorerCourt": "Explorer en 3D",
+    "chargement": "Construction de la ville…",
+    "erreur": "La vue 3D n'a pas pu s'afficher sur cet appareil.",
+    "reessayer": "Réessayer",
+    "aide": "Glisse pour te déplacer, Ctrl + glisse pour incliner, clique sur un bâtiment pour voir sa hauteur.",
+    "aideTactile": "Un doigt pour te déplacer, deux pour zoomer et incliner, touche un bâtiment pour voir sa hauteur.",
+    "zoomer": "Zoomer",
+    "dezoomer": "Dézoomer",
+    "tourner": "Faire tourner la vue",
+    "arreter": "Arrêter la rotation",
+    "recentrer": "Revenir à la vue de départ",
+    "pleinEcran": "Plein écran",
+    "quitterPleinEcran": "Quitter le plein écran",
+    "hauteur": "≈ {{hauteur}} m de haut",
+    "hauteurInconnue": "Hauteur inconnue",
+    "etages_one": "environ {{count}} étage",
+    "etages_other": "environ {{count}} étages",
+    "surface": "{{surface}} m² au sol",
+    "fermer": "Fermer",
+    "legende": "Hauteur estimée",
+    "moins": "moins de {{max}} m",
+    "entre": "{{min}} à {{max}} m",
+    "plus": "{{min}} m et plus",
+    "inconnue": "inconnue",
+    "note": "Hauteurs estimées par satellite en 2023, à 4 m près en moyenne. Volumes simplifiés, sol plat.",
+    "credits": "Fond de carte : © contributeurs OpenStreetMap"
   }
 }

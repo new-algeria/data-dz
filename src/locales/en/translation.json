@@ -164,7 +164,8 @@
       "telechargements_one": "download",
       "telechargements_other": "downloads",
       "prix": "View prices",
-      "animaux": "See the animals"
+      "animaux": "See the animals",
+      "voir3d": "See in 3D"
     },
     "titre": "Data catalogue",
     "recherche": "Search (e.g. pharmacies, wilayas, schools…)",
@@ -228,6 +229,10 @@
       "aviation": {
         "routes": "International flights",
         "airports": "Airports"
+      },
+      "batiments-3d": {
+        "hauteurs-communes": "Heights by municipality",
+        "contours-agglomerations": "Urban area outlines"
       }
     },
     "sources": {
@@ -275,10 +280,12 @@
         "graphique": "Chart",
         "calendrier": "Calendar",
         "prix": "Prices",
-        "animaux": "Animals"
+        "animaux": "Animals",
+        "3d": "3D"
       },
       "voirPrix": "View prices",
-      "voirAnimaux": "See the animals"
+      "voirAnimaux": "See the animals",
+      "voir3d": "See in 3D"
     },
     "developpeurs": {
       "titre": "For developers",
@@ -391,7 +398,8 @@
       "fichiers": "Files",
       "commentaires": "Comments",
       "prix": "Prices",
-      "animaux": "Animals"
+      "animaux": "Animals",
+      "3d": "3D"
     },
     "djazai": {
       "titre": "Ask this dataset",
@@ -1521,6 +1529,10 @@
       "parquet": {
         "nom": "Parquet",
         "aide": "Large-scale analysis (Python, R, DuckDB)"
+      },
+      "3tz": {
+        "nom": "3D model (3TZ)",
+        "aide": "3D Tiles for CesiumJS, Unreal, Unity"
       }
     },
     "formatsCourts": {
@@ -1528,7 +1540,8 @@
       "xlsx": "Excel",
       "json": "JSON",
       "geojson": "GeoJSON",
-      "parquet": "Parquet"
+      "parquet": "Parquet",
+      "3tz": "3D Tiles"
     },
     "connexion": {
       "titre": "Sign in to download",
@@ -3666,5 +3679,41 @@
     "seule": "This dataset comes straight from its source: no other dataset on the site was used to compute it.",
     "erreur": "The sky could not load.",
     "reessayer": "Try again"
+  },
+  "modele3d": {
+    "titre": "{{ville}} in 3D",
+    "choisirVille": "Choose a city",
+    "villes": {
+      "alger": "Algiers",
+      "oran": "Oran",
+      "constantine": "Constantine"
+    },
+    "explorer": "Explore {{ville}} in 3D",
+    "explorerCourt": "Explore in 3D",
+    "chargement": "Building the city…",
+    "erreur": "The 3D view could not be displayed on this device.",
+    "reessayer": "Try again",
+    "aide": "Drag to move, Ctrl + drag to tilt, click a building to see its height.",
+    "aideTactile": "One finger to move, two to zoom and tilt, tap a building to see its height.",
+    "zoomer": "Zoom in",
+    "dezoomer": "Zoom out",
+    "tourner": "Rotate the view",
+    "arreter": "Stop rotating",
+    "recentrer": "Back to the starting view",
+    "pleinEcran": "Full screen",
+    "quitterPleinEcran": "Exit full screen",
+    "hauteur": "≈ {{hauteur}} m high",
+    "hauteurInconnue": "Unknown height",
+    "etages_one": "about {{count}} floor",
+    "etages_other": "about {{count}} floors",
+    "surface": "{{surface}} m² footprint",
+    "fermer": "Close",
+    "legende": "Estimated height",
+    "moins": "under {{max}} m",
+    "entre": "{{min}} to {{max}} m",
+    "plus": "{{min}} m and over",
+    "inconnue": "unknown",
+    "note": "Heights estimated from satellite in 2023, off by 4 m on average. Simplified volumes, flat ground.",
+    "credits": "Basemap: © OpenStreetMap contributors"
   }
 }

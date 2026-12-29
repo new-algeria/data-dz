@@ -1,0 +1,69 @@
+import { existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import ar from "@/locales/ar/translation.json";
+import en from "@/locales/en/translation.json";
+import fr from "@/locales/fr/translation.json";
+import { conditionsCouleur, etagesEstimes, modeles3D, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VUES_VILLES } from "./batiments-3d";
+import { actionVisuelle } from "./carte-catalogue";
+import { telechargementsRessource } from "./fiche";
+import type { Fichier, Ressource } from "./types";
+
+const fichier = (nom: string, format: string, tileset?: string): Fichier => ({
+  id: `${nom}.${format}`, nom, format, principal: false, taille_octets: 10, url: "https://exemple.dz/a", url_telechargement: "https://exemple.dz/b", tileset,
+});
+
+describe("modèles 3D", () => {
+  it("ne garde que les villes connues dont l'API donne le tileset, Alger d'abord", () => {
+    const modeles = modeles3D([
+      fichier("modele-3d-oran", "3tz", "https://exemple.dz/oran"),
+      fichier("modele-3d-alger", "3tz", "https://exemple.dz/alger"),
+      fichier("modele-3d-constantine", "3tz"),
+      fichier("modele-3d-atlantide", "3tz", "https://exemple.dz/atlantide"),
+      fichier("batiments-alger", "parquet"),
+    ]);
+    expect(modeles.map((m) => m.ville)).toEqual(["alger", "oran"]);
+    expect(modeles[0].url).toBe("https://exemple.dz/alger");
+    expect(modeles3D([])).toEqual([]);
+  });
+
+  it("chaque ville a sa vue, son nom dans les trois langues et ses deux images d'attente", () => {
+    for (const ville of Object.keys(VUES_VILLES)) {
+      for (const textes of [fr, en, ar]) expect(textes.modele3d.villes[ville as "alger"]).toBeTruthy();
+      for (const theme of ["clair", "sombre"]) expect(existsSync(`public/modeles-3d/${ville}-${theme}.webp`), `${ville}-${theme}`).toBe(true);
+    }
+  });
+
+  it("colore du plus bas au plus haut, une hauteur inconnue à part", () => {
+    for (const theme of ["light", "dark"] as const) {
+      const conditions = conditionsCouleur(theme);
+      expect(TEINTES_HAUTEUR[theme]).toHaveLength(SEUILS_HAUTEUR.length + 1);
+      expect(conditions[0][0]).toBe("${hauteur} === undefined");
+      expect(conditions[conditions.length - 1][0]).toBe("true");
+      expect(new Set(conditions.map(([, couleur]) => couleur)).size).toBe(conditions.length);
+    }
+  });
+
+  it("donne un nombre d'étages prudent", () => {
+    expect([2, 4, 7, 13.4, 31].map(etagesEstimes)).toEqual([1, 1, 2, 4, 10]);
+  });
+});
+
+describe("fiche d'une donnée 3D", () => {
+  const ressource = (nom: string, formats: string[]): Ressource => ({
+    nom, principal: false,
+    fichiers: formats.map((format) => ({ format, taille_octets: 10, url: `https://exemple.dz/${nom}?format=${format}&inline=1` })),
+    telechargements: [{ format: "csv", natif: false, url: "https://exemple.dz/csv" }],
+  });
+
+  it("« Voir en 3D » passe avant la carte des contours", () => {
+    const ressources = [ressource("contours", ["geojson"]), ressource("modele-3d-alger", ["3tz"])];
+    expect(actionVisuelle({ ressources, versions: null })).toBe("3d");
+    expect(actionVisuelle({ ressources: ressources.slice(0, 1), versions: null })).toBe("carte");
+    expect(actionVisuelle({ ressources, versions: null, diffusion_restreinte: true })).toBeNull();
+  });
+
+  it("un fichier binaire se télécharge tel quel, sans fausse conversion", () => {
+    expect(telechargementsRessource(ressource("modele-3d-alger", ["3tz"]))).toEqual([{ format: "3tz", natif: true, url: "https://exemple.dz/modele-3d-alger?format=3tz" }]);
+    expect(telechargementsRessource(ressource("batiments-alger", ["parquet"])).map((t) => t.format)).toEqual(["parquet"]);
+  });
+});

@@ -44,9 +44,11 @@ export interface Fichier {
   url: string;
   /** Téléchargement (fichier joint). */
   url_telechargement: string;
+  /** Modèle 3D (format `3tz`) : adresse du `tileset.json`, lu tuile par tuile à travers l'API. */
+  tileset?: string;
 }
 
-export type FormatTelechargement = "csv" | "xlsx" | "json" | "geojson" | "parquet";
+export type FormatTelechargement = "csv" | "xlsx" | "json" | "geojson" | "parquet" | "3tz";
 
 /** Un fichier de la donnée et tous les formats dans lesquels l'API peut le livrer. */
 export interface Ressource {
@@ -59,7 +61,7 @@ export interface Ressource {
   source?: { slug: string; nom: string } | null;
   /** Licence du fichier (celle de la donnée sauf mention contraire). */
   licence_code?: string | null;
-  fichiers: { format: string; taille_octets: number | null; url: string; type_mime?: string | null }[];
+  fichiers: { format: string; taille_octets: number | null; url: string; type_mime?: string | null; tileset?: string }[];
   telechargements: { format: FormatTelechargement; natif: boolean; url: string }[];
 }
 

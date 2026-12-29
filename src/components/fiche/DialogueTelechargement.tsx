@@ -23,7 +23,7 @@ import { IconeFormat } from "./BadgeFormat";
 import { MentionSource } from "./MentionSource";
 import { ConnexionTelechargement } from "./ConnexionTelechargement";
 
-const ORDRE = ["csv", "xlsx", "json", "geojson", "parquet", "ics", "pdf", "xml", "zip"];
+const ORDRE = ["csv", "xlsx", "json", "geojson", "parquet", "3tz", "ics", "pdf", "xml", "zip"];
 // Formats connus dans l'ordre ci-dessus, formats inconnus à la fin.
 const rang = (format: string) => {
   const indice = ORDRE.indexOf(format);
