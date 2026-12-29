@@ -6,6 +6,15 @@ import fr from "@/locales/fr/translation.json";
 import { adresseOutil, codeOutil, dattesOfficielles, formuleSheets, jetonsCode, OUTILS_API, texteACopier, URL_DATTES } from "./outils-api";
 
 describe("outils de la page API", () => {
+  it("décrit les deux modes d’intégration dans les trois langues", () => {
+    for (const langue of [fr, en, ar]) {
+      expect(langue.pageApi.integrations.titre).toBeTruthy();
+      expect(langue.pageApi.integrations.description).toBeTruthy();
+      expect(langue.pageApi.integrations.outils).toBeTruthy();
+      expect(langue.pageApi.integrations.assistants).toBeTruthy();
+    }
+  });
+
   it("a un logo et une recette dans les trois langues pour chaque outil", () => {
     for (const { id } of OUTILS_API) {
       expect(existsSync(`public/logos/outils/${id}.svg`), id).toBe(true);

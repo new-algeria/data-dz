@@ -1839,6 +1839,13 @@
     }
   },
   "pageApi": {
+    "integrations": {
+      "titre": "Intégrer data-dz à ton quotidien",
+      "description": "Utilise les données de data-dz dans tes outils d’analyse ou interroge-les directement depuis ton assistant IA.",
+      "choix": "Choisir un type d’intégration",
+      "outils": "Outils & analyse",
+      "assistants": "Assistants IA"
+    },
     "titre": "API data-dz",
     "sousTitre": "Toutes les données du site en JSON, à utiliser dans tes applications, tes analyses ou tes projets d'études. Chaque jeu de données a son adresse.",
     "copierBase": "Copier l'adresse de l'API",
