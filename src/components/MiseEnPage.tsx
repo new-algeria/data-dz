@@ -12,7 +12,9 @@ interface MiseEnPageProps {
   /** Description pour les moteurs ; par défaut le sous-titre. */
   description?: string;
   donneesStructurees?: Record<string, unknown>;
-  chemin?: string;
+  chemin?: string | null;
+  /** Désactive l’indexation de pages privées ou de faible valeur SEO. */
+  indexable?: boolean;
   /** Boutons affichés à droite du titre. */
   actions?: ReactNode;
   /** Fil d'Ariane ou lien de retour au-dessus du titre. */
@@ -22,9 +24,9 @@ interface MiseEnPageProps {
 }
 
 /** Gabarit des pages de compte, de propositions et de modération. */
-export const MiseEnPage = ({ titre, sousTitre, titreMeta, description, donneesStructurees, chemin, actions, avant, largeur = "etroite", children }: MiseEnPageProps) => (
+export const MiseEnPage = ({ titre, sousTitre, titreMeta, description, donneesStructurees, chemin, indexable = true, actions, avant, largeur = "etroite", children }: MiseEnPageProps) => (
   <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
-    <CustomMetaTags title={titreMeta ?? `${titre} - data-dz`} description={description ?? sousTitre ?? titre} path={chemin} donneesStructurees={donneesStructurees} />
+    <CustomMetaTags title={titreMeta ?? `${titre} - data-dz`} description={description ?? sousTitre ?? titre} path={chemin} donneesStructurees={donneesStructurees} indexable={indexable} />
     <Navbar />
     {/* Marge basse : la hauteur du fennec du pied de page, qui sinon couvre les derniers boutons. */}
     <main className={cn("container mx-auto flex-1 px-4 pb-40 pt-24", largeur === "etroite" ? "max-w-3xl" : "max-w-6xl")}>

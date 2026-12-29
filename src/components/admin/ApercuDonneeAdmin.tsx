@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { ArrowLeft, Eye, EyeOff, Loader2, ShieldAlert } from "lucide-react";
 import CustomMarkdown from "@/components/CustomMarkdown";
 import { MessageAuth } from "@/components/auth/MessageAuth";
-import { CustomMetaTags } from "@/components/MetaTags";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -178,11 +177,12 @@ export const ApercuDonneeAdmin = () => {
 
   return (
     <>
-      <CustomMetaTags title={titre + " - data-dz"} description={t("adminDonnees.apercuPrive.indication")} path={null} indexable={false} />
       <MiseEnPage
         titre={titre}
         sousTitre={active?.slug}
         largeur="large"
+        chemin={null}
+        indexable={false}
         avant={
           <Button asChild size="sm" variant="outline">
             <Link to={routes.adminDonnees}>
