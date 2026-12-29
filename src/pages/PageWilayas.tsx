@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowDown, ArrowRight, Search, ChartNoAxesColumnIncreasing, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronRight, Search, ChartNoAxesColumnIncreasing, X } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
@@ -12,7 +12,9 @@ import { VignetteWilaya } from "@/components/wilayas/VignetteWilaya";
 import { PastilleDonnee } from "@/components/wilayas/PastilleDonnee";
 import { TEINTES_CLASSES, TEINTES_DELICATES, TEINTES_LEGENDE, TEINTES_LEGENDE_DELICATES } from "@/components/wilayas/teintes";
 import { useChiffresWilayas } from "@/hooks/use-wilayas";
+import { useCommunes } from "@/hooks/use-communes";
 import { useLangue } from "@/hooks/use-langue";
+import { chercherCommunes, nomCommune, type Commune } from "@/lib/communes";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
@@ -278,7 +280,7 @@ const PageWilayas = () => {
   );
 };
 
-/** Recherche par nom (fr / ar, sans accents) ou numéro, avec suggestions au clavier. */
+/** Recherche par nom (fr / ar, sans accents) ou numéro, avec suggestions au clavier ; une commune mène à sa wilaya. */
 const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) => {
   const { t } = useTranslation();
   const langue = useLangue();
@@ -286,7 +288,14 @@ const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) =
   const [actif, setActif] = useState(0);
   const [ouvert, setOuvert] = useState(false);
   const champ = useRef<HTMLInputElement>(null);
-  const resultats = useMemo(() => (terme.trim() ? filtrerWilayas(WILAYAS_CONNUES, terme).slice(0, 8) : []), [terme]);
+  const [utilise, setUtilise] = useState(false);
+  const communes = useCommunes(utilise);
+  const resultats = useMemo(() => {
+    if (!terme.trim()) return [];
+    const wilayas: { wilaya: (typeof WILAYAS_CONNUES)[number]; commune?: Commune }[] = filtrerWilayas(WILAYAS_CONNUES, terme).slice(0, 8).map((wilaya) => ({ wilaya }));
+    const trouvees = chercherCommunes(communes, terme, { max: 4, approche: wilayas.length === 0 });
+    return [...wilayas, ...trouvees.flatMap((commune) => WILAYAS_CONNUES.filter((w) => w.code === commune.code).map((wilaya) => ({ wilaya, commune })))];
+  }, [terme, communes]);
 
   const valider = (code: string) => {
     onChoisir(code);
@@ -303,7 +312,7 @@ const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) =
       setActif((i) => Math.max(i - 1, 0));
     } else if (evenement.key === "Enter" && resultats[actif]) {
       evenement.preventDefault();
-      valider(resultats[actif].code);
+      valider(resultats[actif].wilaya.code);
     } else if (evenement.key === "Escape") {
       setTerme("");
       setOuvert(false);
@@ -332,7 +341,10 @@ const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) =
           setActif(0);
           setOuvert(true);
         }}
-        onFocus={() => setOuvert(true)}
+        onFocus={() => {
+          setUtilise(true);
+          setOuvert(true);
+        }}
         onBlur={() => window.setTimeout(() => setOuvert(false), 150)}
         onKeyDown={surTouche}
         className="!m-0 h-12 w-full !rounded-full !border !border-gray-200 !bg-white !pe-4 !ps-12 text-base shadow-sm focus:!border-emerald-500 focus:!ring-2 focus:!ring-emerald-500/20 dark:!border-white/10 dark:!bg-gray-800"
@@ -342,8 +354,8 @@ const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) =
           {resultats.length === 0 ? (
             <li className="px-3 py-2.5 text-sm text-muted-foreground">{t("wilayas.aucune")}</li>
           ) : (
-            resultats.map((wilaya, indice) => (
-              <li key={wilaya.code} role="option" aria-selected={indice === actif}>
+            resultats.map(({ wilaya, commune }, indice) => (
+              <li key={`${wilaya.code}-${commune?.nom.fr ?? ""}`} role="option" aria-selected={indice === actif}>
                 <button
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
@@ -352,10 +364,18 @@ const RechercheWilaya = ({ onChoisir }: { onChoisir: (code: string) => void }) =
                   className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm", indice === actif && "bg-accent")}
                 >
                   <VignetteWilaya code={wilaya.code} />
-                  <span className="min-w-0 flex-1 truncate font-medium">
-                    {nomWilaya(wilaya, langue)} <span className="ms-1 text-xs font-normal tabular-nums text-muted-foreground">{wilaya.code}</span>
-                  </span>
-                  {langue !== "ar" && wilaya.nom.ar && (
+                  {commune ? (
+                    <span className="flex min-w-0 flex-1 items-center gap-1">
+                      <span className="min-w-0 truncate text-muted-foreground">{nomWilaya(wilaya, langue)}</span>
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+                      <span className="max-w-[65%] shrink-0 truncate font-medium">{nomCommune(commune, langue)}</span>
+                    </span>
+                  ) : (
+                    <span className="min-w-0 flex-1 truncate font-medium">
+                      {nomWilaya(wilaya, langue)} <span className="ms-1 text-xs font-normal tabular-nums text-muted-foreground">{wilaya.code}</span>
+                    </span>
+                  )}
+                  {!commune && langue !== "ar" && wilaya.nom.ar && (
                     <span className="shrink-0 text-xs text-muted-foreground" lang="ar">
                       {wilaya.nom.ar}
                     </span>

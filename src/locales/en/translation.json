@@ -49,7 +49,9 @@
       "mesProjets": "My projects",
       "projets": "Projects",
       "donneesIA": "AI data"
-    }
+    },
+    "groupeCommunes": "Towns",
+    "communeDe": "Commune in the wilaya of {{nom}}"
   },
   "langue": {
     "choisir": "Choose language"
@@ -2174,7 +2176,13 @@
     "rangPopulation_ordinal_few": "{{count}}rd of {{total}} by population",
     "rangPopulation_ordinal_other": "{{count}}th of {{total}} by population",
     "nonRecenses": "No place recorded: {{liste}}.",
-    "metaTitreListe": "Algeria's 69 wilayas in numbers: map and ranking | data-dz"
+    "metaTitreListe": "Algeria's 69 wilayas in numbers: map and ranking | data-dz",
+    "commune": {
+      "appartient": "{{commune}} is part of the wilaya of {{nom}}",
+      "population": "About {{valeur}} inhabitants in {{annee}} (estimate)",
+      "carte": "See it on the map",
+      "pharmacies": "Its pharmacies"
+    }
   },
   "ia": {
     "libelle": "DjazAI",

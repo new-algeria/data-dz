@@ -53,7 +53,9 @@
       "mesProjets": "مشاريعي",
       "projets": "المشاريع",
       "donneesIA": "بيانات للذكاء الاصطناعي"
-    }
+    },
+    "groupeCommunes": "البلديات",
+    "communeDe": "بلدية في ولاية {{nom}}"
   },
   "langue": {
     "choisir": "اختر اللغة"
@@ -2366,7 +2368,13 @@
     "faitPart": "{{part}} % من البلاد",
     "rangPopulation_ordinal_other": "المرتبة {{count}} من {{total}} في عدد السكان",
     "nonRecenses": "لا مكان مسجل: {{liste}}.",
-    "metaTitreListe": "ولايات الجزائر الـ69 بالأرقام: خريطة وترتيب | data-dz"
+    "metaTitreListe": "ولايات الجزائر الـ69 بالأرقام: خريطة وترتيب | data-dz",
+    "commune": {
+      "appartient": "{{commune}} تابعة لولاية {{nom}}",
+      "population": "حوالي {{valeur}} نسمة في {{annee}} (تقدير)",
+      "carte": "عرضها على الخريطة",
+      "pharmacies": "صيدلياتها"
+    }
   },
   "ia": {
     "libelle": "DjazAI",

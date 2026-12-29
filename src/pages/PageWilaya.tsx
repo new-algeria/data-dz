@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowLeft, ArrowRight, ChevronRight, Info, Share2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight, Info, MapPin, Share2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
@@ -15,10 +15,12 @@ import { ClimatWilaya } from "@/components/wilayas/ClimatWilaya";
 import { CreditImage, SectionCarrousel, SpecialitesWilaya } from "@/components/wilayas/SpecialitesWilaya";
 import { GaleriePhotosWilaya } from "@/components/wilayas/GaleriePhotosWilaya";
 import { useChiffresWilayas, useContoursWilayas } from "@/hooks/use-wilayas";
+import { useCommunes } from "@/hooks/use-communes";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLangue } from "@/hooks/use-langue";
 import { URL_API } from "@/lib/api";
 import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
+import { ANNEE_POPULATION_COMMUNES, communeDeLAdresse, nomCommune, PARAMETRE_COMMUNE, zoneCommune, type Commune } from "@/lib/communes";
 import { devinerUnite } from "@/lib/deviner-unite";
 import { urlIllustration } from "@/lib/illustrations";
 import { routes } from "@/lib/routes";
@@ -58,6 +60,11 @@ const PageWilaya = () => {
   const naviguer = useNavigate();
   const code = codeDepuisIdentifiant(identifiant);
   const mobile = useIsMobile();
+  // Venu de la recherche d'une commune (« Nédroma ») : la page dit qu'elle fait partie de cette wilaya.
+  const [parametres] = useSearchParams();
+  const slugCommuneCherchee = parametres.get(PARAMETRE_COMMUNE);
+  const communes = useCommunes(Boolean(slugCommuneCherchee));
+  const commune = code ? communeDeLAdresse(communes, code, slugCommuneCherchee) : null;
   // Même requête que la carte : elle n'apparaît, en fondu, qu'une fois dessinée.
   const { data: contours } = useContoursWilayas();
   const { data: chiffres, isPending, isError, refetch } = useChiffresWilayas();
@@ -71,7 +78,7 @@ const PageWilaya = () => {
 
   // Une URL incomplète ou ancienne (« /wilayas/16 ») passe à l'identifiant lisible (« /wilayas/16-alger »).
   useEffect(() => {
-    if (wilaya && identifiant !== identifiantWilaya(wilaya)) naviguer(routes.wilaya(identifiantWilaya(wilaya)), { replace: true });
+    if (wilaya && identifiant !== identifiantWilaya(wilaya)) naviguer(`${routes.wilaya(identifiantWilaya(wilaya))}${window.location.search}`, { replace: true });
   }, [wilaya, identifiant, naviguer]);
 
   if (!code) return <Navigate to={routes.wilayas} replace />;
@@ -148,9 +155,16 @@ const PageWilaya = () => {
               </Link>
               <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
               <span className={cn("truncate", couverture ? "text-white" : "text-foreground")}>{nom}</span>
+              {commune && (
+                <>
+                  <ChevronRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden />
+                  <span className={cn("truncate", couverture ? "text-white" : "text-foreground")}>{nomCommune(commune, langue)}</span>
+                </>
+              )}
             </nav>
             <div className={cn("grid grid-cols-1 gap-8 md:grid-cols-[1fr_minmax(0,320px)]", couverture ? "items-end pb-4 pt-10" : "items-center")}>
               <div className="min-w-0">
+                {commune && <CommuneCherchee commune={commune} nom={nom} surPhoto={Boolean(couverture)} />}
                 <div className="flex items-center gap-3">
                   <span className="rounded-lg bg-emerald-600 px-3 py-1.5 text-lg font-bold tabular-nums text-white shadow-sm">{code}</span>
                   <DrapeauAlgerie className="h-6 w-9 rounded shadow-sm ring-1 ring-black/10" />
@@ -254,6 +268,36 @@ const PageWilaya = () => {
         </div>
       </main>
       <Footer />
+    </div>
+  );
+};
+
+/** « Nédroma fait partie de la wilaya de Tlemcen » : réponse à la recherche d'une commune, avec ses cartes. */
+const CommuneCherchee = ({ commune, nom, surPhoto }: { commune: Commune; nom: string; surPhoto: boolean }) => {
+  const { t } = useTranslation();
+  const langue = useLangue();
+  const zone = zoneCommune(commune);
+  return (
+    <div
+      className={cn(
+        "mb-5 max-w-xl rounded-2xl p-4",
+        surPhoto ? "bg-black/45 text-white ring-1 ring-white/25 backdrop-blur-md" : "border border-emerald-600/20 bg-white shadow-sm dark:bg-gray-800",
+      )}
+    >
+      <p className="flex items-start gap-2 text-base font-semibold leading-snug md:text-lg">
+        <MapPin className={cn("mt-0.5 h-5 w-5 shrink-0", surPhoto ? "text-emerald-300" : "text-emerald-600")} aria-hidden />
+        <span>{t("wilayas.commune.appartient", { commune: nomCommune(commune, langue), nom, deNom: deNom(nom) })}</span>
+      </p>
+      <p className={cn("mt-1 ps-7 text-sm", surPhoto ? "text-white/85" : "text-muted-foreground")}>
+        {t("wilayas.commune.population", { valeur: formateur(langue).format(commune.population), annee: ANNEE_POPULATION_COMMUNES })}
+      </p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 ps-7 text-sm font-semibold">
+        {(["population-communes", "pharmacies"] as const).map((slug) => (
+          <Link key={slug} to={routes.donnee(slug, zone)} className={cn("underline underline-offset-4", surPhoto ? "decoration-white/50 hover:decoration-white" : "text-emerald-700 dark:text-emerald-400")}>
+            {t(slug === "pharmacies" ? "wilayas.commune.pharmacies" : "wilayas.commune.carte")}
+          </Link>
+        ))}
+      </p>
     </div>
   );
 };
