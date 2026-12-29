@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useRechercheSansResultat } from "@/hooks/use-recherche-sans-resultat";
-import { ArrowRight, History, MapPin, Search, X } from "lucide-react";
+import { ArrowRight, ChevronRight, History, MapPin, Search, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { AvatarDjazAI } from "@/components/djazai/ContenuDjazAI";
@@ -15,12 +15,14 @@ import { LONGUEUR_MIN_RECHERCHE_MEMBRE, nettoyerRechercheMembre, rechercherMembr
 import { rechercherDonnees, rechercherWilayas, type WilayaRecherche } from "@/lib/recherche-rapide";
 import { analyserRecherche } from "@/lib/moteur-recherche";
 import { effacerConsultees, lireConsultees } from "@/lib/consultees";
+import { chercherCommunes, nomCommune, slugCommune, type Commune } from "@/lib/communes";
 import { chargerWilayas } from "@/lib/referentiels";
-import { identifiantWilaya } from "@/lib/wilayas";
+import { deNom, identifiantWilaya, nomWilaya, WILAYAS_CONNUES } from "@/lib/wilayas";
 import { VignetteWilaya } from "@/components/wilayas/VignetteWilaya";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import { useLangue } from "@/hooks/use-langue";
+import { useCommunes } from "@/hooks/use-communes";
 import { useDjazaiFerme } from "@/hooks/use-djazai";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
 import { cn } from "@/lib/utils";
@@ -85,6 +87,10 @@ export const RechercheNavbar = ({
   // Wilaya citée (« pharmacies oran ») : les fiches proposées s'ouvrent sur sa carte (`?zone=31`).
   const analyse = useMemo(() => analyserRecherche(saisie), [saisie]);
   const resultats = useMemo(() => rechercherDonnees(catalogue, saisie, langue, 6, analyse), [catalogue, saisie, langue, analyse]);
+  // Communes (« Tlemcen › Nédroma ») ; une écriture approchée seulement quand rien d'autre ne correspond.
+  const listeCommunes = useCommunes(utilise);
+  const rienTrouve = wilayas.length === 0 && resultats.length === 0;
+  const communes = useMemo(() => chercherCommunes(listeCommunes, saisie, { approche: rienTrouve }), [listeCommunes, saisie, rienTrouve]);
   const nomWilayaRecherche = analyse.wilaya ? (langue === "ar" && analyse.wilaya.nom.ar) || analyse.wilaya.nom.fr : null;
   const terme = saisie.trim();
   // Membres : interrogés dans la base, 300 ms après la dernière frappe et à partir de 2 caractères.
@@ -96,8 +102,9 @@ export const RechercheNavbar = ({
     staleTime: 60 * 1000,
   });
   const membresAffiches = termeMembres.length >= LONGUEUR_MIN_RECHERCHE_MEMBRE ? membres : [];
-  // Une seule liste pour le clavier : wilayas, données, membres, puis « Voir tous les résultats ».
-  const debutDonnees = wilayas.length;
+  // Une seule liste pour le clavier : wilayas, communes, données, membres, puis « Voir tous les résultats ».
+  const debutCommunes = wilayas.length;
+  const debutDonnees = debutCommunes + communes.length;
   const debutMembres = debutDonnees + resultats.length;
   const nbOptions = debutMembres + membresAffiches.length;
   // Champ vide : « Récemment consultées » (données encore au catalogue, 5 au plus).
@@ -113,8 +120,8 @@ export const RechercheNavbar = ({
   const djazaiFerme = useDjazaiFerme();
   // DjazAI est proposé quand rien ne correspond, ou pour une vraie phrase que la recherche ne sait pas traiter.
   const proposerDjazai = !djazaiFerme && !reponse && catalogue.length > 0 && terme.length >= 3 && (nbOptions === 0 || terme.split(/\s+/).length >= 3);
-  // Ni donnée ni wilaya pour ce terme (catalogue chargé) : noté anonymement pour /admin/analytics.
-  useRechercheSansResultat(terme, catalogue.length > 0 && resultats.length === 0 && wilayas.length === 0 && !reponse);
+  // Ni donnée, ni wilaya, ni commune pour ce terme (catalogue chargé) : noté anonymement pour /admin/analytics.
+  useRechercheSansResultat(terme, catalogue.length > 0 && rienTrouve && communes.length === 0 && !reponse);
 
   const fermer = () => {
     setOuvert(false);
@@ -154,6 +161,15 @@ export const RechercheNavbar = ({
     fermer();
   };
 
+  const ouvrirCommune = (commune: Commune) => {
+    const wilaya = WILAYAS_CONNUES.find((w) => w.code === commune.code);
+    if (!wilaya) return;
+    naviguer(routes.wilayaCommune(identifiantWilaya(wilaya), slugCommune(commune)));
+    setSaisie("");
+    champ.current?.blur();
+    fermer();
+  };
+
   const ouvrirDonnee = (slug: string) => {
     naviguer(routes.donnee(slug, analyse.wilaya?.code));
     setSaisie("");
@@ -178,7 +194,8 @@ export const RechercheNavbar = ({
       setActif((indice) => Math.max(indice - 1, -1));
     } else if (evenement.key === "Enter") {
       evenement.preventDefault();
-      if (actif >= 0 && actif < debutDonnees) ouvrirWilaya(wilayas[actif]);
+      if (actif >= 0 && actif < debutCommunes) ouvrirWilaya(wilayas[actif]);
+      else if (actif >= debutCommunes && actif < debutDonnees) ouvrirCommune(communes[actif - debutCommunes]);
       else if (actif >= debutDonnees && actif < debutMembres) ouvrirDonnee(resultats[actif - debutDonnees].slug);
       else if (actif >= debutMembres && actif < nbOptions) ouvrirMembre(membresAffiches[actif - debutMembres].pseudo);
       else if (actif === nbOptions + 1 && proposerDjazai) demanderDjazai();
@@ -325,9 +342,45 @@ export const RechercheNavbar = ({
                   </ul>
                 </>
               )}
+              {communes.length > 0 && (
+                <>
+                  <TitreGroupe>{t("navbar.groupeCommunes")}</TitreGroupe>
+                  <ul>
+                    {communes.map((commune, position) => {
+                      const indice = debutCommunes + position;
+                      const wilaya = WILAYAS_CONNUES.find((w) => w.code === commune.code);
+                      const nom = wilaya ? nomWilaya(wilaya, langue) : commune.code;
+                      return (
+                        <li key={`${commune.code}-${commune.nom.fr}`} id={`${idListe}-${indice}`} role="option" aria-selected={actif === indice}>
+                          <button
+                            type="button"
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => ouvrirCommune(commune)}
+                            onMouseEnter={() => setActif(indice)}
+                            className={cn("flex w-full items-center gap-3 px-4 py-2.5 text-start", actif === indice && "bg-accent")}
+                          >
+                            <VignetteWilaya code={commune.code} />
+                            <span className="min-w-0 flex-1">
+                              <span className="flex items-center gap-1 text-sm">
+                                <span className="min-w-0 truncate text-muted-foreground">{nom}</span>
+                                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden />
+                                <span className="max-w-[65%] shrink-0 truncate font-medium">{nomCommune(commune, langue)}</span>
+                              </span>
+                              <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                                <MapPin className="h-3 w-3 shrink-0" aria-hidden />
+                                <span className="truncate">{t("navbar.communeDe", { nom, deNom: deNom(nom) })}</span>
+                              </span>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              )}
               {resultats.length > 0 && (
                 <>
-                  {(membresAffiches.length > 0 || wilayas.length > 0) && <TitreGroupe>{t("navbar.groupeDonnees")}</TitreGroupe>}
+                  {(membresAffiches.length > 0 || debutDonnees > 0) && <TitreGroupe>{t("navbar.groupeDonnees")}</TitreGroupe>}
                   <ul>
                     {resultats.map((donnee, position) => (
                       <li key={donnee.slug} id={`${idListe}-${debutDonnees + position}`} role="option" aria-selected={actif === debutDonnees + position}>

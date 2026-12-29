@@ -68,6 +68,8 @@ export const routes = {
   adminDefis: "/admin/challenges",
   /** Page d'une wilaya : identifiant « 16-alger » (voir `identifiantWilaya()`). */
   wilaya: (identifiant: string) => `/wilayas/${encodeURIComponent(identifiant)}`,
+  /** La même page, qui dit que la commune cherchée en fait partie (`?town=nedroma`, voir `src/lib/communes.ts`). */
+  wilayaCommune: (identifiant: string, commune: string) => `/wilayas/${encodeURIComponent(identifiant)}?town=${encodeURIComponent(commune)}`,
   /** Un thème dans une wilaya : « /wilayas/31-oran/pharmacies » (voir `THEMES_WILAYA`). */
   wilayaTheme: (identifiant: string, theme: string) => `/wilayas/${encodeURIComponent(identifiant)}/${encodeURIComponent(theme)}`,
 } as const;

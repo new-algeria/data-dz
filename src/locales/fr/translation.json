@@ -49,7 +49,9 @@
       "mesProjets": "Mes projets",
       "projets": "Projets",
       "donneesIA": "Données IA"
-    }
+    },
+    "groupeCommunes": "Communes",
+    "communeDe": "Commune de la wilaya {{deNom}}"
   },
   "langue": {
     "choisir": "Choisir la langue"
@@ -2168,7 +2170,13 @@
     "rangPopulation_ordinal_one": "{{count}}re / {{total}} la plus peuplée",
     "rangPopulation_ordinal_other": "{{count}}e / {{total}} la plus peuplée",
     "nonRecenses": "Aucun lieu recensé : {{liste}}.",
-    "metaTitreListe": "Les 69 wilayas d'Algérie en chiffres : carte et classement | data-dz"
+    "metaTitreListe": "Les 69 wilayas d'Algérie en chiffres : carte et classement | data-dz",
+    "commune": {
+      "appartient": "{{commune}} fait partie de la wilaya {{deNom}}",
+      "population": "Environ {{valeur}} habitants en {{annee}} (estimation)",
+      "carte": "La voir sur la carte",
+      "pharmacies": "Ses pharmacies"
+    }
   },
   "ia": {
     "libelle": "DjazAI",
