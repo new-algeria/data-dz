@@ -1699,7 +1699,13 @@
       "complet": "{{nombre}} rows displayed.",
       "taille": "This file is too large to preview in the interface.",
       "nonPrisEnCharge": "Preview is not available for this format.",
-      "fichierSansNom": "Unnamed file"
+      "fichierSansNom": "Unnamed file",
+      "banniereTitre": "Preview — unpublished dataset",
+      "retour": "Back to dataset management",
+      "informations": "Dataset information",
+      "publieLe": "Version publication date",
+      "visuel3D": "3D model",
+      "erreurModele3D": "The private 3D model could not be loaded. Check that the 3TZ file and its tileset are available."
     }
   },
   "visuel": {
@@ -3048,9 +3054,6 @@
     "annuler": "Cancel",
     "migrationAbsente": "Reuses are not enabled yet: migration 20261220000059 must be applied.",
     "etapes": {
-      "titre": "Submit your project",
-      "texte": "Your code stays where it is (GitHub, GitLab, Kaggle, Colab…): we only publish a card that links to it.",
-      "compte": "All you need is a free data-dz account.",
       "0": {
         "titre": "Publish your code",
         "texte": "Make your project public, with a README that credits data-dz as the data source."
@@ -3062,7 +3065,10 @@
       "2": {
         "titre": "We review and publish",
         "texte": "The team checks the link and content, then your project shows up here, on the dataset pages and on your profile."
-      }
+      },
+      "titre": "Submit your project",
+      "texte": "Your code stays where it is (GitHub, GitLab, Kaggle, Colab…): we only publish a card that links to it.",
+      "compte": "All you need is a free data-dz account."
     },
     "formulaire": {
       "apercu": "Preview of your card",
@@ -3536,7 +3542,6 @@
     "commentParticiper": "How to take part",
     "laureats": "Winners",
     "etapes": {
-      "titre": "In 4 steps",
       "0": {
         "titre": "Pick your data",
         "texte": "Start from one or more datasets in the catalogue (suggested or not)."
@@ -3552,7 +3557,8 @@
       "3": {
         "titre": "The jury decides",
         "texte": "The data-dz team reviews published projects and names winners and honourable mentions."
-      }
+      },
+      "titre": "In 4 steps"
     },
     "regles": "Rules",
     "recompenses": {

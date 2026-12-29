@@ -11,6 +11,8 @@ export interface Modele3D {
   ville: string;
   url: string;
   taille: number | null;
+  /** En-têtes d’accès pour les modèles privés (aperçu admin). */
+  headers?: Record<string, string>;
 }
 
 /** Point regardé à l'ouverture, direction de la caméra (degrés) et distance (mètres). */

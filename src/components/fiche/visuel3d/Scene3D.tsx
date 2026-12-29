@@ -14,6 +14,7 @@ import {
   ScreenSpaceEventHandler,
   ScreenSpaceEventType,
   Transforms,
+  Resource,
 } from "@cesium/engine";
 import { conditionsCouleur, VUES_VILLES, type Modele3D } from "@/lib/batiments-3d";
 
@@ -185,7 +186,7 @@ const Scene3D = ({ commandes, modele, theme, tourner, reduireAnimations, onPret,
     viser(modele.ville, premiere.current || reduireAnimations ? 0 : 2.5);
     premiere.current = false;
     const telephone = window.matchMedia("(max-width: 767px)").matches;
-    Cesium3DTileset.fromUrl(modele.url, { maximumScreenSpaceError: telephone ? 24 : 14, cacheBytes: telephone ? 128e6 : 384e6, dynamicScreenSpaceError: true })
+    Cesium3DTileset.fromUrl(modele.headers ? new Resource({ url: modele.url, headers: modele.headers }) : modele.url, { maximumScreenSpaceError: telephone ? 24 : 14, cacheBytes: telephone ? 128e6 : 384e6, dynamicScreenSpaceError: true })
       .then((nouveau) => {
         if (annule || scene.isDestroyed()) return nouveau.destroy();
         scene.scene.primitives.add(nouveau);
