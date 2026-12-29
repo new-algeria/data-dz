@@ -44,7 +44,16 @@ export const APERCUS: FichierMarque[] = [
   { id: "apercuBalade", fichier: "apercu-balade.jpg", largeur: 1200, hauteur: 630, fond: "photo" },
 ];
 
-export const FICHIERS_MARQUE: FichierMarque[] = [...LOGOS, ...MASCOTTE, ...APERCUS];
+/** Stories, post et sticker prêts à publier (sources dans scripts/kit-media/). */
+export const RESEAUX: FichierMarque[] = [
+  { id: "storyPharmacies", fichier: "story-pharmacies.jpg", largeur: 1080, hauteur: 1920, fond: "clair" },
+  { id: "storyEtudes", fichier: "story-etudes.jpg", largeur: 1080, hauteur: 1920, fond: "clair" },
+  { id: "storyArabe", fichier: "story-arabe.jpg", largeur: 1080, hauteur: 1920, fond: "clair" },
+  { id: "post", fichier: "post-data-dz.jpg", largeur: 1080, hauteur: 1350, fond: "clair" },
+  { id: "sticker", fichier: "sticker-data-dz.png", largeur: 842, hauteur: 877, fond: "damier" },
+];
+
+export const FICHIERS_MARQUE: FichierMarque[] = [...LOGOS, ...RESEAUX, ...MASCOTTE, ...APERCUS];
 
 export interface VideoMarque {
   /** Clé des textes `marque.fichiers.<id>` (nom et usage). */
