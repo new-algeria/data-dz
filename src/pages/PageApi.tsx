@@ -1,12 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { BookOpen, Braces, ExternalLink, FileJson } from "lucide-react";
-import { AssistantsApi } from "@/components/api/AssistantsApi";
+import { IntegrationsApi } from "@/components/api/IntegrationsApi";
 import { BoutonCopier } from "@/components/api/BoutonCopier";
 import { ChiffresApi } from "@/components/api/ChiffresApi";
 import { EssaiApi } from "@/components/api/EssaiApi";
 import { GalerieApi } from "@/components/api/GalerieApi";
 import { HeroApi } from "@/components/api/HeroApi";
-import { OutilsApi } from "@/components/api/OutilsApi";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
 import { Button } from "@/components/ui/button";
@@ -37,8 +36,7 @@ const PageApi = () => {
         <HeroApi urlDocs={URL_DOCS} />
         <div className="ea-nuit">
           <EssaiApi />
-          <OutilsApi />
-          <AssistantsApi />
+          <IntegrationsApi />
           <ChiffresApi />
         </div>
         <div className="ea-aube" aria-hidden />

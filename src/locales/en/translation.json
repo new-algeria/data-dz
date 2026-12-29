@@ -1839,6 +1839,13 @@
     }
   },
   "pageApi": {
+    "integrations": {
+      "titre": "Bring data-dz into your workflow",
+      "description": "Use data-dz in your analysis tools or ask questions about the data directly from your AI assistant.",
+      "choix": "Choose an integration type",
+      "outils": "Tools & analytics",
+      "assistants": "AI assistants"
+    },
     "titre": "data-dz API",
     "sousTitre": "All the site's data as JSON, ready for your apps, analyses or study projects. Every dataset has its own address.",
     "copierBase": "Copy the API address",
