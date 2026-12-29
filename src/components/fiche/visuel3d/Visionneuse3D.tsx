@@ -14,7 +14,7 @@ import { lazyAvecRechargement } from "@/lib/rechargement";
 import { cn } from "@/lib/utils";
 import type { BatimentChoisi, CommandesScene } from "./Scene3D";
 
-// CesiumJS (plus d'un mégaoctet) n'est téléchargé qu'au clic sur « Explorer en 3D ».
+// CesiumJS (plus d’un mégaoctet) est chargé à la demande ; la prévisualisation admin peut l’ouvrir directement.
 const Scene3D = lazyAvecRechargement(() => import("./Scene3D"));
 
 const BoutonScene = ({ libelle, actif, onClick, children }: { libelle: string; actif?: boolean; onClick: () => void; children: React.ReactNode }) => (
@@ -39,13 +39,13 @@ const GROUPE = "divide-y divide-gray-200 overflow-hidden rounded-xl border borde
  * Villes en 3D : une image de la ville, puis la scène au clic. Tout ce que dit la couleur est aussi dit en texte
  * (légende, carte du bâtiment touché).
  */
-const Visionneuse3D = ({ modeles, source }: { modeles: Modele3D[]; source: string | null }) => {
+const Visionneuse3D = ({ modeles, source, autoStart = false }: { modeles: Modele3D[]; source: string | null; autoStart?: boolean }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const theme = useModeSombre() ? "dark" : "light";
   const reduireAnimations = Boolean(useReducedMotion());
   const [ville, setVille] = useState(modeles[0].ville);
-  const [lancee, setLancee] = useState(false);
+  const [lancee, setLancee] = useState(autoStart);
   const [etat, setEtat] = useState<"chargement" | "pret" | "erreur">("chargement");
   const [tourner, setTourner] = useState(false);
   const [choisi, setChoisi] = useState<BatimentChoisi | null>(null);

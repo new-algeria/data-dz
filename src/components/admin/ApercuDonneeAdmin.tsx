@@ -248,7 +248,7 @@ export const ApercuDonneeAdmin = () => {
                 <h2 className="text-lg font-semibold">{t("adminDonnees.apercuPrive.visuel3D")}</h2>
                 <div className="rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-gray-800 md:p-5">
                   <Suspense fallback={<Skeleton className="h-[420px] w-full rounded-xl" />}>
-                    <Visionneuse3D modeles={modeles.data!} source={active.sources?.nom ?? null} />
+                    <Visionneuse3D modeles={modeles.data!} source={active.sources?.nom ?? null} autoStart />
                   </Suspense>
                 </div>
               </section>
