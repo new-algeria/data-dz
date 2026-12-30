@@ -39,6 +39,9 @@ const couleursStatut: Record<StatutDonnee, string> = {
   archive: "bg-gray-100 text-gray-700 dark:bg-white/10 dark:text-gray-300",
 };
 
+/** Actions d'une donnée : vrais boutons avec leur texte sur téléphone, icônes (texte au survol) à partir de `sm`. */
+const ACTION = "max-sm:h-11 max-sm:w-full max-sm:gap-2 max-sm:border max-sm:border-input max-sm:bg-background";
+
 /** /admin/datasets : créer, modifier, masquer et supprimer les données du catalogue (via l'API). */
 const GestionDonnees = () => {
   const { t } = useTranslation();
@@ -49,6 +52,7 @@ const GestionDonnees = () => {
   const [filtre, setFiltre] = useState<StatutDonnee | typeof TOUS>(TOUS);
   const [edition, setEdition] = useState<{ donnee: DonneeAdmin | null } | null>(null);
   const [aSupprimer, setASupprimer] = useState<DonneeAdmin | null>(null);
+  const [aPublier, setAPublier] = useState<DonneeAdmin | null>(null);
   const [confirmation, setConfirmation] = useState("");
   const [enCours, setEnCours] = useState<string | null>(null);
 
@@ -179,20 +183,20 @@ const GestionDonnees = () => {
                   </p>
                   <p className="text-xs text-muted-foreground">{t("adminDonnees.majLe", { date: formatDate.format(new Date(donnee.mis_a_jour_le)) })}</p>
                 </div>
-                <div className="col-span-2 flex flex-wrap items-center justify-end gap-1 sm:col-auto">
-                  {enCours === donnee.id && <Loader2 className="me-1 h-4 w-4 animate-spin text-muted-foreground" aria-hidden />}
-                  {donnee.statut !== "publie" && (
-                    <Button asChild size="icon" variant="ghost" title={t("adminDonnees.apercuPrive.ouvrir")}>
-                      <Link to={routes.adminDonneeApercu(donnee.slug)} aria-label={t("adminDonnees.apercuPrive.ouvrir")}>
-                        <FileSearch className="h-4 w-4" aria-hidden />
-                      </Link>
-                    </Button>
-                  )}
-                  {donnee.statut === "publie" && (
-                    <Button asChild size="icon" variant="ghost" title={t("adminDonnees.voir")}>
+                <div className="col-span-2 grid grid-cols-2 items-center gap-2 sm:col-auto sm:flex sm:justify-end sm:gap-1">
+                  {enCours === donnee.id && <Loader2 className="me-1 h-4 w-4 animate-spin text-muted-foreground max-sm:hidden" aria-hidden />}
+                  {donnee.statut === "publie" ? (
+                    <Button asChild size="icon" variant="ghost" title={t("adminDonnees.voir")} className={ACTION}>
                       <Link to={routes.donnee(donnee.slug)}>
                         <ExternalLink className="h-4 w-4" aria-hidden />
-                        <span className="sr-only">{t("adminDonnees.voir")}</span>
+                        <span className="sm:sr-only">{t("adminDonnees.voir")}</span>
+                      </Link>
+                    </Button>
+                  ) : (
+                    <Button asChild size="icon" variant="ghost" title={t("adminDonnees.apercuPrive.ouvrir")} className={ACTION}>
+                      <Link to={routes.adminDonneeApercu(donnee.slug)}>
+                        <FileSearch className="h-4 w-4" aria-hidden />
+                        <span className="sm:sr-only">{t("adminDonnees.apercuPrive.bouton")}</span>
                       </Link>
                     </Button>
                   )}
@@ -200,15 +204,17 @@ const GestionDonnees = () => {
                     size="icon"
                     variant="ghost"
                     disabled={enCours === donnee.id}
-                    onClick={() => basculerVisibilite(donnee)}
+                    onClick={() => (donnee.statut === "publie" ? void basculerVisibilite(donnee) : setAPublier(donnee))}
                     title={donnee.statut === "publie" ? t("adminDonnees.masquer") : t("adminDonnees.publier")}
+                    className={ACTION}
                   >
+                    {enCours === donnee.id && <Loader2 className="h-4 w-4 animate-spin sm:hidden" aria-hidden />}
                     {donnee.statut === "publie" ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
-                    <span className="sr-only">{donnee.statut === "publie" ? t("adminDonnees.masquer") : t("adminDonnees.publier")}</span>
+                    <span className="sm:sr-only">{donnee.statut === "publie" ? t("adminDonnees.masquerCourt") : t("adminDonnees.publier")}</span>
                   </Button>
-                  <Button size="icon" variant="ghost" disabled={enCours === donnee.id} onClick={() => setEdition({ donnee })} title={t("adminDonnees.editer")}>
+                  <Button size="icon" variant="ghost" disabled={enCours === donnee.id} onClick={() => setEdition({ donnee })} title={t("adminDonnees.editer")} className={ACTION}>
                     <Pencil className="h-4 w-4" aria-hidden />
-                    <span className="sr-only">{t("adminDonnees.editer")}</span>
+                    <span className="sm:sr-only">{t("adminDonnees.editer")}</span>
                   </Button>
                   <Button
                     size="icon"
@@ -216,10 +222,10 @@ const GestionDonnees = () => {
                     disabled={enCours === donnee.id}
                     onClick={() => setASupprimer(donnee)}
                     title={t("adminDonnees.supprimer")}
-                    className="text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-500/10"
+                    className={cn(ACTION, "text-red-600 hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-500/10")}
                   >
                     <Trash2 className="h-4 w-4" aria-hidden />
-                    <span className="sr-only">{t("adminDonnees.supprimer")}</span>
+                    <span className="sm:sr-only">{t("adminDonnees.supprimer")}</span>
                   </Button>
                 </div>
               </li>
@@ -238,6 +244,21 @@ const GestionDonnees = () => {
           toast.success(t("adminDonnees.enregistree", { slug }));
         }}
       />
+
+      <AlertDialog open={aPublier !== null} onOpenChange={(ouvert) => !ouvert && setAPublier(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("adminDonnees.publierTitre")}</AlertDialogTitle>
+            <AlertDialogDescription>{t("adminDonnees.publierTexte", { titre: aPublier ? texteTraduit(aPublier.titre, langue) : "" })}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("adminDonnees.annuler")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => aPublier && void basculerVisibilite(aPublier)} className="bg-emerald-700 text-white hover:bg-emerald-800">
+              {t("adminDonnees.publier")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog
         open={aSupprimer !== null}

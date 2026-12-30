@@ -1653,7 +1653,10 @@
     "voir": "View page",
     "editer": "Edit",
     "masquer": "Hide (archive)",
+    "masquerCourt": "Hide",
     "publier": "Publish",
+    "publierTitre": "Publish this dataset?",
+    "publierTexte": "“{{titre}}” will be visible to everyone on the site and in the API. You can hide it at any time.",
     "masquee": "“{{titre}}” is hidden from the catalogue.",
     "publiee": "“{{titre}}” is published.",
     "supprimer": "Delete",
@@ -1681,7 +1684,8 @@
       "enSavoirPlus": "About this preview",
       "indication": "This is the page exactly as it will look once published. Only the team can see it. Votes, favourites, comments, sharing and questions to DjazAI will switch on when it is published. Nothing here counts in the statistics.",
       "erreur": "Couldn't load the preview of this dataset.",
-      "retour": "Back to dataset management"
+      "retour": "Back to dataset management",
+      "bouton": "Preview"
     }
   },
   "visuel": {
