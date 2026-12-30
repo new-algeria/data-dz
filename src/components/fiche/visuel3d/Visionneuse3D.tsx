@@ -8,7 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useLangue } from "@/hooks/use-langue";
 import { useModeSombre } from "@/hooks/use-mode-sombre";
 import { usePleinEcran } from "@/hooks/use-plein-ecran";
-import { etagesEstimes, fondMemorise, FONDS_3D, memoriserFond, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
+import { etagesEstimes, fondMemorise, FONDS_3D, MAQUETTES, memoriserFond, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, TEINTES_MAQUETTE, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
 import { formaterNombre } from "@/lib/fichiers";
 import { lazyAvecRechargement } from "@/lib/rechargement";
 import { cn } from "@/lib/utils";
@@ -62,7 +62,7 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
   const modele = modeles.find((element) => element.ville === ville) ?? modeles[0];
   const nomVille = t(`modele3d.villes.${modele.ville}`);
   const nombre = (valeur: number) => formaterNombre(valeur, langue);
-  const teintes = TEINTES_HAUTEUR[theme];
+  const maquette = MAQUETTES.has(modele.ville);
 
   const changerVille = (valeur: string) => {
     if (!valeur || valeur === ville) return;
@@ -71,10 +71,13 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
     setEtat("chargement");
   };
 
-  const classes = [
+  const hauteurs = [
     ...SEUILS_HAUTEUR.map((max, i) => (i === 0 ? t("modele3d.moins", { max }) : t("modele3d.entre", { min: SEUILS_HAUTEUR[i - 1], max }))),
     t("modele3d.plus", { min: SEUILS_HAUTEUR[SEUILS_HAUTEUR.length - 1] }),
   ];
+  const legende = maquette
+    ? (["quartier", "monument", "autour"] as const).map((genre) => ({ libelle: t(`modele3d.maquette.${genre}`), teinte: TEINTES_MAQUETTE[theme][genre] }))
+    : [...hauteurs.map((libelle, i) => ({ libelle, teinte: TEINTES_HAUTEUR[theme][i] })), { libelle: t("modele3d.inconnue"), teinte: TEINTE_INCONNUE[theme] }];
 
   return (
     <div>
@@ -109,7 +112,7 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
             <div className="absolute inset-0 flex items-end justify-center p-6 sm:items-center">
               <Button size="lg" onClick={() => setLancee(true)} className="h-12 gap-2 bg-emerald-700 text-base text-white shadow-xl hover:bg-emerald-800">
                 <Box className="!size-5" aria-hidden />
-                {t("modele3d.explorer", { ville: nomVille })}
+                {maquette ? t("modele3d.explorerCourt") : t("modele3d.explorer", { ville: nomVille })}
               </Button>
             </div>
           ) : etat === "erreur" ? (
@@ -160,7 +163,7 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                 </div>
               </div>
 
-              <ToggleGroup
+              {!maquette && <ToggleGroup
                 type="single"
                 value={fond}
                 onValueChange={(valeur) => valeur && (setFond(valeur as Fond3D), memoriserFond(valeur as Fond3D))}
@@ -172,14 +175,15 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                     {t(`modele3d.fonds.${nom}`)}
                   </ToggleGroupItem>
                 ))}
-              </ToggleGroup>
+              </ToggleGroup>}
 
               <div aria-live="polite">
                 {choisi && (
                   <div className="absolute start-3 top-3 flex max-w-[calc(100%-5.5rem)] items-start gap-3 rounded-xl border border-gray-200 bg-white/95 p-3 pe-9 text-gray-900 shadow-lg dark:border-white/10 dark:bg-gray-900/95 dark:text-white">
                     <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
                     <div className="text-sm">
-                      <p className="text-base font-bold">{choisi.hauteur === null ? t("modele3d.hauteurInconnue") : t("modele3d.hauteur", { hauteur: nombre(Math.round(choisi.hauteur)) })}</p>
+                      {choisi.noms && <p className="text-base font-bold">{choisi.noms[langue]}</p>}
+                      <p className={choisi.noms ? undefined : "text-base font-bold"}>{choisi.hauteur === null ? t("modele3d.hauteurInconnue") : t("modele3d.hauteur", { hauteur: nombre(Math.round(choisi.hauteur)) })}</p>
                       {choisi.hauteur !== null && <p className="text-muted-foreground">{t("modele3d.etages", { count: etagesEstimes(choisi.hauteur) })}</p>}
                       {choisi.surface !== null && <p className="text-muted-foreground">{t("modele3d.surface", { surface: nombre(Math.round(choisi.surface)) })}</p>}
                     </div>
@@ -194,17 +198,13 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-700 dark:text-gray-300">
-          <span className="font-semibold">{t("modele3d.legende")}</span>
-          {classes.map((libelle, i) => (
+          {!maquette && <span className="font-semibold">{t("modele3d.legende")}</span>}
+          {legende.map(({ libelle, teinte }) => (
             <span key={libelle} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span className="h-3 w-3 rounded-sm border border-black/10 dark:border-white/20" style={{ backgroundColor: teintes[i] }} aria-hidden />
+              <span className={cn("h-3 w-3 rounded-sm border dark:border-white/20", maquette ? "border-black/30" : "border-black/10")} style={{ backgroundColor: teinte }} aria-hidden />
               {libelle}
             </span>
           ))}
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-            <span className="h-3 w-3 rounded-sm border border-black/10 dark:border-white/20" style={{ backgroundColor: TEINTE_INCONNUE[theme] }} aria-hidden />
-            {t("modele3d.inconnue")}
-          </span>
         </div>
       </div>
 
@@ -214,10 +214,10 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
           <span className="[@media(pointer:fine)]:hidden">{t("modele3d.aideTactile")}</span>
         </p>
       )}
-      <p className="mt-2 text-xs text-muted-foreground">{t("modele3d.note")}</p>
+      <p className="mt-2 text-xs text-muted-foreground">{t(maquette ? "modele3d.maquette.note" : "modele3d.note")}</p>
       <p className="mt-1 text-xs text-muted-foreground">
         {source && <>{t("visuel.source", { source })} · </>}
-        <a href={CREDITS[fond]} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t(`modele3d.credits.${fond}`)}</a>
+        <a href={CREDITS[maquette ? "carte" : fond]} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t(maquette ? "modele3d.maquette.credit" : `modele3d.credits.${fond}`)}</a>
         {" · "}
         <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">CesiumJS</a>
       </p>

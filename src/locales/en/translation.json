@@ -3730,7 +3730,8 @@
     "villes": {
       "alger": "Algiers",
       "oran": "Oran",
-      "constantine": "Constantine"
+      "constantine": "Constantine",
+      "casbah": "Casbah of Algiers"
     },
     "explorer": "Explore {{ville}} in 3D",
     "explorerCourt": "Explore in 3D",
@@ -3766,6 +3767,13 @@
     "fonds": {
       "satellite": "Satellite",
       "carte": "Map"
+    },
+    "maquette": {
+      "quartier": "Casbah",
+      "monument": "Monuments (tap one to see its name)",
+      "autour": "Surrounding districts",
+      "note": "Simple volumes, without façades or minarets. Heights (2023) and terrain estimated from satellite. Part of the upper Casbah is drawn block by block, not house by house.",
+      "credit": "Buildings: © OpenStreetMap contributors"
     }
   }
 }

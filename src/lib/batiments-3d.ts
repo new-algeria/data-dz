@@ -22,6 +22,8 @@ export interface Vue {
   cap: number;
   inclinaison: number;
   distance: number;
+  /** Altitude du point regardé, pour un modèle posé sur son relief (mètres). */
+  altitude?: number;
 }
 
 /** Vues choisies à la main : le centre historique, là où le bâti est le plus reconnaissable. */
@@ -29,7 +31,14 @@ export const VUES_VILLES: Record<string, Vue> = {
   alger: { lon: 3.0595, lat: 36.7705, cap: 215, inclinaison: -28, distance: 3200 },
   oran: { lon: -0.6405, lat: 35.701, cap: 150, inclinaison: -30, distance: 3000 },
   constantine: { lon: 6.6135, lat: 36.3655, cap: 330, inclinaison: -32, distance: 2600 },
+  casbah: { lon: 3.0598, lat: 36.7857, cap: 235, inclinaison: -34, distance: 1380, altitude: 40 },
 };
+
+/**
+ * Modèles qui portent leur propre sol et leur mer : montrés seuls, comme une maquette sur une table, sans carte dessous.
+ * Leurs bâtiments sont colorés selon ce qu'ils sont (`genre`), pas selon leur hauteur.
+ */
+export const MAQUETTES: ReadonlySet<string> = new Set(["casbah"]);
 
 const PREFIXE = /^modele-3d-/;
 
@@ -103,6 +112,20 @@ export const TEINTES_HAUTEUR = {
 
 /** Bâtiment sans hauteur estimée : gris, jamais une couleur de la légende. */
 export const TEINTE_INCONNUE = { light: "#C9CDD3", dark: "#5B6472" } as const;
+
+/** Propriété `genre` d'une maquette, écrite par le robot (`scripts/casbah/modele.py` de l'API). */
+export const GENRES_MAQUETTE = ["autour", "quartier", "monument", "sol", "mer"] as const;
+export type GenreMaquette = (typeof GENRES_MAQUETTE)[number];
+
+export const TEINTES_MAQUETTE: Record<"light" | "dark", Record<GenreMaquette, string>> = {
+  light: { autour: "#CDC5B8", quartier: "#FDF6E9", monument: "#0F9F77", sol: "#DCC7A2", mer: "#5DB7CB" },
+  dark: { autour: "#6E7480", quartier: "#F3EDE1", monument: "#34D399", sol: "#5A4F40", mer: "#1B5568" },
+};
+
+export function conditionsMaquette(theme: "light" | "dark"): [string, string][] {
+  const teintes = TEINTES_MAQUETTE[theme];
+  return [...GENRES_MAQUETTE.slice(1).map((genre, i): [string, string] => ["${genre} === " + (i + 1), `color('${teintes[genre]}')`]), ["true", `color('${teintes.autour}')`]];
+}
 
 /** Conditions de couleur au format « 3D Tiles Styling ». Une hauteur inconnue vaut `undefined` (valeur « noData » du modèle). */
 export function conditionsCouleur(theme: "light" | "dark"): [string, string][] {

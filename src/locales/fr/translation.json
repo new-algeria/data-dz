@@ -3728,7 +3728,8 @@
     "villes": {
       "alger": "Alger",
       "oran": "Oran",
-      "constantine": "Constantine"
+      "constantine": "Constantine",
+      "casbah": "Casbah d'Alger"
     },
     "explorer": "Explorer {{ville}} en 3D",
     "explorerCourt": "Explorer en 3D",
@@ -3764,6 +3765,13 @@
     "fonds": {
       "satellite": "Satellite",
       "carte": "Carte"
+    },
+    "maquette": {
+      "quartier": "Casbah",
+      "monument": "Monuments (touche-les pour voir leur nom)",
+      "autour": "Quartiers autour",
+      "note": "Volumes simples, sans façades ni minarets. Hauteurs (2023) et relief estimés par satellite. Une partie de la haute Casbah est dessinée par pâtés de maisons.",
+      "credit": "Bâtiments : © contributeurs OpenStreetMap"
     }
   }
 }

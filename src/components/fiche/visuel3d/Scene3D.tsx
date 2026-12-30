@@ -17,13 +17,15 @@ import {
   Transforms,
   UrlTemplateImageryProvider,
 } from "@cesium/engine";
-import { conditionsCouleur, SATELLITE, VUES_VILLES, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
+import { conditionsCouleur, conditionsMaquette, GENRES_MAQUETTE, MAQUETTES, SATELLITE, VUES_VILLES, type Fond3D, type Modele3D, type Vue } from "@/lib/batiments-3d";
 
 export interface BatimentChoisi {
   id: string | null;
   /** `null` : hauteur inconnue. */
   hauteur: number | null;
   surface: number | null;
+  /** Nom d'un monument, par langue ; `null` pour les autres bâtiments. */
+  noms: Record<"fr" | "en" | "ar", string> | null;
 }
 
 export interface CommandesScene {
@@ -78,6 +80,11 @@ async function adresseModele({ url, jeton }: Modele3D): Promise<string | Resourc
   });
 }
 
+const styleDe = (ville: string, theme: "light" | "dark") =>
+  new Cesium3DTileStyle({ color: { conditions: MAQUETTES.has(ville) ? conditionsMaquette(theme) : conditionsCouleur(theme) } });
+
+const pointRegarde = ({ lon, lat, altitude = 0 }: Vue) => Cartesian3.fromDegrees(lon, lat, altitude);
+
 // Le logo par défaut est celui de Cesium ion, un service que le site n'utilise pas. CesiumJS et le fond de carte sont
 // cités en toutes lettres sous la scène (`Visionneuse3D`), lisibles dans les deux thèmes.
 CreditDisplay.cesiumCredit = new Credit("");
@@ -99,7 +106,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     const scene = widget.current;
     if (!scene || scene.isDestroyed()) return;
     const vue = VUES_VILLES[ville];
-    const point = Cartesian3.fromDegrees(vue.lon, vue.lat);
+    const point = pointRegarde(vue);
     enVol.current = true;
     const arrive = () => (enVol.current = false);
     scene.camera.flyToBoundingSphere(new BoundingSphere(point, 1), {
@@ -192,11 +199,17 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     evenements.setInputAction(({ position }: ScreenSpaceEventHandler.PositionedEvent) => {
       const objet = scene.scene.pick(position);
       effacerChoix();
-      if (objet instanceof Cesium3DTileFeature) {
+      const genre = objet instanceof Cesium3DTileFeature ? GENRES_MAQUETTE[objet.getProperty("genre")] : undefined;
+      if (objet instanceof Cesium3DTileFeature && genre !== "sol" && genre !== "mer") {
         choisi.current = objet;
         objet.color = COULEUR_CHOIX;
         const hauteur = Number(objet.getProperty("hauteur"));
-        rappels.current.onChoix({ id: objet.getProperty("id") ?? null, hauteur: hauteur > 0 ? hauteur : null, surface: Number(objet.getProperty("surface")) || null });
+        rappels.current.onChoix({
+          id: objet.getProperty("id") ?? null,
+          hauteur: hauteur > 0 ? hauteur : null,
+          surface: Number(objet.getProperty("surface")) || null,
+          noms: genre === "monument" ? { fr: objet.getProperty("nom_fr"), en: objet.getProperty("nom_en"), ar: objet.getProperty("nom_ar") } : null,
+        });
       } else rappels.current.onChoix(null);
       scene.scene.requestRender();
     }, ScreenSpaceEventType.LEFT_CLICK);
@@ -218,6 +231,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     const scene = widget.current;
     if (!scene) return;
     let annule = false;
+    scene.scene.globe.show = !MAQUETTES.has(modele.ville);
     viser(modele.ville, premiere.current || reduireAnimations ? 0 : 2.5);
     premiere.current = false;
     const telephone = window.matchMedia("(max-width: 767px)").matches;
@@ -227,7 +241,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
         if (annule || scene.isDestroyed()) return nouveau.destroy();
         scene.scene.primitives.add(nouveau);
         tileset.current = nouveau;
-        nouveau.style = new Cesium3DTileStyle({ color: { conditions: conditionsCouleur(document.documentElement.classList.contains("dark") ? "dark" : "light") } });
+        nouveau.style = styleDe(modele.ville, document.documentElement.classList.contains("dark") ? "dark" : "light");
         const pret = nouveau.initialTilesLoaded.addEventListener(() => {
           pret();
           if (!annule) rappels.current.onPret();
@@ -253,9 +267,9 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     Object.assign(couches.current[fond], REGLAGES_FOND[fond][theme]);
     scene.scene.backgroundColor = Color.fromCssColorString(FOND[theme]);
     scene.scene.globe.baseColor = Color.fromCssColorString(FOND[theme]);
-    if (tileset.current) tileset.current.style = new Cesium3DTileStyle({ color: { conditions: conditionsCouleur(theme) } });
+    if (tileset.current) tileset.current.style = styleDe(modele.ville, theme);
     scene.scene.requestRender();
-  }, [theme, fond]);
+  }, [theme, fond, modele.ville]);
 
   // Rotation lente ; arrêtée quand la scène ou l'onglet n'est pas à l'écran.
   useEffect(() => {
@@ -271,7 +285,10 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
       precedent = maintenant;
       if (visible && !document.hidden && !enVol.current) {
         if (!repere) {
-          const centre = scene.camera.pickEllipsoid(new Cartesian2(scene.canvas.clientWidth / 2, scene.canvas.clientHeight / 2));
+          // Une maquette tourne sur elle-même ; une ville, autour du point au centre de l'écran.
+          const centre = MAQUETTES.has(modele.ville)
+            ? pointRegarde(VUES_VILLES[modele.ville])
+            : scene.camera.pickEllipsoid(new Cartesian2(scene.canvas.clientWidth / 2, scene.canvas.clientHeight / 2));
           if (centre) repere = Transforms.eastNorthUpToFixedFrame(centre);
         }
         if (repere) {
