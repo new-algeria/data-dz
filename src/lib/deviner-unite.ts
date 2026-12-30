@@ -54,6 +54,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   livraison: { fr: "points relais", en: "stop-desks", ar: "نقاط استلام" },
   jeunesse: { fr: "établissements", en: "institutions", ar: "مؤسسات" },
   "medicaments-d-algerie": { fr: "médicaments", en: "medicines", ar: "دواء" },
+  "arrets-et-lignes-de-bus-d-alger": { fr: "arrêts de bus", en: "bus stops", ar: "محطة حافلات" },
   "industrie-pharmaceutique": { fr: "fabricants", en: "manufacturers", ar: "مصانع" },
   "gares-routieres": { fr: "gares routières", en: "bus stations", ar: "محطات" },
   emploi: { fr: "agences", en: "agencies", ar: "وكالات" },
