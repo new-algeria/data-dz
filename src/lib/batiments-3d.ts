@@ -1,4 +1,4 @@
-import type { Fichier } from "./types";
+import type { Fichier, Ressource } from "./types";
 
 /**
  * Modèles 3D d'une donnée (3D Tiles, un fichier `.3tz` par ville, lu morceau par morceau à travers l'API).
@@ -47,6 +47,20 @@ export function modeles3D(fichiers: Fichier[], jeton?: Modele3D["jeton"]): Model
     })
     .filter((modele) => modele.ville in VUES_VILLES)
     .sort((a, b) => ordre.indexOf(a.ville) - ordre.indexOf(b.ville));
+}
+
+/** Donnée du catalogue qui porte les modèles. */
+export const SLUG_VILLES_3D = "batiments-3d";
+
+/** Ville montrée sur la page de chaque wilaya qui a son modèle. */
+export const VILLES_PAR_WILAYA: Record<string, string> = { "16": "alger", "25": "constantine", "31": "oran" };
+
+/** Modèle de la ville d'une wilaya, d'après les fichiers du catalogue ; `null` si elle n'en a pas. */
+export function modele3DWilaya(code: string, ressources: Ressource[] | undefined): Modele3D | null {
+  const ville = VILLES_PAR_WILAYA[code];
+  const ressource = ville && ressources?.find(({ nom }) => nom === `modele-3d-${ville}`);
+  const fichier = ressource ? ressource.fichiers.find(({ format, tileset }) => format.toLowerCase() === "3tz" && tileset) : undefined;
+  return ressource && fichier ? { id: ressource.nom, ville, url: fichier.tileset!, taille: fichier.taille_octets } : null;
 }
 
 /** Ce qu'on voit sous les bâtiments ; le premier est celui par défaut. */

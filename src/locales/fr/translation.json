@@ -2160,6 +2160,10 @@
       "titre": "Ce qui fait {{nom}}",
       "source": "Source : {{nom}}"
     },
+    "ville3d": {
+      "texte": "Zoome, tourne autour des immeubles et touche un bâtiment pour voir sa hauteur estimée.",
+      "lien": "Voir les trois villes et télécharger le modèle"
+    },
     "climat": {
       "titre": "Le climat d'ici",
       "graphique": "Mois par mois, de la nuit à l'après-midi",
@@ -3705,6 +3709,7 @@
   },
   "modele3d": {
     "titre": "{{ville}} en 3D",
+    "alt": "Vue en 3D des bâtiments : {{ville}}",
     "choisirVille": "Choisir une ville",
     "villes": {
       "alger": "Alger",
