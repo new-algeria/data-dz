@@ -12,6 +12,7 @@ import { EtatErreur } from "@/components/EtatErreur";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
 import { CarteWilayas } from "@/components/wilayas/CarteWilayas";
 import { ClimatWilaya } from "@/components/wilayas/ClimatWilaya";
+import { VilleEn3D } from "@/components/wilayas/VilleEn3D";
 import { CreditImage, SectionCarrousel, SpecialitesWilaya } from "@/components/wilayas/SpecialitesWilaya";
 import { GaleriePhotosWilaya } from "@/components/wilayas/GaleriePhotosWilaya";
 import { useChiffresWilayas, useContoursWilayas } from "@/hooks/use-wilayas";
@@ -369,6 +370,8 @@ const Contenu = ({
           ))}
         </SectionCarrousel>
       )}
+
+      <VilleEn3D code={code} catalogue={catalogue} />
 
       <ClimatWilaya code={code} nom={nom} />
 

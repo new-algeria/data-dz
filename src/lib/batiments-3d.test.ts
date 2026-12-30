@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { conditionsCouleur, etagesEstimes, FONDS_3D, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VUES_VILLES } from "./batiments-3d";
+import { conditionsCouleur, etagesEstimes, FONDS_3D, modele3DWilaya, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { telechargementsRessource } from "./fiche";
 import type { Fichier, Ressource } from "./types";
@@ -24,6 +24,16 @@ describe("modèles 3D", () => {
     expect(modeles.map((m) => m.ville)).toEqual(["alger", "oran"]);
     expect(modeles[0].url).toBe("https://exemple.dz/alger");
     expect(modeles3D([])).toEqual([]);
+  });
+
+  it("page d'une wilaya : le modèle de sa ville, rien pour les autres ni sans adresse de lecture", () => {
+    const ressource = (nom: string, tileset?: string) => ({ nom, fichiers: [{ format: "3tz", taille_octets: 10, url: "https://exemple.dz/a", tileset }] }) as unknown as Ressource;
+    const ressources = [ressource("modele-3d-alger", "https://exemple.dz/alger"), ressource("modele-3d-oran", "https://exemple.dz/oran"), ressource("modele-3d-constantine")];
+    expect(modele3DWilaya("31", ressources)).toMatchObject({ ville: "oran", url: "https://exemple.dz/oran" });
+    expect(modele3DWilaya("25", ressources)).toBeNull();
+    expect(modele3DWilaya("09", ressources)).toBeNull();
+    expect(modele3DWilaya("16", undefined)).toBeNull();
+    expect(Object.values(VILLES_PAR_WILAYA).sort()).toEqual(Object.keys(VUES_VILLES).sort());
   });
 
   it("donnée non publiée : la session est jointe à chaque modèle", () => {

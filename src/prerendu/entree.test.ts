@@ -54,6 +54,31 @@ it("la fiche contient ses textes et sa documentation", async () => {
   expect(html).toContain("Documentation lisible");
 });
 
+it("la page d'Alger contient sa ville en 3D (titre, image, lien) dans les trois langues, jamais la scène ; rien sans la donnée", async () => {
+  const chiffres = { complet: true, donnees: [], wilayas: [] };
+  const villes = {
+    ...donnee,
+    slug: "batiments-3d",
+    ressources: [{ nom: "modele-3d-alger", fichiers: [{ format: "3tz", taille_octets: 1, url: "https://api.test/a", tileset: "https://api.test/tileset.json" }] }],
+  } as unknown as ResumeDonnee;
+  clientRequetes.setQueryData(["chiffres-wilayas"], chiffres);
+  clientRequetes.setQueryData(["catalogue", "", null], [donnee, villes]);
+  for (const langue of ["fr", "en", "ar"] as const) {
+    await changerLangue(langue);
+    const { html, erreurs } = await rendre("/wilayas/16-alger", langue);
+    expect(erreurs).toEqual([]);
+    expect(html.indexOf('id="titre-3d"')).toBeGreaterThan(0);
+    expect(html.indexOf('id="titre-3d"')).toBeLessThan(html.indexOf('id="titre-climat"'));
+    expect(html).toContain("/modeles-3d/alger-clair.webp");
+    expect(html).toContain("/datasets/batiments-3d");
+    expect(html).not.toContain("tileset.json");
+    expect((await rendre("/wilayas/09-blida", langue)).html).not.toContain('id="titre-3d"');
+  }
+  clientRequetes.setQueryData(["catalogue", "", null], [donnee]);
+  expect((await rendre("/wilayas/16-alger", "ar")).html).not.toContain('id="titre-3d"');
+  clientRequetes.removeQueries({ queryKey: ["chiffres-wilayas"] });
+});
+
 it("aucun caractère nul ni lettre coupée, même quand un accent tombe au bord du tampon de React", async () => {
   await changerLangue("ar");
   // Un décalage d'un octet à chaque essai : l'un d'eux tombe forcément au milieu d'une lettre.

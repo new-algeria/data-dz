@@ -39,9 +39,9 @@ const GROUPE = "divide-y divide-gray-200 overflow-hidden rounded-xl border borde
 
 /**
  * Villes en 3D : une image de la ville, puis la scène au clic. Tout ce que dit la couleur est aussi dit en texte
- * (légende, carte du bâtiment touché).
+ * (légende, carte du bâtiment touché). `sansTitre` : la page a déjà son titre au-dessus (page d'une wilaya).
  */
-const Visionneuse3D = ({ modeles, source }: { modeles: Modele3D[]; source: string | null }) => {
+const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele3D[]; source: string | null; sansTitre?: boolean }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const theme = useModeSombre() ? "dark" : "light";
@@ -79,8 +79,8 @@ const Visionneuse3D = ({ modeles, source }: { modeles: Modele3D[]; source: strin
   return (
     <div>
       <div className={cn(pleinEcran && "fixed inset-x-0 z-[80] flex flex-col bg-white p-3 dark:bg-gray-900")} style={pleinEcran ? (zone ?? { top: 0, height: "100dvh" }) : undefined}>
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-gray-900 max-sm:sr-only dark:text-white">{t("modele3d.titre", { ville: nomVille })}</h2>
+        <div className={cn("flex items-center justify-between gap-3", (!sansTitre || modeles.length > 1) && "mb-3")}>
+          {!sansTitre && <h2 className="text-lg font-bold text-gray-900 max-sm:sr-only dark:text-white">{t("modele3d.titre", { ville: nomVille })}</h2>}
           {modeles.length > 1 && (
             <ToggleGroup type="single" value={modele.ville} onValueChange={changerVille} className="rounded-lg bg-muted p-1 max-sm:w-full" aria-label={t("modele3d.choisirVille")}>
               {modeles.map((element) => (
@@ -98,7 +98,7 @@ const Visionneuse3D = ({ modeles, source }: { modeles: Modele3D[]; source: strin
             <img
               key={`${modele.ville}-${mode}`}
               src={`/modeles-3d/${modele.ville}-${mode === "dark" ? "sombre" : "clair"}.webp`}
-              alt=""
+              alt={t("modele3d.alt", { ville: nomVille })}
               loading="lazy"
               decoding="async"
               className={cn("absolute inset-0 h-full w-full object-cover", mode === "dark" ? "hidden dark:block" : "dark:hidden", etat === "pret" && lancee && "invisible")}

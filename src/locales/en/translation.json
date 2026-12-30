@@ -2168,6 +2168,10 @@
       "titre": "What makes {{nom}} special",
       "source": "Source: {{nom}}"
     },
+    "ville3d": {
+      "texte": "Zoom in, turn around the buildings and tap one to see its estimated height.",
+      "lien": "See all three cities and download the model"
+    },
     "climat": {
       "titre": "The climate here",
       "graphique": "Month by month, from night to afternoon",
@@ -3711,6 +3715,7 @@
   },
   "modele3d": {
     "titre": "{{ville}} in 3D",
+    "alt": "3D view of the buildings: {{ville}}",
     "choisirVille": "Choose a city",
     "villes": {
       "alger": "Algiers",
