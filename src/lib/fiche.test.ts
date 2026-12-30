@@ -54,7 +54,7 @@ describe("fraicheurCourte", () => {
 });
 
 describe("sectionsFiche", () => {
-  const base = { visuel: "carte" as const, restreinte: false, calendrierICS: false, documentation: true, nbFichiers: 2 };
+  const base = { visuel: "carte" as const, restreinte: false, sansTableau: false, documentation: true, nbFichiers: 2 };
   it("suit l'ordre de la page", () => {
     expect(sectionsFiche(base).map((s) => s.cle)).toEqual(["carte", "apercu", "fichiers", "commentaires"]);
   });
@@ -62,8 +62,8 @@ describe("sectionsFiche", () => {
     expect(sectionsFiche({ ...base, restreinte: true }).map((s) => s.cle)).toEqual(["colonnes", "commentaires"]);
   });
   it("calendrier ICS : documentation à la place des onglets, sans visuel détecté", () => {
-    expect(sectionsFiche({ ...base, visuel: null, calendrierICS: true }).map((s) => s.id)).toEqual(["documentation", "files", "comments"]);
-    expect(sectionsFiche({ ...base, visuel: "graphique", calendrierICS: true, documentation: false, nbFichiers: 0 }).map((s) => s.cle)).toEqual(["graphique", "commentaires"]);
+    expect(sectionsFiche({ ...base, visuel: null, sansTableau: true }).map((s) => s.id)).toEqual(["documentation", "files", "comments"]);
+    expect(sectionsFiche({ ...base, visuel: "graphique", sansTableau: true, documentation: false, nbFichiers: 0 }).map((s) => s.cle)).toEqual(["graphique", "commentaires"]);
   });
 });
 

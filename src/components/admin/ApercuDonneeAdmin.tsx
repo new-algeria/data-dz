@@ -79,11 +79,12 @@ const FichierApercu = ({
   langue: string;
 }) => {
   const { t } = useTranslation();
-  const [ouvert, setOuvert] = useState(principal);
   const format = fichier.format.toLowerCase();
   const nom = fichier.nom ?? "";
   const supporte = aUnApercu(format) && Boolean(nom);
-  const tropLourd = format !== "csv" && (fichier.taille_octets ?? 0) > TAILLE_MAX_APERCU_JSON;
+  // Un modèle 3D est déjà montré plus haut.
+  const [ouvert, setOuvert] = useState(principal && format !== "3tz");
+  const tropLourd = supporte && format !== "csv" && (fichier.taille_octets ?? 0) > TAILLE_MAX_APERCU_JSON;
   const requete = useQuery({
     queryKey: ["admin", "donnees", "apercu-fichier", slug, nom, format],
     queryFn: async () => analyserReponseApercu(await chargerFichierAdmin(slug, nom, format), format),
@@ -164,7 +165,8 @@ export const ApercuDonneeAdmin = () => {
     retry: false,
   });
 
-  if (detail.data?.statut === "publie") return <Navigate to={routes.adminDonnees} replace />;
+  // Publiée entre-temps : sa vraie fiche vaut mieux qu'un aperçu.
+  if (detail.data?.statut === "publie") return <Navigate to={routes.donnee(detail.data.slug)} replace />;
 
   const active = detail.data;
   const titre = active ? texteTraduit(active.titre, langue) || active.slug : t("adminDonnees.apercuPrive.titre");

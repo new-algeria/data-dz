@@ -11,8 +11,8 @@ export interface Modele3D {
   ville: string;
   url: string;
   taille: number | null;
-  /** En-têtes d’accès pour les modèles privés (aperçu admin). */
-  headers?: Record<string, string>;
+  /** Modèle privé (aperçu admin) : jeton de session à joindre à chaque tuile, relu quand il expire. */
+  jeton?: () => Promise<string>;
 }
 
 /** Point regardé à l'ouverture, direction de la caméra (degrés) et distance (mètres). */
@@ -33,17 +33,51 @@ export const VUES_VILLES: Record<string, Vue> = {
 
 const PREFIXE = /^modele-3d-/;
 
-/** Un modèle n'est montrable que si l'API donne son adresse de lecture (`tileset`) et que sa ville a une vue. */
-export function modeles3D(fichiers: Fichier[]): Modele3D[] {
+/** Modèles dont la ville a une vue, dans l'ordre des vues ; la ville est dans le nom du fichier. */
+export function modelesParVille(modeles: Omit<Modele3D, "ville">[]): Modele3D[] {
   const ordre = Object.keys(VUES_VILLES);
-  return fichiers
-    .filter((fichier) => fichier.format.toLowerCase() === "3tz" && fichier.tileset)
-    .map((fichier) => {
-      const id = fichier.nom ?? fichier.id;
-      return { id, ville: id.replace(PREFIXE, ""), url: fichier.tileset!, taille: fichier.taille_octets };
-    })
+  return modeles
+    .map((modele) => ({ ...modele, ville: modele.id.replace(PREFIXE, "") }))
     .filter((modele) => modele.ville in VUES_VILLES)
     .sort((a, b) => ordre.indexOf(a.ville) - ordre.indexOf(b.ville));
+}
+
+/** Un modèle n'est montrable que si l'API donne son adresse de lecture (`tileset`) et que sa ville a une vue. */
+export function modeles3D(fichiers: Fichier[]): Modele3D[] {
+  return modelesParVille(
+    fichiers
+      .filter((fichier) => fichier.format.toLowerCase() === "3tz" && fichier.tileset)
+      .map((fichier) => ({ id: fichier.nom ?? fichier.id, url: fichier.tileset!, taille: fichier.taille_octets }))
+  );
+}
+
+/** Ce qu'on voit sous les bâtiments. */
+export const FONDS_3D = ["satellite", "carte"] as const;
+export type Fond3D = (typeof FONDS_3D)[number];
+
+/**
+ * Sentinel-2 cloudless 2016 d'EOX, sous CC BY 4.0 : la seule année à la fois libre et complète sur l'Algérie (2018 et
+ * après : usage non commercial). Un pixel fait 10 m : au-delà du niveau 14, l'image est seulement agrandie.
+ */
+export const SATELLITE = { url: "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", niveauMax: 14 };
+
+const CLE_FOND = "data-dz:modele-3d:fond:v1";
+
+/** Dernier fond choisi dans ce navigateur ; satellite par défaut. */
+export function fondMemorise(): Fond3D {
+  try {
+    return window.localStorage.getItem(CLE_FOND) === "carte" ? "carte" : "satellite";
+  } catch {
+    return "satellite";
+  }
+}
+
+export function memoriserFond(fond: Fond3D): void {
+  try {
+    window.localStorage.setItem(CLE_FOND, fond);
+  } catch {
+    // Stockage bloqué : le choix vaut pour cette visite.
+  }
 }
 
 /** Bornes hautes des classes de hauteur, en mètres : environ 1, 2, 4, 6 et 10 étages, puis au-delà. */

@@ -75,7 +75,7 @@
     { "src": "/(login|signup|forgot-password|reset-password|auth/callback|profile|favorites|submit|my-reuses|reuses/submit)", "dest": "/index.html" },
     { "src": "/my-submissions(/[^/]+)?", "dest": "/index.html" },
     { "src": "/moderation(/(datasets|reuses(/[^/]+)?|submissions/[^/]+))?", "dest": "/index.html" },
-    { "src": "/admin/(users|roles|datasets|sync|analytics|activity|schools|challenges)", "dest": "/index.html" },
+    { "src": "/admin/(users|roles|datasets(/[^/]+/preview)?|sync|analytics|activity|schools|challenges)", "dest": "/index.html" },
     { "src": "/(profil|connexion|inscription|mot-de-passe-oublie|nouveau-mot-de-passe|auth/retour|mes-propositions(/[^/]+)?|moderation/propositions/[^/]+)", "dest": "/index.html" },
     { "src": "/(.*)", "status": 404, "dest": "/index.html" }
   ]

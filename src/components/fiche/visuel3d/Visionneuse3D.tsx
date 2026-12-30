@@ -1,4 +1,4 @@
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "framer-motion";
 import { Box, Building2, Home, Loader2, Maximize2, Minimize2, Minus, Pause, Plus, RotateCw, X } from "lucide-react";
@@ -8,13 +8,13 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useLangue } from "@/hooks/use-langue";
 import { useModeSombre } from "@/hooks/use-mode-sombre";
 import { usePleinEcran } from "@/hooks/use-plein-ecran";
-import { etagesEstimes, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, type Modele3D } from "@/lib/batiments-3d";
+import { etagesEstimes, fondMemorise, FONDS_3D, memoriserFond, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
 import { formaterNombre } from "@/lib/fichiers";
 import { lazyAvecRechargement } from "@/lib/rechargement";
 import { cn } from "@/lib/utils";
 import type { BatimentChoisi, CommandesScene } from "./Scene3D";
 
-// CesiumJS (plus d’un mégaoctet) est chargé à la demande ; la prévisualisation admin peut l’ouvrir directement.
+// CesiumJS (plus d'un mégaoctet) n'est chargé qu'au clic sur « Explorer en 3D », ou tout de suite dans l'aperçu admin (`autoStart`).
 const Scene3D = lazyAvecRechargement(() => import("./Scene3D"));
 
 const BoutonScene = ({ libelle, actif, onClick, children }: { libelle: string; actif?: boolean; onClick: () => void; children: React.ReactNode }) => (
@@ -33,6 +33,8 @@ const BoutonScene = ({ libelle, actif, onClick, children }: { libelle: string; a
   </button>
 );
 
+const CREDITS: Record<Fond3D, string> = { satellite: "https://cloudless.eox.at", carte: "https://www.openstreetmap.org/copyright" };
+
 const GROUPE = "divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-white/95 text-gray-800 shadow-md dark:divide-white/10 dark:border-white/10 dark:bg-gray-900/90 dark:text-gray-100";
 
 /**
@@ -47,6 +49,9 @@ const Visionneuse3D = ({ modeles, source, autoStart = false }: { modeles: Modele
   const [ville, setVille] = useState(modeles[0].ville);
   const [lancee, setLancee] = useState(autoStart);
   const [etat, setEtat] = useState<"chargement" | "pret" | "erreur">("chargement");
+  const [fond, setFond] = useState<Fond3D>("satellite");
+  // Lu après l'affichage : la page peut avoir été préparée sans navigateur.
+  useEffect(() => setFond(fondMemorise()), []);
   const [tourner, setTourner] = useState(false);
   const [choisi, setChoisi] = useState<BatimentChoisi | null>(null);
   const [pleinEcran, setPleinEcran] = useState(false);
@@ -120,10 +125,12 @@ const Visionneuse3D = ({ modeles, source, autoStart = false }: { modeles: Modele
                     commandes={commandes}
                     modele={modele}
                     theme={theme}
+                    fond={fond}
                     tourner={tourner}
                     reduireAnimations={reduireAnimations}
                     onPret={() => setEtat("pret")}
                     onErreur={() => setEtat("erreur")}
+                    onSatelliteAbsent={() => setFond("carte")}
                     onChoix={setChoisi}
                     onGeste={() => setTourner(false)}
                   />
@@ -152,6 +159,20 @@ const Visionneuse3D = ({ modeles, source, autoStart = false }: { modeles: Modele
                   </BoutonScene>
                 </div>
               </div>
+
+              <ToggleGroup
+                type="single"
+                value={fond}
+                onValueChange={(valeur) => valeur && (setFond(valeur as Fond3D), memoriserFond(valeur as Fond3D))}
+                className="absolute bottom-3 start-3 gap-0.5 rounded-xl border border-gray-200 bg-white/95 p-1 shadow-md dark:border-white/10 dark:bg-gray-900/90"
+                aria-label={t("modele3d.fond")}
+              >
+                {FONDS_3D.map((nom) => (
+                  <ToggleGroupItem key={nom} value={nom} size="sm" className="px-3 text-gray-800 data-[state=on]:bg-emerald-700 data-[state=on]:text-white dark:text-gray-100">
+                    {t(`modele3d.fonds.${nom}`)}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
 
               <div aria-live="polite">
                 {choisi && (
@@ -196,7 +217,7 @@ const Visionneuse3D = ({ modeles, source, autoStart = false }: { modeles: Modele
       <p className="mt-2 text-xs text-muted-foreground">{t("modele3d.note")}</p>
       <p className="mt-1 text-xs text-muted-foreground">
         {source && <>{t("visuel.source", { source })} · </>}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t("modele3d.credits")}</a>
+        <a href={CREDITS[fond]} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t(`modele3d.credits.${fond}`)}</a>
         {" · "}
         <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">CesiumJS</a>
       </p>
