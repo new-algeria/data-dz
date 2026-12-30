@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { conditionsCouleur, etagesEstimes, FONDS_3D, modele3DWilaya, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
+import { conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { ressourceATelecharger, telechargementsRessource } from "./fiche";
 import { PRIX_AILLEURS, prixAilleurs } from "./prix-ailleurs";
@@ -34,7 +34,7 @@ describe("modèles 3D", () => {
     expect(modele3DWilaya("25", ressources)).toBeNull();
     expect(modele3DWilaya("09", ressources)).toBeNull();
     expect(modele3DWilaya("16", undefined)).toBeNull();
-    expect(Object.values(VILLES_PAR_WILAYA).sort()).toEqual(Object.keys(VUES_VILLES).sort());
+    expect(Object.values(VILLES_PAR_WILAYA).sort()).toEqual(Object.keys(VUES_VILLES).filter((ville) => !MAQUETTES.has(ville)).sort());
   });
 
   it("donnée non publiée : la session est jointe à chaque modèle", () => {
@@ -66,6 +66,19 @@ describe("modèles 3D", () => {
       expect(conditions[0][0]).toBe("${hauteur} === undefined");
       expect(conditions[conditions.length - 1][0]).toBe("true");
       expect(new Set(conditions.map(([, couleur]) => couleur)).size).toBe(conditions.length);
+    }
+  });
+
+  it("maquette : une couleur par genre, et ses textes dans les trois langues", () => {
+    for (const theme of ["light", "dark"] as const) {
+      const conditions = conditionsMaquette(theme);
+      expect(conditions.map(([condition]) => condition)).toEqual(["${genre} === 1", "${genre} === 2", "${genre} === 3", "${genre} === 4", "true"]);
+      expect(new Set(conditions.map(([, couleur]) => couleur)).size).toBe(GENRES_MAQUETTE.length);
+    }
+    for (const ville of MAQUETTES) expect(VUES_VILLES[ville].altitude).toBeGreaterThan(0);
+    for (const { modele3d } of [fr, en, ar]) {
+      expect(Object.values(modele3d.maquette).every(Boolean)).toBe(true);
+      expect(modele3d.maquette.credit).toContain("OpenStreetMap");
     }
   });
 
