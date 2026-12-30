@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useEcoleMembre } from "@/hooks/use-ecole-membre";
+import { usePropositionsAFeter } from "@/hooks/use-propositions-a-feter";
 import { useEtablissements } from "@/hooks/use-reutilisations";
 import { LOGO_DJAZAI } from "@/lib/sections";
-import { cleBienvenue, estNouveauCompte } from "@/lib/bienvenue";
+import { accueilEnAttente } from "@/lib/bienvenue";
 import {
   ecoleADemander,
   enregistrerEcole,
@@ -19,16 +20,6 @@ import {
   pageAccueillePourEcole,
   PARAMETRE_DECLARER_ECOLE,
   rechercheSansDeclarer, QUESTIONS_DJAZAI, QUESTIONS_DJAZAI_ECOLE, saisieDepuis, valeursEcole, type SaisieEcole } from "@/lib/ecole-membre";
-
-/** L'accueil d'un nouveau compte n'est pas encore passé dans ce navigateur : il a la priorité. */
-function accueilEnAttente(utilisateur: { id: string; created_at: string }): boolean {
-  if (!estNouveauCompte(utilisateur)) return false;
-  try {
-    return window.localStorage.getItem(cleBienvenue(utilisateur.id)) === null;
-  } catch {
-    return false;
-  }
-}
 
 /**
  * « Tu fais des études ? » : une seule fois, au premier retour d'un autre jour que l'inscription, si l'école n'est pas
@@ -54,7 +45,10 @@ export const InvitationEcole = () => {
     if (uid && attente) decide.current = uid;
   }, [uid, attente]);
 
-  const demande = useQuery({ queryKey: ["ecole-a-demander", uid], queryFn: ecoleADemander, enabled: pageOk, staleTime: Infinity, retry: false });
+  // Une proposition vient d'être mise en ligne : le remerciement passe d'abord, l'école attend une autre visite.
+  const aFeter = usePropositionsAFeter(uid, pageOk);
+  const rienAFeter = aFeter.isError || aFeter.data?.length === 0;
+  const demande = useQuery({ queryKey: ["ecole-a-demander", uid], queryFn: ecoleADemander, enabled: pageOk && rienAFeter, staleTime: Infinity, retry: false });
   const etablissements = useEtablissements();
 
   // Rouverte à la demande (lien du rappel de la cloche) : le paramètre est retiré de l'adresse.
@@ -74,13 +68,13 @@ export const InvitationEcole = () => {
   }, [aLaDemande, ecoleActuelle.data]);
 
   useEffect(() => {
-    if (!uid || !pageOk || demande.data === undefined) return;
+    if (!uid || !pageOk || !rienAFeter || demande.data === undefined) return;
     decide.current = uid;
     if (!demande.data) return;
     setOuvert(true);
     clientRequetes.setQueryData(["ecole-a-demander", uid], false);
     void noterEcoleVue().catch(() => undefined);
-  }, [uid, pageOk, demande.data, clientRequetes]);
+  }, [uid, pageOk, rienAFeter, demande.data, clientRequetes]);
 
   const valeurs = valeursEcole(saisie);
   const valider = async () => {

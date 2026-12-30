@@ -22,6 +22,16 @@ export function estNouveauCompte(utilisateur: Pick<User, "created_at">, maintena
   return !Number.isNaN(creation) && maintenant - creation >= 0 && maintenant - creation <= DELAI_NOUVEAU_COMPTE_MS;
 }
 
+/** L'accueil d'un nouveau compte n'est pas encore passé dans ce navigateur : il a la priorité sur les autres fenêtres. */
+export function accueilEnAttente(utilisateur: Pick<User, "id" | "created_at">): boolean {
+  if (!estNouveauCompte(utilisateur)) return false;
+  try {
+    return window.localStorage.getItem(cleBienvenue(utilisateur.id)) === null;
+  } catch {
+    return false;
+  }
+}
+
 /** Pages où l'on attend la fin de la connexion : l'accueil vient sur la page suivante. */
 const PAGES_AUTHENTIFICATION: string[] = [
   routes.connexion,

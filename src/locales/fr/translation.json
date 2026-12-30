@@ -2625,6 +2625,15 @@
     "message": "Bienvenue {{prenom}} ! 🎉",
     "messageSansPrenom": "Bienvenue sur data-dz ! 🎉"
   },
+  "propositionEnLigne": {
+    "surtitre": "Ta donnée est en ligne",
+    "surtitrePluriel": "Tes données sont en ligne",
+    "titre": "Merci",
+    "texte": "Ta proposition a été validée. Toute l'Algérie peut maintenant s'en servir, et c'est grâce à toi.",
+    "textePluriel": "Tes propositions ont été validées. Toute l'Algérie peut maintenant s'en servir, et c'est grâce à toi.",
+    "bouton": "Voir ma donnée →",
+    "fermer": "Fermer"
+  },
   "carteCommunes": {
     "note": "Valeurs estimées. Survole ou touche une commune pour voir son chiffre.",
     "mesures": {
