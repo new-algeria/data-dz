@@ -11,12 +11,13 @@ import {
   EasingFunction,
   ImageryLayer,
   OpenStreetMapImageryProvider,
+  Resource,
   ScreenSpaceEventHandler,
   ScreenSpaceEventType,
   Transforms,
-  Resource,
+  UrlTemplateImageryProvider,
 } from "@cesium/engine";
-import { conditionsCouleur, VUES_VILLES, type Modele3D } from "@/lib/batiments-3d";
+import { conditionsCouleur, SATELLITE, VUES_VILLES, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
 
 export interface BatimentChoisi {
   id: string | null;
@@ -36,11 +37,14 @@ interface Scene3DProps {
   commandes: MutableRefObject<CommandesScene | null>;
   modele: Modele3D;
   theme: "light" | "dark";
+  fond: Fond3D;
   /** La caméra tourne lentement autour du point regardé. */
   tourner: boolean;
   reduireAnimations: boolean;
   onPret: () => void;
   onErreur: () => void;
+  /** Aucune image satellite reçue : la visionneuse revient à la carte. */
+  onSatelliteAbsent: () => void;
   onChoix: (batiment: BatimentChoisi | null) => void;
   /** Le visiteur prend la main : la rotation s'arrête. */
   onGeste: () => void;
@@ -50,20 +54,44 @@ const FOND = { light: "#E8EDF2", dark: "#0B1220" } as const;
 const VITESSE_ROTATION = CesiumMath.toRadians(3);
 const COULEUR_CHOIX = Color.fromCssColorString("#F59E0B");
 
+/** Réglages de chaque fond : il reste derrière les bâtiments, clair le jour et sombre la nuit. */
+const REGLAGES_FOND = {
+  carte: { light: { saturation: 0.15, brightness: 1.05, contrast: 0.85 }, dark: { saturation: 0, brightness: 0.22, contrast: 1.25 } },
+  satellite: { light: { saturation: 0.9, brightness: 1.05, contrast: 1 }, dark: { saturation: 0.7, brightness: 0.5, contrast: 1 } },
+} as const;
+/** Tuiles satellite en échec, sans aucune réussite, avant de revenir à la carte. */
+const ECHECS_SATELLITE = 4;
+
+/** Adresse du modèle ; privé, il porte la session, que CesiumJS recopie sur chaque tuile et que l'on renouvelle sur un 401. */
+async function adresseModele({ url, jeton }: Modele3D): Promise<string | Resource> {
+  if (!jeton) return url;
+  const entetes = async () => ({ Authorization: `Bearer ${await jeton()}` });
+  return new Resource({
+    url,
+    headers: await entetes(),
+    retryAttempts: 1,
+    retryCallback: async (tuile, erreur) => {
+      if (!tuile || (erreur as { statusCode?: number } | undefined)?.statusCode !== 401) return false;
+      tuile.headers = await entetes();
+      return true;
+    },
+  });
+}
+
 // Le logo par défaut est celui de Cesium ion, un service que le site n'utilise pas. CesiumJS et le fond de carte sont
 // cités en toutes lettres sous la scène (`Visionneuse3D`), lisibles dans les deux thèmes.
 CreditDisplay.cesiumCredit = new Credit("");
 
-/** Scène CesiumJS : fond de carte discret et bâtiments colorés selon leur hauteur. Chargée à la demande. */
-const Scene3D = ({ commandes, modele, theme, tourner, reduireAnimations, onPret, onErreur, onChoix, onGeste }: Scene3DProps) => {
+/** Scène CesiumJS : vue satellite ou carte, et bâtiments colorés selon leur hauteur. Chargée à la demande. */
+const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, onPret, onErreur, onSatelliteAbsent, onChoix, onGeste }: Scene3DProps) => {
   const conteneur = useRef<HTMLDivElement>(null);
   const widget = useRef<CesiumWidget | null>(null);
-  const fond = useRef<ImageryLayer | null>(null);
+  const couches = useRef<Record<Fond3D, ImageryLayer> | null>(null);
   const tileset = useRef<Cesium3DTileset | null>(null);
   const choisi = useRef<Cesium3DTileFeature | null>(null);
   // Les fonctions du parent changent à chaque rendu : la scène, elle, ne doit pas être recréée.
-  const rappels = useRef({ onPret, onErreur, onChoix, onGeste });
-  rappels.current = { onPret, onErreur, onChoix, onGeste };
+  const rappels = useRef({ onPret, onErreur, onSatelliteAbsent, onChoix, onGeste });
+  rappels.current = { onPret, onErreur, onSatelliteAbsent, onChoix, onGeste };
   const premiere = useRef(true);
   const enVol = useRef(false);
 
@@ -118,9 +146,15 @@ const Scene3D = ({ commandes, modele, theme, tourner, reduireAnimations, onPret,
     if (!conteneur.current) return;
     let scene: CesiumWidget;
     try {
-      const couche = new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 }));
+      const satellite = new UrlTemplateImageryProvider({ url: SATELLITE.url, maximumLevel: SATELLITE.niveauMax });
+      let echecs = 0;
+      satellite.errorEvent.addEventListener(() => {
+        if (++echecs === ECHECS_SATELLITE) rappels.current.onSatelliteAbsent();
+      });
+      // Une couche masquée ne télécharge rien.
+      const carte = new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 }), { show: false });
       scene = new CesiumWidget(conteneur.current, {
-        baseLayer: couche,
+        baseLayer: carte,
         skyBox: false,
         skyAtmosphere: false,
         creditContainer: document.createElement("div"),
@@ -129,7 +163,8 @@ const Scene3D = ({ commandes, modele, theme, tourner, reduireAnimations, onPret,
         msaaSamples: 4,
         showRenderLoopErrors: false,
       });
-      fond.current = couche;
+      couches.current = { carte, satellite: scene.scene.imageryLayers.addImageryProvider(satellite) };
+      couches.current.satellite.show = false;
     } catch {
       rappels.current.onErreur(); // WebGL 2 absent ou bloqué
       return;
@@ -186,7 +221,8 @@ const Scene3D = ({ commandes, modele, theme, tourner, reduireAnimations, onPret,
     viser(modele.ville, premiere.current || reduireAnimations ? 0 : 2.5);
     premiere.current = false;
     const telephone = window.matchMedia("(max-width: 767px)").matches;
-    Cesium3DTileset.fromUrl(modele.headers ? new Resource({ url: modele.url, headers: modele.headers }) : modele.url, { maximumScreenSpaceError: telephone ? 24 : 14, cacheBytes: telephone ? 128e6 : 384e6, dynamicScreenSpaceError: true })
+    adresseModele(modele)
+      .then((adresse) => Cesium3DTileset.fromUrl(adresse, { maximumScreenSpaceError: telephone ? 24 : 14, cacheBytes: telephone ? 128e6 : 384e6, dynamicScreenSpaceError: true }))
       .then((nouveau) => {
         if (annule || scene.isDestroyed()) return nouveau.destroy();
         scene.scene.primitives.add(nouveau);
@@ -205,23 +241,21 @@ const Scene3D = ({ commandes, modele, theme, tourner, reduireAnimations, onPret,
       if (tileset.current && !scene.isDestroyed()) scene.scene.primitives.remove(tileset.current);
       tileset.current = null;
     };
-    // `reduireAnimations` ne change que le mouvement de caméra, jamais le modèle affiché.
+    // `reduireAnimations` ne change que le mouvement de caméra, jamais le modèle affiché ; le jeton est relu à chaque besoin.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modele.url, modele.ville]);
 
-  // Couleurs du thème.
+  // Fond choisi et couleurs du thème.
   useEffect(() => {
     const scene = widget.current;
-    if (!scene || !fond.current) return;
-    const sombre = theme === "dark";
-    fond.current.saturation = sombre ? 0 : 0.15;
-    fond.current.brightness = sombre ? 0.22 : 1.05;
-    fond.current.contrast = sombre ? 1.25 : 0.85;
+    if (!scene || !couches.current) return;
+    for (const [nom, couche] of Object.entries(couches.current)) couche.show = nom === fond;
+    Object.assign(couches.current[fond], REGLAGES_FOND[fond][theme]);
     scene.scene.backgroundColor = Color.fromCssColorString(FOND[theme]);
     scene.scene.globe.baseColor = Color.fromCssColorString(FOND[theme]);
     if (tileset.current) tileset.current.style = new Cesium3DTileStyle({ color: { conditions: conditionsCouleur(theme) } });
     scene.scene.requestRender();
-  }, [theme]);
+  }, [theme, fond]);
 
   // Rotation lente ; arrêtée quand la scène ou l'onglet n'est pas à l'écran.
   useEffect(() => {

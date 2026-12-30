@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { conditionsCouleur, etagesEstimes, modeles3D, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VUES_VILLES } from "./batiments-3d";
+import { conditionsCouleur, etagesEstimes, FONDS_3D, modelesParVille, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { telechargementsRessource } from "./fiche";
 import type { Fichier, Ressource } from "./types";
@@ -24,6 +24,26 @@ describe("modèles 3D", () => {
     expect(modeles.map((m) => m.ville)).toEqual(["alger", "oran"]);
     expect(modeles[0].url).toBe("https://exemple.dz/alger");
     expect(modeles3D([])).toEqual([]);
+  });
+
+  it("modèles privés de l'aperçu admin : mêmes règles, la session reste jointe", () => {
+    const jeton = async () => "jeton";
+    const modeles = modelesParVille([
+      { id: "modele-3d-constantine", url: "https://exemple.dz/c", taille: null, jeton },
+      { id: "modele-3d-atlantide", url: "https://exemple.dz/a", taille: null, jeton },
+      { id: "modele-3d-alger", url: "https://exemple.dz/b", taille: 1, jeton },
+    ]);
+    expect(modeles.map((m) => m.ville)).toEqual(["alger", "constantine"]);
+    expect(modeles[0].jeton).toBe(jeton);
+    expect(modelesParVille([])).toEqual([]);
+  });
+
+  it("chaque fond a son nom et sa mention, et l'image satellite reste celle de 2016 (libre)", () => {
+    for (const textes of [fr, en, ar]) {
+      for (const fond of FONDS_3D) expect(textes.modele3d.fonds[fond] && textes.modele3d.credits[fond]).toBeTruthy();
+      expect(textes.modele3d.credits.satellite).toMatch(/2016.*EOX.*Copernicus.*CC BY 4\.0/s);
+    }
+    expect(SATELLITE.url).toContain("/s2cloudless_3857/");
   });
 
   it("chaque ville a sa vue, son nom dans les trois langues et ses deux images d'attente", () => {
@@ -57,6 +77,7 @@ describe("fiche d'une donnée 3D", () => {
 
   it("« Voir en 3D » passe avant la carte des contours", () => {
     const ressources = [ressource("contours", ["geojson"]), ressource("modele-3d-alger", ["3tz"])];
+    expect(actionVisuelle({ ressources: ressources.slice(1), versions: null })).toBe("3d");
     expect(actionVisuelle({ ressources, versions: null })).toBe("3d");
     expect(actionVisuelle({ ressources: ressources.slice(0, 1), versions: null })).toBe("carte");
     expect(actionVisuelle({ ressources, versions: null, diffusion_restreinte: true })).toBeNull();

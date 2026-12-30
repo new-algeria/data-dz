@@ -135,13 +135,14 @@ export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrie
 export function sectionsFiche(options: {
   visuel: "carte" | "graphique" | "calendrier" | "prix" | "animaux" | "3d" | null;
   restreinte: boolean;
-  calendrierICS: boolean;
+  /** Calendrier ou modèles 3D : ni aperçu ni colonnes, la documentation a sa propre section. */
+  sansTableau: boolean;
   documentation: boolean;
   nbFichiers: number;
 }): SectionFiche[] {
   const sections: SectionFiche[] = [];
   if (options.visuel && !options.restreinte) sections.push({ id: "visuel", cle: options.visuel });
-  if (!options.calendrierICS) sections.push({ id: "preview", cle: options.restreinte ? "colonnes" : "apercu" });
+  if (!options.sansTableau) sections.push({ id: "preview", cle: options.restreinte ? "colonnes" : "apercu" });
   else if (options.documentation) sections.push({ id: "documentation", cle: "documentation" });
   if (!options.restreinte && options.nbFichiers > 0) sections.push({ id: "files", cle: "fichiers" });
   sections.push({ id: "comments", cle: "commentaires" });

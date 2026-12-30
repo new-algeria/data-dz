@@ -170,6 +170,8 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
   // Les GeoJSON de plus de 8 Mo ne passent pas dans le visuel du haut : ils gardent leur carte plus bas (chargée sur demande).
   const globeSepare = fichiersGeojson.length > 0 && !choisirFichierCarte(fichiers);
   const colonnes = Array.isArray(version?.colonnes) ? version.colonnes : [];
+  // Un calendrier, ou une donnée faite seulement de modèles 3D : pas d'onglets « Aperçu » et « Colonnes » vides.
+  const sansTableau = estCalendrierICS || colonnes.length === 0;
   const formatDate = (style: "medium" | "long") =>
     version?.publie_le
       ? new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: style }).format(new Date(version.publie_le))
@@ -199,7 +201,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
         sections={sectionsFiche({
           visuel: actionVisuelle(donnee),
           restreinte,
-          calendrierICS: estCalendrierICS,
+          sansTableau,
           documentation: Boolean(donnee.readme),
           nbFichiers: fichiers.length,
         })}
@@ -232,7 +234,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
             )}
 
 
-            {!estCalendrierICS && (
+            {!sansTableau && (
               <motion.section
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -292,7 +294,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
               </Tabs>
               </motion.section>
             )}
-            {estCalendrierICS && donnee.readme && (
+            {sansTableau && donnee.readme && (
               <Section id="titre-documentation" ancre="documentation" titre={t("fiche.readme")} icone={Info}>
                 <div className="prose dark:prose-invert max-w-none" dir="auto">
                   <CustomMarkdown content={donnee.readme} />

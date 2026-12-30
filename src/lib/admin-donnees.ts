@@ -1,7 +1,7 @@
 import { appelerApi, URL_API } from "./api";
 import { supabase } from "./supabase";
 import type { TexteMultilingue } from "./types";
-import type { Modele3D } from "./batiments-3d";
+import { modelesParVille, type Modele3D } from "./batiments-3d";
 
 /**
  * Gestion des données par les administrateurs : tout passe par l'API (`/v1/admin`), qui vérifie le rôle
@@ -87,25 +87,25 @@ export async function chargerDonneesAdmin(terme: string, statut: StatutDonnee | 
 /** Une donnée, quel que soit son statut (bouton « Modifier » de la fiche). */
 export const chargerDonneeAdmin = (slug: string) => appelerApi<DonneeAdmin>(`/v1/admin/datasets/${encodeURIComponent(slug)}`, { authentifie: true });
 
-/** Modèles 3D de la version courante, via les routes privées réservées aux administrateurs. */
-export async function chargerModeles3DAdmin(slug: string): Promise<(Modele3D & { headers: Record<string, string> })[]> {
-  const resultat = await appelerApi<{ data: Modele3D[] }>("/v1/admin/datasets/" + encodeURIComponent(slug) + "/3d", { authentifie: true });
-  const { data: session } = await supabase.auth.getSession();
-  const jeton = session.session?.access_token;
-  if (!jeton) throw new Error("Session administrateur absente.");
-  return resultat.data.map((modele) => ({ ...modele, headers: { Authorization: "Bearer " + jeton } }));
+/** Jeton de la session en cours ; supabase-js le renouvelle lui-même quand il a expiré. */
+async function jetonSession(): Promise<string> {
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) throw new Error("Session administrateur absente.");
+  return data.session.access_token;
 }
 
+/** Modèles 3D de la version courante, même en brouillon : leurs tuiles demandent la même session que cette liste. */
+export async function chargerModeles3DAdmin(slug: string): Promise<Modele3D[]> {
+  const { data } = await appelerApi<{ data: Omit<Modele3D, "ville" | "jeton">[] }>(`/v1/admin/datasets/${encodeURIComponent(slug)}/3d`, { authentifie: true });
+  return modelesParVille(data.map(({ id, url, taille }) => ({ id, url, taille, jeton: jetonSession })));
+}
 
 /**
  * Lit un fichier de la version courante, même si la donnée est en brouillon ou archivée.
  * L'API admin contrôle la session puis redirige vers une URL R2 signée temporaire.
  */
 export async function chargerFichierAdmin(slug: string, nom: string, format: string): Promise<Response> {
-  const { data } = await supabase.auth.getSession();
-  const jeton = data.session?.access_token;
-  if (!jeton) throw new Error("Session administrateur absente.");
-
+  const jeton = await jetonSession();
   const params = new URLSearchParams({ format });
   const url = `${URL_API}/v1/admin/datasets/${encodeURIComponent(slug)}/files/${encodeURIComponent(nom)}?${params}`;
   const reponse = await fetch(url, {

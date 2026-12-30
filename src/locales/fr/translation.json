@@ -233,8 +233,9 @@
         "airports": "Aéroports"
       },
       "batiments-3d": {
-        "hauteurs-communes": "Hauteurs par commune",
-        "contours-agglomerations": "Contours des agglomérations"
+        "modele-3d-alger": "Modèle 3D : Alger",
+        "modele-3d-oran": "Modèle 3D : Oran",
+        "modele-3d-constantine": "Modèle 3D : Constantine"
       }
     },
     "sources": {
@@ -716,7 +717,7 @@
         {
           "id": "providers",
           "titre": "Hébergement et prestataires",
-          "texte": "Le site s'appuie sur ces services, qui ne reçoivent que ce qui leur est nécessaire :\n\n- **Supabase** : comptes, base de données, avatars et fichiers des propositions ;\n- **Vercel** (États-Unis) : hébergement du site et statistiques de visite anonymes, sans cookie ;\n- **Cloudflare** : stockage et diffusion des fichiers de données ;\n- **Resend** (États-Unis) : envoi des emails ;\n- **OpenAI** (États-Unis) : réponses de DjazAI. Seuls votre question et le fil de la conversation sont transmis ; nous n'y joignons ni votre email ni votre nom. Évitez d'y écrire des informations personnelles ;\n- **OpenStreetMap** : fond des cartes ;\n- **Wikimedia** (Wikidata et Wikimedia Commons, États-Unis) : photos des wilayas et de certains lieux sur les cartes et dans les aperçus, chargées par votre navigateur. Aucune donnée de compte n'est transmise ;\n- **Ko-fi** (Royaume-Uni) : dons, seulement si vous choisissez de soutenir le projet. Le paiement se fait sur le site de Ko-fi : data-dz ne reçoit ni ne voit vos informations bancaires ;\n- **Google, Facebook, GitHub** : seulement si vous choisissez de vous connecter avec l'un d'eux.\n\nComme pour tout site web, ces services reçoivent des informations techniques (adresse IP, type de navigateur) nécessaires pour afficher les pages et servir les fichiers."
+          "texte": "Le site s'appuie sur ces services, qui ne reçoivent que ce qui leur est nécessaire :\n\n- **Supabase** : comptes, base de données, avatars et fichiers des propositions ;\n- **Vercel** (États-Unis) : hébergement du site et statistiques de visite anonymes, sans cookie ;\n- **Cloudflare** : stockage et diffusion des fichiers de données ;\n- **Resend** (États-Unis) : envoi des emails ;\n- **OpenAI** (États-Unis) : réponses de DjazAI. Seuls votre question et le fil de la conversation sont transmis ; nous n'y joignons ni votre email ni votre nom. Évitez d'y écrire des informations personnelles ;\n- **OpenStreetMap** : fond des cartes ;\n- **EOX IT Services** (Autriche) : images satellite sous les villes en 3D, chargées par votre navigateur. Aucune donnée de compte n'est transmise ;\n- **Wikimedia** (Wikidata et Wikimedia Commons, États-Unis) : photos des wilayas et de certains lieux sur les cartes et dans les aperçus, chargées par votre navigateur. Aucune donnée de compte n'est transmise ;\n- **Ko-fi** (Royaume-Uni) : dons, seulement si vous choisissez de soutenir le projet. Le paiement se fait sur le site de Ko-fi : data-dz ne reçoit ni ne voit vos informations bancaires ;\n- **Google, Facebook, GitHub** : seulement si vous choisissez de vous connecter avec l'un d'eux.\n\nComme pour tout site web, ces services reçoivent des informations techniques (adresse IP, type de navigateur) nécessaires pour afficher les pages et servir les fichiers."
         },
         {
           "id": "transfers",
@@ -1705,7 +1706,7 @@
       "informations": "Informations sur la donnée",
       "publieLe": "Date de publication de la version",
       "visuel3D": "Modèle 3D",
-      "erreurModele3D": "Impossible de charger le modèle 3D privé. Vérifie que le fichier 3TZ et son tileset sont disponibles."
+      "erreurModele3D": "Impossible de charger les modèles 3D de cette donnée. Recharge la page ; si l'erreur reste, relance la synchronisation."
     }
   },
   "visuel": {
@@ -3761,6 +3762,14 @@
     "plus": "{{min}} m et plus",
     "inconnue": "inconnue",
     "note": "Hauteurs estimées par satellite en 2023, à 4 m près en moyenne. Volumes simplifiés, sol plat.",
-    "credits": "Fond de carte : © contributeurs OpenStreetMap"
+    "credits": {
+      "satellite": "Vue satellite : Sentinel-2 cloudless 2016 par EOX IT Services (données Copernicus Sentinel 2016 modifiées), CC BY 4.0, 10 m par pixel",
+      "carte": "Fond de carte : © contributeurs OpenStreetMap"
+    },
+    "fond": "Fond sous les bâtiments",
+    "fonds": {
+      "satellite": "Satellite",
+      "carte": "Carte"
+    }
   }
 }
