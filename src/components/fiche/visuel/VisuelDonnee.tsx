@@ -8,6 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ListePrix } from "./ListePrix";
 import { useVisuel, type VueVisuel } from "@/hooks/use-visuel";
+import { useApercuFiche } from "@/contexte/ContexteApercu";
+import { jetonSession } from "@/lib/api";
 import { modeles3D } from "@/lib/batiments-3d";
 import type { Fichier } from "@/lib/types";
 import { useLangue } from "@/hooks/use-langue";
@@ -65,10 +67,11 @@ interface VisuelDonneeProps {
 export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl, fichiers, onNombreEvenementsChange, estimee = false }: VisuelDonneeProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
+  const apercu = useApercuFiche();
   const rechercheZone = useMemo(() => ({ unite: devinerUnite(titre, langue, slug), estimee }), [titre, langue, slug, estimee]);
   const [vueDemandee, setVueDemandee] = useState<VueVisuel | null>(null);
   const fichierICS = useMemo(() => fichiers.find(estFichierICS) ?? null, [fichiers]);
-  const modeles = useMemo(() => modeles3D(fichiers), [fichiers]);
+  const modeles = useMemo(() => modeles3D(fichiers, apercu ? jetonSession : undefined), [fichiers, apercu]);
   // Un calendrier ou un modèle 3D est prioritaire et ne déclenche aucun téléchargement du JSON pour carte/graphique.
   const etat = useVisuel(slug, fichierICS || modeles.length > 0 ? AUCUN_FICHIER : fichiers, vueDemandee);
 

@@ -1,4 +1,4 @@
-import { appelerApi, ErreurApi, urlTelechargement } from "./api";
+import { appelerApi, cheminDonnee, ErreurApi, urlTelechargement } from "./api";
 import { FORMAT_PAQUET } from "./paquet";
 import { routes } from "./routes";
 
@@ -34,19 +34,20 @@ export function fichierDemande(valeur: string | null, noms: string[]): string | 
  * en JSON et enregistre un seul téléchargement, avec le compte du membre connecté (session jointe).
  * Tant que l'API n'a pas cette route (404 / 405), on revient à l'ancien chemin : vérification de `/download`
  * puis ce même lien. Une conversion impossible lève `ErreurApi` 422, comme avant.
+ * `apercu` : donnée non publiée, par la route de l'équipe, qui ne compte rien.
  */
-export async function lienTelechargementSite(slug: string, nom: string, format: string): Promise<string> {
+export async function lienTelechargementSite(slug: string, nom: string, format: string, apercu = false): Promise<string> {
   // Paquet complet : tous les fichiers, donc pas de `file`, et pas d'ancien chemin de repli.
   const paquet = format === FORMAT_PAQUET;
   const params = new URLSearchParams(paquet ? { format } : { format, file: nom });
   try {
-    const { url } = await appelerApi<{ url: string }>(`/v1/datasets/${encodeURIComponent(slug)}/download-link?${params}`, {
+    const { url } = await appelerApi<{ url: string }>(`${cheminDonnee(slug, apercu)}/download-link?${params}`, {
       method: "POST",
       authentifie: true,
     });
     return url;
   } catch (erreur) {
-    if (paquet || !(erreur instanceof ErreurApi) || (erreur.statut !== 404 && erreur.statut !== 405)) throw erreur;
+    if (paquet || apercu || !(erreur instanceof ErreurApi) || (erreur.statut !== 404 && erreur.statut !== 405)) throw erreur;
     const ancien = urlTelechargement(slug, nom, format);
     await verifierLien(ancien);
     return ancien;

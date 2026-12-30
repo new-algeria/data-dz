@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Loader2, Pencil } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useApercuFiche } from "@/contexte/ContexteApercu";
 import { usePermissions } from "@/hooks/use-roles";
 import { chargerDonneeAdmin, type DonneeAdmin } from "@/lib/admin-donnees";
 import { lazyAvecRechargement } from "@/lib/rechargement";
@@ -20,6 +21,7 @@ const DialogueDonnee = lazyAvecRechargement(() => import("@/components/admin/Dia
 export const BoutonModifierDonnee = ({ slug }: { slug: string }) => {
   const { t } = useTranslation();
   const { a } = usePermissions();
+  const apercu = useApercuFiche();
   const naviguer = useNavigate();
   const clientRequetes = useQueryClient();
   const [donnee, setDonnee] = useState<DonneeAdmin | null>(null);
@@ -53,7 +55,7 @@ export const BoutonModifierDonnee = ({ slug }: { slug: string }) => {
               setDonnee(null);
               // Comme après une action dans /admin/datasets : fiche, catalogue, statistiques et listes d'admin.
               for (const cle of ["fiche", "catalogue", "statistiques", "moderation", "admin"]) void clientRequetes.invalidateQueries({ queryKey: [cle] });
-              if (nouveauSlug !== slug) naviguer(routes.donnee(nouveauSlug), { replace: true });
+              if (nouveauSlug !== slug) naviguer(apercu ? routes.adminDonneeApercu(nouveauSlug) : routes.donnee(nouveauSlug), { replace: true });
             }}
           />
         </Suspense>

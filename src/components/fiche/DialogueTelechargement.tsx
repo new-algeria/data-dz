@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { appelerApi } from "@/lib/api";
+import { appelerApi, cheminDonnee } from "@/lib/api";
 import { feterTelechargement } from "@/lib/confettis";
 import { compterTelechargementSite } from "@/lib/compteur-telechargements";
 import { estMomentInvitation } from "@/lib/soutien";
@@ -16,6 +16,7 @@ import { formaterTaille, sourcesDesFichiers } from "@/lib/fichiers";
 import { aSourceConvertible, telechargementsRessource } from "@/lib/fiche";
 import { FORMAT_PAQUET, infosPaquet } from "@/lib/paquet";
 import { useLangue } from "@/hooks/use-langue";
+import { useApercuFiche } from "@/contexte/ContexteApercu";
 import { useAuth } from "@/contexte/ContexteAuth";
 import type { Ressource } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -62,6 +63,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
   const { t } = useTranslation();
   const langue = useLangue();
   const { session, chargement } = useAuth();
+  const nonPubliee = useApercuFiche();
   const [parametres, setParametres] = useSearchParams();
   const [nomRetour, setNomRetour] = useState<string | null>(null);
   const retourFocus = useRef<Element | null>(null);
@@ -128,8 +130,8 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
     setApercu([]);
     setEtatApercu("chargement");
     appelerApi<{ fichier: string; data: Record<string, unknown>[] }>(
-      `/v1/datasets/${encodeURIComponent(slug)}/sample?${params}`,
-      { signal: controleur.signal }
+      `${cheminDonnee(slug, nonPubliee)}/sample?${params}`,
+      { signal: controleur.signal, authentifie: nonPubliee }
     )
       .then((reponse) => {
         setApercu(reponse.data);
@@ -140,7 +142,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
       });
 
     return () => controleur.abort();
-  }, [apercuPossible, ouvert, ressource, slug]);
+  }, [apercuPossible, nonPubliee, ouvert, ressource, slug]);
 
   if (!ressource) return null;
   const plusieursSources = sourcesDesFichiers(ressources).length > 1;
@@ -165,7 +167,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
     setErreur(null);
     try {
       // Un seul téléchargement enregistré, avec le compte du membre (route download-link de l'API).
-      window.location.assign(await lienTelechargementSite(slug, ressource.nom, paquet ? FORMAT_PAQUET : choisi.format));
+      window.location.assign(await lienTelechargementSite(slug, ressource.nom, paquet ? FORMAT_PAQUET : choisi.format, nonPubliee));
       void feterTelechargement();
       setStatut("pret");
       setOuvert(false);
@@ -177,6 +179,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
 
   // Le compteur avance à chaque demande ; au 5e, 10e… l'invitation passe avant le téléchargement (jamais bloquant).
   const demanderTelechargement = () => {
+    if (nonPubliee) return void telecharger();
     const nombre = compterTelechargementSite();
     if (estMomentInvitation(nombre)) setInvitation(nombre);
     else void telecharger();

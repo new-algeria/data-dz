@@ -33,22 +33,20 @@ export const VUES_VILLES: Record<string, Vue> = {
 
 const PREFIXE = /^modele-3d-/;
 
-/** Modèles dont la ville a une vue, dans l'ordre des vues ; la ville est dans le nom du fichier. */
-export function modelesParVille(modeles: Omit<Modele3D, "ville">[]): Modele3D[] {
+/**
+ * Un modèle n'est montrable que si l'API donne son adresse de lecture (`tileset`) et que sa ville a une vue (la ville est
+ * dans le nom du fichier) ; dans l'ordre des vues. `jeton` : donnée non publiée, session jointe à chaque tuile.
+ */
+export function modeles3D(fichiers: Fichier[], jeton?: Modele3D["jeton"]): Modele3D[] {
   const ordre = Object.keys(VUES_VILLES);
-  return modeles
-    .map((modele) => ({ ...modele, ville: modele.id.replace(PREFIXE, "") }))
+  return fichiers
+    .filter((fichier) => fichier.format.toLowerCase() === "3tz" && fichier.tileset)
+    .map((fichier) => {
+      const id = fichier.nom ?? fichier.id;
+      return { id, ville: id.replace(PREFIXE, ""), url: fichier.tileset!, taille: fichier.taille_octets, jeton };
+    })
     .filter((modele) => modele.ville in VUES_VILLES)
     .sort((a, b) => ordre.indexOf(a.ville) - ordre.indexOf(b.ville));
-}
-
-/** Un modèle n'est montrable que si l'API donne son adresse de lecture (`tileset`) et que sa ville a une vue. */
-export function modeles3D(fichiers: Fichier[]): Modele3D[] {
-  return modelesParVille(
-    fichiers
-      .filter((fichier) => fichier.format.toLowerCase() === "3tz" && fichier.tileset)
-      .map((fichier) => ({ id: fichier.nom ?? fichier.id, url: fichier.tileset!, taille: fichier.taille_octets }))
-  );
 }
 
 /** Ce qu'on voit sous les bâtiments. */
