@@ -2631,6 +2631,15 @@
     "message": "Welcome {{prenom}}! 🎉",
     "messageSansPrenom": "Welcome to data-dz! 🎉"
   },
+  "propositionEnLigne": {
+    "surtitre": "Your dataset is online",
+    "surtitrePluriel": "Your datasets are online",
+    "titre": "Thank you",
+    "texte": "Your submission was approved. All of Algeria can use it now, thanks to you.",
+    "textePluriel": "Your submissions were approved. All of Algeria can use them now, thanks to you.",
+    "bouton": "See my dataset →",
+    "fermer": "Close"
+  },
   "carteCommunes": {
     "note": "Estimated values. Hover or tap a town to see its figure.",
     "mesures": {

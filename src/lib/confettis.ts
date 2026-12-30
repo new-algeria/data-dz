@@ -23,3 +23,10 @@ export async function feterTelechargement(): Promise<void> {
 
 /** Mêmes confettis pour fêter l'envoi d'un projet (réutilisations). */
 export const feterEnvoi = feterTelechargement;
+
+/** Proposition mise en ligne : la même fête, avec une seconde salve. */
+export async function feterPublication(): Promise<void> {
+  if (animationsReduites()) return;
+  await feterTelechargement();
+  window.setTimeout(() => void feterTelechargement(), 1100);
+}
