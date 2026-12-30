@@ -49,8 +49,8 @@ export function modeles3D(fichiers: Fichier[], jeton?: Modele3D["jeton"]): Model
     .sort((a, b) => ordre.indexOf(a.ville) - ordre.indexOf(b.ville));
 }
 
-/** Ce qu'on voit sous les bâtiments. */
-export const FONDS_3D = ["satellite", "carte"] as const;
+/** Ce qu'on voit sous les bâtiments ; le premier est celui par défaut. */
+export const FONDS_3D = ["carte", "satellite"] as const;
 export type Fond3D = (typeof FONDS_3D)[number];
 
 /**
@@ -61,12 +61,12 @@ export const SATELLITE = { url: "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudles
 
 const CLE_FOND = "data-dz:modele-3d:fond:v1";
 
-/** Dernier fond choisi dans ce navigateur ; satellite par défaut. */
+/** Dernier fond choisi dans ce navigateur ; carte par défaut. */
 export function fondMemorise(): Fond3D {
   try {
-    return window.localStorage.getItem(CLE_FOND) === "carte" ? "carte" : "satellite";
+    return window.localStorage.getItem(CLE_FOND) === "satellite" ? "satellite" : FONDS_3D[0];
   } catch {
-    return "satellite";
+    return FONDS_3D[0];
   }
 }
 

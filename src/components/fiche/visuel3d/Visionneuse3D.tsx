@@ -49,7 +49,7 @@ const Visionneuse3D = ({ modeles, source }: { modeles: Modele3D[]; source: strin
   const [ville, setVille] = useState(modeles[0].ville);
   const [lancee, setLancee] = useState(false);
   const [etat, setEtat] = useState<"chargement" | "pret" | "erreur">("chargement");
-  const [fond, setFond] = useState<Fond3D>("satellite");
+  const [fond, setFond] = useState<Fond3D>(FONDS_3D[0]);
   // Lu après l'affichage : la page peut avoir été préparée sans navigateur.
   useEffect(() => setFond(fondMemorise()), []);
   const [tourner, setTourner] = useState(false);
