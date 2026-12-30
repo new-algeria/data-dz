@@ -1653,7 +1653,10 @@
     "voir": "Voir la fiche",
     "editer": "Modifier",
     "masquer": "Masquer (archiver)",
+    "masquerCourt": "Masquer",
     "publier": "Publier",
+    "publierTitre": "Publier cette donnée ?",
+    "publierTexte": "« {{titre}} » sera visible par tout le monde sur le site et dans l’API. Tu pourras la masquer à tout moment.",
     "masquee": "« {{titre}} » est masquée du catalogue.",
     "publiee": "« {{titre}} » est publiée.",
     "supprimer": "Supprimer",
@@ -1681,7 +1684,8 @@
       "enSavoirPlus": "À propos de cet aperçu",
       "indication": "C’est la fiche telle qu’elle sera une fois publiée. Seule l’équipe la voit. Les votes, favoris, commentaires, le partage et les questions à DjazAI s’activeront à la publication. Rien n’est compté dans les statistiques.",
       "erreur": "Impossible de charger l’aperçu de cette donnée.",
-      "retour": "Retour à la gestion des données"
+      "retour": "Retour à la gestion des données",
+      "bouton": "Aperçu"
     }
   },
   "visuel": {
