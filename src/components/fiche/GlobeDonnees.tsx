@@ -15,7 +15,7 @@ import { formaterTaille, localeNombres, nomSansFormat } from "@/lib/fichiers";
 import { mesuresCommunes, TEINTES_COMMUNES } from "@/lib/couleurs-communes";
 import { estLiaisons } from "@/lib/liaisons";
 import { lazyAvecRechargement } from "@/lib/rechargement";
-import { calculerEmprise, type Emprise } from "@/lib/emprise";
+import { calculerEmprise, empriseLocale, type Emprise } from "@/lib/emprise";
 import { useLangue } from "@/hooks/use-langue";
 import type { Fichier } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -172,6 +172,15 @@ function empriseGlobale(couches: Couche[]): Emprise | null {
   return emprises.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
 }
 
+/** Cadrage de repos : la ville ou la région des données locales, sinon toute l'Algérie. */
+function cadrageRepos(couches: Couche[]): { emprise: Emprise; options: { padding: number; maxZoom?: number } } {
+  const entites = couches.flatMap(({ donnees }) =>
+    donnees.type === "FeatureCollection" ? (donnees as FeatureCollection).features : donnees.type === "Feature" ? [donnees as Feature] : []
+  );
+  const locale = empriseLocale({ type: "FeatureCollection", features: entites });
+  return locale ? { emprise: locale, options: { padding: 40, maxZoom: 13 } } : { emprise: EMPRISE_ALGERIE, options: { padding: 16 } };
+}
+
 interface GlobeProps {
   couches: Couche[];
   /** Classes de hauteur du cadre (fixe dans le visuel de la fiche). */
@@ -189,7 +198,7 @@ interface GlobeProps {
 }
 
 /**
- * Carte MapLibre (fond OpenStreetMap, projection globe), cadrée sur l'Algérie au départ.
+ * Carte MapLibre (fond OpenStreetMap, projection globe), cadrée au départ sur l'Algérie, ou sur la ville des données locales.
  * Molette : zoom seulement après un clic sur la carte (la page défile normalement sinon).
  */
 export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, projection = "globe", zone = null, barreZone, coloration = null }: GlobeProps) => {
@@ -208,6 +217,8 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
   const refZone = useRef<ZoneAffichee | null>(zone);
   refZone.current = zone;
   const zonePrecedente = useRef<string | null>(null);
+  const refCouches = useRef(couches);
+  refCouches.current = couches;
   const refColoration = useRef<Coloration | null>(coloration);
   refColoration.current = coloration;
 
@@ -217,12 +228,13 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     // Sans WebGL (vieil appareil, accélération matérielle coupée), MapLibre lève une erreur :
     // on affiche un message au lieu de laisser l'erreur faire tomber toute la fiche.
     let carte: maplibregl.Map;
+    const depart = cadrageRepos(refCouches.current);
     try {
       carte = new maplibregl.Map({
         container: conteneur.current,
         style: { ...styleGlobe, projection: { type: projection } },
-        bounds: EMPRISE_ALGERIE,
-        fitBoundsOptions: { padding: 16 },
+        bounds: depart.emprise,
+        fitBoundsOptions: depart.options,
         attributionControl: { compact: true },
         cooperativeGestures: false,
       });
@@ -453,14 +465,20 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     });
     calquesActifs.current = { calques, couches: parCalque, regroupements };
 
-    // Cadrage : l'Algérie au départ ; on ne recadre que pour des données ailleurs, ou au changement de fichier.
+    // Cadrage : l'Algérie au départ ; on ne recadre que pour des données locales ou ailleurs, ou au changement de fichier.
     const emprise = empriseGlobale(couches);
     const premiere = premiereArrivee.current;
     premiereArrivee.current = false;
     // Une zone est choisie : c'est elle qui fixe le cadrage.
     if (refZone.current) return;
-    if (!emprise || (premiere && recoupeAlgerie(emprise))) return;
+    if (!emprise) return;
     const duree = mouvementReduit || premiere ? 0 : 1200;
+    const repos = cadrageRepos(couches);
+    if (repos.emprise !== EMPRISE_ALGERIE) {
+      carte.fitBounds(repos.emprise, { ...repos.options, duration: duree, essential: false });
+      return;
+    }
+    if (premiere && recoupeAlgerie(emprise)) return;
     // Données à l'échelle du monde (pays partenaires) : planisphère à la largeur du cadre, centré près de l'Algérie.
     // `fitBounds` descendrait sous ce zoom dans un cadre bas et ferait apparaître le monde en double.
     if (emprise[2] - emprise[0] > 180) {
@@ -499,8 +517,9 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     const precedente = zonePrecedente.current;
     zonePrecedente.current = zone?.cle ?? null;
     if (!zone) {
-      // Zone effacée : retour à toute l'Algérie.
-      if (precedente) carte.fitBounds(EMPRISE_ALGERIE, { padding: 16, duration: duree, essential: false });
+      // Zone effacée : retour au cadrage de départ.
+      const repos = cadrageRepos(refCouches.current);
+      if (precedente) carte.fitBounds(repos.emprise, { ...repos.options, duration: duree, essential: false });
       return;
     }
     // Sous les points : avant le premier calque de données.
