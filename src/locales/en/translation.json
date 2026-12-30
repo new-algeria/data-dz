@@ -419,6 +419,11 @@
         "projet": "What can I do with it for a thesis or a project?",
         "limites": "What are the limits of this data?"
       }
+    },
+    "gratuit": {
+      "titre": "Free",
+      "batiments-3d": "Elsewhere, a 3D model of Algiers sells for ${{min}} to ${{max}}",
+      "releve": "Prices checked in {{date}}"
     }
   },
   "attribution": {
@@ -1536,6 +1541,10 @@
       "3tz": {
         "nom": "3D model (3TZ)",
         "aide": "3D Tiles for CesiumJS, Unreal, Unity"
+      },
+      "glb": {
+        "nom": "3D model (GLB)",
+        "aide": "Blender, SketchUp, games, 3D printing"
       }
     },
     "formatsCourts": {
@@ -1544,7 +1553,8 @@
       "json": "JSON",
       "geojson": "GeoJSON",
       "parquet": "Parquet",
-      "3tz": "3D Tiles"
+      "3tz": "3D Tiles",
+      "glb": "GLB"
     },
     "connexion": {
       "titre": "Sign in to download",

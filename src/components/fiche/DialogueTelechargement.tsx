@@ -13,7 +13,7 @@ import { estMomentInvitation } from "@/lib/soutien";
 import { InvitationSoutien } from "@/components/soutien/InvitationSoutien";
 import { cleErreurTelechargement, fichierDemande, lienRetourTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEMENT } from "@/lib/telechargement";
 import { formaterTaille, sourcesDesFichiers } from "@/lib/fichiers";
-import { aSourceConvertible, telechargementsRessource } from "@/lib/fiche";
+import { aSourceConvertible, ressourceATelecharger, telechargementsRessource } from "@/lib/fiche";
 import { FORMAT_PAQUET, infosPaquet } from "@/lib/paquet";
 import { useLangue } from "@/hooks/use-langue";
 import { useApercuFiche } from "@/contexte/ContexteApercu";
@@ -24,7 +24,7 @@ import { IconeFormat } from "./BadgeFormat";
 import { MentionSource } from "./MentionSource";
 import { ConnexionTelechargement } from "./ConnexionTelechargement";
 
-const ORDRE = ["csv", "xlsx", "json", "geojson", "parquet", "3tz", "ics", "pdf", "xml", "zip"];
+const ORDRE = ["csv", "xlsx", "json", "geojson", "parquet", "glb", "3tz", "ics", "pdf", "xml", "zip"];
 // Formats connus dans l'ordre ci-dessus, formats inconnus à la fin.
 const rang = (format: string) => {
   const indice = ORDRE.indexOf(format);
@@ -73,7 +73,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
     if (ouvertExterne === undefined) setOuvertInterne(valeur);
     onOuvertChange?.(valeur);
   };
-  const nomParDefaut = () => nomRetour ?? nomInitial ?? (ressources.find((ressource) => ressource.principal) ?? ressources[0])?.nom ?? "";
+  const nomParDefaut = () => nomRetour ?? nomInitial ?? ressourceATelecharger(ressources)?.nom ?? "";
   const [nom, setNom] = useState(nomParDefaut);
   const [format, setFormat] = useState("csv");
   /** Paquet complet choisi (tous les fichiers en un zip, avec README et licence) au lieu d'un fichier. */
@@ -289,6 +289,12 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
                     {ressources.map((element) => (
                       <SelectItem key={element.nom} value={element.nom}>
                         <span dir="ltr">{element.nom}</span>
+                        {/* Un fichier binaire ne se convertit pas : son format aide à choisir (GLB pour Blender, 3D Tiles pour le web). */}
+                        {!aSourceConvertible(element) && element.fichiers[0] && (
+                          <span className="ms-2 text-xs text-muted-foreground" dir="ltr">
+                            {t(`telechargement.formatsCourts.${element.fichiers[0].format.toLowerCase()}`, { defaultValue: element.fichiers[0].format.toUpperCase() })}
+                          </span>
+                        )}
                         {element.principal && <span className="ms-2 text-xs text-muted-foreground">{t("fiche.principal")}</span>}
                         {plusieursSources && element.source && <span className="ms-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">{element.source.nom}</span>}
                       </SelectItem>
@@ -301,7 +307,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
 
             <fieldset className="space-y-2">
               <legend className="mb-2 text-sm font-medium">{t("telechargement.format")}</legend>
-              <div role="radiogroup" className="grid grid-cols-2 gap-2">
+              <div role="radiogroup" className={cn("grid gap-2", telechargements.length > 1 && "grid-cols-2")}>
                 {telechargements.map((element) => {
                   const actif = !paquet && element.format === choisi.format;
                   const original = ressource.fichiers.find((fichier) => fichier.format === element.format);
@@ -324,7 +330,7 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
                         </span>
                         <span className="block text-xs text-muted-foreground">
                           {element.natif
-                            ? [t("telechargement.original"), original?.taille_octets ? formaterTaille(original.taille_octets, langue) : null].filter(Boolean).join(" · ")
+                            ? [aSourceConvertible(ressource) ? t("telechargement.original") : t(`telechargement.formats.${element.format}.aide`, { defaultValue: t("telechargement.original") }), original?.taille_octets ? formaterTaille(original.taille_octets, langue) : null].filter(Boolean).join(" · ")
                             : t(`telechargement.formats.${element.format}.aide`, { defaultValue: "" })}
                         </span>
                       </span>

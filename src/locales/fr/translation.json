@@ -419,6 +419,11 @@
         "projet": "Que puis-je en faire pour un mémoire ou un projet ?",
         "limites": "Quelles sont les limites de ces données ?"
       }
+    },
+    "gratuit": {
+      "titre": "Gratuit",
+      "batiments-3d": "Ailleurs, un modèle 3D d'Alger se vend de {{min}} à {{max}} $",
+      "releve": "Prix relevés en {{date}}"
     }
   },
   "attribution": {
@@ -1536,6 +1541,10 @@
       "3tz": {
         "nom": "Modèle 3D (3TZ)",
         "aide": "3D Tiles pour CesiumJS, Unreal, Unity"
+      },
+      "glb": {
+        "nom": "Maquette 3D (GLB)",
+        "aide": "Blender, SketchUp, jeux, impression 3D"
       }
     },
     "formatsCourts": {
@@ -1544,7 +1553,8 @@
       "json": "JSON",
       "geojson": "GeoJSON",
       "parquet": "Parquet",
-      "3tz": "3D Tiles"
+      "3tz": "3D Tiles",
+      "glb": "GLB"
     },
     "connexion": {
       "titre": "Connectez-vous pour télécharger",

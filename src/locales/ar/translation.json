@@ -506,6 +506,11 @@
         "projet": "كيف أستفيد منها في مذكرة أو مشروع؟",
         "limites": "ما هي حدود هذه البيانات؟"
       }
+    },
+    "gratuit": {
+      "titre": "مجاني",
+      "batiments-3d": "في مواقع أخرى، يباع نموذج ثلاثي الأبعاد للجزائر العاصمة من {{min}} إلى {{max}} دولارا",
+      "releve": "أسعار اطلعنا عليها في {{date}}"
     }
   },
   "attribution": {
@@ -1690,6 +1695,10 @@
       "3tz": {
         "nom": "نموذج ثلاثي الأبعاد (3TZ)",
         "aide": "3D Tiles لـ CesiumJS وUnreal وUnity"
+      },
+      "glb": {
+        "nom": "مجسم ثلاثي الأبعاد (GLB)",
+        "aide": "Blender وSketchUp والألعاب والطباعة ثلاثية الأبعاد"
       }
     },
     "formatsCourts": {
@@ -1698,7 +1707,8 @@
       "json": "JSON",
       "geojson": "GeoJSON",
       "parquet": "Parquet",
-      "3tz": "3D Tiles"
+      "3tz": "3D Tiles",
+      "glb": "GLB"
     },
     "connexion": {
       "titre": "سجّل الدخول للتحميل",
