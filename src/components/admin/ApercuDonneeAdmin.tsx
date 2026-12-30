@@ -13,13 +13,13 @@ import { chargerFicheApercu, type StatutDonnee } from "@/lib/admin-donnees";
 import { routes } from "@/lib/routes";
 import { ContenuFiche, SqueletteFiche } from "@/pages/FicheDonnee";
 
-/** Posée en bas de l'écran, du côté opposé à DjazAI et à « Télécharger » : la fiche garde sa mise en page exacte. */
+/** Posée en bas de l'écran, au-dessus de « Télécharger » sur téléphone : la fiche garde sa mise en page exacte. */
 const PastilleApercu = ({ statut }: { statut: StatutDonnee }) => {
   const { t } = useTranslation();
   return (
     <div
       role="status"
-      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] start-4 z-40 flex h-12 items-center rounded-full border border-amber-300 bg-amber-50 text-sm font-semibold text-amber-950 shadow-lg dark:border-amber-400/40 dark:bg-amber-950 dark:text-amber-100"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] start-4 max-sm:bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 flex h-12 items-center rounded-full border border-amber-300 bg-amber-50 text-sm font-semibold text-amber-950 shadow-lg dark:border-amber-400/40 dark:bg-amber-950 dark:text-amber-100"
     >
       <Link
         to={routes.adminDonnees}

@@ -68,6 +68,7 @@ export const NavigationFiche = ({ sections, donnee, telechargeable }: Navigation
   const aller = (id: string) => {
     const cible = document.getElementById(id);
     if (!cible) return;
+    if (cible instanceof HTMLDetailsElement) cible.open = true;
     window.scrollTo({ top: hautDansLaPage(cible) - DECALAGE - 8, behavior: animationsReduites() ? "auto" : "smooth" });
     setActive(id);
   };

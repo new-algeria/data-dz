@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation, useNavigate, useParams } from "react-route
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { ArrowLeft, Building2, Maximize2, ExternalLink, FileArchive, Globe2, Info, MapPinned, SearchX } from "lucide-react";
+import { ArrowLeft, Building2, ChevronDown, Maximize2, ExternalLink, FileArchive, Globe2, Info, MapPinned, SearchX } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CustomMetaTags, URL_SITE_PUBLIC } from "@/components/MetaTags";
@@ -307,11 +307,19 @@ export const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
               </motion.section>
             )}
             {sansTableau && donnee.readme && (
-              <Section id="titre-documentation" ancre="documentation" titre={t("fiche.readme")} icone={Info}>
-                <div className="prose dark:prose-invert max-w-none" dir="auto">
+              // Repliée : sans tableau pour la ranger dans un onglet, elle prendrait tout l'écran avant les fichiers.
+              <details id="documentation" className="group scroll-mt-32 rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-800">
+                <summary className="flex cursor-pointer list-none items-center gap-2 p-5 text-lg font-semibold md:p-6 [&::-webkit-details-marker]:hidden">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                    <Info className="h-4 w-4" aria-hidden />
+                  </span>
+                  <span className="flex-1">{t("fiche.readme")}</span>
+                  <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <div className="prose max-w-none border-t border-gray-100 p-5 dark:prose-invert dark:border-white/10 md:p-6" dir="auto">
                   <CustomMarkdown content={donnee.readme} />
                 </div>
-              </Section>
+              </details>
             )}
 
             {!restreinte && fichiers.length > 0 && (
