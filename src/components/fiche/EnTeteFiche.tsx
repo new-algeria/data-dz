@@ -27,6 +27,7 @@ import { routes } from "@/lib/routes";
 import { DialogueTelechargement } from "./DialogueTelechargement";
 import { EteintEnApercu } from "./EteintEnApercu";
 import { ObtenirPaquet } from "./ObtenirPaquet";
+import { PastilleGratuit } from "./PastilleGratuit";
 import { ProposePar } from "./ProposePar";
 import { BoutonModifierDonnee } from "./BoutonModifierDonnee";
 
@@ -357,6 +358,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
                 </EteintEnApercu>
               </div>
             </div>
+            {telechargeable && <PastilleGratuit slug={donnee.slug} ressources={donnee.ressources} />}
             {restreinte && <p className="mt-3 max-w-xl text-sm text-muted-foreground">{t("fiche.restreinte.explication")}</p>}
             {telechargeable && <TelechargerFlottant zone={zoneActions} />}
           </motion.div>

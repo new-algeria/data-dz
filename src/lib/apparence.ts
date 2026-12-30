@@ -75,6 +75,7 @@ const apparencesFormats: Record<string, Apparence> = {
   zip: { icone: FileArchive, couleurs: "bg-slate-200 text-slate-800 dark:bg-slate-400/15 dark:text-slate-300" },
   parquet: { icone: Columns3, couleurs: "bg-indigo-100 text-indigo-800 dark:bg-indigo-400/15 dark:text-indigo-300" },
   "3tz": { icone: Box, couleurs: "bg-teal-100 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300" },
+  glb: { icone: Box, couleurs: "bg-rose-100 text-rose-800 dark:bg-rose-400/15 dark:text-rose-300" },
 };
 
 export function apparenceFormat(format: string): Apparence {

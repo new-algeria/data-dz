@@ -5,7 +5,8 @@ import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
 import { conditionsCouleur, etagesEstimes, FONDS_3D, modele3DWilaya, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
-import { telechargementsRessource } from "./fiche";
+import { ressourceATelecharger, telechargementsRessource } from "./fiche";
+import { PRIX_AILLEURS, prixAilleurs } from "./prix-ailleurs";
 import type { Fichier, Ressource } from "./types";
 
 const fichier = (nom: string, format: string, tileset?: string): Fichier => ({
@@ -91,5 +92,29 @@ describe("fiche d'une donnée 3D", () => {
   it("un fichier binaire se télécharge tel quel, sans fausse conversion", () => {
     expect(telechargementsRessource(ressource("modele-3d-alger", ["3tz"]))).toEqual([{ format: "3tz", natif: true, url: "https://exemple.dz/modele-3d-alger?format=3tz" }]);
     expect(telechargementsRessource(ressource("batiments-alger", ["parquet"])).map((t) => t.format)).toEqual(["parquet"]);
+  });
+
+  it("« Télécharger » s'ouvre sur la maquette GLB, que Blender et SketchUp lisent, jamais sur le modèle fait pour le web", () => {
+    const modele = { ...ressource("modele-3d-alger", ["3tz"]), principal: true };
+    const maquette = ressource("centre-alger", ["glb"]);
+    expect(ressourceATelecharger([modele, maquette])?.nom).toBe("centre-alger");
+    expect(ressourceATelecharger([modele])?.nom).toBe("modele-3d-alger");
+    const tableau = { ...ressource("pharmacies", ["json"]), principal: true };
+    expect(ressourceATelecharger([maquette, tableau])?.nom).toBe("pharmacies");
+    expect(telechargementsRessource(maquette).map((t) => t.format)).toEqual(["glb"]);
+  });
+
+  it("prix ailleurs : seulement avec la maquette comparable, toujours daté, et écrit dans les trois langues", () => {
+    expect(prixAilleurs("batiments-3d", [ressource("modele-3d-alger", ["3tz"])])).toBeNull();
+    expect(prixAilleurs("batiments-3d", [ressource("centre-alger", ["glb"])])).toMatchObject({ min: 29, max: 399 });
+    expect(prixAilleurs("pharmacies", [ressource("x", ["glb"])])).toBeNull();
+    for (const [slug, prix] of Object.entries(PRIX_AILLEURS)) {
+      expect(prix.releve).toMatch(/^20\d\d-(0[1-9]|1[0-2])$/);
+      expect(prix.min).toBeLessThan(prix.max);
+      for (const { fiche } of [fr, en, ar]) {
+        expect((fiche.gratuit as Record<string, string>)[slug]).toMatch(/\{\{min\}\}.*\{\{max\}\}/);
+        expect(fiche.gratuit.releve).toContain("{{date}}");
+      }
+    }
   });
 });

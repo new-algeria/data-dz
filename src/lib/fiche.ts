@@ -94,6 +94,16 @@ export function formatsBouton(ressource: Ressource | undefined): FormatsBouton |
 /** Ressource du bouton de l'en-tête : le fichier principal, sinon le premier. */
 export const ressourcePrincipale = (ressources: Ressource[]) => ressources.find((ressource) => ressource.principal) ?? ressources[0];
 
+/**
+ * Fichier choisi à l'ouverture du téléchargement : le principal, sauf si c'est un modèle 3D Tiles, fait pour le web,
+ * et qu'une maquette GLB existe : c'est elle que Blender et SketchUp savent ouvrir.
+ */
+export function ressourceATelecharger(ressources: Ressource[]): Ressource | undefined {
+  const a = (ressource: Ressource | undefined, format: string) => Boolean(ressource?.fichiers.some((fichier) => fichier.format.toLowerCase() === format));
+  const principale = ressourcePrincipale(ressources);
+  return (a(principale, "3tz") && ressources.find((ressource) => a(ressource, "glb"))) || principale;
+}
+
 /** Fraîcheur du chiffre clé, en mots courts : « Aujourd'hui », « Hier », « 3 jours », « 2 mois », « 1 an ». */
 export type Fraicheur = { cle: "aujourdhui" | "hier" | "jours" | "mois" | "ans"; nombre: number };
 

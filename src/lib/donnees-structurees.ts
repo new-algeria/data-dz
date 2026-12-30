@@ -21,6 +21,7 @@ const TYPES_MIME: Record<string, string> = {
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   parquet: "application/vnd.apache.parquet",
   "3tz": "application/vnd.maxar.archive.3tz+zip",
+  glb: "model/gltf-binary",
 };
 
 /** Texte brut : sans Markdown ni liens, espaces regroupés. */
