@@ -45,3 +45,32 @@ export function calculerEmprise(geojson: GeoJsonObject): Emprise | null {
 
   return Number.isFinite(emprise[0]) ? emprise : null;
 }
+
+/** Au-delà (en degrés, environ 300 km), la donnée n'est plus locale : la carte montre toute l'Algérie. */
+const ETENDUE_LOCALE = 3;
+
+/** Emprise de points, sans la part `ecart` la plus éloignée de chaque côté. */
+function empriseCentrale(points: Position[], ecart: number): Emprise {
+  const longitudes = points.map(([longitude]) => longitude).sort((a, b) => a - b);
+  const latitudes = points.map(([, latitude]) => latitude).sort((a, b) => a - b);
+  const debut = Math.floor(points.length * ecart);
+  const fin = points.length - 1 - debut;
+  return [longitudes[debut], latitudes[debut], longitudes[fin], latitudes[fin]];
+}
+
+const estLocale = ([ouest, sud, est, nord]: Emprise) => est - ouest <= ETENDUE_LOCALE && nord - sud <= ETENDUE_LOCALE;
+
+/**
+ * Cadrage d'une donnée qui ne couvre qu'une ville ou une région (arrêts de bus d'Alger), ou `null` si elle s'étend
+ * sur le pays. Pour des points, quelques lieux isolés ne comptent pas : 1 % de chaque côté pour décider, 5 % pour cadrer
+ * (la ligne Alger – Tizi Ouzou ne doit pas éloigner la carte d'Alger). Tracés et contours sont cadrés entiers.
+ */
+export function empriseLocale(collection: GeoJSON.FeatureCollection): Emprise | null {
+  const geometries = collection.features.flatMap(({ geometry }) => (geometry ? [geometry] : []));
+  const points = geometries.flatMap((geometrie) => (geometrie.type === "Point" ? [geometrie.coordinates] : []));
+  if (points.length === 0 || points.length < geometries.length) {
+    const emprise = calculerEmprise(collection);
+    return emprise && estLocale(emprise) ? emprise : null;
+  }
+  return estLocale(empriseCentrale(points, 0.01)) ? empriseCentrale(points, 0.05) : null;
+}
