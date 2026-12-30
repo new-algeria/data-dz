@@ -1,3 +1,4 @@
+import { cheminDonnee } from "@/lib/api";
 import type { Ressource } from "@/lib/types";
 
 /** Lignes par page de l'explorateur (une requête `/data` par page). */
@@ -52,7 +53,7 @@ export interface RequeteLignes {
 }
 
 /** Chemin de l'API pour une page de lignes. */
-export function cheminLignes(slug: string, { fichier, page, recherche, tri }: RequeteLignes): string {
+export function cheminLignes(slug: string, { fichier, page, recherche, tri }: RequeteLignes, apercu = false): string {
   const params = new URLSearchParams({ file: fichier, offset: String(Math.max(0, page - 1) * LIGNES_PAR_PAGE), limit: String(LIGNES_PAR_PAGE) });
   const terme = recherche?.trim();
   if (terme) params.set("q", terme.slice(0, 100));
@@ -60,7 +61,7 @@ export function cheminLignes(slug: string, { fichier, page, recherche, tri }: Re
     params.set("sort", tri.colonne);
     params.set("order", tri.ordre);
   }
-  return `/v1/datasets/${encodeURIComponent(slug)}/data?${params.toString()}`;
+  return `${cheminDonnee(slug, apercu)}/data?${params.toString()}`;
 }
 
 export const nombrePages = (total: number) => Math.max(1, Math.ceil(total / LIGNES_PAR_PAGE));

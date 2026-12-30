@@ -16,6 +16,13 @@ export class ErreurApi extends Error {
   }
 }
 
+/** Jeton de la session en cours ; supabase-js le renouvelle lui-même quand il a expiré. */
+export async function jetonSession(): Promise<string> {
+  const { data } = await supabase.auth.getSession();
+  if (!data.session) throw new Error("Session absente.");
+  return data.session.access_token;
+}
+
 interface OptionsAppel extends RequestInit {
   /** Joint la session Supabase (routes /v1/admin). */
   authentifie?: boolean;
@@ -37,6 +44,9 @@ export async function appelerApi<T>(chemin: string, { authentifie, headers, ...i
   }
   return corps as T;
 }
+
+/** Chemin d'une donnée dans l'API ; `apercu` : donnée non publiée, par la route de l'équipe (session obligatoire). */
+export const cheminDonnee = (slug: string, apercu = false) => `/v1/${apercu ? "admin/" : ""}datasets/${encodeURIComponent(slug)}`;
 
 /** URL d'une donnée dans l'API (affichée et copiée depuis la fiche). */
 export const urlApiDonnee = (slug: string) => `${URL_API}/v1/datasets/${slug}`;

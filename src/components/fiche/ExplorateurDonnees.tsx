@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Cellule } from "@/components/fiche/ApercuDonnees";
 import { ConnexionTelechargement } from "@/components/fiche/ConnexionTelechargement";
 import { DialogueTelechargement } from "@/components/fiche/DialogueTelechargement";
+import { useApercuFiche } from "@/contexte/ContexteApercu";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
 import { appelerApi, ErreurApi } from "@/lib/api";
@@ -58,6 +59,7 @@ export default function ExplorateurDonnees({ slug, titre, fichiers, ressources, 
   const langue = useLangue();
   const { session } = useAuth();
   const location = useLocation();
+  const apercu = useApercuFiche();
   const lisibles = fichiers.filter((fichier) => !fichier.tropGros);
   const [fichier, setFichier] = useState(lisibles[0]?.nom ?? fichiers[0]?.nom ?? "");
   const [page, setPage] = useState(1);
@@ -80,7 +82,7 @@ export default function ExplorateurDonnees({ slug, titre, fichiers, ressources, 
 
   const requete = useQuery({
     queryKey: ["explorateur", slug, fichier, page, recherche, tri?.colonne ?? null, tri?.ordre ?? null],
-    queryFn: () => appelerApi<ReponseLignes>(cheminLignes(slug, { fichier, page, recherche, tri })),
+    queryFn: () => appelerApi<ReponseLignes>(cheminLignes(slug, { fichier, page, recherche, tri }, apercu), { authentifie: apercu }),
     enabled: ouvert && Boolean(fichier) && !tropGros && !reservee,
     placeholderData: keepPreviousData,
     staleTime: 5 * 60 * 1000,

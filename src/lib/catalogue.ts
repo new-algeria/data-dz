@@ -1,4 +1,4 @@
-import { appelerApi, ErreurApi, urlTelechargement } from "./api";
+import { appelerApi, cheminDonnee, ErreurApi, urlTelechargement } from "./api";
 import type { Categorie, Donnee, Fichier, Ressource, ResumeDonnee, Source, Version } from "./types";
 
 /**
@@ -31,7 +31,7 @@ type ResumeApi = Omit<ResumeDonnee, "sources" | "versions"> & {
   version: ResumeDonnee["versions"];
 };
 
-type FicheApi = Omit<Donnee, "sources" | "versions" | "categories" | "licences"> & {
+export type FicheApi = Omit<Donnee, "sources" | "versions" | "categories" | "licences"> & {
   source: Source | null;
   categorie: Donnee["categories"];
   licence: Donnee["licences"];
@@ -61,6 +61,16 @@ function fichiersDe(slug: string, ressources: Ressource[]): Fichier[] {
     }))
   );
 }
+
+/** Fiche de l'API → donnée du site (aussi pour l'aperçu d'une donnée non publiée). */
+export const versDonnee = ({ source, categorie, licence, version, ...reste }: FicheApi): Donnee => ({
+  ...reste,
+  sources: source,
+  categories: categorie,
+  licences: licence,
+  // Identifiant renvoyé par l'API : après un renommage, l'ancien redirige vers lui.
+  versions: version ? { ...version, fichiers: fichiersDe(reste.slug, reste.ressources) } : null,
+});
 
 // ---------------------------------------------------------------- Lectures
 
@@ -101,15 +111,7 @@ export async function enregistrerVueDonnee(slug: string): Promise<{ nb_vues: num
 /** Fiche complète d'une donnée publiée, ou `null` si elle n'existe pas (ou n'est pas visible). */
 export async function chargerFicheDonnee(slug: string): Promise<Donnee | null> {
   try {
-    const { source, categorie, licence, version, ...reste } = await appelerApi<FicheApi>(`/v1/datasets/${encodeURIComponent(slug)}`);
-    return {
-      ...reste,
-      sources: source,
-      categories: categorie,
-      licences: licence,
-      // Identifiant renvoyé par l'API : après un renommage, l'ancien redirige vers lui.
-      versions: version ? { ...version, fichiers: fichiersDe(reste.slug, reste.ressources) } : null,
-    };
+    return versDonnee(await appelerApi<FicheApi>(cheminDonnee(slug)));
   } catch (erreur) {
     if (erreur instanceof ErreurApi && (erreur.statut === 404 || erreur.statut === 400)) return null;
     throw erreur;

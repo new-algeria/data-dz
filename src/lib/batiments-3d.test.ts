@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { conditionsCouleur, etagesEstimes, FONDS_3D, modelesParVille, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VUES_VILLES } from "./batiments-3d";
+import { conditionsCouleur, etagesEstimes, FONDS_3D, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { telechargementsRessource } from "./fiche";
 import type { Fichier, Ressource } from "./types";
@@ -26,16 +26,11 @@ describe("modèles 3D", () => {
     expect(modeles3D([])).toEqual([]);
   });
 
-  it("modèles privés de l'aperçu admin : mêmes règles, la session reste jointe", () => {
+  it("donnée non publiée : la session est jointe à chaque modèle", () => {
     const jeton = async () => "jeton";
-    const modeles = modelesParVille([
-      { id: "modele-3d-constantine", url: "https://exemple.dz/c", taille: null, jeton },
-      { id: "modele-3d-atlantide", url: "https://exemple.dz/a", taille: null, jeton },
-      { id: "modele-3d-alger", url: "https://exemple.dz/b", taille: 1, jeton },
-    ]);
-    expect(modeles.map((m) => m.ville)).toEqual(["alger", "constantine"]);
-    expect(modeles[0].jeton).toBe(jeton);
-    expect(modelesParVille([])).toEqual([]);
+    const fichiers = [fichier("modele-3d-alger", "3tz", "https://exemple.dz/alger")];
+    expect(modeles3D(fichiers, jeton)[0].jeton).toBe(jeton);
+    expect(modeles3D(fichiers)[0].jeton).toBeUndefined();
   });
 
   it("chaque fond a son nom et sa mention, et l'image satellite reste celle de 2016 (libre)", () => {

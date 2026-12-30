@@ -14,6 +14,7 @@ import { urlIllustration } from "@/lib/illustrations";
 import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
 import { useLangue } from "@/hooks/use-langue";
+import { useApercuFiche } from "@/contexte/ContexteApercu";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { feterTelechargement } from "@/lib/confettis";
 import { compterTelechargementSite } from "@/lib/compteur-telechargements";
@@ -24,6 +25,7 @@ import { cleErreurTelechargement, lienTelechargementSite, PARAMETRE_TELECHARGEME
 import type { Donnee, Ressource } from "@/lib/types";
 import { routes } from "@/lib/routes";
 import { DialogueTelechargement } from "./DialogueTelechargement";
+import { EteintEnApercu } from "./EteintEnApercu";
 import { ObtenirPaquet } from "./ObtenirPaquet";
 import { ProposePar } from "./ProposePar";
 import { BoutonModifierDonnee } from "./BoutonModifierDonnee";
@@ -84,12 +86,13 @@ const BoutonTelecharger = ({ ressources, slug }: { ressources: Ressource[]; slug
 const BoutonTelechargementDirect = ({ slug, nom, format, etiquette }: { slug: string; nom: string; format: string; etiquette: string }) => {
   const { t } = useTranslation();
   const [enCours, setEnCours] = useState(false);
+  const apercu = useApercuFiche();
   /** Tous les 5 téléchargements : invitation à soutenir avant de lancer celui-ci (voir `InvitationSoutien`). */
   const [invitation, setInvitation] = useState<number | null>(null);
   const telecharger = async () => {
     setEnCours(true);
     try {
-      window.location.assign(await lienTelechargementSite(slug, nom, format));
+      window.location.assign(await lienTelechargementSite(slug, nom, format, apercu));
       void feterTelechargement();
     } catch (probleme) {
       toast.error(t(cleErreurTelechargement(probleme)));
@@ -98,6 +101,7 @@ const BoutonTelechargementDirect = ({ slug, nom, format, etiquette }: { slug: st
     }
   };
   const demander = () => {
+    if (apercu) return void telecharger();
     const nombre = compterTelechargementSite();
     if (estMomentInvitation(nombre)) setInvitation(nombre);
     else void telecharger();
@@ -347,8 +351,10 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
               )}
               <BoutonModifierDonnee slug={donnee.slug} />
               <div className="flex items-center gap-2">
-                <BoutonFavori donnee={donnee} taille="icone" className="border-gray-200 dark:border-white/10" />
-                <BoutonPartager titre={titre} />
+                <EteintEnApercu className="flex items-center gap-2">
+                  <BoutonFavori donnee={donnee} taille="icone" className="border-gray-200 dark:border-white/10" />
+                  <BoutonPartager titre={titre} />
+                </EteintEnApercu>
               </div>
             </div>
             {restreinte && <p className="mt-3 max-w-xl text-sm text-muted-foreground">{t("fiche.restreinte.explication")}</p>}

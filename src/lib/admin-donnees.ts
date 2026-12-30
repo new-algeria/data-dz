@@ -1,7 +1,6 @@
-import { appelerApi, URL_API } from "./api";
-import { supabase } from "./supabase";
-import type { TexteMultilingue } from "./types";
-import { modelesParVille, type Modele3D } from "./batiments-3d";
+import { appelerApi, cheminDonnee } from "./api";
+import { versDonnee, type FicheApi } from "./catalogue";
+import type { Donnee, TexteMultilingue } from "./types";
 
 /**
  * Gestion des données par les administrateurs : tout passe par l'API (`/v1/admin`), qui vérifie le rôle
@@ -87,35 +86,13 @@ export async function chargerDonneesAdmin(terme: string, statut: StatutDonnee | 
 /** Une donnée, quel que soit son statut (bouton « Modifier » de la fiche). */
 export const chargerDonneeAdmin = (slug: string) => appelerApi<DonneeAdmin>(`/v1/admin/datasets/${encodeURIComponent(slug)}`, { authentifie: true });
 
-/** Jeton de la session en cours ; supabase-js le renouvelle lui-même quand il a expiré. */
-async function jetonSession(): Promise<string> {
-  const { data } = await supabase.auth.getSession();
-  if (!data.session) throw new Error("Session administrateur absente.");
-  return data.session.access_token;
-}
-
-/** Modèles 3D de la version courante, même en brouillon : leurs tuiles demandent la même session que cette liste. */
-export async function chargerModeles3DAdmin(slug: string): Promise<Modele3D[]> {
-  const { data } = await appelerApi<{ data: Omit<Modele3D, "ville" | "jeton">[] }>(`/v1/admin/datasets/${encodeURIComponent(slug)}/3d`, { authentifie: true });
-  return modelesParVille(data.map(({ id, url, taille }) => ({ id, url, taille, jeton: jetonSession })));
-}
-
 /**
- * Lit un fichier de la version courante, même si la donnée est en brouillon ou archivée.
- * L'API admin contrôle la session puis redirige vers une URL R2 signée temporaire.
+ * Fiche d'une donnée non publiée, telle qu'elle sera une fois en ligne (`/admin/datasets/:slug/preview`), et son statut.
+ * L'API donne des adresses de fichiers valables une heure.
  */
-export async function chargerFichierAdmin(slug: string, nom: string, format: string): Promise<Response> {
-  const jeton = await jetonSession();
-  const params = new URLSearchParams({ format });
-  const url = `${URL_API}/v1/admin/datasets/${encodeURIComponent(slug)}/files/${encodeURIComponent(nom)}?${params}`;
-  const reponse = await fetch(url, {
-    headers: { Authorization: `Bearer ${jeton}`, Accept: "*/*" },
-  });
-  if (!reponse.ok) {
-    const corps = await reponse.clone().json().catch(() => null);
-    throw new Error(corps?.title ?? corps?.message ?? `HTTP ${reponse.status}`);
-  }
-  return reponse;
+export async function chargerFicheApercu(slug: string): Promise<{ donnee: Donnee; statut: StatutDonnee }> {
+  const { statut, ...fiche } = await appelerApi<FicheApi & { statut: StatutDonnee }>(`${cheminDonnee(slug, true)}/preview`, { authentifie: true });
+  return { donnee: versDonnee(fiche), statut };
 }
 
 /** Sources sans le cache CDN d'une heure de `/v1/sources` : une source créée apparaît tout de suite. */

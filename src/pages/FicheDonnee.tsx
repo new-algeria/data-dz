@@ -30,6 +30,8 @@ import { LigneQuestionsDonnee, QuestionsDonnee } from "@/components/fiche/Questi
 import { noterConsultee } from "@/lib/consultees";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { PourDeveloppeurs } from "@/components/fiche/PourDeveloppeurs";
+import { EteintEnApercu } from "@/components/fiche/EteintEnApercu";
+import { useApercuFiche } from "@/contexte/ContexteApercu";
 import { ListeFichiers } from "@/components/fiche/ListeFichiers";
 import { DonneesReliees } from "@/components/fiche/DonneesReliees";
 import { DonneesSimilaires } from "@/components/fiche/DonneesSimilaires";
@@ -98,17 +100,22 @@ const ChargementCarte = () => {
   return <ChargementDataDz taille="bloc" className="h-72" message={t("fiche.carteChargement")} />;
 };
 
-const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
+/** La fiche entière, partagée avec l'aperçu d'une donnée non publiée (`ApercuDonneeAdmin`, `useApercuFiche()`). */
+export const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
   const { t } = useTranslation();
   const langue = useLangue();
+  const apercu = useApercuFiche();
   const [nombreEvenementsCalendrier, setNombreEvenementsCalendrier] = useState<number | null>(null);
   const publierNombreEvenements = useCallback((nombre: number | null) => setNombreEvenementsCalendrier(nombre), []);
 
   // « Récemment consultées » de la recherche de l'en-tête (dans ce navigateur seulement).
-  useEffect(() => noterConsultee(donnee.slug), [donnee.slug]);
+  useEffect(() => {
+    if (!apercu) noterConsultee(donnee.slug);
+  }, [donnee.slug, apercu]);
 
   const [vuesEnregistrees, setVuesEnregistrees] = useState<{ slug: string; nombre: number } | null>(null);
   useEffect(() => {
+    if (apercu) return;
     const slug = donnee.slug;
     const cle = `data-dz-vue:${slug}`;
     try {
@@ -122,7 +129,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
       .catch(() => {
         try { window.sessionStorage.removeItem(cle); } catch { /* stockage indisponible */ }
       });
-  }, [donnee.slug]);
+  }, [donnee.slug, apercu]);
   const nombreVues = vuesEnregistrees?.slug === donnee.slug
     ? Math.max(vuesEnregistrees.nombre, donnee.nb_vues ?? 0)
     : donnee.nb_vues ?? 0;
@@ -182,7 +189,8 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
       <CustomMetaTags
         title={`${titre} - data-dz`}
         description={descriptionMeta(descriptionSeo)}
-        path={routes.donnee(donnee.slug)}
+        path={apercu ? null : routes.donnee(donnee.slug)}
+        indexable={!apercu}
         image={urlApercu(donnee.slug, langue, donnee.mis_a_jour_le)}
         donneesStructurees={[jsonLdDataset(donnee, {
           titre,
@@ -223,7 +231,11 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
           <div className="lg:col-span-2 space-y-6 min-w-0">
-            {!restreinte && !djazaiFerme && <QuestionsDonnee key={donnee.slug} donnee={donnee} />}
+            {!restreinte && !djazaiFerme && (
+              <EteintEnApercu className="max-md:hidden">
+                <QuestionsDonnee key={donnee.slug} donnee={donnee} />
+              </EteintEnApercu>
+            )}
 
             {globeSepare && (
               <Section id="titre-carte" titre={t("fiche.globe")} icone={Globe2}>
@@ -307,12 +319,18 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
                 <ListeFichiers fichiers={fichiers} ressources={donnee.ressources} slug={donnee.slug} />
               </Section>
             )}
-            {!restreinte && !djazaiFerme && <LigneQuestionsDonnee key={`ligne-${donnee.slug}`} donnee={donnee} />}
+            {!restreinte && !djazaiFerme && (
+              <EteintEnApercu className="md:hidden">
+                <LigneQuestionsDonnee key={`ligne-${donnee.slug}`} donnee={donnee} />
+              </EteintEnApercu>
+            )}
             <DonneesReliees key={`reliees-${donnee.slug}`} slug={donnee.slug} />
             {!restreinte && <PourDeveloppeurs donnee={donnee} />}
-            <ReutilisationsDonnee datasetId={donnee.id} slug={donnee.slug} />
-            <DonneesUtiles datasetId={donnee.id} />
-            <SectionCommentaires datasetId={donnee.id} slug={donnee.slug} />
+            <EteintEnApercu className="space-y-6">
+              <ReutilisationsDonnee datasetId={donnee.id} slug={donnee.slug} />
+              <DonneesUtiles datasetId={donnee.id} />
+              <SectionCommentaires datasetId={donnee.id} slug={donnee.slug} />
+            </EteintEnApercu>
           </div>
 
           <aside className="space-y-6 min-w-0">
@@ -384,7 +402,7 @@ const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
   );
 };
 
-const SqueletteFiche = () => {
+export const SqueletteFiche = () => {
   const { t } = useTranslation();
   return (
     <div className="container mx-auto px-4 pt-24 space-y-4" aria-busy="true">
