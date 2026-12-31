@@ -4002,11 +4002,11 @@
     "toutes": "All"
   },
   "nettoyage": {
+    "photo": "Volunteers picking up litter on a beach",
     "menu": "Where to clean up",
-    "titre": "Where to clean up first?",
+    "titre": "Illegal dumps: where to clean up first?",
     "metaTitre": "Where to clean up first in Algeria? The map of illegal dumps | data-dz",
     "metaDescription": "Illegal dumps reported on Twiza, ranked by priority using schools, hospitals, beaches and areas affected by fires.",
-    "sousTitre": "Dumps reported on Twiza, combined with schools, fires and other data-dz data.",
     "partenariat": "In partnership with",
     "carteLabel": "Map of dumps to clean up",
     "erreur": "The map could not be loaded.",
@@ -4018,11 +4018,6 @@
       "moyenne": "Medium priority",
       "normale": "Less urgent"
     },
-    "taille": {
-      "1": "Small dump",
-      "2": "Medium dump",
-      "3": "Large dump"
-    },
     "aucun": "No dump matches these filters.",
     "listeTitre": "Clean up these first",
     "listeTexte": "Pick a dump here or tap a point on the map.",
@@ -4030,11 +4025,10 @@
     "retourCarte": "Back to the map",
     "score": "Priority: {{score}} out of 100",
     "action": "Take action",
-    "actionTexte": "Cleanups are organised on Twiza. Sign up on their website or app, find this dump on their map and suggest a cleanup to your neighbourhood 💚",
+    "actionTexte": "Right now, Twiza is mostly looking for members: the more people there are in a commune, the easier it is to organise a cleanup there. Sign up on their website or app, and tell people around you 💚",
     "actionPrevue": "Good news: a cleanup is already planned here! Sign up on Twiza's website or app to join 💚",
     "twiza": {
       "titre": "Reported on Twiza",
-      "taille": "Size",
       "signale": "Reported on",
       "signalements": "Reports here",
       "confirmations": "Confirmations",
@@ -4042,10 +4036,10 @@
     },
     "raisons": {
       "titre": "What data-dz adds",
-      "ecole": "{{nom}}, {{distance}} m away",
+      "ecole": "{{nom}}, {{distance}} m away",
       "ecoleSansNom": "A school",
       "ecoles": "{{nombre}} schools within 500 m",
-      "lieu": "{{nom}}, {{distance}} m away",
+      "lieu": "{{nom}}, {{distance}} m away",
       "santeSansNom": "A health facility",
       "plageSansNom": "A beach",
       "feu": {
@@ -4059,10 +4053,9 @@
     },
     "bareme": {
       "titre": "How priority is calculated",
-      "texte": "Each dump gets a score out of 100. The bigger it is, the closer to a school, or the more often fires break out in the area, the higher it goes.",
+      "texte": "Each dump gets a score out of 100. The closer it is to a school, or the more often fires break out in the area, the higher it goes.",
       "points": "{{nombre}} points max",
       "ecole": "School within 500 m",
-      "taille": "Size of the dump",
       "feu": "Wilaya affected by fires",
       "sante": "Hospital or health centre within 500 m",
       "plage": "Beach within 500 m",
@@ -4076,7 +4069,12 @@
       "date": "Reports read on Twiza on {{date}}."
     },
     "sources": "Reports: Twiza. Schools, health and communes: GeoAlgeria by Yasser's studio. Beaches and base map: © OpenStreetMap contributors (ODbL). Fires: NASA MODIS and FIRMS. Population: WorldPop. Calculation: data-dz.",
-    "encartTexte": "A map of illegal dumps, ranked by priority: near a school, near a hospital, or where fires often break out.",
-    "encartBouton": "See the map"
+    "resume": "Dumps reported by residents on Twiza, ranked by priority. We combine them with schools, hospitals, beaches and fires.",
+    "unite": "dumps reported",
+    "chiffres": {
+      "haute": "high priority",
+      "wilayas": "wilayas concerned"
+    },
+    "carteTitre": "The map"
   }
 }

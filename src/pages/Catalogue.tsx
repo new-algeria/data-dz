@@ -27,7 +27,8 @@ import { GlobeAccueil } from "@/components/accueil/GlobeAccueil";
 import { RechercheHero } from "@/components/accueil/RechercheHero";
 import { EVENEMENT_RECHERCHE } from "@/components/RechercheNavbar";
 import { SectionNouveautes } from "@/components/accueil/SectionNouveautes";
-import { EncartNettoyage } from "@/components/nettoyage/EncartNettoyage";
+import { CarteNettoyageCatalogue } from "@/components/nettoyage/CarteNettoyageCatalogue";
+import { CATEGORIE_NETTOYAGE } from "@/lib/carte-twiza";
 import { EncartMaWilaya } from "@/components/wilayas/EncartMaWilaya";
 import { IconeCategorie } from "@/components/BadgeCategorie";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
@@ -568,7 +569,6 @@ const Catalogue = () => {
       <div className="bg-accent dark:bg-inherit">
         <SectionNouveautes />
         <EncartMaWilaya />
-        <EncartNettoyage />
       </div>
 
       <section id="catalog" onClickCapture={noterAvantFiche} className="scroll-mt-16 py-14 px-4 bg-accent dark:bg-inherit flex-1">
@@ -765,6 +765,11 @@ const Catalogue = () => {
                         voirTout={rangee.total > rangee.donnees.length ? t("catalogue.navigation.voirTout", { count: rangee.total }) : undefined}
                         onVoirTout={() => voirCategorie(rangee.categorie)}
                       >
+                        {rangee.categorie === CATEGORIE_NETTOYAGE && (
+                          <CaseRangee>
+                            <CarteNettoyageCatalogue categorie={cat} />
+                          </CaseRangee>
+                        )}
                         {rangee.donnees.map((donnee) => (
                           <CaseRangee key={donnee.slug}>
                             <div data-carte-catalogue className="h-full">

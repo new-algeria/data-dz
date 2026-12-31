@@ -5,7 +5,6 @@ import { BAREME_NETTOYAGE, compterPriorites, depotsEnGeoJSON, empriseDepots, fil
 const depot = (autres: Partial<DepotTwiza> = {}): DepotTwiza => ({
   lon: 3,
   lat: 36,
-  taille: 2,
   signale_le: "2026-12-01",
   signalements: 1,
   confirmations: 0,

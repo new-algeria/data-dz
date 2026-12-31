@@ -10,7 +10,6 @@ export const PRIORITES: PrioriteDepot[] = ["haute", "moyenne", "normale"];
 export interface DepotTwiza {
   lon: number;
   lat: number;
-  taille: 1 | 2 | 3;
   signale_le: string | null;
   signalements: number;
   confirmations: number;
@@ -32,6 +31,21 @@ export interface CarteNettoyage {
   points: DepotTwiza[];
 }
 
+/** Chiffres clés, pour la carte de l'accueil et l'en-tête de la page. */
+export interface ResumeNettoyage {
+  lu_le: string;
+  depots: number;
+  priorite_haute: number;
+  wilayas: number;
+}
+
+/** Thématique du catalogue où la carte apparaît, à côté des vraies données. */
+export const CATEGORIE_NETTOYAGE = "environnement";
+/** Photo fournie par le responsable, hébergée avec le site : grande pour l'en-tête, petite pour la carte. */
+export const ILLUSTRATION_NETTOYAGE = { grande: "/illustrations/nettoyage.webp", petite: "/illustrations/nettoyage-600.webp" };
+
+export const chargerResumeNettoyage = () => appelerApi<ResumeNettoyage>("/v1/cleanup-map/summary");
+export const CLE_RESUME_NETTOYAGE = ["carte-nettoyage", "resume"] as const;
 export const chargerCarteNettoyage = () => appelerApi<CarteNettoyage>("/v1/cleanup-map");
 export const CLE_CARTE_NETTOYAGE = ["carte-nettoyage"] as const;
 
@@ -43,11 +57,10 @@ export const COULEURS_PRIORITE: Record<PrioriteDepot, string> = { haute: "#dc262
  * `cle` : texte `nettoyage.bareme.<cle>`.
  */
 export const BAREME_NETTOYAGE = [
-  { cle: "ecole", points: 40 },
-  { cle: "taille", points: 20 },
-  { cle: "feu", points: 15 },
-  { cle: "sante", points: 12 },
-  { cle: "plage", points: 8 },
+  { cle: "ecole", points: 50 },
+  { cle: "feu", points: 20 },
+  { cle: "sante", points: 15 },
+  { cle: "plage", points: 10 },
   { cle: "pointChaud", points: 5 },
 ] as const;
 

@@ -7,6 +7,7 @@ import { EtatErreur } from "@/components/EtatErreur";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
 import { Navbar } from "@/components/Navbar";
+import { EnTeteNettoyage } from "@/components/nettoyage/EnTeteNettoyage";
 import { LogoTwiza } from "@/components/nettoyage/LogoTwiza";
 import { FicheDepot, ListePriorites } from "@/components/nettoyage/PanneauDepots";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -14,6 +15,7 @@ import { useLangue } from "@/hooks/use-langue";
 import { usePageAffichee } from "@/hooks/use-page-affichee";
 import {
   BAREME_NETTOYAGE,
+  CATEGORIE_NETTOYAGE,
   chargerCarteNettoyage,
   CLE_CARTE_NETTOYAGE,
   compterPriorites,
@@ -26,6 +28,7 @@ import {
   type DepotTwiza,
   type PrioriteDepot,
 } from "@/lib/carte-twiza";
+import { chargerCategories } from "@/lib/catalogue";
 import { localeNombres } from "@/lib/fichiers";
 import { lazyAvecRechargement } from "@/lib/rechargement";
 import { routes } from "@/lib/routes";
@@ -35,12 +38,14 @@ const CarteDepots = lazyAvecRechargement(() => import("@/components/nettoyage/Ca
 const TOUTES = "toutes";
 const AUCUN: DepotTwiza[] = [];
 
-/** /cleanup : une carte des dépôts sauvages signalés sur Twiza, rangés par priorité d'après nos données. */
+/** /cleanup : l'en-tête d'une fiche, puis une carte des dépôts sauvages signalés sur Twiza, rangés par priorité d'après nos données. */
 const PageNettoyage = () => {
   const { t } = useTranslation();
   const langue = useLangue();
   const affichee = usePageAffichee();
   const { data, isError, refetch } = useQuery({ queryKey: CLE_CARTE_NETTOYAGE, queryFn: chargerCarteNettoyage, staleTime: 30 * 60 * 1000 });
+  const categories = useQuery({ queryKey: ["categories"], queryFn: chargerCategories, staleTime: 60 * 60 * 1000 });
+  const categorie = categories.data?.find((cat) => cat.slug === CATEGORIE_NETTOYAGE);
   const [filtres, setFiltres] = useState(SANS_FILTRE);
   const [choisi, setChoisi] = useState<DepotTwiza | null>(null);
 
@@ -64,14 +69,17 @@ const PageNettoyage = () => {
     <div className="flex min-h-screen flex-col bg-gray-50 dark:bg-gray-900">
       <CustomMetaTags title={t("nettoyage.metaTitre")} description={t("nettoyage.metaDescription")} path={routes.nettoyage} />
       <Navbar />
-      <main className="flex-1 pt-16">
-        <div className="flex h-[calc(100svh-4rem)] min-h-[34rem] flex-col">
-          <header className="flex flex-col gap-2.5 border-b bg-white px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6 dark:bg-gray-900">
-            <div className="min-w-0">
-              <h1 className="text-xl font-bold tracking-tight md:text-2xl">{t("nettoyage.titre")}</h1>
-              <p className="hidden text-sm text-muted-foreground sm:block">{t("nettoyage.sousTitre")}</p>
-            </div>
-            <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:shrink-0 lg:px-0 [&::-webkit-scrollbar]:hidden">
+      <main className="flex-1">
+        <EnTeteNettoyage categorie={categorie} />
+
+        <section id="visuel" className="container mx-auto scroll-mt-14 px-4 pt-8" aria-labelledby="titre-carte">
+          <h2 id="titre-carte" className="sr-only">
+            {t("nettoyage.carteTitre")}
+          </h2>
+          {/* La hauteur laisse toujours un peu de page autour de la carte, pour pouvoir continuer à défiler. */}
+          <div className="flex h-[min(46rem,calc(100svh-7rem))] min-h-[32rem] flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
+          <div className="border-b px-4 py-3">
+            <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <Select value={filtres.wilaya ?? TOUTES} onValueChange={(valeur) => changer({ wilaya: valeur === TOUTES ? null : valeur })}>
                 <SelectTrigger className="h-10 w-44 shrink-0 rounded-full" aria-label={t("nettoyage.wilaya")}>
                   <SelectValue />
@@ -114,7 +122,7 @@ const PageNettoyage = () => {
                 );
               })}
             </div>
-          </header>
+          </div>
 
           <div className="relative flex min-h-0 flex-1">
             <div className="relative min-w-0 flex-1 bg-[#dfe6e2] dark:bg-gray-800">
@@ -142,9 +150,10 @@ const PageNettoyage = () => {
               </aside>
             )}
           </div>
-        </div>
+          </div>
+        </section>
 
-        <section className="mx-auto max-w-5xl px-4 pb-40 pt-12" aria-labelledby="titre-bareme">
+        <section className="container mx-auto px-4 pb-40 pt-12" aria-labelledby="titre-bareme">
           <h2 id="titre-bareme" className="text-2xl font-bold tracking-tight">
             {t("nettoyage.bareme.titre")}
           </h2>

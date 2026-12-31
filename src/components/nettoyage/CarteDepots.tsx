@@ -52,6 +52,9 @@ const CarteDepots = ({ tous, visibles, choisi, onChoisir, cadrage }: CarteDepots
     const map = new maplibregl.Map({ container: conteneur.current, style: STYLE, bounds: vueDepart(conteneur.current), fitBoundsOptions: { padding: 12 }, minZoom: 3.5, maxZoom: 18, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
     carte.current = map;
     map.touchZoomRotate.disableRotation();
+    // Molette activée au premier clic, coupée quand la souris sort : la page continue de défiler (comme sur les fiches).
+    map.scrollZoom.disable();
+    map.getCanvasContainer().addEventListener("mouseleave", () => map.scrollZoom.disable());
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     map.on("load", () => {
       map.addSource("lien", { type: "geojson", data: VIDE });
@@ -77,6 +80,7 @@ const CarteDepots = ({ tous, visibles, choisi, onChoisir, cadrage }: CarteDepots
     const sousLeDoigt = ({ point: { x, y } }: maplibregl.MapMouseEvent, marge: number) =>
       map.getLayer("depots") ? map.queryRenderedFeatures([[x - marge, y - marge], [x + marge, y + marge]], { layers: ["depots"] })[0] : undefined;
     map.on("click", (evenement) => {
+      map.scrollZoom.enable();
       const trouve = sousLeDoigt(evenement, 6);
       dernier.current.onChoisir(trouve ? (dernier.current.tous[Number(trouve.properties.indice)] ?? null) : null);
     });

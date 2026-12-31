@@ -7,6 +7,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { CarteDonnee, CarteDonneeSquelette } from "@/components/catalogue/CarteDonnee";
 import { CaseRangee, RangeeCatalogue } from "@/components/catalogue/RangeeCatalogue";
+import { CarteNettoyageCatalogue } from "@/components/nettoyage/CarteNettoyageCatalogue";
+import { CATEGORIE_NETTOYAGE } from "@/lib/carte-twiza";
 import { chargerCatalogue, chargerCategories } from "@/lib/catalogue";
 import { dernieresNouveautes, seuilNouveautes } from "@/lib/recents";
 import { noterPosition } from "@/lib/navigation-catalogue";
@@ -56,6 +58,9 @@ export const SectionNouveautes = () => {
           </Button>
         </div>
         <RangeeCatalogue titre={<span className="sr-only">{t("accueil.nouveautes.titre")}</span>}>
+          <CaseRangee>
+            <CarteNettoyageCatalogue categorie={categoriesParSlug.get(CATEGORIE_NETTOYAGE)} />
+          </CaseRangee>
           {catalogue.isPending
             ? Array.from({ length: 3 }, (_, indice) => (
                 <CaseRangee key={indice}>

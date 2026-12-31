@@ -45,10 +45,11 @@ export const ListePriorites = ({ depots, onChoisir }: { depots: DepotTwiza[]; on
               <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: COULEURS_PRIORITE[depot.priorite] }} aria-hidden />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{lieu(depot)}</span>
-                <span className="block text-sm text-muted-foreground">
-                  {t(`nettoyage.taille.${depot.taille}`)}
-                  {depot.ecole && ` · ${t("nettoyage.raisons.ecole", { distance: depot.ecole.distance_m, nom: nomLieu(depot.ecole, langue) ?? t("nettoyage.raisons.ecoleSansNom") })}`}
-                </span>
+                {depot.ecole && (
+                  <span className="block text-sm text-muted-foreground">
+                    {t("nettoyage.raisons.ecole", { distance: depot.ecole.distance_m, nom: nomLieu(depot.ecole, langue) ?? t("nettoyage.raisons.ecoleSansNom") })}
+                  </span>
+                )}
               </span>
               <span className="shrink-0 text-sm font-bold tabular-nums">{depot.score}</span>
             </button>
@@ -78,7 +79,6 @@ export const FicheDepot = ({ depot, carte, onFermer }: { depot: DepotTwiza; cart
   const nombre = (n: number) => new Intl.NumberFormat(localeNombres(langue)).format(n);
   const { ecole, sante, plage, feu, commune } = depot;
   const faits: [string, string][] = [
-    [t("nettoyage.twiza.taille"), t(`nettoyage.taille.${depot.taille}`)],
     ...(depot.signale_le
       ? [[t("nettoyage.twiza.signale"), new Intl.DateTimeFormat(localeNombres(langue), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(depot.signale_le))] as [string, string]]
       : []),
