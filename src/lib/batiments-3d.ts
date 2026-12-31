@@ -98,22 +98,32 @@ export function modele3DWilaya(code: string, ressources: Ressource[] | undefined
   return ressource && fichier ? { id: ressource.nom, ville, url: fichier.tileset!, taille: fichier.taille_octets } : null;
 }
 
-/** Ce qu'on voit sous les bâtiments ; le premier est celui par défaut. */
-export const FONDS_3D = ["carte", "satellite"] as const;
+/**
+ * « Carte » : bâtiments colorés selon leur hauteur, sur OpenStreetMap. « Réaliste » : vraie couleur des toits, façades
+ * illustratives, soleil et sol dessiné (`src/lib/sol-3d.ts`). Le premier est celui par défaut.
+ */
+export const FONDS_3D = ["carte", "realiste"] as const;
 export type Fond3D = (typeof FONDS_3D)[number];
 
 /**
- * Sentinel-2 cloudless 2016 d'EOX, sous CC BY 4.0 : la seule année à la fois libre et complète sur l'Algérie (2018 et
- * après : usage non commercial). Un pixel fait 10 m : au-delà du niveau 14, l'image est seulement agrandie.
+ * Direction du soleil (degrés depuis le nord) en mode réaliste : derrière le visiteur, un peu de côté, pour que les
+ * façades de la vue de départ soient éclairées. Toujours entre l'est et l'ouest par le sud, là où il est en Algérie.
  */
-export const SATELLITE = { url: "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg", niveauMax: 14 };
+export function azimutSoleil(cap: number): number {
+  const derriere = (cap + 180) % 360;
+  if (derriere >= 100 && derriere <= 225) return derriere + 35;
+  return derriere < 100 ? 100 : 260;
+}
+
+/** Fichier du modèle, à côté de `tileset.json` : même adresse, même version. */
+export const adresseVoisine = (tileset: string, nom: string): string => tileset.replace(/tileset\.json(?=$|\?)/, nom);
 
 const CLE_FOND = "data-dz:modele-3d:fond:v1";
 
 /** Dernier fond choisi dans ce navigateur ; carte par défaut. */
 export function fondMemorise(): Fond3D {
   try {
-    return window.localStorage.getItem(CLE_FOND) === "satellite" ? "satellite" : FONDS_3D[0];
+    return window.localStorage.getItem(CLE_FOND) === "realiste" ? "realiste" : FONDS_3D[0];
   } catch {
     return FONDS_3D[0];
   }

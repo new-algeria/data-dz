@@ -33,7 +33,7 @@ const BoutonScene = ({ libelle, actif, onClick, children }: { libelle: string; a
   </button>
 );
 
-const CREDITS: Record<Fond3D, string> = { satellite: "https://cloudless.eox.at", carte: "https://www.openstreetmap.org/copyright" };
+const CREDITS: Record<Fond3D, string> = { realiste: "https://www.openstreetmap.org/copyright", carte: "https://www.openstreetmap.org/copyright" };
 
 const GROUPE = "divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-white/95 text-gray-800 shadow-md dark:divide-white/10 dark:border-white/10 dark:bg-gray-900/90 dark:text-gray-100";
 
@@ -63,6 +63,10 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
   const nomVille = t(`modele3d.villes.${modele.ville}`);
   const nombre = (valeur: number) => formaterNombre(valeur, langue);
   const maquette = MAQUETTES.has(modele.ville);
+  // Un modèle calculé avant le mode réaliste n'a pas de sol : la carte seule, sans choix.
+  const [sansRealiste, setSansRealiste] = useState<ReadonlySet<string>>(new Set());
+  const avecRealiste = !maquette && !sansRealiste.has(modele.id);
+  const realiste = avecRealiste && lancee && fond === "realiste";
 
   const changerVille = (valeur: string) => {
     if (!valeur || valeur === ville) return;
@@ -128,12 +132,12 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                     commandes={commandes}
                     modele={modele}
                     theme={theme}
-                    fond={fond}
+                    fond={avecRealiste ? fond : "carte"}
                     tourner={tourner}
                     reduireAnimations={reduireAnimations}
                     onPret={() => setEtat("pret")}
                     onErreur={() => setEtat("erreur")}
-                    onSatelliteAbsent={() => setFond("carte")}
+                    onRealisteAbsent={() => setSansRealiste((villes) => new Set(villes).add(modele.id))}
                     onChoix={setChoisi}
                     onGeste={() => setTourner(false)}
                   />
@@ -163,7 +167,7 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                 </div>
               </div>
 
-              {!maquette && <ToggleGroup
+              {avecRealiste && <ToggleGroup
                 type="single"
                 value={fond}
                 onValueChange={(valeur) => valeur && (setFond(valeur as Fond3D), memoriserFond(valeur as Fond3D))}
@@ -198,8 +202,9 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
         </div>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-700 dark:text-gray-300">
-          {!maquette && <span className="font-semibold">{t("modele3d.legende")}</span>}
-          {legende.map(({ libelle, teinte }) => (
+          {realiste && <span>{t("modele3d.realiste.legende")}</span>}
+          {!maquette && !realiste && <span className="font-semibold">{t("modele3d.legende")}</span>}
+          {!realiste && legende.map(({ libelle, teinte }) => (
             <span key={libelle} className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <span className={cn("h-3 w-3 rounded-sm border dark:border-white/20", maquette ? "border-black/30" : "border-black/10")} style={{ backgroundColor: teinte }} aria-hidden />
               {libelle}
@@ -214,10 +219,10 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
           <span className="[@media(pointer:fine)]:hidden">{t("modele3d.aideTactile")}</span>
         </p>
       )}
-      <p className="mt-2 text-xs text-muted-foreground">{t(maquette ? "modele3d.maquette.note" : "modele3d.note")}</p>
+      <p className="mt-2 text-xs text-muted-foreground">{t(maquette ? "modele3d.maquette.note" : realiste ? "modele3d.realiste.note" : "modele3d.note")}</p>
       <p className="mt-1 text-xs text-muted-foreground">
         {source && <>{t("visuel.source", { source })} · </>}
-        <a href={CREDITS[maquette ? "carte" : fond]} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t(maquette ? "modele3d.maquette.credit" : `modele3d.credits.${fond}`)}</a>
+        <a href={CREDITS[realiste ? "realiste" : "carte"]} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t(maquette ? "modele3d.maquette.credit" : `modele3d.credits.${realiste ? "realiste" : "carte"}`)}</a>
         {" · "}
         <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">CesiumJS</a>
       </p>

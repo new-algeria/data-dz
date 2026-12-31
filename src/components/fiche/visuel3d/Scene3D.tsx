@@ -1,4 +1,4 @@
-import { useEffect, useImperativeHandle, useRef, type MutableRefObject } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type MutableRefObject } from "react";
 import "./base-cesium";
 import { BoundingSphere, Cartesian2, Cartesian3, Color, HeadingPitchRange, Math as CesiumMath, Matrix4 } from "@cesium/core";
 import {
@@ -14,10 +14,13 @@ import {
   Resource,
   ScreenSpaceEventHandler,
   ScreenSpaceEventType,
+  ShadowMode,
   Transforms,
-  UrlTemplateImageryProvider,
+  type CustomShader,
 } from "@cesium/engine";
-import { conditionsCouleur, conditionsMaquette, GENRES_MAQUETTE, MAQUETTES, SATELLITE, VUES_VILLES, type Fond3D, type Modele3D, type Vue } from "@/lib/batiments-3d";
+import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, GENRES_MAQUETTE, MAQUETTES, VUES_VILLES, type Fond3D, type Modele3D, type Vue } from "@/lib/batiments-3d";
+import type { DescriptionSol } from "@/lib/sol-3d";
+import { CIEL, creerBrume, creerFacades, porteeBrume, soleil, SolImagerie, type LecteurModele } from "./rendu-realiste";
 
 export interface BatimentChoisi {
   id: string | null;
@@ -45,8 +48,8 @@ interface Scene3DProps {
   reduireAnimations: boolean;
   onPret: () => void;
   onErreur: () => void;
-  /** Aucune image satellite reçue : la visionneuse revient à la carte. */
-  onSatelliteAbsent: () => void;
+  /** Modèle sans sol dessiné : la visionneuse revient à la carte. */
+  onRealisteAbsent: () => void;
   onChoix: (batiment: BatimentChoisi | null) => void;
   /** Le visiteur prend la main : la rotation s'arrête. */
   onGeste: () => void;
@@ -56,13 +59,15 @@ const FOND = { light: "#E8EDF2", dark: "#0B1220" } as const;
 const VITESSE_ROTATION = CesiumMath.toRadians(3);
 const COULEUR_CHOIX = Color.fromCssColorString("#F59E0B");
 
-/** Réglages de chaque fond : il reste derrière les bâtiments, clair le jour et sombre la nuit. */
-const REGLAGES_FOND = {
-  carte: { light: { saturation: 0.15, brightness: 1.05, contrast: 0.85 }, dark: { saturation: 0, brightness: 0.22, contrast: 1.25 } },
-  satellite: { light: { saturation: 0.9, brightness: 1.05, contrast: 1 }, dark: { saturation: 0.7, brightness: 0.5, contrast: 1 } },
-} as const;
-/** Tuiles satellite en échec, sans aucune réussite, avant de revenir à la carte. */
-const ECHECS_SATELLITE = 4;
+/** La carte reste derrière les bâtiments : claire le jour, sombre la nuit. */
+const REGLAGES_CARTE = { light: { saturation: 0.15, brightness: 1.05, contrast: 0.85 }, dark: { saturation: 0, brightness: 0.22, contrast: 1.25 } } as const;
+
+/** Fichiers du sol, à côté du modèle. */
+const lecteur = ({ url, jeton }: Modele3D): LecteurModele => async (nom) => {
+  const reponse = await fetch(adresseVoisine(url, nom), jeton && { headers: { Authorization: `Bearer ${await jeton()}` } });
+  if (!reponse.ok) throw new Error(`${nom} : ${reponse.status}`);
+  return reponse;
+};
 
 /** Adresse du modèle ; privé, il porte la session, que CesiumJS recopie sur chaque tuile et que l'on renouvelle sur un 401. */
 async function adresseModele({ url, jeton }: Modele3D): Promise<string | Resource> {
@@ -89,16 +94,17 @@ const pointRegarde = ({ lon, lat, altitude = 0 }: Vue) => Cartesian3.fromDegrees
 // cités en toutes lettres sous la scène (`Visionneuse3D`), lisibles dans les deux thèmes.
 CreditDisplay.cesiumCredit = new Credit("");
 
-/** Scène CesiumJS : vue satellite ou carte, et bâtiments colorés selon leur hauteur. Chargée à la demande. */
-const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, onPret, onErreur, onSatelliteAbsent, onChoix, onGeste }: Scene3DProps) => {
+/** Scène CesiumJS : la ville sur sa carte, colorée selon les hauteurs, ou en mode réaliste. Chargée à la demande. */
+const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, onPret, onErreur, onRealisteAbsent, onChoix, onGeste }: Scene3DProps) => {
   const conteneur = useRef<HTMLDivElement>(null);
   const widget = useRef<CesiumWidget | null>(null);
-  const couches = useRef<Record<Fond3D, ImageryLayer> | null>(null);
+  const carte = useRef<ImageryLayer | null>(null);
   const tileset = useRef<Cesium3DTileset | null>(null);
+  const [charge, setCharge] = useState<Cesium3DTileset | null>(null);
   const choisi = useRef<Cesium3DTileFeature | null>(null);
   // Les fonctions du parent changent à chaque rendu : la scène, elle, ne doit pas être recréée.
-  const rappels = useRef({ onPret, onErreur, onSatelliteAbsent, onChoix, onGeste });
-  rappels.current = { onPret, onErreur, onSatelliteAbsent, onChoix, onGeste };
+  const rappels = useRef({ onPret, onErreur, onRealisteAbsent, onChoix, onGeste });
+  rappels.current = { onPret, onErreur, onRealisteAbsent, onChoix, onGeste };
   const premiere = useRef(true);
   const enVol = useRef(false);
 
@@ -124,8 +130,8 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     // Une tuile déchargée emporte ses bâtiments : rien à rétablir.
     if (batiment && !batiment.tileset?.isDestroyed()) {
       try {
-        batiment.color = Color.WHITE;
-        tileset.current?.makeStyleDirty();
+        // Sa couleur à lui seul : refaire tout le style effacerait aussi le bâtiment que l'on vient de toucher.
+        batiment.color = tileset.current?.style?.color?.evaluateColor(batiment, new Color()) ?? Color.WHITE;
       } catch {
         // Tuile déjà déchargée.
       }
@@ -153,15 +159,10 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     if (!conteneur.current) return;
     let scene: CesiumWidget;
     try {
-      const satellite = new UrlTemplateImageryProvider({ url: SATELLITE.url, maximumLevel: SATELLITE.niveauMax });
-      let echecs = 0;
-      satellite.errorEvent.addEventListener(() => {
-        if (++echecs === ECHECS_SATELLITE) rappels.current.onSatelliteAbsent();
-      });
       // Une couche masquée ne télécharge rien.
-      const carte = new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 }), { show: false });
+      carte.current = new ImageryLayer(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/", maximumLevel: 19 }), { show: false });
       scene = new CesiumWidget(conteneur.current, {
-        baseLayer: carte,
+        baseLayer: carte.current,
         skyBox: false,
         skyAtmosphere: false,
         creditContainer: document.createElement("div"),
@@ -170,8 +171,6 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
         msaaSamples: 4,
         showRenderLoopErrors: false,
       });
-      couches.current = { carte, satellite: scene.scene.imageryLayers.addImageryProvider(satellite) };
-      couches.current.satellite.show = false;
     } catch {
       rappels.current.onErreur(); // WebGL 2 absent ou bloqué
       return;
@@ -241,7 +240,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
         if (annule || scene.isDestroyed()) return nouveau.destroy();
         scene.scene.primitives.add(nouveau);
         tileset.current = nouveau;
-        nouveau.style = styleDe(modele.ville, document.documentElement.classList.contains("dark") ? "dark" : "light");
+        setCharge(nouveau);
         const pret = nouveau.initialTilesLoaded.addEventListener(() => {
           pret();
           if (!annule) rappels.current.onPret();
@@ -254,22 +253,89 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
       choisi.current = null;
       if (tileset.current && !scene.isDestroyed()) scene.scene.primitives.remove(tileset.current);
       tileset.current = null;
+      setCharge(null);
     };
     // `reduireAnimations` ne change que le mouvement de caméra, jamais le modèle affiché ; le jeton est relu à chaque besoin.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modele.url, modele.ville]);
 
-  // Fond choisi et couleurs du thème.
+  // Mode carte : bâtiments colorés selon leur hauteur, aux couleurs du thème. Sert aussi pendant que le sol réaliste arrive.
   useEffect(() => {
     const scene = widget.current;
-    if (!scene || !couches.current) return;
-    for (const [nom, couche] of Object.entries(couches.current)) couche.show = nom === fond;
-    Object.assign(couches.current[fond], REGLAGES_FOND[fond][theme]);
+    if (!scene || !carte.current) return;
+    // En mode réaliste, le thème ne change rien aux couleurs.
+    if (charge && !charge.customShader) charge.style = styleDe(modele.ville, theme);
+    if (fond === "realiste" && !MAQUETTES.has(modele.ville)) {
+      scene.scene.backgroundColor = scene.scene.globe.baseColor = Color.fromCssColorString(CIEL);
+      return;
+    }
+    carte.current.show = !MAQUETTES.has(modele.ville);
+    Object.assign(carte.current, REGLAGES_CARTE[theme]);
     scene.scene.backgroundColor = Color.fromCssColorString(FOND[theme]);
     scene.scene.globe.baseColor = Color.fromCssColorString(FOND[theme]);
-    if (tileset.current) tileset.current.style = styleDe(modele.ville, theme);
     scene.scene.requestRender();
-  }, [theme, fond, modele.ville]);
+  }, [theme, fond, modele.ville, charge]);
+
+  // Mode réaliste : sol dessiné, couleurs des toits, soleil, ombres et brume ; tout est retiré en le quittant.
+  useEffect(() => {
+    const scene = widget.current;
+    if (!scene || !charge || fond !== "realiste" || MAQUETTES.has(modele.ville)) return;
+    const { imageryLayers, shadowMap, globe } = scene.scene;
+    const lire = lecteur(modele);
+    const vue = VUES_VILLES[modele.ville];
+    let annule = false;
+    let sol: ImageryLayer | null = null;
+    let facades: CustomShader | null = null;
+    let suivre: (() => void)[] = [];
+    const lumiere = scene.scene.light;
+    lire("sol.json")
+      .then((reponse) => reponse.json() as Promise<DescriptionSol>)
+      .then((description) => {
+        if (annule || scene.isDestroyed()) return;
+        if (carte.current) carte.current.show = false;
+        sol = imageryLayers.addImageryProvider(new SolImagerie(description, lire));
+        scene.scene.light = soleil(pointRegarde(vue), azimutSoleil(vue.cap));
+        facades = creerFacades();
+        charge.customShader = facades;
+        charge.style = new Cesium3DTileStyle({ color: "color('#ffffff')" });
+        // Les ombres redessinent la scène plusieurs fois : pas sur un téléphone.
+        if (window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) {
+          charge.shadows = ShadowMode.CAST_ONLY;
+          globe.shadows = ShadowMode.RECEIVE_ONLY;
+          Object.assign(shadowMap, { enabled: true, softShadows: true, size: 2048, maximumDistance: 6_000, darkness: 0.58, fadingEnabled: false });
+        }
+        const brume = creerBrume();
+        globe.material = brume;
+        suivre = [
+          scene.scene.preRender.addEventListener(() => {
+            const portee = porteeBrume(scene.camera.positionWC);
+            brume.uniforms.portee = portee;
+            facades?.setUniform("u_portee", portee);
+          }),
+          // CesiumJS ne se redessine que pour ses propres requêtes ; les tuiles du sol, dessinées ici, demandent la suite.
+          scene.scene.postRender.addEventListener(() => !globe.tilesLoaded && scene.scene.requestRender()),
+        ];
+        scene.scene.requestRender();
+      })
+      .catch(() => !annule && rappels.current.onRealisteAbsent());
+    return () => {
+      annule = true;
+      if (scene.isDestroyed()) return;
+      suivre.forEach((arreter) => arreter());
+      globe.material = undefined;
+      if (sol) imageryLayers.remove(sol);
+      shadowMap.enabled = false;
+      scene.scene.light = lumiere;
+      if (!charge.isDestroyed()) {
+        charge.customShader = undefined;
+        charge.shadows = ShadowMode.DISABLED;
+      }
+      facades?.destroy();
+      scene.scene.requestRender();
+    };
+    // Le modèle change avec `charge` ; son jeton est relu à chaque tuile.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fond, charge]);
 
   // Rotation lente ; arrêtée quand la scène ou l'onglet n'est pas à l'écran.
   useEffect(() => {

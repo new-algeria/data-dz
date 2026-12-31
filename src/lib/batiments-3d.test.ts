@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, rangerParType, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, villeDuFichier, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
+import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, rangerParType, SEUILS_HAUTEUR, TEINTES_HAUTEUR, villeDuFichier, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { ressourceATelecharger, telechargementsRessource } from "./fiche";
 import { PRIX_AILLEURS, prixAilleurs } from "./prix-ailleurs";
@@ -44,12 +44,28 @@ describe("modèles 3D", () => {
     expect(modeles3D(fichiers)[0].jeton).toBeUndefined();
   });
 
-  it("chaque fond a son nom et sa mention, et l'image satellite reste celle de 2016 (libre)", () => {
+  it("chaque mode a son nom et sa mention ; le mode réaliste dit ce qui est illustratif et cite ses sources", () => {
+    expect(FONDS_3D[0]).toBe("carte");
     for (const textes of [fr, en, ar]) {
       for (const fond of FONDS_3D) expect(textes.modele3d.fonds[fond] && textes.modele3d.credits[fond]).toBeTruthy();
-      expect(textes.modele3d.credits.satellite).toMatch(/2016.*EOX.*Copernicus.*CC BY 4\.0/s);
+      expect(textes.modele3d.credits.realiste).toMatch(/Copernicus Sentinel.*OpenStreetMap/s);
+      expect(textes.modele3d.realiste.legende && textes.modele3d.realiste.note).toBeTruthy();
     }
-    expect(SATELLITE.url).toContain("/s2cloudless_3857/");
+    expect(fr.modele3d.realiste.legende).toContain("illustratives");
+  });
+
+  it("mode réaliste : le soleil éclaire la vue de départ et reste au sud", () => {
+    for (const { cap } of Object.values(VUES_VILLES)) {
+      const azimut = azimutSoleil(cap);
+      expect(azimut).toBeGreaterThanOrEqual(100);
+      expect(azimut).toBeLessThanOrEqual(260);
+      // Jamais à contre-jour : le soleil n'est pas dans le quart de ciel que l'on regarde.
+      expect(Math.cos(((azimut - cap) * Math.PI) / 180)).toBeLessThan(0);
+    }
+  });
+
+  it("les fichiers du sol sont à la même adresse que le modèle", () => {
+    expect(adresseVoisine("https://exemple.dz/3d/modele-3d-oran/0123456789abcdef/tileset.json", "sol.json")).toBe("https://exemple.dz/3d/modele-3d-oran/0123456789abcdef/sol.json");
   });
 
   it("chaque ville a sa vue, son nom dans les trois langues et ses deux images d'attente", () => {
