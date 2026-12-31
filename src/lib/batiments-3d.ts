@@ -177,3 +177,25 @@ export function conditionsCouleur(theme: "light" | "dark"): [string, string][] {
 export function etagesEstimes(hauteur: number): number {
   return Math.max(1, Math.round((hauteur - 1) / 3));
 }
+
+/** Ce que la visionneuse prépare : le programme 3D, les bâtiments, puis le sol du mode réaliste. */
+export type EtapeChargement = "moteur" | "batiments" | "sol";
+export interface Avancement {
+  etape: EtapeChargement;
+  /** De 0 à 1 ; `null` : durée inconnue. */
+  part: number | null;
+}
+
+/**
+ * Part déjà faite d'un chargement dont on ne connaît que ce qui reste, et dont la file grandit en route.
+ * Jamais en arrière, et jamais tout à fait 1 : c'est la fin réelle qui retire l'indicateur.
+ */
+export function suiviAvancement(): (reste: number) => number {
+  let maximum = 0;
+  let part = 0;
+  return (reste) => {
+    maximum = Math.max(maximum, reste);
+    if (maximum > 0) part = Math.max(part, Math.min(0.97, 1 - reste / maximum));
+    return part;
+  };
+}

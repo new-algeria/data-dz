@@ -18,7 +18,7 @@ import {
   Transforms,
   type CustomShader,
 } from "@cesium/engine";
-import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, GENRES_MAQUETTE, MAQUETTES, VUES_VILLES, type Fond3D, type Modele3D, type Vue } from "@/lib/batiments-3d";
+import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, GENRES_MAQUETTE, MAQUETTES, suiviAvancement, VUES_VILLES, type Avancement, type Fond3D, type Modele3D, type Vue } from "@/lib/batiments-3d";
 import type { DescriptionSol } from "@/lib/sol-3d";
 import { CIEL, creerBrume, creerFacades, porteeBrume, soleil, SolImagerie, type LecteurModele } from "./rendu-realiste";
 
@@ -46,7 +46,9 @@ interface Scene3DProps {
   /** La caméra tourne lentement autour du point regardé. */
   tourner: boolean;
   reduireAnimations: boolean;
+  /** Tout ce que montre la vue de départ est là, sol compris en mode réaliste. */
   onPret: () => void;
+  onAvancement: (avancement: Avancement) => void;
   onErreur: () => void;
   /** Modèle sans sol dessiné : la visionneuse revient à la carte. */
   onRealisteAbsent: () => void;
@@ -57,6 +59,7 @@ interface Scene3DProps {
 
 const FOND = { light: "#E8EDF2", dark: "#0B1220" } as const;
 const VITESSE_ROTATION = CesiumMath.toRadians(3);
+const ATTENTE_SOL_MS = 10_000;
 const COULEUR_CHOIX = Color.fromCssColorString("#F59E0B");
 
 /** La carte reste derrière les bâtiments : claire le jour, sombre la nuit. */
@@ -95,7 +98,7 @@ const pointRegarde = ({ lon, lat, altitude = 0 }: Vue) => Cartesian3.fromDegrees
 CreditDisplay.cesiumCredit = new Credit("");
 
 /** Scène CesiumJS : la ville sur sa carte, colorée selon les hauteurs, ou en mode réaliste. Chargée à la demande. */
-const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, onPret, onErreur, onRealisteAbsent, onChoix, onGeste }: Scene3DProps) => {
+const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onGeste }: Scene3DProps) => {
   const conteneur = useRef<HTMLDivElement>(null);
   const widget = useRef<CesiumWidget | null>(null);
   const carte = useRef<ImageryLayer | null>(null);
@@ -103,10 +106,19 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
   const [charge, setCharge] = useState<Cesium3DTileset | null>(null);
   const choisi = useRef<Cesium3DTileFeature | null>(null);
   // Les fonctions du parent changent à chaque rendu : la scène, elle, ne doit pas être recréée.
-  const rappels = useRef({ onPret, onErreur, onRealisteAbsent, onChoix, onGeste });
-  rappels.current = { onPret, onErreur, onRealisteAbsent, onChoix, onGeste };
+  const rappels = useRef({ onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onGeste });
+  rappels.current = { onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onGeste };
   const premiere = useRef(true);
   const enVol = useRef(false);
+  const batimentsPrets = useRef(false);
+  const solPret = useRef(false);
+  const attendSol = fond === "realiste" && !MAQUETTES.has(modele.ville);
+  const attendSolActuel = useRef(attendSol);
+  attendSolActuel.current = attendSol;
+
+  const annoncerPret = () => {
+    if (batimentsPrets.current && (solPret.current || !attendSolActuel.current)) rappels.current.onPret();
+  };
 
   const viser = (ville: string, duree: number) => {
     const scene = widget.current;
@@ -233,6 +245,9 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     scene.scene.globe.show = !MAQUETTES.has(modele.ville);
     viser(modele.ville, premiere.current || reduireAnimations ? 0 : 2.5);
     premiere.current = false;
+    batimentsPrets.current = false;
+    const avancer = suiviAvancement();
+    rappels.current.onAvancement({ etape: "batiments", part: 0 });
     const telephone = window.matchMedia("(max-width: 767px)").matches;
     adresseModele(modele)
       .then((adresse) => Cesium3DTileset.fromUrl(adresse, { maximumScreenSpaceError: telephone ? 24 : 14, cacheBytes: telephone ? 128e6 : 384e6, dynamicScreenSpaceError: true }))
@@ -241,9 +256,15 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
         scene.scene.primitives.add(nouveau);
         tileset.current = nouveau;
         setCharge(nouveau);
+        const suivre = nouveau.loadProgress.addEventListener((demandes: number, enPreparation: number) => {
+          if (!annule) rappels.current.onAvancement({ etape: "batiments", part: avancer(demandes + enPreparation) });
+        });
         const pret = nouveau.initialTilesLoaded.addEventListener(() => {
           pret();
-          if (!annule) rappels.current.onPret();
+          suivre();
+          if (annule) return;
+          batimentsPrets.current = true;
+          annoncerPret();
         });
         scene.scene.requestRender();
       })
@@ -269,6 +290,8 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
       scene.scene.backgroundColor = scene.scene.globe.baseColor = Color.fromCssColorString(CIEL);
       return;
     }
+    // Retour à la carte avant la fin du sol : plus rien à attendre.
+    if (charge) annoncerPret();
     carte.current.show = !MAQUETTES.has(modele.ville);
     Object.assign(carte.current, REGLAGES_CARTE[theme]);
     scene.scene.backgroundColor = Color.fromCssColorString(FOND[theme]);
@@ -288,22 +311,37 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     let facades: CustomShader | null = null;
     let suivre: (() => void)[] = [];
     const lumiere = scene.scene.light;
+    const avancer = suiviAvancement();
+    const annoncer = (part: number) => batimentsPrets.current && rappels.current.onAvancement({ etape: "sol", part });
+    annoncer(0);
+    const finir = () => {
+      if (annule || solPret.current) return;
+      solPret.current = true;
+      annoncerPret();
+    };
+    // Les ombres redessinent la scène plusieurs fois : jamais pendant le chargement, ni sur un téléphone.
+    const ombrer = () => {
+      if (charge.isDestroyed() || !window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) return;
+      charge.shadows = ShadowMode.CAST_ONLY;
+      globe.shadows = ShadowMode.RECEIVE_ONLY;
+      Object.assign(shadowMap, { enabled: true, softShadows: true, size: 2048, maximumDistance: 6_000, darkness: 0.58, fadingEnabled: false });
+      scene.scene.requestRender();
+    };
+    // Un fichier qui ne répond pas ne doit pas cacher la ville : elle se montre, et le sol se complète ensuite.
+    const delai = window.setTimeout(finir, ATTENTE_SOL_MS);
+    let images = 0;
     lire("sol.json")
       .then((reponse) => reponse.json() as Promise<DescriptionSol>)
       .then((description) => {
         if (annule || scene.isDestroyed()) return;
         if (carte.current) carte.current.show = false;
-        sol = imageryLayers.addImageryProvider(new SolImagerie(description, lire));
+        const imagerie = new SolImagerie(description, lire);
+        imagerie.precharger(vue.lon, vue.lat);
+        sol = imageryLayers.addImageryProvider(imagerie);
         scene.scene.light = soleil(pointRegarde(vue), azimutSoleil(vue.cap));
         facades = creerFacades();
         charge.customShader = facades;
         charge.style = new Cesium3DTileStyle({ color: "color('#ffffff')" });
-        // Les ombres redessinent la scène plusieurs fois : pas sur un téléphone.
-        if (window.matchMedia("(min-width: 768px) and (pointer: fine)").matches) {
-          charge.shadows = ShadowMode.CAST_ONLY;
-          globe.shadows = ShadowMode.RECEIVE_ONLY;
-          Object.assign(shadowMap, { enabled: true, softShadows: true, size: 2048, maximumDistance: 6_000, darkness: 0.58, fadingEnabled: false });
-        }
         const brume = creerBrume();
         globe.material = brume;
         suivre = [
@@ -313,13 +351,24 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
             facades?.setUniform("u_portee", portee);
           }),
           // CesiumJS ne se redessine que pour ses propres requêtes ; les tuiles du sol, dessinées ici, demandent la suite.
-          scene.scene.postRender.addEventListener(() => !globe.tilesLoaded && scene.scene.requestRender()),
+          scene.scene.postRender.addEventListener(() => {
+            // Juste après l'ajout du sol, CesiumJS n'a pas encore rempli sa file : « tout est chargé » ne veut rien dire.
+            if (!globe.tilesLoaded || images < 3) scene.scene.requestRender();
+            else {
+              if (!shadowMap.enabled) ombrer();
+              finir();
+            }
+            images++;
+          }),
+          globe.tileLoadProgressEvent.addEventListener((reste: number) => !solPret.current && annoncer(avancer(reste))),
         ];
         scene.scene.requestRender();
       })
       .catch(() => !annule && rappels.current.onRealisteAbsent());
     return () => {
       annule = true;
+      solPret.current = false;
+      window.clearTimeout(delai);
       if (scene.isDestroyed()) return;
       suivre.forEach((arreter) => arreter());
       globe.material = undefined;

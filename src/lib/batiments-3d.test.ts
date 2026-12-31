@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, rangerParType, SEUILS_HAUTEUR, TEINTES_HAUTEUR, villeDuFichier, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
+import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, rangerParType, SEUILS_HAUTEUR, TEINTES_HAUTEUR, villeDuFichier, VILLES_PAR_WILAYA, suiviAvancement, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { ressourceATelecharger, telechargementsRessource } from "./fiche";
 import { PRIX_AILLEURS, prixAilleurs } from "./prix-ailleurs";
@@ -157,5 +157,10 @@ describe("fiche d'une donnée 3D", () => {
         expect(fiche.gratuit.releve).toContain("{{date}}");
       }
     }
+  });
+
+  it("la progression n'avance que vers la fin, même si la file grandit", () => {
+    const avancer = suiviAvancement();
+    expect([avancer(0), avancer(10), avancer(5), avancer(20), avancer(2), avancer(0)]).toEqual([0, 0, 0.5, 0.5, 0.9, 0.97]);
   });
 });

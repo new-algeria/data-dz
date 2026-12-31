@@ -47,6 +47,7 @@ import { localeNombres, trierFichiers } from "@/lib/fichiers";
 import { useLangue } from "@/hooks/use-langue";
 import type { Donnee } from "@/lib/types";
 import { urlApercu } from "@/lib/api";
+import { nouvelEssai } from "@/lib/nouvel-essai";
 import { routes } from "@/lib/routes";
 import { fichiersExplorables, PARAMETRE_EXPLORER } from "@/lib/explorateur";
 import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
@@ -444,6 +445,7 @@ const FicheDonnee = () => {
     queryKey: ["fiche", slug],
     queryFn: () => chargerFicheDonnee(slug),
     enabled: Boolean(slug),
+    retry: nouvelEssai,
   });
 
   const retour = (
@@ -466,7 +468,8 @@ const FicheDonnee = () => {
       <main className="flex-grow">
         {requete.isPending ? (
           <SqueletteFiche />
-        ) : requete.isError ? (
+        ) : requete.isError && !requete.data ? (
+          // Avec une donnée, c'est un simple rafraîchissement qui a échoué : la fiche reste.
           <div className="container mx-auto px-4 pt-28 pb-12 space-y-6">
             <EtatErreur message={t("fiche.erreur")} onReessayer={() => requete.refetch()} />
             <div className="text-center">{retour}</div>

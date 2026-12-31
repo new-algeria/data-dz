@@ -1,21 +1,33 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 import { useReducedMotion } from "framer-motion";
-import { Box, Building2, Home, Loader2, Maximize2, Minimize2, Minus, Pause, Plus, RotateCw, X } from "lucide-react";
+import { Box, Building2, Home, Maximize2, Minimize2, Minus, Pause, Plus, RotateCw, X } from "lucide-react";
 import { EtatErreur } from "@/components/EtatErreur";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useLangue } from "@/hooks/use-langue";
 import { useModeSombre } from "@/hooks/use-mode-sombre";
 import { usePleinEcran } from "@/hooks/use-plein-ecran";
-import { etagesEstimes, fondMemorise, FONDS_3D, MAQUETTES, memoriserFond, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, TEINTES_MAQUETTE, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
+import { adresseVoisine, etagesEstimes, fondMemorise, FONDS_3D, MAQUETTES, memoriserFond, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, TEINTES_MAQUETTE, type Avancement, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
 import { formaterNombre } from "@/lib/fichiers";
 import { lazyAvecRechargement } from "@/lib/rechargement";
 import { cn } from "@/lib/utils";
+import { Chargement3D } from "./Chargement3D";
 import type { BatimentChoisi, CommandesScene } from "./Scene3D";
 
 // CesiumJS (plus d'un mégaoctet) n'est chargé qu'au clic sur « Explorer en 3D ».
-const Scene3D = lazyAvecRechargement(() => import("./Scene3D"));
+const importerScene = () => import("./Scene3D");
+const Scene3D = lazyAvecRechargement(importerScene);
+
+/** Programme 3D et description du modèle demandés ensemble, dès que le visiteur approche du bouton. */
+function preparer({ url, ville, jeton }: Modele3D): void {
+  importerScene().catch(() => {});
+  // Modèle privé : la session est jointe par la scène.
+  if (jeton) return;
+  for (const adresse of MAQUETTES.has(ville) ? [url] : [url, adresseVoisine(url, "sol.json")]) fetch(adresse).catch(() => {});
+}
+const MOTEUR: Avancement = { etape: "moteur", part: null };
 
 const BoutonScene = ({ libelle, actif, onClick, children }: { libelle: string; actif?: boolean; onClick: () => void; children: React.ReactNode }) => (
   <button
@@ -49,6 +61,9 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
   const [ville, setVille] = useState(modeles[0].ville);
   const [lancee, setLancee] = useState(false);
   const [etat, setEtat] = useState<"chargement" | "pret" | "erreur">("chargement");
+  /** Ce qui se prépare ; `null` quand la vue est complète. */
+  const [avancement, setAvancement] = useState<Avancement | null>(MOTEUR);
+  const requetes = useQueryClient();
   const [fond, setFond] = useState<Fond3D>(FONDS_3D[0]);
   // Lu après l'affichage : la page peut avoir été préparée sans navigateur.
   useEffect(() => setFond(fondMemorise()), []);
@@ -73,7 +88,17 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
     setVille(valeur);
     setChoisi(null);
     setEtat("chargement");
+    setAvancement({ etape: "batiments", part: 0 });
   };
+  const reessayer = () => {
+    setLancee(false);
+    setEtat("chargement");
+    setAvancement(MOTEUR);
+    // Le modèle a pu être remplacé depuis l'ouverture de la page : son adresse est relue.
+    void requetes.invalidateQueries({ queryKey: ["fiche"] });
+    void requetes.invalidateQueries({ queryKey: ["catalogue"] });
+  };
+  const approche = () => preparer(modele);
 
   const hauteurs = [
     ...SEUILS_HAUTEUR.map((max, i) => (i === 0 ? t("modele3d.moins", { max }) : t("modele3d.entre", { min: SEUILS_HAUTEUR[i - 1], max }))),
@@ -114,7 +139,7 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
 
           {!lancee ? (
             <div className="absolute inset-0 flex items-end justify-center p-6 sm:items-center">
-              <Button size="lg" onClick={() => setLancee(true)} className="h-12 gap-2 bg-emerald-700 text-base text-white shadow-xl hover:bg-emerald-800">
+              <Button size="lg" onPointerEnter={approche} onFocus={approche} onClick={() => (approche(), setLancee(true))} className="h-12 gap-2 bg-emerald-700 text-base text-white shadow-xl hover:bg-emerald-800">
                 <Box className="!size-5" aria-hidden />
                 {maquette ? t("modele3d.explorerCourt") : t("modele3d.explorer", { ville: nomVille })}
               </Button>
@@ -122,7 +147,7 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
           ) : etat === "erreur" ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white/85 p-6 dark:bg-gray-900/85">
               <EtatErreur message={t("modele3d.erreur")} />
-              <Button variant="outline" onClick={() => (setLancee(false), setEtat("chargement"))}>{t("modele3d.reessayer")}</Button>
+              <Button variant="outline" onClick={reessayer}>{t("modele3d.reessayer")}</Button>
             </div>
           ) : (
             <>
@@ -135,7 +160,8 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                     fond={avecRealiste ? fond : "carte"}
                     tourner={tourner}
                     reduireAnimations={reduireAnimations}
-                    onPret={() => setEtat("pret")}
+                    onPret={() => (setEtat("pret"), setAvancement(null))}
+                    onAvancement={setAvancement}
                     onErreur={() => setEtat("erreur")}
                     onRealisteAbsent={() => setSansRealiste((villes) => new Set(villes).add(modele.id))}
                     onChoix={setChoisi}
@@ -144,12 +170,7 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                 </Suspense>
               </div>
 
-              {etat === "chargement" && (
-                <p role="status" className="absolute start-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-white/95 px-4 py-2 text-sm font-medium text-gray-900 shadow-lg rtl:translate-x-1/2 dark:bg-gray-900/95 dark:text-white">
-                  <Loader2 className="h-4 w-4 animate-spin text-emerald-700 dark:text-emerald-300" aria-hidden />
-                  {t("modele3d.chargement")}
-                </p>
-              )}
+              {avancement && <Chargement3D key={`${modele.id}-${fond}`} avancement={avancement} ville={nomVille} />}
 
               <div className="absolute end-3 top-3 flex flex-col gap-2">
                 <div className={GROUPE}>

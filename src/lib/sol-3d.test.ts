@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { coteTuile, dessinerSol, morceauDuSol, STYLES_LIGNES, STYLES_SURFACES, type DescriptionSol, type TracesSol } from "./sol-3d";
+import { coteTuile, dessinerSol, morceauDuSol, solAutour, STYLES_LIGNES, STYLES_SURFACES, type DescriptionSol, type TracesSol } from "./sol-3d";
 
 const sol: DescriptionSol = {
   version: 1, grille: 4096, bord_image: 1, large: 12, fin: 14, cadre: [2102, 1596, 2103, 1597], fines: ["8410_6386"], annee_images: 2026,
@@ -77,5 +77,14 @@ describe("sol des villes en 3D", () => {
     const loin = toile();
     dessinerSol(loin.ctx, 512, 8000, sol, { cle: "", part: 1, x: 0, y: 0 }, image, traces);
     expect(loin.appels.some(([nom]) => nom === "arc")).toBe(false);
+  });
+
+  it("précharge le sol autour de la vue, le plus proche d'abord et sans doublon", () => {
+    // Centre de la tuile fine 14/8410/6386 ; autour, seule la vue d'ensemble existe.
+    const lon = ((8410.5 / 2 ** 14) * 360) - 180;
+    const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * 6386.5) / 2 ** 14))) * 180) / Math.PI;
+    expect(solAutour(sol, lon, lat)).toEqual(["sol_14_8410_6386", "sol_12_2102_1596"]);
+    expect(solAutour({ ...sol, fines: ["8410_6386", "8411_6386", "8409_6385"] }, lon, lat)).toEqual(["sol_14_8410_6386", "sol_12_2102_1596", "sol_14_8411_6386", "sol_14_8409_6385"]);
+    expect(solAutour(sol, 0, 0)).toEqual([]);
   });
 });

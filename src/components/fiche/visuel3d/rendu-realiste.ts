@@ -1,7 +1,7 @@
 import "./base-cesium";
 import { Cartesian3, Cartographic, Color, Math as CesiumMath, Matrix4, Rectangle } from "@cesium/core";
 import { CustomShader, DirectionalLight, LightingModel, Material, Transforms, UniformType, UrlTemplateImageryProvider, WebMercatorTilingScheme } from "@cesium/engine";
-import { coteTuile, dessinerSol, morceauDuSol, type DescriptionSol, type TracesSol } from "@/lib/sol-3d";
+import { coteTuile, dessinerSol, morceauDuSol, solAutour, type DescriptionSol, type TracesSol } from "@/lib/sol-3d";
 
 /** Lit un fichier du modèle (`sol.json`, tuiles du sol) ; joint la session pour un modèle privé. */
 export type LecteurModele = (nom: string) => Promise<Response>;
@@ -56,6 +56,11 @@ export class SolImagerie extends UrlTemplateImageryProvider {
     this.tuiles.set(cle, source);
     if (this.tuiles.size > TUILES_GARDEES) this.tuiles.delete(this.tuiles.keys().next().value!);
     return source;
+  }
+
+  /** Demande d'un coup le sol de la vue de départ : CesiumJS, lui, attend chaque niveau avant de demander le suivant. */
+  precharger(lon: number, lat: number): void {
+    for (const cle of solAutour(this.sol, lon, lat)) this.source(cle).catch(() => {});
   }
 
   override requestImage(x: number, y: number, niveau: number): Promise<HTMLCanvasElement> {
