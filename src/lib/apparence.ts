@@ -1,5 +1,6 @@
 import {
   Box,
+  Boxes,
   Antenna,
   Braces,
   Brackets,
@@ -19,6 +20,7 @@ import {
   HeartPulse,
   Landmark,
   Leaf,
+  Printer,
   School,
   Shield,
   Sheet,
@@ -76,6 +78,8 @@ const apparencesFormats: Record<string, Apparence> = {
   parquet: { icone: Columns3, couleurs: "bg-indigo-100 text-indigo-800 dark:bg-indigo-400/15 dark:text-indigo-300" },
   "3tz": { icone: Box, couleurs: "bg-teal-100 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300" },
   glb: { icone: Box, couleurs: "bg-rose-100 text-rose-800 dark:bg-rose-400/15 dark:text-rose-300" },
+  obj: { icone: Boxes, couleurs: "bg-violet-100 text-violet-800 dark:bg-violet-400/15 dark:text-violet-300" },
+  stl: { icone: Printer, couleurs: "bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300" },
 };
 
 export function apparenceFormat(format: string): Apparence {

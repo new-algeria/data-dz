@@ -48,7 +48,7 @@ export interface Fichier {
   tileset?: string;
 }
 
-export type FormatTelechargement = "csv" | "xlsx" | "json" | "geojson" | "parquet" | "3tz" | "glb";
+export type FormatTelechargement = "csv" | "xlsx" | "json" | "geojson" | "parquet" | "3tz" | "glb" | "obj" | "stl";
 
 /** Un fichier de la donnée et tous les formats dans lesquels l'API peut le livrer. */
 export interface Ressource {

@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formaterTaille, grouperFichiers, sourcesDesFichiers, type GroupeFichiers } from "@/lib/fichiers";
+import { rangerParType, villeDuFichier } from "@/lib/batiments-3d";
 import { useLangue } from "@/hooks/use-langue";
 import type { Fichier, Ressource } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ const TOUTES = "toutes";
  * dialogue que l'en-tête de la fiche, sur ce fichier (choix du format, conversions comprises).
  * Fichiers de plusieurs sources (ex. GeoAlgeria et OpenStreetMap) : un sélecteur de source, puis une section par
  * source avec sa mention (licence, attribution OpenStreetMap).
+ * Donnée 3D : une section par type (maquettes pour les logiciels, modèles pour le web), une ligne par ville.
  */
 export const ListeFichiers = ({ fichiers, ressources, slug }: { fichiers: Fichier[]; ressources: Ressource[]; slug: string }) => {
   const { t } = useTranslation();
@@ -33,17 +35,18 @@ export const ListeFichiers = ({ fichiers, ressources, slug }: { fichiers: Fichie
   const sources = sourcesDesFichiers(ressources);
   const plusieursSources = sources.length > 1;
 
-  const ligne = (groupe: GroupeFichiers) => {
+  const ligne = (groupe: GroupeFichiers, parVille = false) => {
     const ressource = ressourceDe(groupe);
+    const ville = parVille ? villeDuFichier(groupe.nom) : null;
     return (
       <li key={groupe.cle} className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3">
         <IconeFormat format={groupe.fichiers[0].format} />
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-2">
-            <span className="truncate font-semibold" dir="ltr">
-              {groupe.nom}
+            <span className="truncate font-semibold" dir={ville ? undefined : "ltr"}>
+              {ville ? t(`modele3d.villes.${ville}`) : groupe.nom}
             </span>
-            {groupe.principal && (
+            {groupe.principal && !parVille && (
               <Badge variant="secondary" className="shrink-0 gap-1">
                 <Star className="h-3 w-3" aria-hidden />
                 {t("fiche.principal")}
@@ -84,10 +87,26 @@ export const ListeFichiers = ({ fichiers, ressources, slug }: { fichiers: Fichie
     );
   };
 
+  const types = plusieursSources ? null : rangerParType(groupes, (groupe) => ({ nom: groupe.nom, formats: groupe.fichiers.map(({ format }) => format) }));
+  if (types) {
+    return (
+      <div className="space-y-6">
+        {types.map(({ type, elements }) => (
+          <section key={type} className="space-y-2" aria-labelledby={`fichiers-${type}`}>
+            <h3 id={`fichiers-${type}`} className="font-semibold">{t(`fiche.types3d.${type}.titre`)}</h3>
+            {type !== "autres" && <p className="text-sm text-muted-foreground">{t(`fiche.types3d.${type}.${elements.length > 1 ? "aideVilles" : "aide"}`)}</p>}
+            <ul className="divide-y rounded-xl border bg-white dark:bg-gray-900">{elements.map((groupe) => ligne(groupe, true))}</ul>
+          </section>
+        ))}
+        {sources[0]?.slug === "openstreetmap" && <MentionSource source={sources[0]} />}
+      </div>
+    );
+  }
+
   if (!plusieursSources) {
     return (
       <div className="space-y-2">
-        <ul className="divide-y rounded-xl border bg-white dark:bg-gray-900">{groupes.map(ligne)}</ul>
+        <ul className="divide-y rounded-xl border bg-white dark:bg-gray-900">{groupes.map((groupe) => ligne(groupe))}</ul>
         {sources[0]?.slug === "openstreetmap" && <MentionSource source={sources[0]} />}
       </div>
     );
@@ -123,7 +142,7 @@ export const ListeFichiers = ({ fichiers, ressources, slug }: { fichiers: Fichie
         return (
           <section key={source.slug} className="space-y-2" aria-label={source.nom}>
             <h3 className="text-sm font-semibold">{t("fiche.sources.titre", { source: source.nom })}</h3>
-            <ul className="divide-y rounded-xl border bg-white dark:bg-gray-900">{groupesSource.map(ligne)}</ul>
+            <ul className="divide-y rounded-xl border bg-white dark:bg-gray-900">{groupesSource.map((groupe) => ligne(groupe))}</ul>
             <MentionSource source={source} licence={ressources.find((ressource) => ressource.source?.slug === source.slug)?.licence_code} />
           </section>
         );

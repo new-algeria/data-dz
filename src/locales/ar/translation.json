@@ -291,7 +291,8 @@
       "batiments-3d": {
         "modele-3d-alger": "نموذج ثلاثي الأبعاد: الجزائر العاصمة",
         "modele-3d-oran": "نموذج ثلاثي الأبعاد: وهران",
-        "modele-3d-constantine": "نموذج ثلاثي الأبعاد: قسنطينة"
+        "modele-3d-constantine": "نموذج ثلاثي الأبعاد: قسنطينة",
+        "modele-3d-bejaia": "نموذج ثلاثي الأبعاد: بجاية"
       }
     },
     "sources": {
@@ -522,6 +523,21 @@
       "titre": "مجاني",
       "batiments-3d": "في مواقع أخرى، يباع نموذج ثلاثي الأبعاد للجزائر العاصمة من {{min}} إلى {{max}} دولارا",
       "releve": "أسعار اطلعنا عليها في {{date}}"
+    },
+    "types3d": {
+      "maquettes": {
+        "titre": "مجسمات ثلاثية الأبعاد",
+        "aide": "لبرامج Blender وSketchUp و3ds Max أو للطباعة ثلاثية الأبعاد. تختار الصيغة عند التحميل.",
+        "aideVilles": "وسط كل مدينة، مربع ضلعه 4 كم، لبرامج Blender وSketchUp و3ds Max أو للطباعة ثلاثية الأبعاد. تختار الصيغة عند التحميل."
+      },
+      "web": {
+        "titre": "نماذج ثلاثية الأبعاد للويب",
+        "aide": "النموذج الكامل المعروض في هذه الصفحة بصيغة 3D Tiles: CesiumJS وUnreal وUnity.",
+        "aideVilles": "التجمع الحضري كله، المعروض في هذه الصفحة، بصيغة 3D Tiles: CesiumJS وUnreal وUnity."
+      },
+      "autres": {
+        "titre": "ملفات أخرى"
+      }
     }
   },
   "attribution": {
@@ -1740,8 +1756,16 @@
         "aide": "3D Tiles لـ CesiumJS وUnreal وUnity"
       },
       "glb": {
-        "nom": "مجسم ثلاثي الأبعاد (GLB)",
-        "aide": "Blender وSketchUp والألعاب والطباعة ثلاثية الأبعاد"
+        "nom": "مجسم (GLB)",
+        "aide": "Blender وSketchUp ومحركات الألعاب"
+      },
+      "obj": {
+        "nom": "مجسم (OBJ)",
+        "aide": "3ds Max وMaya وCinema 4D وRhino"
+      },
+      "stl": {
+        "nom": "مجسم (STL)",
+        "aide": "للطباعة ثلاثية الأبعاد، مع القاعدة"
       }
     },
     "formatsCourts": {
@@ -1751,7 +1775,9 @@
       "geojson": "GeoJSON",
       "parquet": "Parquet",
       "3tz": "3D Tiles",
-      "glb": "GLB"
+      "glb": "GLB",
+      "obj": "OBJ",
+      "stl": "STL"
     },
     "connexion": {
       "titre": "سجّل الدخول للتحميل",
@@ -2531,7 +2557,7 @@
     },
     "ville3d": {
       "texte": "كبّر الصورة ودُر حول المباني والمس أحدها لمعرفة ارتفاعه التقديري.",
-      "lien": "شاهد المدن الثلاث وحمّل النموذج"
+      "lien": "شاهد كل المدن وحمّل النموذج"
     },
     "climat": {
       "titre": "المناخ هنا",
@@ -4183,6 +4209,7 @@
       "alger": "الجزائر العاصمة",
       "oran": "وهران",
       "constantine": "قسنطينة",
+      "bejaia": "بجاية",
       "casbah": "قصبة الجزائر"
     },
     "explorer": "استكشف {{ville}} بالأبعاد الثلاثية",

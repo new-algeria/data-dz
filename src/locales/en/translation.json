@@ -236,7 +236,8 @@
       "batiments-3d": {
         "modele-3d-alger": "3D model: Algiers",
         "modele-3d-oran": "3D model: Oran",
-        "modele-3d-constantine": "3D model: Constantine"
+        "modele-3d-constantine": "3D model: Constantine",
+        "modele-3d-bejaia": "3D model: Béjaïa"
       }
     },
     "sources": {
@@ -435,6 +436,21 @@
       "titre": "Free",
       "batiments-3d": "Elsewhere, a 3D model of Algiers sells for ${{min}} to ${{max}}",
       "releve": "Prices checked in {{date}}"
+    },
+    "types3d": {
+      "maquettes": {
+        "titre": "3D models to edit",
+        "aide": "For Blender, SketchUp, 3ds Max or 3D printing. You pick the format when downloading.",
+        "aideVilles": "The centre of each city, a 4 km square, for Blender, SketchUp, 3ds Max or 3D printing. You pick the format when downloading."
+      },
+      "web": {
+        "titre": "3D models for the web",
+        "aide": "The full model shown on this page, as 3D Tiles: CesiumJS, Unreal, Unity.",
+        "aideVilles": "The whole urban area shown on this page, as 3D Tiles: CesiumJS, Unreal, Unity."
+      },
+      "autres": {
+        "titre": "Other files"
+      }
     }
   },
   "attribution": {
@@ -1587,7 +1603,15 @@
       },
       "glb": {
         "nom": "3D model (GLB)",
-        "aide": "Blender, SketchUp, games, 3D printing"
+        "aide": "Blender, SketchUp, game engines"
+      },
+      "obj": {
+        "nom": "3D model (OBJ)",
+        "aide": "3ds Max, Maya, Cinema 4D, Rhino"
+      },
+      "stl": {
+        "nom": "3D model (STL)",
+        "aide": "3D printing, base included"
       }
     },
     "formatsCourts": {
@@ -1597,7 +1621,9 @@
       "geojson": "GeoJSON",
       "parquet": "Parquet",
       "3tz": "3D Tiles",
-      "glb": "GLB"
+      "glb": "GLB",
+      "obj": "OBJ",
+      "stl": "STL"
     },
     "connexion": {
       "titre": "Sign in to download",
@@ -2338,7 +2364,7 @@
     },
     "ville3d": {
       "texte": "Zoom in, turn around the buildings and tap one to see its estimated height.",
-      "lien": "See all three cities and download the model"
+      "lien": "See all cities and download the model"
     },
     "climat": {
       "titre": "The climate here",
@@ -3898,6 +3924,7 @@
       "alger": "Algiers",
       "oran": "Oran",
       "constantine": "Constantine",
+      "bejaia": "Béjaïa",
       "casbah": "Casbah of Algiers"
     },
     "explorer": "Explore {{ville}} in 3D",

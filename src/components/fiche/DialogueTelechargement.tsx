@@ -5,8 +5,9 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { appelerApi, cheminDonnee } from "@/lib/api";
+import { rangerParType, villeDuFichier } from "@/lib/batiments-3d";
 import { feterTelechargement } from "@/lib/confettis";
 import { compterTelechargementSite } from "@/lib/compteur-telechargements";
 import { estMomentInvitation } from "@/lib/soutien";
@@ -24,7 +25,7 @@ import { IconeFormat } from "./BadgeFormat";
 import { MentionSource } from "./MentionSource";
 import { ConnexionTelechargement } from "./ConnexionTelechargement";
 
-const ORDRE = ["csv", "xlsx", "json", "geojson", "parquet", "glb", "3tz", "ics", "pdf", "xml", "zip"];
+const ORDRE = ["csv", "xlsx", "json", "geojson", "parquet", "glb", "obj", "stl", "3tz", "ics", "pdf", "xml", "zip"];
 // Formats connus dans l'ordre ci-dessus, formats inconnus à la fin.
 const rang = (format: string) => {
   const indice = ORDRE.indexOf(format);
@@ -154,6 +155,29 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
   );
   const choisi = telechargements.find((element) => element.format === format) ?? telechargements[0];
   const colonnesApercu = apercu.length > 0 ? Object.keys(apercu[0] ?? {}).slice(0, 6) : [];
+
+  // Donnée 3D : le menu range les fichiers par type, et nomme les villes plutôt que les fichiers.
+  const types = plusieursSources ? null : rangerParType(ressources, (element) => ({ nom: element.nom, formats: element.fichiers.map((fichier) => fichier.format) }));
+  const choixFichier = (element: Ressource) => {
+    const ville = types ? villeDuFichier(element.nom) : null;
+    return (
+      <SelectItem key={element.nom} value={element.nom}>
+        <span dir={ville ? undefined : "ltr"}>{ville ? t(`modele3d.villes.${ville}`) : element.nom}</span>
+        {/* Un fichier binaire ne se convertit pas : ses formats aident à choisir (GLB pour Blender, 3D Tiles pour le web). */}
+        {!aSourceConvertible(element) && (
+          <span className="ms-2 text-xs text-muted-foreground" dir="ltr">
+            {telechargementsRessource(element)
+              .map(({ format }) => format)
+              .sort((a, b) => rang(a) - rang(b))
+              .map((format) => t(`telechargement.formatsCourts.${format}`, { defaultValue: format.toUpperCase() }))
+              .join(" · ")}
+          </span>
+        )}
+        {element.principal && !types && <span className="ms-2 text-xs text-muted-foreground">{t("fiche.principal")}</span>}
+        {plusieursSources && element.source && <span className="ms-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">{element.source.nom}</span>}
+      </SelectItem>
+    );
+  };
 
   const choisir = (suite: () => void) => {
     suite();
@@ -286,19 +310,14 @@ export const DialogueTelechargement = ({ ressources, slug, apercu: afficherAperc
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {ressources.map((element) => (
-                      <SelectItem key={element.nom} value={element.nom}>
-                        <span dir="ltr">{element.nom}</span>
-                        {/* Un fichier binaire ne se convertit pas : son format aide à choisir (GLB pour Blender, 3D Tiles pour le web). */}
-                        {!aSourceConvertible(element) && element.fichiers[0] && (
-                          <span className="ms-2 text-xs text-muted-foreground" dir="ltr">
-                            {t(`telechargement.formatsCourts.${element.fichiers[0].format.toLowerCase()}`, { defaultValue: element.fichiers[0].format.toUpperCase() })}
-                          </span>
-                        )}
-                        {element.principal && <span className="ms-2 text-xs text-muted-foreground">{t("fiche.principal")}</span>}
-                        {plusieursSources && element.source && <span className="ms-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">{element.source.nom}</span>}
-                      </SelectItem>
-                    ))}
+                    {types
+                      ? types.map(({ type, elements }) => (
+                          <SelectGroup key={type}>
+                            <SelectLabel className="ps-2 text-xs font-medium text-muted-foreground">{t(`fiche.types3d.${type}.titre`)}</SelectLabel>
+                            {elements.map(choixFichier)}
+                          </SelectGroup>
+                        ))
+                      : ressources.map(choixFichier)}
                   </SelectContent>
                 </Select>
                 {plusieursSources && ressource.source && <MentionSource source={ressource.source} licence={ressource.licence_code} />}

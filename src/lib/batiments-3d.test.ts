@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
+import { conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, rangerParType, SATELLITE, SEUILS_HAUTEUR, TEINTES_HAUTEUR, villeDuFichier, VILLES_PAR_WILAYA, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { ressourceATelecharger, telechargementsRessource } from "./fiche";
 import { PRIX_AILLEURS, prixAilleurs } from "./prix-ailleurs";
@@ -109,12 +109,24 @@ describe("fiche d'une donnée 3D", () => {
 
   it("« Télécharger » s'ouvre sur la maquette GLB, que Blender et SketchUp lisent, jamais sur le modèle fait pour le web", () => {
     const modele = { ...ressource("modele-3d-alger", ["3tz"]), principal: true };
-    const maquette = ressource("centre-alger", ["glb"]);
+    const maquette = ressource("centre-alger", ["glb", "obj", "stl"]);
     expect(ressourceATelecharger([modele, maquette])?.nom).toBe("centre-alger");
     expect(ressourceATelecharger([modele])?.nom).toBe("modele-3d-alger");
     const tableau = { ...ressource("pharmacies", ["json"]), principal: true };
     expect(ressourceATelecharger([maquette, tableau])?.nom).toBe("pharmacies");
-    expect(telechargementsRessource(maquette).map((t) => t.format)).toEqual(["glb"]);
+    expect(telechargementsRessource(maquette).map((t) => t.format)).toEqual(["glb", "obj", "stl"]);
+  });
+
+  it("range les fichiers par type, puis par ville, et laisse les autres données tranquilles", () => {
+    const lire = (r: Ressource) => ({ nom: r.nom, formats: r.fichiers.map((f) => f.format) });
+    const melange = [ressource("modele-3d-alger", ["3tz"]), ressource("centre-alger", ["glb"]), ressource("centre-bejaia", ["glb", "stl"]), ressource("centre-oran", ["glb"]), ressource("modele-3d-bejaia", ["3tz"]), ressource("notes", ["pdf"])];
+    expect(rangerParType(melange, lire)?.map(({ type, elements }) => [type, ...elements.map((r) => r.nom)])).toEqual([
+      ["maquettes", "centre-alger", "centre-oran", "centre-bejaia"],
+      ["web", "modele-3d-alger", "modele-3d-bejaia"],
+      ["autres", "notes"],
+    ]);
+    expect(rangerParType([ressource("pharmacies", ["json", "geojson"])], lire)).toBeNull();
+    expect(["modele-3d-oran", "centre-bejaia", "casbah-maquette", "communes"].map(villeDuFichier)).toEqual(["oran", "bejaia", "casbah", null]);
   });
 
   it("prix ailleurs : seulement avec la maquette comparable, toujours daté, et écrit dans les trois langues", () => {
