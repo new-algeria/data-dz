@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Box, CalendarDays, Check, ChartLine, Tag, Download, Eye, Map as IconeCarte, Package, PawPrint, Sparkles } from "lucide-react";
+import { CalendarDays, Check, Download, Eye, Package, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { Tour3D } from "@/components/Tour3D";
 import { DialogueTelechargement } from "@/components/fiche/DialogueTelechargement";
 import { chargerLicencesApi } from "@/lib/admin-donnees";
 import { useSeuilNouveautes } from "@/hooks/use-nouveautes";
+import { BOUTONS_VISUEL } from "@/lib/action-visuelle";
 import { actionVisuelle, apercuSurvol, chiffreCarte, compteurVisible, DELAI_APERCU_MS, estLibre, estNouvelle, estRestreinte, ilYA, JOURS_NOUVEAU, sourceCarte, sourceCourte } from "@/lib/carte-catalogue";
 import { urlVignette } from "@/lib/api";
 import { telechargementsRessource } from "@/lib/fiche";
@@ -44,6 +45,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
   const libre = estLibre(licences.find((licence) => licence.code === donnee.licence_code));
   const chiffre = chiffreCarte(donnee, titre, langue === "ar" || langue === "en" ? langue : "fr");
   const action = actionVisuelle(donnee);
+  const IconeVisuel = action ? BOUTONS_VISUEL[action].icone : null;
   const ressources = donnee.ressources ?? [];
   const principal = (ressources.find((ressource) => ressource.principal) ?? ressources[0])?.nom;
   const formats = [...new Set(ressources.flatMap((ressource) =>
@@ -234,11 +236,11 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
           )}
           {(action || principal) && (
             <div className={cn("relative z-10 grid gap-2 pt-1", action && principal ? "grid-cols-2" : "grid-cols-1")}>
-              {action && (
+              {action && IconeVisuel && (
                 <Button asChild className="min-w-0 gap-1.5 bg-emerald-700 px-2 text-[13px] text-white md:gap-2 md:px-4 md:text-sm hover:bg-emerald-800">
                   <Link to={routes.donnee(donnee.slug, zone)}>
-                    {action === "3d" ? <Box className="h-4 w-4" aria-hidden /> : action === "carte" ? <IconeCarte className="h-4 w-4" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-4 w-4" aria-hidden /> : action === "prix" ? <Tag className="h-4 w-4" aria-hidden /> : action === "animaux" ? <PawPrint className="h-4 w-4" aria-hidden /> : <ChartLine className="h-4 w-4" aria-hidden />}
-                    {t(action === "3d" ? "catalogue.carte.voir3d" : action === "carte" ? "catalogue.carte.voirCarte" : action === "calendrier" ? "catalogue.carte.calendrier" : action === "prix" ? "catalogue.carte.prix" : action === "animaux" ? "catalogue.carte.animaux" : "catalogue.carte.graphique")}
+                    <IconeVisuel className="h-4 w-4" aria-hidden />
+                    {t(BOUTONS_VISUEL[action].carte)}
                   </Link>
                 </Button>
               )}

@@ -1,4 +1,4 @@
-import { aDesCoordonnees } from "./carte-catalogue";
+import { aDesCoordonnees, type ActionVisuelle } from "./carte-catalogue";
 import { normaliserCle } from "./detecterVisuel";
 import type { Donnee, Ressource } from "./types";
 
@@ -139,11 +139,11 @@ export const HAUTEUR_ENTETE_SITE = 64;
 export const estDepasse = (bas: number): boolean => bas <= HAUTEUR_ENTETE_SITE;
 
 /** Une entrée de la barre de sections collante de la fiche. `id` = ancre de la section. */
-export type SectionFiche = { id: string; cle: "carte" | "graphique" | "calendrier" | "prix" | "animaux" | "3d" | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
+export type SectionFiche = { id: string; cle: ActionVisuelle | "apercu" | "colonnes" | "documentation" | "fichiers" | "commentaires" };
 
 /** Sections présentes sur la fiche, dans l'ordre de la page (mêmes conditions que `FicheDonnee`). */
 export function sectionsFiche(options: {
-  visuel: "carte" | "graphique" | "calendrier" | "prix" | "animaux" | "3d" | null;
+  visuel: ActionVisuelle | null;
   restreinte: boolean;
   /** Calendrier ou modèles 3D : ni aperçu ni colonnes, la documentation a sa propre section. */
   sansTableau: boolean;

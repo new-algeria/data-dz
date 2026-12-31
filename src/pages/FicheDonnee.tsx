@@ -22,6 +22,7 @@ import { BlocLicence } from "@/components/fiche/BlocLicence";
 import { InfosSource } from "@/components/fiche/InfosSource";
 import { aDesInfosSource } from "@/lib/couverture";
 import { actionVisuelle, estRestreinte } from "@/lib/carte-catalogue";
+import { genreRecherche } from "@/lib/genre-recherche";
 import { EnTeteFiche } from "@/components/fiche/EnTeteFiche";
 import { NavigationFiche } from "@/components/fiche/NavigationFiche";
 import { estTelechargeable, sectionsFiche } from "@/lib/fiche";
@@ -219,7 +220,7 @@ export const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
         {/* Ancre des boutons « Voir la carte » / « Voir le graphique » de l'en-tête */}
         {!restreinte && (
           <div id="visuel" className="mt-6 relative scroll-mt-32">
-            <VisuelDonnee estimee={["openstreetmap", "osm"].includes(donnee.sources?.slug ?? "")} slug={donnee.slug} categorie={donnee.categorie_slug} titre={titre} source={donnee.sources?.nom ?? null} sourceUrl={donnee.sources?.url ?? donnee.url_source} fichiers={fichiers} onNombreEvenementsChange={publierNombreEvenements} />
+            <VisuelDonnee recherche={genreRecherche((donnee.versions?.colonnes ?? []).map(({ nom }) => nom))} estimee={["openstreetmap", "osm"].includes(donnee.sources?.slug ?? "")} slug={donnee.slug} categorie={donnee.categorie_slug} titre={titre} source={donnee.sources?.nom ?? null} sourceUrl={donnee.sources?.url ?? donnee.url_source} fichiers={fichiers} onNombreEvenementsChange={publierNombreEvenements} />
           </div>
         )}
 
