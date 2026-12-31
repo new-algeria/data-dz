@@ -250,6 +250,10 @@
     },
     "sourceNom": "Source: {{nom}}",
     "pageSource": "Source page",
+    "tour3d": {
+      "pause": "Stop the rotation",
+      "reprendre": "Resume the rotation"
+    },
     "entete": {
       "wilayas_one": "wilaya covered",
       "wilayas_other": "wilayas covered",

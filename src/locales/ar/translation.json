@@ -305,6 +305,10 @@
     },
     "sourceNom": "المصدر: {{nom}}",
     "pageSource": "صفحة المصدر",
+    "tour3d": {
+      "pause": "إيقاف الدوران",
+      "reprendre": "استئناف الدوران"
+    },
     "entete": {
       "wilayas_zero": "ولاية مشمولة",
       "wilayas_one": "ولاية مشمولة",
