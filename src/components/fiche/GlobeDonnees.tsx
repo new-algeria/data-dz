@@ -23,6 +23,8 @@ import { champsLisibles, COULEUR_SANS_VALEUR, DEGRADE_VERT } from "@/lib/carte";
 import { LegendeCommunes } from "@/components/fiche/LegendeCommunes";
 import { useZoneCarte } from "@/components/fiche/ZoneCarte";
 import { chargerImageObjet, estImageEntiere, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
+import { FiltreBanques } from "@/components/fiche/FiltreBanques";
+import { agencesDe, avecLogosBanques, chargerPastilleBanque, compterBanques, nomBanque, PROPRIETE_BANQUE, PROPRIETE_PRIORITE, urlLogoBanque } from "@/lib/logos-banques";
 import type { TFunction } from "i18next";
 import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
@@ -70,6 +72,24 @@ function contenuPopup(proprietes: Record<string, unknown>, langue: string, couch
     origine.textContent = couche.nom;
     origine.style.color = couche.couleur;
     conteneur.appendChild(origine);
+  }
+
+  // Agence bancaire : son nom ne dit pas toujours de quelle banque il s'agit (« Agence Constantine »).
+  const banque = proprietes[PROPRIETE_BANQUE];
+  if (typeof banque === "string") {
+    const entete = document.createElement("p");
+    entete.className = "popup-donnee__banque";
+    entete.dir = "auto";
+    const logo = urlLogoBanque(banque);
+    if (logo) {
+      const image = document.createElement("img");
+      image.src = logo;
+      image.alt = "";
+      image.addEventListener("error", () => image.remove());
+      entete.append(image);
+    }
+    entete.append(nomBanque(banque, langue));
+    conteneur.appendChild(entete);
   }
 
   champs.forEach(([cle, valeur], indice) => {
@@ -129,6 +149,8 @@ export interface Couche {
   choroplethe?: { min: number; max: number; couleurs?: string[] };
   /** Densité de points chauds : heatmap MapLibre au lieu des points/clusters. */
   heatmap?: boolean;
+  /** Carte des banques : vrai si seule une banque est affichée, faux pour toutes ; absent ailleurs. */
+  filtree?: boolean;
 }
 
 /** Communes colorées par paliers selon une propriété numérique ; `etiquette` : texte au survol. */
@@ -210,6 +232,8 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
   const refLangue = useRef(langue);
   refLangue.current = langue;
   const premiereArrivee = useRef(true);
+  const fichiersCadres = useRef("");
+  const refPopup = useRef<maplibregl.Popup | null>(null);
   const [prete, setPrete] = useState(false);
   const [indisponible, setIndisponible] = useState(false);
   const [molette, setMolette] = useState(false);
@@ -289,6 +313,7 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
         .setLngLat(evenement.lngLat)
         .setDOMContent(enveloppe)
         .addTo(carte);
+      refPopup.current = popup;
       // Photo Wikidata / Commons de l'objet, ajoutée seulement si elle existe (rien ne bouge sinon).
       const reference = referenceImage(entite.properties, repeteesDe(couche?.donnees));
       if (reference) {
@@ -345,6 +370,8 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     const carte = refCarte.current;
     if (!carte || !prete) return;
 
+    // Le point de la popup ouverte n'est peut-être plus affiché.
+    refPopup.current?.remove();
     // Retire les couches précédentes
     const style = carte.getStyle();
     style.layers.filter((calque) => calque.id.startsWith("donnees-")).forEach((calque) => carte.removeLayer(calque.id));
@@ -355,10 +382,11 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     const parCalque = new Map<string, Couche>();
     couches.forEach((couche, indice) => {
       const source = `donnees-${indice}`;
+      const { donnees, banques } = avecLogosBanques(couche.donnees);
       const regrouper = !couche.choroplethe && !couche.heatmap && nbPoints(couche.donnees) > SEUIL_REGROUPEMENT;
       carte.addSource(source, {
         type: "geojson",
-        data: couche.donnees as GeoJSON.GeoJSON,
+        data: donnees as GeoJSON.GeoJSON,
         ...(regrouper ? { cluster: true, clusterRadius: 45, clusterMaxZoom: 12 } : {}),
       });
       const ajouter = (calque: maplibregl.AddLayerObject, cliquable = true) => {
@@ -462,6 +490,27 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
           "circle-stroke-width": 1,
         },
       });
+
+      // Logo de la banque sur chaque agence. Vue nationale : les logos qui se chevaucheraient laissent place à leur
+      // point ; en zoomant sur une ville, tous apparaissent.
+      if (banques.length > 0) {
+        ajouter({
+          id: `${source}-logos`, type: "symbol", source,
+          filter: ["all", ["!", ["has", "point_count"]], ["in", ["get", PROPRIETE_BANQUE], ["literal", banques]]],
+          layout: {
+            "icon-image": ["concat", "banque-", ["get", PROPRIETE_BANQUE]],
+            "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 8, 0.75, 13, 1],
+            "icon-allow-overlap": ["step", ["zoom"], false, 11, true],
+            "icon-padding": 1,
+            "symbol-sort-key": ["get", PROPRIETE_PRIORITE],
+          },
+        });
+        for (const banque of banques) {
+          chargerPastilleBanque(banque).then((image) => {
+            if (image && refCarte.current === carte && !carte.hasImage(`banque-${banque}`)) carte.addImage(`banque-${banque}`, image, { pixelRatio: 2 });
+          });
+        }
+      }
     });
     calquesActifs.current = { calques, couches: parCalque, regroupements };
 
@@ -469,6 +518,11 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     const emprise = empriseGlobale(couches);
     const premiere = premiereArrivee.current;
     premiereArrivee.current = false;
+    // Mêmes fichiers, seulement filtrés (agences d'une banque) : la vue du visiteur ne bouge pas.
+    const affiches = couches.map(({ id }) => id).join("|");
+    const memesFichiers = !premiere && affiches === fichiersCadres.current && couches.some(({ filtree }) => filtree !== undefined);
+    fichiersCadres.current = affiches;
+    if (memesFichiers) return;
     // Une zone est choisie : c'est elle qui fixe le cadrage.
     if (refZone.current) return;
     if (!emprise) return;
@@ -657,7 +711,16 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
     [mesure, langue, formater, t]
   );
 
-  const zoneCarte = useZoneCarte({ couches, unite: rechercheZone?.unite ?? "", estimee: rechercheZone?.estimee ?? false, active: Boolean(rechercheZone) });
+  // Carte des banques : toucher un logo ne garde que ses agences.
+  const [choixBanque, setChoixBanque] = useState<string | null>(null);
+  const banques = useMemo(() => compterBanques(couches.map(({ donnees }) => donnees)), [couches]);
+  const banque = banques.some(({ cle }) => cle === choixBanque) ? choixBanque : null;
+  const couchesAffichees = useMemo(
+    () => (banques.length < 2 ? couches : couches.map((couche) => ({ ...couche, filtree: banque !== null, donnees: banque ? agencesDe(couche.donnees, banque) : couche.donnees }))),
+    [couches, banques, banque]
+  );
+
+  const zoneCarte = useZoneCarte({ couches: couchesAffichees, unite: rechercheZone?.unite ?? "", estimee: rechercheZone?.estimee ?? false, active: Boolean(rechercheZone) });
 
   const selecteur = (fichiers.length > 1 || heatmapInitiale || mesures.length > 1) && (
     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -765,6 +828,12 @@ export const GlobeDonnees = ({ fichiers, initial, hauteur = "h-[30rem]", project
   return (
     <div>
       {selecteur}
+      {banques.length > 1 ? (
+        <FiltreBanques banques={banques} choix={banque} onChoix={setChoixBanque} />
+      ) : (
+        // La place de la rangée est gardée pendant le chargement : la carte ne descend pas d'un coup.
+        slug === "banques" && couches.length === 0 && chargement.statut !== "erreur" && <div className="mb-3 h-12 sm:h-24" aria-hidden />
+      )}
       {contenu}
       {mesure && <LegendeCommunes mesure={mesure} formater={formater} />}
     </div>

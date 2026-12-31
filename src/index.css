@@ -122,6 +122,13 @@
   .popup-donnee__couche {
     @apply mb-1 text-xs font-semibold uppercase tracking-wide;
   }
+  /* Agence bancaire : logo et nom de la banque au-dessus du nom de l'agence */
+  .popup-donnee__banque {
+    @apply mb-1.5 flex items-center gap-2 text-xs font-semibold text-gray-600 dark:text-gray-300;
+  }
+  .popup-donnee__banque img {
+    @apply h-8 w-8 shrink-0 rounded-md border border-gray-200 bg-white object-contain p-[3px];
+  }
   .popup-donnee__titre {
     @apply text-base font-semibold text-emerald-700 dark:text-emerald-400;
   }

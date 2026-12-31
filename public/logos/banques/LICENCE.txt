@@ -1,0 +1,5 @@
+Logos des banques, affichés seulement pour reconnaître leurs agences sur la carte (data-dz n'est pas lié à ces banques).
+- abc, agb, albaraka, alsalam, arabbank, fransabank, natixis : sites officiels des banques (décembre 2026)
+- bnpparibas, sga, banquealgerie, poste : Wikimedia Commons (domaine public)
+- badr, bdl, bea, bna, cnep, cpa, hbtf, trustbank : planche fournie par le responsable du projet (décembre 2026)
+Jamais recolorés. Les marques appartiennent à leurs propriétaires : un logo est retiré si sa banque le demande.
