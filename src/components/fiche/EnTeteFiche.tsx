@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BadgeCheck, Box, CalendarDays, ChartLine, PawPrint, Tag, ChevronRight, Download, Eye, Loader2, Map as IconeCarte, Share2 } from "lucide-react";
+import { BadgeCheck, ChevronRight, Download, Eye, Loader2, Share2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { Tour3D } from "@/components/Tour3D";
 import { BoutonFavori } from "@/components/communaute/BoutonFavori";
+import { BOUTONS_VISUEL } from "@/lib/action-visuelle";
 import { actionVisuelle, chiffreCarte, compteurVisible, estRestreinte } from "@/lib/carte-catalogue";
 import { aSourceConvertible, deuxPhrases, fraicheurCourte, ressourcePrincipale, telechargementsRessource, wilayasCouvertes } from "@/lib/fiche";
 import { formaterNombre } from "@/lib/fichiers";
@@ -229,6 +230,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
   const wilayas = wilayasCouvertes(donnee);
   const fraicheur = fraicheurCourte(donnee.mis_a_jour_le ?? donnee.versions?.publie_le);
   const action = actionVisuelle(donnee);
+  const IconeVisuel = action ? BOUTONS_VISUEL[action].icone : null;
   const restreinte = estRestreinte(donnee);
   const zoneActions = useRef<HTMLDivElement>(null);
   const telechargeable = !restreinte && donnee.ressources.length > 0;
@@ -342,13 +344,13 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
               ) : (
                 donnee.ressources.length > 0 && <BoutonTelecharger ressources={donnee.ressources} slug={donnee.slug} />
               )}
-              {action && (
+              {action && IconeVisuel && (
                 <Button asChild size="lg" variant="outline" className="gap-2 bg-white/80 max-sm:px-4 dark:bg-white/5">
-                  <a href="#visuel" aria-label={t(action === "3d" ? "fiche.entete.voir3d" : action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : action === "prix" ? "fiche.entete.voirPrix" : action === "animaux" ? "fiche.entete.voirAnimaux" : "fiche.entete.voirGraphique")}>
-                    {action === "3d" ? <Box className="h-5 w-5" aria-hidden /> : action === "carte" ? <IconeCarte className="h-5 w-5" aria-hidden /> : action === "calendrier" ? <CalendarDays className="h-5 w-5" aria-hidden /> : action === "prix" ? <Tag className="h-5 w-5" aria-hidden /> : action === "animaux" ? <PawPrint className="h-5 w-5" aria-hidden /> : <ChartLine className="h-5 w-5" aria-hidden />}
+                  <a href="#visuel" aria-label={t(BOUTONS_VISUEL[action].entete)}>
+                    <IconeVisuel className="h-5 w-5" aria-hidden />
                     {/* Téléphone : libellé court (« Carte »), pour que l'étoile et le partage tiennent sur la même ligne. */}
                     <span className="sm:hidden">{t(`fiche.entete.actionCourte.${action}`)}</span>
-                    <span className="max-sm:hidden">{t(action === "3d" ? "fiche.entete.voir3d" : action === "carte" ? "fiche.entete.voirCarte" : action === "calendrier" ? "fiche.entete.voirCalendrier" : action === "prix" ? "fiche.entete.voirPrix" : action === "animaux" ? "fiche.entete.voirAnimaux" : "fiche.entete.voirGraphique")}</span>
+                    <span className="max-sm:hidden">{t(BOUTONS_VISUEL[action].entete)}</span>
                   </a>
                 </Button>
               )}

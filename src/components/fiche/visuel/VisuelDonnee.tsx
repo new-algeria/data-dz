@@ -11,6 +11,8 @@ import { useVisuel, type VueVisuel } from "@/hooks/use-visuel";
 import { useApercuFiche } from "@/contexte/ContexteApercu";
 import { jetonSession } from "@/lib/api";
 import { modeles3D } from "@/lib/batiments-3d";
+import type { GenreRecherche } from "@/lib/genre-recherche";
+import { fichierRecherche } from "@/lib/recherche-fiche";
 import type { Fichier } from "@/lib/types";
 import { useLangue } from "@/hooks/use-langue";
 import { devinerUnite } from "@/lib/deviner-unite";
@@ -22,6 +24,8 @@ const GraphiqueVisuel = lazyAvecRechargement(() => import("./GraphiqueVisuel"));
 const GalerieAnimaux = lazyAvecRechargement(() => import("./GalerieAnimaux").then((module) => ({ default: module.GalerieAnimaux })));
 const CalendrierICS = lazyAvecRechargement(() => import("./CalendrierICS"));
 const Visionneuse3D = lazyAvecRechargement(() => import("@/components/fiche/visuel3d/Visionneuse3D"));
+const RechercheMedicaments = lazyAvecRechargement(() => import("./RechercheMedicaments"));
+const RechercheActivites = lazyAvecRechargement(() => import("./RechercheActivites"));
 const AUCUN_FICHIER: Fichier[] = [];
 
 const estFichierICS = (fichier: Fichier) => {
@@ -58,13 +62,15 @@ interface VisuelDonneeProps {
   onNombreEvenementsChange?: (nombre: number | null) => void;
   /** Données OpenStreetMap : nombres « estimés » dans la recherche de zone de la carte. */
   estimee?: boolean;
+  /** Fiche à chercher (médicaments, activités) : la recherche remplace carte et graphique. */
+  recherche?: GenreRecherche | null;
 }
 
 /**
  * Visuel détecté automatiquement en tête de fiche : carte (GeoJSON, coordonnées, wilayas) ou graphique.
  * Rien n'est affiché si le jeu n'a rien de traçable. Si les deux existent, un sélecteur permet de basculer.
  */
-export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl, fichiers, onNombreEvenementsChange, estimee = false }: VisuelDonneeProps) => {
+export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl, fichiers, onNombreEvenementsChange, estimee = false, recherche = null }: VisuelDonneeProps) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const apercu = useApercuFiche();
@@ -72,8 +78,9 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
   const [vueDemandee, setVueDemandee] = useState<VueVisuel | null>(null);
   const fichierICS = useMemo(() => fichiers.find(estFichierICS) ?? null, [fichiers]);
   const modeles = useMemo(() => modeles3D(fichiers, apercu ? jetonSession : undefined), [fichiers, apercu]);
-  // Un calendrier ou un modèle 3D est prioritaire et ne déclenche aucun téléchargement du JSON pour carte/graphique.
-  const etat = useVisuel(slug, fichierICS || modeles.length > 0 ? AUCUN_FICHIER : fichiers, vueDemandee);
+  const aChercher = recherche ? fichierRecherche(fichiers) : null;
+  // Une recherche, un calendrier ou un modèle 3D est prioritaire et ne déclenche aucun téléchargement du JSON pour carte/graphique.
+  const etat = useVisuel(slug, fichierICS || modeles.length > 0 || aChercher ? AUCUN_FICHIER : fichiers, vueDemandee);
 
   if (fichierICS) {
     return (
@@ -98,6 +105,15 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
         <Suspense fallback={<Squelette />}>
           <Visionneuse3D modeles={modeles} source={source} />
         </Suspense>
+      </section>
+    );
+  }
+
+  if (recherche && aChercher) {
+    return (
+      <section aria-label={t("visuel.titre")} className="relative rounded-2xl border border-gray-200/80 bg-white p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-gray-800">
+        <Suspense fallback={<Squelette />}>{recherche === "medicaments" ? <RechercheMedicaments fichier={aChercher} /> : <RechercheActivites fichier={aChercher} />}</Suspense>
+        {source && <p className="mt-2 text-xs text-muted-foreground">{t("visuel.source", { source })}</p>}
       </section>
     );
   }
