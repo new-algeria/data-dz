@@ -52,6 +52,17 @@ export const CLE_CARTE_NETTOYAGE = ["carte-nettoyage"] as const;
 /** Rouge, ambre, gris : la taille du point dit la même chose, la couleur n'est jamais seule. */
 export const COULEURS_PRIORITE: Record<PrioriteDepot, string> = { haute: "#dc2626", moyenne: "#f59e0b", normale: "#64748b" };
 
+/** Donnée du catalogue derrière chaque information : son image et son nom sont rappelés à côté (barème et fiche d'un dépôt). */
+export const DONNEES_UTILISEES = {
+  ecole: "ecoles",
+  feu: "divisions-administratives",
+  sante: "sante",
+  plage: "plages",
+  pointChaud: "wildfires",
+  population: "population-communes",
+} as const;
+export type DonneeUtilisee = keyof typeof DONNEES_UTILISEES;
+
 /**
  * Barème affiché sous la carte : le même que `BAREME` de l'API (`src/lib/twiza.ts`), les deux changent ensemble.
  * `cle` : texte `nettoyage.bareme.<cle>`.
@@ -65,16 +76,15 @@ export const BAREME_NETTOYAGE = [
 ] as const;
 
 export interface FiltresDepots {
-  wilaya: string | null;
   priorites: PrioriteDepot[];
   presEcole: boolean;
 }
-export const SANS_FILTRE: FiltresDepots = { wilaya: null, priorites: PRIORITES, presEcole: false };
+export const SANS_FILTRE: FiltresDepots = { priorites: PRIORITES, presEcole: false };
 /** « Près d'une école » : la distance dont on parle partout avec Twiza. */
 export const DISTANCE_ECOLE_M = 200;
 
-export const filtrerDepots = (points: DepotTwiza[], { wilaya, priorites, presEcole }: FiltresDepots) =>
-  points.filter((p) => (!wilaya || p.wilaya?.code === wilaya) && priorites.includes(p.priorite) && (!presEcole || (p.ecole !== null && p.ecole.distance_m <= DISTANCE_ECOLE_M)));
+export const filtrerDepots = (points: DepotTwiza[], { priorites, presEcole }: FiltresDepots) =>
+  points.filter((p) => priorites.includes(p.priorite) && (!presEcole || (p.ecole !== null && p.ecole.distance_m <= DISTANCE_ECOLE_M)));
 
 /** Nombre de dépôts de chaque priorité, une fois les autres filtres appliqués. */
 export function compterPriorites(points: DepotTwiza[], filtres: FiltresDepots): Record<PrioriteDepot, number> {
@@ -83,30 +93,26 @@ export function compterPriorites(points: DepotTwiza[], filtres: FiltresDepots): 
   return comptes;
 }
 
-/** Wilayas qui ont au moins un dépôt, par code (jamais par nombre : on signale plus là où l'on participe plus). */
-export function wilayasDesDepots(points: DepotTwiza[]): { code: string; nom: string; nom_ar: string | null }[] {
-  const parCode = new Map(points.flatMap((p) => (p.wilaya ? [[p.wilaya.code, p.wilaya] as const] : [])));
-  return [...parCode.values()].sort((a, b) => a.code.localeCompare(b.code));
-}
-
-/** [ouest, sud, est, nord] des dépôts, ou `null` s'il n'y en a pas. */
-export function empriseDepots(points: DepotTwiza[]): [number, number, number, number] | null {
-  if (points.length === 0) return null;
-  return points.reduce<[number, number, number, number]>(
-    ([o, s, e, n], p) => [Math.min(o, p.lon), Math.min(s, p.lat), Math.max(e, p.lon), Math.max(n, p.lat)],
-    [Infinity, Infinity, -Infinity, -Infinity]
-  );
-}
-
 /** Les moins urgents d'abord : MapLibre dessine dans l'ordre, une priorité haute reste donc au-dessus. */
-export const depotsEnGeoJSON = (points: DepotTwiza[], tous: DepotTwiza[]) => ({
-  type: "FeatureCollection" as const,
-  features: [...points].reverse().map((p) => ({
-    type: "Feature" as const,
-    properties: { indice: tous.indexOf(p), priorite: p.priorite },
-    geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
-  })),
-});
+export const depotsEnGeoJSON = (points: DepotTwiza[], tous: DepotTwiza[]) => {
+  const rangs = new Map(tous.map((p, rang) => [p, rang]));
+  return {
+    type: "FeatureCollection" as const,
+    features: [...points].reverse().map((p) => ({
+      type: "Feature" as const,
+      // `code_wilaya` : la recherche d'une zone (`useZoneCarte`) range le point d'après ce code, plus sûr près des côtes.
+      properties: { indice: rangs.get(p) ?? 0, priorite: p.priorite, code_wilaya: p.wilaya?.code ?? null },
+      geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
+    })),
+  };
+};
+
+/** Dépôts d'une couche (celle d'une zone, par exemple), du plus au moins prioritaire. */
+export const depotsDeCouche = (couche: unknown, tous: DepotTwiza[]): DepotTwiza[] =>
+  ((couche as { features?: { properties?: { indice?: number } | null }[] } | null)?.features ?? [])
+    .flatMap((f) => (typeof f.properties?.indice === "number" ? [f.properties.indice] : []))
+    .sort((a, b) => a - b)
+    .flatMap((indice) => (tous[indice] ? [tous[indice]] : []));
 
 /** Nom dans la langue de la page, sinon l'autre. */
 export const nomLieu = (lieu: { nom: string | null; nom_ar?: string | null }, langue: string) => (langue.startsWith("ar") ? (lieu.nom_ar ?? lieu.nom) : (lieu.nom ?? lieu.nom_ar ?? null));

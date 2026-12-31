@@ -4008,9 +4008,7 @@
     "partenariat": "En partenariat avec",
     "carteLabel": "Carte des dépôts à nettoyer",
     "erreur": "La carte n'a pas pu être chargée.",
-    "wilaya": "Wilaya",
-    "toutesWilayas": "Toutes les wilayas",
-    "presEcole": "À moins de 200 m d'une école",
+    "presEcole": "Près d'une école",
     "priorite": {
       "haute": "Priorité haute",
       "moyenne": "Priorité moyenne",
@@ -4020,7 +4018,6 @@
     "listeTitre": "À nettoyer en premier",
     "listeTexte": "Choisis un dépôt ici ou touche un point de la carte.",
     "retour": "Retour à la liste",
-    "retourCarte": "Retour à la carte",
     "score": "Priorité : {{score}} sur 100",
     "action": "Faire une action",
     "actionTexte": "Twiza cherche surtout des membres en ce moment : plus on est nombreux dans une commune, plus c'est facile d'y organiser un nettoyage. Inscris-toi sur leur site ou leur application, et parles-en autour de toi 💚",
@@ -4028,7 +4025,7 @@
     "twiza": {
       "titre": "Signalé sur Twiza",
       "signale": "Signalé le",
-      "signalements": "Signalements ici",
+      "signalements": "Signalements",
       "confirmations": "Confirmations",
       "aucune": "Pas encore"
     },
@@ -4057,7 +4054,11 @@
       "feu": "Wilaya touchée par les feux",
       "sante": "Hôpital ou centre de santé à moins de 500 m",
       "plage": "Plage à moins de 500 m",
-      "pointChaud": "Point chaud récent vu par satellite"
+      "pointChaud": "Point chaud récent vu par satellite",
+      "avec": "Calculé avec",
+      "feuFichier": "Fichier « Surfaces brûlées » (NASA)",
+      "population": "Nom et population de la commune",
+      "sansPoints": "Pour situer, sans points"
     },
     "savoir": {
       "titre": "À savoir",
@@ -4073,6 +4074,22 @@
       "haute": "en priorité haute",
       "wilayas": "wilayas concernées"
     },
-    "carteTitre": "La carte"
+    "carteTitre": "La carte",
+    "prioriteCourte": {
+      "haute": "Haute",
+      "moyenne": "Moyenne",
+      "normale": "Autres"
+    },
+    "afficherPlus": "Afficher plus",
+    "fermer": "Fermer",
+    "listeTexteCourt": "Choisis un dépôt pour le voir sur la carte.",
+    "commandes": {
+      "zoomer": "Zoomer",
+      "dezoomer": "Dézoomer",
+      "pleinEcran": "Plein écran",
+      "quitter": "Quitter le plein écran",
+      "position": "Autour de moi",
+      "positionIndisponible": "Position indisponible"
+    }
   }
 }

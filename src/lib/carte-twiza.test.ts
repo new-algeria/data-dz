@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BAREME_NETTOYAGE, compterPriorites, depotsEnGeoJSON, empriseDepots, filtrerDepots, lieuDepot, nomLieu, SANS_FILTRE, wilayasDesDepots, type DepotTwiza } from "./carte-twiza";
+import { BAREME_NETTOYAGE, compterPriorites, depotsDeCouche, depotsEnGeoJSON, DONNEES_UTILISEES, filtrerDepots, lieuDepot, nomLieu, SANS_FILTRE, type DepotTwiza } from "./carte-twiza";
 
 // Dépôts inventés pour les tests.
 const depot = (autres: Partial<DepotTwiza> = {}): DepotTwiza => ({
@@ -28,29 +28,30 @@ const points = [
 ];
 
 describe("carte des dépôts à nettoyer", () => {
-  it("filtre par wilaya, priorité et proximité d'une école", () => {
+  it("filtre par priorité et proximité d'une école", () => {
     expect(filtrerDepots(points, SANS_FILTRE)).toHaveLength(3);
-    expect(filtrerDepots(points, { ...SANS_FILTRE, wilaya: "31" })).toEqual([points[0]]);
     expect(filtrerDepots(points, { ...SANS_FILTRE, priorites: ["moyenne"] })).toEqual([points[1]]);
     expect(filtrerDepots(points, { ...SANS_FILTRE, presEcole: true })).toEqual([points[0]]);
   });
 
   it("compte chaque priorité sans tenir compte de celles qui sont décochées", () => {
-    expect(compterPriorites(points, { ...SANS_FILTRE, priorites: ["haute"], wilaya: "16" })).toEqual({ haute: 0, moyenne: 1, normale: 1 });
-  });
-
-  it("range les wilayas par code, jamais par nombre de dépôts", () => {
-    expect(wilayasDesDepots([points[0], ...points]).map((w) => w.code)).toEqual(["16", "31"]);
+    expect(compterPriorites(points, { ...SANS_FILTRE, priorites: ["haute"] })).toEqual({ haute: 1, moyenne: 1, normale: 1 });
   });
 
   it("dessine les priorités hautes en dernier, donc au-dessus", () => {
     const { features } = depotsEnGeoJSON([points[0], points[2]], points);
-    expect(features.map((f) => f.properties)).toEqual([{ indice: 2, priorite: "normale" }, { indice: 0, priorite: "haute" }]);
+    expect(features.map((f) => f.properties)).toEqual([
+      { indice: 2, priorite: "normale", code_wilaya: "16" },
+      { indice: 0, priorite: "haute", code_wilaya: "31" },
+    ]);
   });
 
-  it("cadre les dépôts et choisit le nom de la bonne langue", () => {
-    expect(empriseDepots(points)).toEqual([-0.6, 35.7, 3, 36]);
-    expect(empriseDepots([])).toBeNull();
+  it("retrouve les dépôts d'une zone, dans l'ordre de priorité", () => {
+    expect(depotsDeCouche(depotsEnGeoJSON([points[0], points[2]], points), points)).toEqual([points[0], points[2]]);
+    expect(depotsDeCouche(null, points)).toEqual([]);
+  });
+
+  it("choisit le nom de la bonne langue", () => {
     expect(nomLieu({ nom: "Oran", nom_ar: "وهران" }, "ar")).toBe("وهران");
     expect(nomLieu({ nom: null, nom_ar: "مدرسة" }, "fr")).toBe("مدرسة");
   });
@@ -60,6 +61,10 @@ describe("carte des dépôts à nettoyer", () => {
     expect(lieuDepot(depot({ commune: { nom: "Bejaia", nom_ar: "بجاية", population: null }, wilaya: bejaia }), "fr")).toBe("Béjaïa");
     expect(lieuDepot(depot({ commune: { nom: "Akbou", nom_ar: "أقبو", population: null }, wilaya: bejaia }), "ar")).toBe("أقبو · بجاية");
     expect(lieuDepot(depot({ commune: null, wilaya: bejaia }), "fr")).toBe("Béjaïa");
+  });
+
+  it("rappelle une donnée du catalogue pour chaque critère du barème", () => {
+    for (const { cle } of BAREME_NETTOYAGE) expect(DONNEES_UTILISEES[cle]).toBeTruthy();
   });
 
   it("affiche un barème sur 100", () => {

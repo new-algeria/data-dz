@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "framer-motion";
-import { COULEURS_PRIORITE, depotsEnGeoJSON, empriseDepots, type DepotTwiza } from "@/lib/carte-twiza";
+import type { GeoJsonObject } from "geojson";
+import type { ZoneAffichee } from "@/components/fiche/GlobeDonnees";
+import { COULEURS_PRIORITE, type DepotTwiza } from "@/lib/carte-twiza";
 
 /** Fond OpenStreetMap un peu décoloré : ce sont les dépôts qui doivent ressortir. */
 const STYLE: maplibregl.StyleSpecification = {
@@ -31,32 +33,52 @@ const PAR_PRIORITE = (haute: number | string, moyenne: number | string, normale:
 interface CarteDepotsProps {
   /** Tous les dépôts : un point de la carte est retrouvé par son rang dans cette liste. */
   tous: DepotTwiza[];
-  visibles: DepotTwiza[];
+  /** Points affichés (`depotsEnGeoJSON()`), déjà limités à la zone choisie. */
+  points: GeoJsonObject;
   choisi: DepotTwiza | null;
   onChoisir: (depot: DepotTwiza | null) => void;
-  /** Change quand il faut recadrer la carte sur les dépôts visibles (wilaya choisie). */
-  cadrage: string;
+  /** Wilaya ou commune cherchée : voile autour, contour, carte cadrée dessus (`useZoneCarte`). */
+  zone: ZoneAffichee | null;
+  /** Élément mis en plein écran : la carte avec sa recherche et la fiche du dépôt, pas la carte seule. */
+  cadre: RefObject<HTMLElement>;
 }
 
-const CarteDepots = ({ tous, visibles, choisi, onChoisir, cadrage }: CarteDepotsProps) => {
+const CarteDepots = ({ tous, points, choisi, onChoisir, zone, cadre }: CarteDepotsProps) => {
   const { t } = useTranslation();
   const reduit = useReducedMotion();
   const conteneur = useRef<HTMLDivElement>(null);
   const carte = useRef<maplibregl.Map | null>(null);
   const [prete, setPrete] = useState(false);
-  const dernier = useRef({ tous, onChoisir, visibles });
-  dernier.current = { tous, onChoisir, visibles };
+  const dernier = useRef({ tous, onChoisir });
+  dernier.current = { tous, onChoisir };
 
   useEffect(() => {
     if (!conteneur.current) return;
-    const map = new maplibregl.Map({ container: conteneur.current, style: STYLE, bounds: vueDepart(conteneur.current), fitBoundsOptions: { padding: 12 }, minZoom: 3.5, maxZoom: 18, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
+    const map = new maplibregl.Map({ container: conteneur.current, style: STYLE, bounds: vueDepart(conteneur.current), fitBoundsOptions: { padding: 12 }, minZoom: 3.5, maxZoom: 18, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false,
+      locale: {
+        "NavigationControl.ZoomIn": t("nettoyage.commandes.zoomer"),
+        "NavigationControl.ZoomOut": t("nettoyage.commandes.dezoomer"),
+        "FullscreenControl.Enter": t("nettoyage.commandes.pleinEcran"),
+        "FullscreenControl.Exit": t("nettoyage.commandes.quitter"),
+        "GeolocateControl.FindMyLocation": t("nettoyage.commandes.position"),
+        "GeolocateControl.LocationNotAvailable": t("nettoyage.commandes.positionIndisponible"),
+      },
+    });
     carte.current = map;
     map.touchZoomRotate.disableRotation();
     // Molette activée au premier clic, coupée quand la souris sort : la page continue de défiler (comme sur les fiches).
     map.scrollZoom.disable();
     map.getCanvasContainer().addEventListener("mouseleave", () => map.scrollZoom.disable());
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    // En bas à droite, sous le pouce. La position du visiteur reste dans son navigateur : elle n'est envoyée nulle part.
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+    map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, fitBoundsOptions: { maxZoom: 14 } }), "bottom-right");
+    map.addControl(new maplibregl.FullscreenControl({ container: cadre.current ?? undefined }), "bottom-right");
     map.on("load", () => {
+      map.addSource("zone-masque", { type: "geojson", data: VIDE });
+      map.addSource("zone-trace", { type: "geojson", data: VIDE });
+      map.addLayer({ id: "zone-masque", type: "fill", source: "zone-masque", paint: { "fill-color": "#0f172a", "fill-opacity": 0.38 } });
+      map.addLayer({ id: "zone-halo", type: "line", source: "zone-trace", paint: { "line-color": "#fff", "line-width": 5, "line-opacity": 0.9 } });
+      map.addLayer({ id: "zone-contour", type: "line", source: "zone-trace", paint: { "line-color": "#059669", "line-width": 2.5 } });
       map.addSource("lien", { type: "geojson", data: VIDE });
       map.addSource("depots", { type: "geojson", data: VIDE });
       map.addSource("choisi", { type: "geojson", data: VIDE });
@@ -76,12 +98,19 @@ const CarteDepots = ({ tous, visibles, choisi, onChoisir, cadrage }: CarteDepots
       map.addLayer({ id: "choisi", type: "circle", source: "choisi", paint: { "circle-radius": 17, "circle-opacity": 0, "circle-stroke-color": "#111827", "circle-stroke-width": 3 } });
       setPrete(true);
     });
-    // Une zone de 6 px autour du doigt : un point de 5 px serait difficile à viser.
-    const sousLeDoigt = ({ point: { x, y } }: maplibregl.MapMouseEvent, marge: number) =>
-      map.getLayer("depots") ? map.queryRenderedFeatures([[x - marge, y - marge], [x + marge, y + marge]], { layers: ["depots"] })[0] : undefined;
+    // Le point le plus proche du doigt, dans une zone de 16 px (6 à la souris) : un point de 5 px serait difficile à viser.
+    const doigt = window.matchMedia("(pointer: coarse)").matches ? 16 : 6;
+    const sousLeDoigt = ({ point: { x, y } }: maplibregl.MapMouseEvent, marge: number) => {
+      if (!map.getLayer("depots")) return undefined;
+      const ecart = (f: maplibregl.MapGeoJSONFeature) => {
+        const position = map.project((f.geometry as GeoJSON.Point).coordinates as [number, number]);
+        return Math.hypot(position.x - x, position.y - y);
+      };
+      return map.queryRenderedFeatures([[x - marge, y - marge], [x + marge, y + marge]], { layers: ["depots"] }).sort((a, b) => ecart(a) - ecart(b))[0];
+    };
     map.on("click", (evenement) => {
       map.scrollZoom.enable();
-      const trouve = sousLeDoigt(evenement, 6);
+      const trouve = sousLeDoigt(evenement, doigt);
       dernier.current.onChoisir(trouve ? (dernier.current.tous[Number(trouve.properties.indice)] ?? null) : null);
     });
     map.on("mousemove", (evenement) => {
@@ -94,17 +123,27 @@ const CarteDepots = ({ tous, visibles, choisi, onChoisir, cadrage }: CarteDepots
       map.remove();
       carte.current = null;
     };
+    // La carte se crée une fois : les textes de ses boutons sont ceux de la langue à l'arrivée.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (prete) (carte.current?.getSource("depots") as maplibregl.GeoJSONSource | undefined)?.setData(depotsEnGeoJSON(visibles, tous));
-  }, [prete, visibles, tous]);
+    if (prete) (carte.current?.getSource("depots") as maplibregl.GeoJSONSource | undefined)?.setData(points as GeoJSON.GeoJSON);
+  }, [prete, points]);
 
+  const zonePrecedente = useRef<string | null>(null);
   useEffect(() => {
-    const emprise = cadrage ? empriseDepots(dernier.current.visibles) : null;
-    if (!prete || !carte.current) return;
-    carte.current.fitBounds(emprise ?? vueDepart(carte.current.getContainer()), { padding: emprise ? 60 : 12, maxZoom: 13, duration: reduit ? 0 : 900 });
-  }, [prete, cadrage, reduit]);
+    const map = carte.current;
+    if (!prete || !map) return;
+    (map.getSource("zone-masque") as maplibregl.GeoJSONSource).setData(zone?.masque ?? VIDE);
+    (map.getSource("zone-trace") as maplibregl.GeoJSONSource).setData(zone?.trace ?? VIDE);
+    const cle = zone?.cle ?? null;
+    if (cle === zonePrecedente.current) return;
+    zonePrecedente.current = cle;
+    const duration = reduit ? 0 : 900;
+    if (zone) map.fitBounds(zone.boite, { padding: { top: zone.margeHaut, bottom: 32, left: 24, right: 56 }, maxZoom: 14, duration });
+    else map.fitBounds(vueDepart(map.getContainer()), { padding: 12, duration });
+  }, [prete, zone, reduit]);
 
   // Dépôt choisi : anneau, école la plus proche et trait entre les deux.
   useEffect(() => {
@@ -117,7 +156,7 @@ const CarteDepots = ({ tous, visibles, choisi, onChoisir, cadrage }: CarteDepots
     (map.getSource("lien") as maplibregl.GeoJSONSource).setData({ ...VIDE, features: point && ecole ? [trace("LineString", [point, ecole]), trace("Point", ecole)] : [] });
     if (point) {
       // Sur téléphone, la fiche couvre le bas de la carte : le point est remonté au-dessus.
-      const cachee = window.matchMedia("(max-width: 1023px)").matches ? map.getContainer().clientHeight * 0.25 : 0;
+      const cachee = window.matchMedia("(max-width: 1023px)").matches ? map.getContainer().clientHeight * 0.27 : 0;
       map.easeTo({ center: point as [number, number], zoom: Math.max(map.getZoom(), 15), offset: [0, -cachee], duration: reduit ? 0 : 900 });
     }
   }, [prete, choisi, reduit]);

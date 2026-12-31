@@ -1,16 +1,19 @@
-import { Suspense, useCallback, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { School } from "lucide-react";
 import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 import { EtatErreur } from "@/components/EtatErreur";
+import type { Couche } from "@/components/fiche/GlobeDonnees";
+import { useZoneCarte } from "@/components/fiche/ZoneCarte";
 import Footer from "@/components/Footer";
 import { CustomMetaTags } from "@/components/MetaTags";
 import { Navbar } from "@/components/Navbar";
 import { EnTeteNettoyage } from "@/components/nettoyage/EnTeteNettoyage";
+import { LigneBareme } from "@/components/nettoyage/DonneeUtilisee";
 import { LogoTwiza } from "@/components/nettoyage/LogoTwiza";
 import { FicheDepot, ListePriorites } from "@/components/nettoyage/PanneauDepots";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useLangue } from "@/hooks/use-langue";
 import { usePageAffichee } from "@/hooks/use-page-affichee";
 import {
@@ -20,11 +23,11 @@ import {
   CLE_CARTE_NETTOYAGE,
   compterPriorites,
   COULEURS_PRIORITE,
+  depotsDeCouche,
+  depotsEnGeoJSON,
   filtrerDepots,
-  nomLieu,
   PRIORITES,
   SANS_FILTRE,
-  wilayasDesDepots,
   type DepotTwiza,
   type PrioriteDepot,
 } from "@/lib/carte-twiza";
@@ -35,8 +38,27 @@ import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const CarteDepots = lazyAvecRechargement(() => import("@/components/nettoyage/CarteDepots"));
-const TOUTES = "toutes";
 const AUCUN: DepotTwiza[] = [];
+
+/** « Près d'une école » : dans la barre sur grand écran, sous le pouce en bas de la carte sur téléphone. */
+const FiltreEcole = ({ actif, onChanger, className }: { actif: boolean; onChanger: () => void; className?: string }) => {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      aria-pressed={actif}
+      onClick={onChanger}
+      className={cn(
+        "inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors lg:h-10",
+        actif ? "border-blue-700 bg-blue-700 text-white" : "bg-background hover:bg-gray-100 dark:hover:bg-white/10",
+        className
+      )}
+    >
+      <School className="h-4 w-4" aria-hidden />
+      {t("nettoyage.presEcole")}
+    </button>
+  );
+};
 
 /** /cleanup : l'en-tête d'une fiche, puis une carte des dépôts sauvages signalés sur Twiza, rangés par priorité d'après nos données. */
 const PageNettoyage = () => {
@@ -50,9 +72,11 @@ const PageNettoyage = () => {
   const [choisi, setChoisi] = useState<DepotTwiza | null>(null);
 
   const points = data?.points ?? AUCUN;
-  const visibles = useMemo(() => filtrerDepots(points, filtres), [points, filtres]);
+  // Même recherche de wilaya ou de commune que sur les cartes des fiches (`?zone=31`).
+  const toutesCouches = useMemo<Couche[]>(() => [{ id: "depots", nom: "depots", couleur: COULEURS_PRIORITE.haute, donnees: depotsEnGeoJSON(filtrerDepots(points, filtres), points) }], [points, filtres]);
+  const { couches, zone, barre } = useZoneCarte({ couches: toutesCouches, unite: t("nettoyage.unite"), estimee: false });
+  const dansLaZone = useMemo(() => depotsDeCouche(couches[0].donnees, points), [couches, points]);
   const comptes = useMemo(() => compterPriorites(points, filtres), [points, filtres]);
-  const wilayas = useMemo(() => wilayasDesDepots(points), [points]);
   const nombre = (n: number) => new Intl.NumberFormat(localeNombres(langue)).format(n);
   const changer = (nouveaux: Partial<typeof filtres>) => {
     setFiltres((avant) => ({ ...avant, ...nouveaux }));
@@ -63,6 +87,12 @@ const PageNettoyage = () => {
     const reste = filtres.priorites.filter((p) => p !== priorite);
     if (reste.length > 0) changer({ priorites: reste.length === filtres.priorites.length ? [...reste, priorite] : reste });
   };
+  const changerEcole = () => changer({ presEcole: !filtres.presEcole });
+  const cadre = useRef<HTMLDivElement>(null);
+  const reduit = useReducedMotion();
+  // Une autre zone : la fiche ouverte n'en fait peut-être pas partie.
+  const cleZone = zone?.cle;
+  useEffect(() => setChoisi(null), [cleZone]);
   const fermer = useCallback(() => setChoisi(null), []);
 
   return (
@@ -77,34 +107,12 @@ const PageNettoyage = () => {
             {t("nettoyage.carteTitre")}
           </h2>
           {/* La hauteur laisse toujours un peu de page autour de la carte, pour pouvoir continuer à défiler. */}
-          <div className="flex h-[min(46rem,calc(100svh-7rem))] min-h-[32rem] flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
-          <div className="border-b px-4 py-3">
-            <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <Select value={filtres.wilaya ?? TOUTES} onValueChange={(valeur) => changer({ wilaya: valeur === TOUTES ? null : valeur })}>
-                <SelectTrigger className="h-10 w-44 shrink-0 rounded-full" aria-label={t("nettoyage.wilaya")}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={TOUTES}>{t("nettoyage.toutesWilayas")}</SelectItem>
-                  {wilayas.map((wilaya) => (
-                    <SelectItem key={wilaya.code} value={wilaya.code}>
-                      {wilaya.code} · {nomLieu(wilaya, langue)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <button
-                type="button"
-                aria-pressed={filtres.presEcole}
-                onClick={() => changer({ presEcole: !filtres.presEcole })}
-                className={cn(
-                  "inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
-                  filtres.presEcole ? "border-blue-700 bg-blue-700 text-white" : "bg-background hover:bg-gray-100 dark:hover:bg-white/10"
-                )}
-              >
-                <School className="h-4 w-4" aria-hidden />
-                {t("nettoyage.presEcole")}
-              </button>
+          <div
+            ref={cadre}
+            className="-mx-4 flex h-[74svh] min-h-[28rem] flex-col overflow-hidden border-y border-gray-200/80 bg-white shadow-sm sm:mx-0 sm:rounded-2xl sm:border lg:h-[min(46rem,calc(100svh-7rem))] lg:min-h-[32rem] dark:border-white/10 dark:bg-gray-900"
+          >
+            {/* Téléphone : les trois priorités tiennent sur une ligne, rien à faire défiler. */}
+            <div className="grid shrink-0 grid-cols-[auto_auto_auto] gap-1.5 border-b p-2 sm:flex sm:gap-2 sm:px-4 sm:py-3">
               {PRIORITES.map((priorite) => {
                 const active = filtres.priorites.includes(priorite);
                 return (
@@ -113,44 +121,68 @@ const PageNettoyage = () => {
                     type="button"
                     aria-pressed={active}
                     onClick={() => basculer(priorite)}
-                    className={cn("inline-flex h-10 shrink-0 items-center gap-2 rounded-full border bg-background px-3.5 text-sm font-medium transition-colors hover:bg-gray-100 dark:hover:bg-white/10", !active && "text-muted-foreground line-through opacity-60")}
+                    className={cn(
+                      "inline-flex h-11 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border bg-background px-2 text-[13px] font-medium transition-colors hover:bg-gray-100 sm:h-10 sm:gap-2 sm:px-3.5 sm:text-sm dark:hover:bg-white/10",
+                      !active && "border-dashed text-muted-foreground opacity-60"
+                    )}
                   >
-                    <span className="h-3 w-3 rounded-full" style={{ backgroundColor: COULEURS_PRIORITE[priorite] }} aria-hidden />
-                    {t(`nettoyage.priorite.${priorite}`)}
-                    <span className="min-w-[2ch] tabular-nums text-muted-foreground">{data ? nombre(comptes[priorite]) : ""}</span>
+                    <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: COULEURS_PRIORITE[priorite] }} aria-hidden />
+                    <span className="sm:hidden">{t(`nettoyage.prioriteCourte.${priorite}`)}</span>
+                    <span className="max-sm:hidden">{t(`nettoyage.priorite.${priorite}`)}</span>
+                    {/* Nombres de tout le pays : sans objet quand une zone est choisie (sa pastille donne le sien). */}
+                    {!zone && <span className="min-w-[2ch] tabular-nums text-muted-foreground max-[339px]:hidden">{data ? nombre(comptes[priorite]) : ""}</span>}
                   </button>
                 );
               })}
-            </div>
-          </div>
-
-          <div className="relative flex min-h-0 flex-1">
-            <div className="relative min-w-0 flex-1 bg-[#dfe6e2] dark:bg-gray-800">
-              {data && affichee ? (
-                <Suspense fallback={<ChargementDataDz taille="bloc" />}>
-                  <CarteDepots tous={points} visibles={visibles} choisi={choisi} onChoisir={setChoisi} cadrage={filtres.wilaya ?? ""} />
-                </Suspense>
-              ) : (
-                <div className="flex h-full items-center justify-center p-6">{isError ? <EtatErreur message={t("nettoyage.erreur")} onReessayer={() => void refetch()} /> : <ChargementDataDz taille="bloc" />}</div>
-              )}
-              <div className="pointer-events-none absolute right-3 top-3 z-10 flex flex-col items-center rounded-2xl bg-white px-3 pb-2 pt-1.5 shadow-lg">
-                <span className="text-[11px] font-medium text-gray-600">{t("nettoyage.partenariat")}</span>
-                <LogoTwiza className="h-10 p-0 md:h-12" />
-              </div>
+              <FiltreEcole actif={filtres.presEcole} onChanger={changerEcole} className="max-lg:hidden" />
             </div>
 
-            {data && (
-              <aside
-                className={cn(
-                  "overflow-y-auto overscroll-contain bg-white dark:bg-gray-900 lg:static lg:block lg:max-h-none lg:w-[23rem] lg:shrink-0 lg:rounded-none lg:border-s lg:shadow-none",
-                  choisi ? "absolute inset-x-0 bottom-0 z-20 max-h-[62%] rounded-t-3xl shadow-2xl" : "hidden"
+            <div className="relative flex min-h-0 flex-1">
+              <div className="relative min-w-0 flex-1 bg-[#dfe6e2] dark:bg-gray-800">
+                {data && affichee ? (
+                  <Suspense fallback={<ChargementDataDz taille="bloc" />}>
+                    <CarteDepots tous={points} points={couches[0].donnees} choisi={choisi} onChoisir={setChoisi} zone={zone} cadre={cadre} />
+                  </Suspense>
+                ) : (
+                  <div className="flex h-full items-center justify-center p-6">{isError ? <EtatErreur message={t("nettoyage.erreur")} onReessayer={() => void refetch()} /> : <ChargementDataDz taille="bloc" />}</div>
                 )}
-              >
-                {choisi ? <FicheDepot key={`${choisi.lon}:${choisi.lat}`} depot={choisi} carte={data} onFermer={fermer} /> : <ListePriorites depots={visibles} onChoisir={setChoisi} />}
-              </aside>
-            )}
+                {/* Recherche à gauche et logo à droite, même en arabe. Pendant la saisie, la recherche passe devant le logo. */}
+                {affichee && <div className={cn("pointer-events-none absolute inset-x-3 top-3 z-20 flex justify-start rtl:justify-end", choisi && "max-lg:hidden")}>{barre}</div>}
+                <div className={cn("pointer-events-none absolute right-3 top-3 z-10 flex-col items-center rounded-2xl bg-white px-2.5 pb-1.5 pt-1 shadow-lg sm:flex md:px-3 md:pb-2 md:pt-1.5", zone && !choisi ? "hidden" : "flex")}>
+                  <span className="text-[10px] font-medium text-gray-600 md:text-[11px]">{t("nettoyage.partenariat")}</span>
+                  <LogoTwiza className="h-8 p-0 md:h-12" />
+                </div>
+                {data && !choisi && <FiltreEcole actif={filtres.presEcole} onChanger={changerEcole} className="absolute bottom-3 left-3 z-10 shadow-lg lg:hidden" />}
+              </div>
+
+              {data && (
+                // Coins arrondis et défilement sur deux éléments : ensemble, Chrome efface la carte derrière le panneau.
+                <aside
+                  className={cn(
+                    "flex-col bg-white dark:bg-gray-900 lg:static lg:flex lg:h-auto lg:w-[23rem] lg:shrink-0 lg:rounded-none lg:border-s lg:pt-0 lg:shadow-none",
+                    choisi ? "absolute inset-x-0 bottom-0 z-30 flex max-h-[58%] rounded-t-3xl pt-2 shadow-2xl" : "hidden"
+                  )}
+                >
+                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                    {choisi ? <FicheDepot key={`${choisi.lon}:${choisi.lat}`} depot={choisi} carte={data} onFermer={fermer} /> : <ListePriorites depots={dansLaZone} onChoisir={setChoisi} />}
+                  </div>
+                </aside>
+              )}
+            </div>
           </div>
-          </div>
+          {/* Téléphone : la liste sous la carte ; choisir un dépôt y remonte. */}
+          {data && (
+            <div className="-mx-4 sm:mx-0 lg:hidden">
+              <ListePriorites
+                depots={dansLaZone}
+                parPage={5}
+                onChoisir={(depot) => {
+                  setChoisi(depot);
+                  cadre.current?.scrollIntoView({ block: "center", behavior: reduit ? "auto" : "smooth" });
+                }}
+              />
+            </div>
+          )}
         </section>
 
         <section className="container mx-auto px-4 pb-40 pt-12" aria-labelledby="titre-bareme">
@@ -158,14 +190,12 @@ const PageNettoyage = () => {
             {t("nettoyage.bareme.titre")}
           </h2>
           <p className="mt-2 max-w-2xl text-muted-foreground">{t("nettoyage.bareme.texte")}</p>
-          <dl className="mt-6 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+          <ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {BAREME_NETTOYAGE.map(({ cle, points: maximum }) => (
-              <div key={cle} className="flex items-baseline justify-between gap-4 border-b py-3">
-                <dt>{t(`nettoyage.bareme.${cle}`)}</dt>
-                <dd className="shrink-0 font-bold tabular-nums">{t("nettoyage.bareme.points", { nombre: maximum })}</dd>
-              </div>
+              <LigneBareme key={cle} utilisee={cle} points={t("nettoyage.bareme.points", { nombre: maximum })} />
             ))}
-          </dl>
+            <LigneBareme utilisee="population" points={t("nettoyage.bareme.sansPoints")} />
+          </ul>
           <h2 className="mt-10 text-lg font-bold">{t("nettoyage.savoir.titre")}</h2>
           <ul className="mt-2 max-w-3xl list-disc space-y-1.5 ps-5 text-sm text-muted-foreground">
             <li>{t("nettoyage.savoir.classement")}</li>
