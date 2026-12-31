@@ -43,6 +43,8 @@ export const routes = {
   /** Réponse de DjazAI partagée par un lien public. */
   reponsePartagee: (id: string) => `/djazai/answers/${encodeURIComponent(id)}`,
   wilayas: "/wilayas",
+  /** « Où nettoyer en premier ? » : dépôts signalés sur Twiza, rangés par priorité. */
+  nettoyage: "/cleanup",
   /** Balade : galerie 3D des données. */
   balade: "/walk",
   /** Constellation : les données et les liens entre elles (`?dataset=<slug>` en choisit une). Absente des menus. */

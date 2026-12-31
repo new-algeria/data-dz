@@ -44,6 +44,7 @@ const GestionSynchros = lazyAvecRechargement(() => import("./pages/admin/Gestion
 const PageAnalytics = lazyAvecRechargement(() => import("./pages/admin/PageAnalytics"));
 const PageActivites = lazyAvecRechargement(() => import("./pages/admin/PageActivites"));
 const PageDonneesIA = lazyAvecRechargement(() => import("./pages/PageDonneesIA"));
+const PageNettoyage = lazyAvecRechargement(() => import("./pages/PageNettoyage"));
 const PageApi = lazyAvecRechargement(() => import("./pages/PageApi"));
 const PageThematiques = lazyAvecRechargement(() => import("./pages/PageThematiques"));
 const PageThematique = lazyAvecRechargement(() => import("./pages/PageThematique"));
@@ -220,6 +221,7 @@ export function ContenuSite() {
 
             <Route path={routes.api} element={<PageApi />} />
             <Route path={routes.donneesIA} element={<PageDonneesIA />} />
+            <Route path={routes.nettoyage} element={<PageNettoyage />} />
             <Route path={routes.thematiques} element={<PageThematiques />} />
             <Route path="/themes/:categorie" element={<PageThematique />} />
             <Route path={routes.djazai} element={<PageDjazAI />} />

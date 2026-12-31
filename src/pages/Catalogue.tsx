@@ -27,6 +27,7 @@ import { GlobeAccueil } from "@/components/accueil/GlobeAccueil";
 import { RechercheHero } from "@/components/accueil/RechercheHero";
 import { EVENEMENT_RECHERCHE } from "@/components/RechercheNavbar";
 import { SectionNouveautes } from "@/components/accueil/SectionNouveautes";
+import { EncartNettoyage } from "@/components/nettoyage/EncartNettoyage";
 import { EncartMaWilaya } from "@/components/wilayas/EncartMaWilaya";
 import { IconeCategorie } from "@/components/BadgeCategorie";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
@@ -567,6 +568,7 @@ const Catalogue = () => {
       <div className="bg-accent dark:bg-inherit">
         <SectionNouveautes />
         <EncartMaWilaya />
+        <EncartNettoyage />
       </div>
 
       <section id="catalog" onClickCapture={noterAvantFiche} className="scroll-mt-16 py-14 px-4 bg-accent dark:bg-inherit flex-1">
