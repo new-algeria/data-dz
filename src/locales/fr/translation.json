@@ -3998,5 +3998,81 @@
   "carteBanques": {
     "titre": "Filtrer par banque",
     "toutes": "Toutes"
+  },
+  "nettoyage": {
+    "photo": "Des bénévoles ramassent des déchets sur une plage",
+    "menu": "Où nettoyer ?",
+    "titre": "Dépôts sauvages : où nettoyer en premier ?",
+    "metaTitre": "Où nettoyer en premier en Algérie ? La carte des dépôts sauvages | data-dz",
+    "metaDescription": "Les dépôts sauvages signalés sur Twiza, rangés par priorité selon les écoles, les hôpitaux, les plages et les zones touchées par les feux.",
+    "partenariat": "En partenariat avec",
+    "carteLabel": "Carte des dépôts à nettoyer",
+    "erreur": "La carte n'a pas pu être chargée.",
+    "wilaya": "Wilaya",
+    "toutesWilayas": "Toutes les wilayas",
+    "presEcole": "À moins de 200 m d'une école",
+    "priorite": {
+      "haute": "Priorité haute",
+      "moyenne": "Priorité moyenne",
+      "normale": "Moins urgent"
+    },
+    "aucun": "Aucun dépôt ne correspond à ces filtres.",
+    "listeTitre": "À nettoyer en premier",
+    "listeTexte": "Choisis un dépôt ici ou touche un point de la carte.",
+    "retour": "Retour à la liste",
+    "retourCarte": "Retour à la carte",
+    "score": "Priorité : {{score}} sur 100",
+    "action": "Faire une action",
+    "actionTexte": "Twiza cherche surtout des membres en ce moment : plus on est nombreux dans une commune, plus c'est facile d'y organiser un nettoyage. Inscris-toi sur leur site ou leur application, et parles-en autour de toi 💚",
+    "actionPrevue": "Bonne nouvelle : un nettoyage est déjà prévu ici ! Inscris-toi sur le site ou l'application de Twiza pour y participer 💚",
+    "twiza": {
+      "titre": "Signalé sur Twiza",
+      "signale": "Signalé le",
+      "signalements": "Signalements ici",
+      "confirmations": "Confirmations",
+      "aucune": "Pas encore"
+    },
+    "raisons": {
+      "titre": "Ce que data-dz ajoute",
+      "ecole": "{{nom}}, à {{distance}} m",
+      "ecoleSansNom": "Une école",
+      "ecoles": "{{nombre}} écoles à moins de 500 m",
+      "lieu": "{{nom}}, à {{distance}} m",
+      "santeSansNom": "Un établissement de santé",
+      "plageSansNom": "Une plage",
+      "feu": {
+        "fort": "Wilaya souvent touchée par les feux",
+        "moyen": "Wilaya parfois touchée par les feux",
+        "faible": "Wilaya peu touchée par les feux"
+      },
+      "feuDetail": "{{ha}} hectares brûlés par an en moyenne ({{debut}}-{{fin}})",
+      "pointChaud": "Point chaud vu par satellite à moins de 1,5 km ces derniers jours",
+      "population": "Commune de {{nombre}} habitants (estimation)"
+    },
+    "bareme": {
+      "titre": "Comment on calcule la priorité",
+      "texte": "Chaque dépôt reçoit une note sur 100. Plus il est proche d'une école, ou dans une zone où le feu prend souvent, plus il remonte.",
+      "points": "{{nombre}} points max",
+      "ecole": "École à moins de 500 m",
+      "feu": "Wilaya touchée par les feux",
+      "sante": "Hôpital ou centre de santé à moins de 500 m",
+      "plage": "Plage à moins de 500 m",
+      "pointChaud": "Point chaud récent vu par satellite"
+    },
+    "savoir": {
+      "titre": "À savoir",
+      "classement": "Beaucoup de points au même endroit veut surtout dire que beaucoup de gens y participent. Ce n'est pas un classement des villes.",
+      "risque": "La priorité est une aide pour choisir où agir. Elle ne mesure pas un danger, et un dépôt peut avoir été nettoyé depuis.",
+      "feux": "Les feux sont mesurés par satellite à l'échelle de la wilaya, pas à l'endroit exact du dépôt.",
+      "date": "Signalements lus sur Twiza le {{date}}."
+    },
+    "sources": "Signalements : Twiza. Écoles, santé et communes : GeoAlgeria par Yasser's studio. Plages et fond de carte : © contributeurs OpenStreetMap (ODbL). Feux : NASA MODIS et FIRMS. Population : WorldPop. Calcul : data-dz.",
+    "resume": "Les dépôts d'ordures signalés par les habitants sur Twiza, rangés par priorité. On les croise avec les écoles, les hôpitaux, les plages et les feux.",
+    "unite": "dépôts signalés",
+    "chiffres": {
+      "haute": "en priorité haute",
+      "wilayas": "wilayas concernées"
+    },
+    "carteTitre": "La carte"
   }
 }

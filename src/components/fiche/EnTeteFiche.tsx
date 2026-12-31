@@ -33,7 +33,7 @@ import { PastilleGratuit } from "./PastilleGratuit";
 import { ProposePar } from "./ProposePar";
 import { BoutonModifierDonnee } from "./BoutonModifierDonnee";
 
-const ChiffreCle = ({ valeur, libelle }: { valeur: string; libelle: string }) => (
+export const ChiffreCle = ({ valeur, libelle }: { valeur: string; libelle: string }) => (
   <div className="min-w-0">
     {/* Téléphone : une valeur longue (« Aujourd'hui », « 12 523 344 ») est réduite, sinon elle élargit la page. */}
     <p
@@ -175,7 +175,7 @@ const TelechargerFlottant = ({ zone }: { zone: RefObject<HTMLDivElement> }) => {
   );
 };
 
-const BoutonPartager = ({ titre }: { titre: string }) => {
+export const BoutonPartager = ({ titre }: { titre: string }) => {
   const { t } = useTranslation();
   const partager = async () => {
     const url = window.location.href.split("#")[0];

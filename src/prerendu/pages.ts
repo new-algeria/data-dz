@@ -23,6 +23,7 @@ export function pagesAPreparer(catalogue: ResumeDonnee[]): PageAPreparer[] {
     { chemin: routes.wilayas, module: "src/pages/PageWilayas.tsx" },
     ...wilayas.map((wilaya) => ({ chemin: routes.wilaya(wilaya), module: "src/pages/PageWilaya.tsx" })),
     ...wilayas.flatMap((wilaya) => THEMES_WILAYA.map((theme) => ({ chemin: routes.wilayaTheme(wilaya, theme.id), module: "src/pages/PageThemeWilaya.tsx" }))),
+    { chemin: routes.nettoyage, module: "src/pages/PageNettoyage.tsx" },
     { chemin: routes.donneesIA, module: "src/pages/PageDonneesIA.tsx" },
     { chemin: routes.api, module: "src/pages/PageApi.tsx" },
     { chemin: routes.djazai, module: "src/pages/PageDjazAI.tsx" },
