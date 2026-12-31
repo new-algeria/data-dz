@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { FeatureCollection } from "geojson";
-import { avecLogosBanques, BANQUES, banqueDe, nomBanque, PROPRIETE_BANQUE, urlLogoBanque } from "@/lib/logos-banques";
+import { agencesDe, avecLogosBanques, BANQUES, banqueDe, compterBanques, nomBanque, PROPRIETE_BANQUE, urlLogoBanque } from "@/lib/logos-banques";
 import { champsLisibles } from "@/lib/carte";
 
 const osm = (proprietes: Record<string, unknown>) => banqueDe({ amenity: "bank", ...proprietes });
@@ -59,5 +59,12 @@ describe("logos", () => {
   it("donne le nom dans la langue de la page", () => {
     expect(nomBanque("cpa", "fr")).toBe("CPA");
     expect(nomBanque("cpa", "ar")).toBe("القرض الشعبي الجزائري");
+  });
+  it("compte les agences par banque et n'en garde qu'une", () => {
+    const agence = (bank_id: string) => ({ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [3, 36] }, properties: { bank_id } });
+    const donnees: FeatureCollection = { type: "FeatureCollection", features: [agence("agb"), agence("bna"), agence("bna"), agence("inconnue")] };
+    expect(compterBanques([donnees])).toEqual([{ cle: "bna", nombre: 2 }, { cle: "agb", nombre: 1 }]);
+    expect(agencesDe(donnees, "bna").features).toHaveLength(2);
+    expect(agencesDe(donnees, "cpa").features).toEqual([]);
   });
 });

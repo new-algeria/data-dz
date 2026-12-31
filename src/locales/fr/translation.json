@@ -3786,5 +3786,9 @@
       "note": "Volumes simples, sans façades ni minarets. Hauteurs (2023) et relief estimés par satellite. Une partie de la haute Casbah est dessinée par pâtés de maisons.",
       "credit": "Bâtiments : © contributeurs OpenStreetMap"
     }
+  },
+  "carteBanques": {
+    "titre": "Filtrer par banque",
+    "toutes": "Toutes"
   }
 }

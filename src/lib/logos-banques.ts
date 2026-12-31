@@ -95,6 +95,26 @@ export function avecLogosBanques(donnees: GeoJsonObject): { donnees: GeoJsonObje
   return resultat;
 }
 
+/** Banques présentes et leur nombre d'agences, la plus grande d'abord (filtre au-dessus de la carte). */
+export function compterBanques(liste: GeoJsonObject[]): { cle: string; nombre: number }[] {
+  const comptes = new Map<string, number>();
+  for (const donnees of liste) {
+    const marquees = avecLogosBanques(donnees).donnees;
+    if (marquees.type !== "FeatureCollection") continue;
+    for (const { properties } of (marquees as FeatureCollection).features) {
+      const cle = properties?.[PROPRIETE_BANQUE];
+      if (cle) comptes.set(cle, (comptes.get(cle) ?? 0) + 1);
+    }
+  }
+  return [...comptes].map(([cle, nombre]) => ({ cle, nombre })).sort((a, b) => b.nombre - a.nombre || a.cle.localeCompare(b.cle));
+}
+
+/** Seulement les agences d'une banque. */
+export function agencesDe(donnees: GeoJsonObject, cle: string): FeatureCollection {
+  const marquees = avecLogosBanques(donnees).donnees as FeatureCollection;
+  return { type: "FeatureCollection", features: (marquees.features ?? []).filter(({ properties }) => properties?.[PROPRIETE_BANQUE] === cle) };
+}
+
 /** Côté de la pastille, en pixels de l'image (affichée deux fois plus petite : nette sur les écrans fins). */
 const COTE = 64;
 const pastilles = new Map<string, Promise<ImageData | null>>();

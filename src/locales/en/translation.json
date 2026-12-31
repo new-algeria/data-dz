@@ -3788,5 +3788,9 @@
       "note": "Simple volumes, without façades or minarets. Heights (2023) and terrain estimated from satellite. Part of the upper Casbah is drawn block by block, not house by house.",
       "credit": "Buildings: © OpenStreetMap contributors"
     }
+  },
+  "carteBanques": {
+    "titre": "Filter by bank",
+    "toutes": "All"
   }
 }
