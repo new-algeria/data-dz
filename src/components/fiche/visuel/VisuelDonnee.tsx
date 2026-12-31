@@ -22,6 +22,7 @@ const GlobeDonnees = lazyAvecRechargement(() => import("@/components/fiche/Globe
 const CarteDepuisLignes = lazyAvecRechargement(() => import("./CarteDepuisLignes"));
 const GraphiqueVisuel = lazyAvecRechargement(() => import("./GraphiqueVisuel"));
 const GalerieAnimaux = lazyAvecRechargement(() => import("./GalerieAnimaux").then((module) => ({ default: module.GalerieAnimaux })));
+const CartePasseport = lazyAvecRechargement(() => import("./CartePasseport").then((module) => ({ default: module.CartePasseport })));
 const CalendrierICS = lazyAvecRechargement(() => import("./CalendrierICS"));
 const Visionneuse3D = lazyAvecRechargement(() => import("@/components/fiche/visuel3d/Visionneuse3D"));
 const RechercheMedicaments = lazyAvecRechargement(() => import("./RechercheMedicaments"));
@@ -140,6 +141,8 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
           <ListePrix lignes={lignes} />
         ) : graphique.genre === "animaux" ? (
           <GalerieAnimaux lignes={lignes} />
+        ) : graphique.genre === "passeport" ? (
+          <CartePasseport lignes={lignes} />
         ) : (
           <GraphiqueVisuel visuel={graphique} lignes={lignes} titreJeu={titre} source={source} slug={slug} categorie={categorie} hauteur={HAUTEUR_VISUEL} />
         );

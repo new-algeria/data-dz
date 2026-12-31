@@ -1,4 +1,4 @@
-import { Box, CalendarDays, ChartLine, Map as IconeCarte, PawPrint, Search, Tag, type LucideIcon } from "lucide-react";
+import { Box, CalendarDays, ChartLine, Globe2, Map as IconeCarte, PawPrint, Search, Tag, type LucideIcon } from "lucide-react";
 import type { ActionVisuelle } from "./carte-catalogue";
 
 /** Bouton qui mène au visuel d'une fiche : icône, texte de l'en-tête et texte de la carte du catalogue. */
@@ -8,6 +8,7 @@ export const BOUTONS_VISUEL: Record<ActionVisuelle, { icone: LucideIcon; entete:
   calendrier: { icone: CalendarDays, entete: "fiche.entete.voirCalendrier", carte: "catalogue.carte.calendrier" },
   prix: { icone: Tag, entete: "fiche.entete.voirPrix", carte: "catalogue.carte.prix" },
   animaux: { icone: PawPrint, entete: "fiche.entete.voirAnimaux", carte: "catalogue.carte.animaux" },
+  passeport: { icone: Globe2, entete: "fiche.entete.voirPays", carte: "catalogue.carte.passeport" },
   graphique: { icone: ChartLine, entete: "fiche.entete.voirGraphique", carte: "catalogue.carte.graphique" },
   medicaments: { icone: Search, entete: "fiche.entete.chercherMedicament", carte: "catalogue.carte.chercher" },
   activites: { icone: Search, entete: "fiche.entete.chercherActivite", carte: "catalogue.carte.chercher" },

@@ -1,6 +1,7 @@
 import type { FeatureCollection, Point } from "geojson";
 import { estGalerieAnimaux } from "./galerie-animaux";
 import { estReleveDePrix } from "./liste-prix";
+import { estPasseport } from "./passeport";
 import type { Fichier } from "./types";
 
 // Détection automatique du visuel d'une fiche (carte ou graphique), uniquement à partir de ses fichiers.
@@ -39,7 +40,9 @@ export type VisuelGraphique =
   /** Relevé de prix (`produit`, `prix_detail_da`) : liste des produits, voir `liste-prix.ts`. */
   | { genre: "prix"; fichierId: string }
   /** Les animaux d'Algérie : galerie de photos, voir `galerie-animaux.ts`. */
-  | { genre: "animaux"; fichierId: string };
+  | { genre: "animaux"; fichierId: string }
+  /** Passeport algérien : carte du monde des visas, voir `passeport.ts`. */
+  | { genre: "passeport"; fichierId: string };
 
 export interface DetectionVisuel {
   carte: VisuelCarte | null;
@@ -284,6 +287,7 @@ export function detecterDepuisLignes(lignes: Ligne[], fichierId: string): Detect
   if (lignes.length === 0) return { carte: null, graphique: null };
   if (estReleveDePrix(Object.keys(lignes[0]))) return { carte: null, graphique: { genre: "prix", fichierId } };
   if (estGalerieAnimaux(Object.keys(lignes[0]))) return { carte: null, graphique: { genre: "animaux", fichierId } };
+  if (estPasseport(Object.keys(lignes[0]))) return { carte: null, graphique: { genre: "passeport", fichierId } };
   const roles = analyserRoles(lignes);
 
   let carte: VisuelCarte | null = null;
