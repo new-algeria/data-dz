@@ -32,8 +32,8 @@ describe("unité des données connues (table par identifiant)", () => {
     expect(devinerUnite("أي", "ar", slug)).toBe(ar);
   });
 
-  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation, barrages, solaire, éolien, lumières de la nuit, végétation, Barrage vert, recherche scientifique, population par âge, mer, alimentation, diplômés, emploi, animaux, darija, salaires, bâtiments 3D, Casbah, médicaments, bus d’Alger et transports d’Oran", () => {
-    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(103);
+  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation, barrages, solaire, éolien, lumières de la nuit, végétation, Barrage vert, recherche scientifique, population par âge, mer, alimentation, diplômés, emploi, animaux, darija, salaires, bâtiments 3D, Casbah, médicaments, bus d’Alger, transports d’Oran et noms de rues", () => {
+    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(104);
     for (const unites of Object.values(UNITES_PAR_SLUG)) {
       expect(unites.fr && unites.en && unites.ar).toBeTruthy();
     }
