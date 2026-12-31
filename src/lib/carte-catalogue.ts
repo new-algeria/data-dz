@@ -3,7 +3,7 @@ import { genreRecherche, type GenreRecherche } from "./genre-recherche";
 import { estReleveDePrix } from "./liste-prix";
 import { devinerUnite, type LangueUnite } from "./deviner-unite";
 import { normaliserCle } from "./detecterVisuel";
-import { ajouteeDepuis } from "./recents";
+import { ajouteeDepuis, type AvecDates } from "./recents";
 import type { Colonne, Licence, ResumeDonnee } from "./types";
 
 /**
@@ -16,7 +16,7 @@ export const JOURS_NOUVEAU = 14;
 const JOUR = 24 * 60 * 60 * 1000;
 
 /** `seuil` : fin de l'import initial (`seuilNouveautes()`), les données importées d'un bloc ne sont pas « Nouveau ». */
-export function estNouvelle(donnee: Pick<ResumeDonnee, "publie_le" | "cree_le">, seuil: number | null, maintenant = Date.now()): boolean {
+export function estNouvelle(donnee: AvecDates, seuil: number | null, maintenant = Date.now()): boolean {
   return ajouteeDepuis(donnee, JOURS_NOUVEAU * JOUR, seuil, maintenant);
 }
 

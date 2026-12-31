@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dernieresNouveautes, estRecente, recentsEnPremier, seuilNouveautes } from "./recents";
+import { estNouvelle } from "./carte-catalogue";
+import { dernieresNouveautes, estRecente, recentsEnPremier, SANS_MISE_EN_AVANT, seuilNouveautes } from "./recents";
 
 const maintenant = Date.parse("2026-10-29T12:00:00Z");
 const jours = (n: number) => new Date(maintenant - n * 24 * 60 * 60 * 1000).toISOString();
@@ -63,5 +64,16 @@ describe("dernieresNouveautes", () => {
   });
   it("rien tant que le seuil est inconnu", () => {
     expect(dernieresNouveautes([d("a", "2026-12-01T00:00:00Z")], null)).toEqual([]);
+  });
+});
+
+describe("données sans mise en avant", () => {
+  it("ni en tête, ni dans « Nouveau sur data-dz », ni badge, mais toujours dans la liste", () => {
+    const [slug] = SANS_MISE_EN_AVANT;
+    const discrete = { slug, publie_le: jours(0.1) };
+    const liste = [{ slug: "a", publie_le: jours(40) }, discrete, { slug: "recente", publie_le: jours(1) }];
+    expect(recentsEnPremier(liste, ancien, maintenant).map((d) => d.slug)).toEqual(["recente", "a", slug]);
+    expect(dernieresNouveautes(liste, Date.parse(jours(30))).map((d) => d.slug)).toEqual(["recente"]);
+    expect(estNouvelle(discrete, ancien, maintenant)).toBe(false);
   });
 });
