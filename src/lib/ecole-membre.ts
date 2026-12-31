@@ -168,3 +168,10 @@ export async function chargerEcolesAutres(): Promise<EcoleAutre[]> {
   }
   return regrouperEcolesAutres(((data ?? []) as { etablissement_autre: string | null }[]).map((l) => l.etablissement_autre ?? ""));
 }
+
+/** /admin/schools : rattache à une école tous les membres qui ont tapé ce nom (migration 20270124000094) ; rend leur nombre. */
+export async function rattacherEcoleAutre(nom: string, etablissementId: string): Promise<number> {
+  const { data, error } = await supabase.rpc("admin_rattacher_ecole", { p_nom: nom, p_etablissement_id: etablissementId });
+  if (error) throw error;
+  return Number(data ?? 0);
+}

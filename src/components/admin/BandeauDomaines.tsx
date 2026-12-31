@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Building2, GraduationCap, MailX, Tag } from "lucide-react";
+import { toast } from "sonner";
+import { Building2, GraduationCap, Loader2, MailX, Search, Tag } from "lucide-react";
 import { DialogueDomaine } from "@/components/admin/DialogueDomaine";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLangue } from "@/hooks/use-langue";
-import { DOMAINES_VISIBLES, DOMAINES_VISIBLES_TELEPHONE, rangerDomaines, type DomaineEmail } from "@/lib/domaines-email";
+import { DOMAINES_VISIBLES, DOMAINES_VISIBLES_TELEPHONE, classerDomaine, rangerDomaines, type DomaineEmail } from "@/lib/domaines-email";
+import { cleErreur } from "@/lib/erreurs";
 import { formaterNombre } from "@/lib/fichiers";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +15,8 @@ const LIEN = "font-medium text-emerald-700 hover:underline dark:text-emerald-400
 
 /**
  * Sous les écoles dans /admin/users : domaines d'email qui ne sont ni une école connue ni une messagerie personnelle
- * (rpc admin_domaines_email). Un clic filtre la liste ; l'étiquette nomme le domaine, l'ignore ou en fait une école.
+ * (rpc admin_domaines_email), sauf les organismes déjà reconnus (BandeauOrganismes). Un clic filtre la liste ;
+ * l'étiquette nomme le domaine ou en fait une école, l'enveloppe barrée l'ignore tout de suite.
  * Rien sans domaine à montrer.
  */
 export const BandeauDomaines = ({
@@ -30,7 +34,21 @@ export const BandeauDomaines = ({
   const [tout, setTout] = useState(false);
   const [voirIgnores, setVoirIgnores] = useState(false);
   const [aClasser, setAClasser] = useState<DomaineEmail | null>(null);
-  const { visibles, ignores, aClasser: nbAClasser } = rangerDomaines(domaines);
+  const client = useQueryClient();
+  const [enCours, setEnCours] = useState<string | null>(null);
+  const { aDecouvrir: visibles, ignores, aClasser: nbAClasser } = rangerDomaines(domaines);
+  const ignorer = async (d: DomaineEmail) => {
+    setEnCours(d.domaine);
+    try {
+      await classerDomaine(d.domaine, "personnel", null);
+      await client.invalidateQueries({ queryKey: ["admin", "membres"] });
+      toast.success(t("admin.membres.domaines.ignore", { domaine: d.domaine }));
+    } catch (e) {
+      toast.error(t(cleErreur(e)));
+    } finally {
+      setEnCours(null);
+    }
+  };
   if (visibles.length === 0 && ignores.length === 0) return null;
   // Le domaine choisi reste visible même s'il est au-delà des premiers.
   const montres = tout ? visibles : visibles.filter((d, i) => i < limite || d.domaine === domaineChoisi);
@@ -39,7 +57,7 @@ export const BandeauDomaines = ({
     <section aria-labelledby="titre-domaines" className="mb-6 rounded-2xl border bg-white p-4 dark:bg-gray-900 sm:p-5">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="titre-domaines" className="flex items-center gap-2 font-semibold">
-          <Building2 className="h-5 w-5 text-emerald-700 dark:text-emerald-400" aria-hidden />
+          <Search className="h-5 w-5 text-emerald-700 dark:text-emerald-400" aria-hidden />
           {t("admin.membres.domaines.titre")}
           {nbAClasser > 0 && (
             <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-500/15 dark:text-amber-300">
@@ -95,6 +113,16 @@ export const BandeauDomaines = ({
                 className="flex w-10 shrink-0 items-center justify-center border-s border-inherit text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <Tag className="h-3.5 w-3.5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                disabled={enCours !== null}
+                onClick={() => void ignorer(d)}
+                title={t("admin.membres.domaines.ignorer")}
+                aria-label={t("admin.membres.domaines.ignorerDomaine", { domaine: d.domaine })}
+                className="flex w-10 shrink-0 items-center justify-center border-s border-inherit text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
+              >
+                {enCours === d.domaine ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <MailX className="h-3.5 w-3.5" aria-hidden />}
               </button>
             </li>
           );

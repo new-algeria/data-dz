@@ -1482,7 +1482,7 @@
       },
       "domaines": {
         "titre": "Domaines à découvrir",
-        "texte": "Organismes et entreprises probables, d'après l'email. Un clic filtre la liste.",
+        "texte": "Domaines d'email à classer. L'enveloppe barrée en ignore un en un clic.",
         "aClasser": "{{nombre}} à classer",
         "classer": "Classer ce domaine",
         "classerDomaine": "Classer {{domaine}}",
@@ -1501,7 +1501,10 @@
         "nom": "Nom (facultatif)",
         "ajouterEcole": "Ajouter comme école",
         "automatique": "Remettre en automatique",
-        "enregistre": "Domaine classé"
+        "enregistre": "Domaine classé",
+        "ignorer": "Ignorer ce domaine",
+        "ignorerDomaine": "Ignorer {{domaine}}",
+        "ignore": "{{domaine}} ignoré"
       },
       "fiche": {
         "ouvrir": "Voir la fiche de {{nom}}",
@@ -1553,6 +1556,13 @@
           "erreur": "Le changement n'a pas pu être enregistré."
         },
         "domaine": "Domaine"
+      },
+      "organismes": {
+        "titre": "Entreprises et organismes",
+        "texte": "Employeurs probables, d'après l'email. Un clic filtre la liste.",
+        "modifier": "Modifier le nom ou le logo",
+        "modifierNom": "Modifier {{nom}}",
+        "aideLogo": "PNG, JPEG ou WebP, 512 Ko au plus. Sert seulement à le reconnaître ici, jamais sur une page publique."
       }
     },
     "premiere": "Première page",
@@ -3550,8 +3560,15 @@
     },
     "autres": {
       "titre": "Écoles tapées par les membres",
-      "texte": "Écoles saisies à la main (« Autre établissement ») dans la fenêtre « Tu fais ou as fait des études ? ». Un clic prépare leur ajout à la liste ; les membres concernés ne sont pas rattachés automatiquement.",
-      "ajouter": "Ajouter à la liste"
+      "texte": "Écoles saisies à la main (« Autre établissement ») dans la fenêtre « Tu fais ou as fait des études ? ». Un clic relie l'école à la liste, avec ses membres.",
+      "rattacher": "Relier à une école de la liste",
+      "chercher": "Sigle, nom ou ville…",
+      "introuvable": "Aucune école trouvée.",
+      "creer": "Créer cette école",
+      "aide_one": "Choisis l'école qui correspond : {{count}} membre y sera rattaché.",
+      "aide_other": "Choisis l'école qui correspond : {{count}} membres y seront rattachés.",
+      "rattaches_one": "{{count}} membre rattaché",
+      "rattaches_other": "{{count}} membres rattachés"
     },
     "accueil": {
       "ordre": "Ordre sur l'accueil",

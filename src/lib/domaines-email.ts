@@ -27,6 +27,8 @@ export interface DomaineEmail {
   classe: boolean;
   membres: number;
   nouveaux_30j: number;
+  /** Logo de l'organisme (migration 20270124000094) ; absent sans elle. */
+  logo_url?: string | null;
 }
 
 type LigneDomaine = Omit<DomaineEmail, "membres" | "nouveaux_30j"> & { membres: number | string; nouveaux_30j: number | string };
@@ -41,19 +43,48 @@ export async function chargerDomainesEmail(): Promise<DomaineEmail[] | null> {
   return ((data ?? []) as LigneDomaine[]).map((l) => ({ ...l, membres: Number(l.membres), nouveaux_30j: Number(l.nouveaux_30j) }));
 }
 
-/** Classe un domaine et ses sous-domaines ; `genre` null : retour au classement automatique. */
-export async function classerDomaine(domaine: string, genre: GenreClasse | null, nom: string | null): Promise<void> {
-  const { error } = await supabase.rpc("admin_classer_domaine", { p_domaine: domaine, p_genre: genre, p_nom: nom?.trim() || null });
+/** Dossier du logo d'un domaine dans le bucket des logos d'écoles (écriture réservée aux admins). */
+export const dossierLogoDomaine = (domaine: string) => `domaine-${domaine}`;
+
+/** Classe un domaine et ses sous-domaines ; `genre` null : retour au classement automatique. `logo` remplace le logo. */
+export async function classerDomaine(domaine: string, genre: GenreClasse | null, nom: string | null, logo: string | null = null): Promise<void> {
+  const { error } = await supabase.rpc("admin_classer_domaine", {
+    p_domaine: domaine,
+    p_genre: genre,
+    p_nom: nom?.trim() || null,
+    ...(logo ? { p_logo_url: logo } : {}),
+  });
   if (error) throw error;
 }
 
+const parMembres = (a: DomaineEmail, b: DomaineEmail) => b.membres - a.membres || b.nouveaux_30j - a.nouveaux_30j;
+
 /**
- * Domaines à montrer, les plus fournis d'abord (à nombre égal, ceux qui restent à classer passent devant), et
- * domaines ignorés par l'équipe.
+ * Trois listes, les plus fournis d'abord : organismes reconnus (nommés par l'équipe ou l'annuaire de départ), domaines
+ * à découvrir (à nombre égal, ceux qui restent à classer passent devant) et domaines ignorés.
  */
-export function rangerDomaines(domaines: DomaineEmail[]): { visibles: DomaineEmail[]; ignores: DomaineEmail[]; aClasser: number } {
-  const visibles = domaines
-    .filter((d) => d.genre !== "personnel")
-    .sort((a, b) => b.membres - a.membres || Number(a.classe) - Number(b.classe) || b.nouveaux_30j - a.nouveaux_30j);
-  return { visibles, ignores: domaines.filter((d) => d.genre === "personnel"), aClasser: visibles.filter((d) => !d.classe).length };
+export function rangerDomaines(domaines: DomaineEmail[]): {
+  organismes: DomaineEmail[];
+  aDecouvrir: DomaineEmail[];
+  ignores: DomaineEmail[];
+  aClasser: number;
+} {
+  const reconnu = (d: DomaineEmail) => d.classe && d.genre === "organisme";
+  const aDecouvrir = domaines
+    .filter((d) => d.genre !== "personnel" && !reconnu(d))
+    .sort((a, b) => b.membres - a.membres || Number(a.classe) - Number(b.classe) || parMembres(a, b));
+  return {
+    organismes: domaines.filter(reconnu).sort(parMembres),
+    aDecouvrir,
+    ignores: domaines.filter((d) => d.genre === "personnel"),
+    aClasser: aDecouvrir.filter((d) => !d.classe).length,
+  };
 }
+
+/** Ce qu'il faut à LogoEtablissement pour un organisme : son logo, sinon ses initiales. */
+export const identiteDomaine = (d: Pick<DomaineEmail, "domaine" | "nom" | "logo_url">) => ({
+  nom: d.nom || d.domaine,
+  // « ADE (Algérienne des eaux) » → « ADE » ; sans nom, le début du domaine.
+  sigle: (d.nom ?? d.domaine.split(".")[0]).replace(/\s*\(.*$/, "") || null,
+  logo_url: d.logo_url ?? null,
+});

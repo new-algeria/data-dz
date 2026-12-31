@@ -4,6 +4,7 @@ import { LogoFournisseur } from "@/components/auth/LogoFournisseur";
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
 import { NOMS_FOURNISSEURS } from "@/lib/auth";
 import { domaineEmail, etablissementDuDomaine, fournisseurAffiche, genreDomaine, type CompteMembre, type GenreDomaine } from "@/lib/comptes";
+import { identiteDomaine, type DomaineEmail } from "@/lib/domaines-email";
 import type { Etablissement } from "@/lib/reutilisations";
 
 const PASTILLE = "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-200 bg-white text-muted-foreground dark:border-white/10 dark:bg-gray-800";
@@ -22,6 +23,7 @@ export const IndicesCompte = ({
   ecoleDeclaree,
   genreEmail,
   nomDomaine,
+  organisme,
 }: {
   compte: CompteMembre | undefined;
   etablissements: Etablissement[];
@@ -29,6 +31,8 @@ export const IndicesCompte = ({
   /** Genre et nom du domaine d'après la base (classement de l'équipe) ; sans eux, genre deviné ici. */
   genreEmail?: GenreDomaine | null;
   nomDomaine?: string | null;
+  /** Organisme reconnu : son logo remplace l'immeuble. */
+  organisme?: DomaineEmail;
 }) => {
   const { t } = useTranslation();
   if (!compte?.email) return null;
@@ -60,7 +64,11 @@ export const IndicesCompte = ({
           <LogoEtablissement etablissement={etablissement} taille="xs" />
         </span>
       )}
-      {(genre === "organisme" || genre === "academique") && (
+      {genre === "organisme" && organisme?.logo_url ? (
+        <span title={titreGenre} aria-label={titreGenre} role="img" className="inline-flex">
+          <LogoEtablissement etablissement={identiteDomaine(organisme)} taille="xs" />
+        </span>
+      ) : (genre === "organisme" || genre === "academique") && (
         <span title={titreGenre} aria-label={titreGenre} role="img" className={PASTILLE}>
           {genre === "academique" ? <GraduationCap className="h-3 w-3" aria-hidden /> : <Building2 className="h-3 w-3" aria-hidden />}
         </span>

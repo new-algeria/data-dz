@@ -8,6 +8,7 @@ import { MiseEnPage } from "@/components/MiseEnPage";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { IndicesCompte } from "@/components/admin/IndicesCompte";
 import { BandeauDomaines } from "@/components/admin/BandeauDomaines";
+import { BandeauOrganismes } from "@/components/admin/BandeauOrganismes";
 import { BandeauEcoles } from "@/components/admin/BandeauEcoles";
 import { FicheMembreAdmin } from "@/components/admin/FicheMembreAdmin";
 import { PastilleActivite } from "@/components/admin/PastilleActivite";
@@ -205,6 +206,10 @@ const GestionMembres = () => {
     enabled: avance,
     staleTime: 5 * 60 * 1000,
   });
+  const choisirDomaine = (choisi: string | null) => {
+    setDomaine(choisi);
+    setGenreEmail(TOUS);
+  };
   // Domaine choisi puis ignoré, renommé en école ou regroupé : le filtre n'aurait plus de sens.
   useEffect(() => {
     if (domaine && domaines && !domaines.some((d) => d.domaine === domaine && d.genre !== "personnel")) setDomaine(null);
@@ -371,14 +376,10 @@ const GestionMembres = () => {
         <BandeauEcoles etablissements={etablissements.data ?? []} ecoleChoisie={ecole === TOUS ? null : ecole} onChoisir={(id) => setEcole(id ?? TOUS)} />
       )}
       {avance && domaines && (
-        <BandeauDomaines
-          domaines={domaines}
-          domaineChoisi={domaine}
-          onChoisir={(choisi) => {
-            setDomaine(choisi);
-            setGenreEmail(TOUS);
-          }}
-        />
+        <>
+          <BandeauOrganismes domaines={domaines} domaineChoisi={domaine} onChoisir={choisirDomaine} />
+          <BandeauDomaines domaines={domaines} domaineChoisi={domaine} onChoisir={choisirDomaine} />
+        </>
       )}
       <div className="mb-4 flex flex-wrap gap-3">
         <div className="relative min-w-[14rem] flex-1">
@@ -578,6 +579,7 @@ const GestionMembres = () => {
                                   ecoleDeclaree={membre.ecole_source === "declaree" ? membre.etablissement_id : null}
                                   genreEmail={membre.domaine_genre}
                                   nomDomaine={membre.domaine_nom}
+                                  organisme={domaines?.find((d) => d.domaine === membre.domaine)}
                                 />
                               </span>
                               <span className="block truncate text-xs text-muted-foreground" dir="ltr">
@@ -745,6 +747,7 @@ const GestionMembres = () => {
       </AlertDialog>
       <FicheMembreAdmin
         membre={ficheActuelle}
+        organisme={domaines?.find((d) => d.domaine === ficheActuelle?.domaine)}
         onFermer={() => setFiche(null)}
         etablissements={etablissements.data ?? []}
         actions={
