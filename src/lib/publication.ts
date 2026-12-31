@@ -1,6 +1,6 @@
 /**
  * Publication d'une donnée : tout de suite ou à une date choisie (heure d'Alger), avec ou sans le badge « Nouveau ».
- * À la date prévue, c'est la base qui publie (migration 20270127000097), à la minute près.
+ * À la date prévue, c'est la base qui publie (migration 20270128000098), à la minute près.
  */
 import { localeNombres } from "./fichiers";
 
