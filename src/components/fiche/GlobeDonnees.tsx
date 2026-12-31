@@ -23,6 +23,7 @@ import { champsLisibles, COULEUR_SANS_VALEUR, DEGRADE_VERT } from "@/lib/carte";
 import { LegendeCommunes } from "@/components/fiche/LegendeCommunes";
 import { useZoneCarte } from "@/components/fiche/ZoneCarte";
 import { chargerImageObjet, estImageEntiere, referenceImage, valeursRepetees, type PhotoObjet } from "@/lib/images-objets";
+import { avecLogosBanques, chargerPastilleBanque, nomBanque, PROPRIETE_BANQUE, PROPRIETE_PRIORITE, urlLogoBanque } from "@/lib/logos-banques";
 import type { TFunction } from "i18next";
 import { ChargementDataDz } from "@/components/chargement/ChargementDataDz";
 
@@ -70,6 +71,24 @@ function contenuPopup(proprietes: Record<string, unknown>, langue: string, couch
     origine.textContent = couche.nom;
     origine.style.color = couche.couleur;
     conteneur.appendChild(origine);
+  }
+
+  // Agence bancaire : son nom ne dit pas toujours de quelle banque il s'agit (« Agence Constantine »).
+  const banque = proprietes[PROPRIETE_BANQUE];
+  if (typeof banque === "string") {
+    const entete = document.createElement("p");
+    entete.className = "popup-donnee__banque";
+    entete.dir = "auto";
+    const logo = urlLogoBanque(banque);
+    if (logo) {
+      const image = document.createElement("img");
+      image.src = logo;
+      image.alt = "";
+      image.addEventListener("error", () => image.remove());
+      entete.append(image);
+    }
+    entete.append(nomBanque(banque, langue));
+    conteneur.appendChild(entete);
   }
 
   champs.forEach(([cle, valeur], indice) => {
@@ -355,10 +374,11 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
     const parCalque = new Map<string, Couche>();
     couches.forEach((couche, indice) => {
       const source = `donnees-${indice}`;
+      const { donnees, banques } = avecLogosBanques(couche.donnees);
       const regrouper = !couche.choroplethe && !couche.heatmap && nbPoints(couche.donnees) > SEUIL_REGROUPEMENT;
       carte.addSource(source, {
         type: "geojson",
-        data: couche.donnees as GeoJSON.GeoJSON,
+        data: donnees as GeoJSON.GeoJSON,
         ...(regrouper ? { cluster: true, clusterRadius: 45, clusterMaxZoom: 12 } : {}),
       });
       const ajouter = (calque: maplibregl.AddLayerObject, cliquable = true) => {
@@ -462,6 +482,27 @@ export const Globe = ({ couches, hauteur = "h-[30rem]", enSurimpression, project
           "circle-stroke-width": 1,
         },
       });
+
+      // Logo de la banque sur chaque agence. Vue nationale : les logos qui se chevaucheraient laissent place à leur
+      // point ; en zoomant sur une ville, tous apparaissent.
+      if (banques.length > 0) {
+        ajouter({
+          id: `${source}-logos`, type: "symbol", source,
+          filter: ["all", ["!", ["has", "point_count"]], ["in", ["get", PROPRIETE_BANQUE], ["literal", banques]]],
+          layout: {
+            "icon-image": ["concat", "banque-", ["get", PROPRIETE_BANQUE]],
+            "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 8, 0.75, 13, 1],
+            "icon-allow-overlap": ["step", ["zoom"], false, 11, true],
+            "icon-padding": 1,
+            "symbol-sort-key": ["get", PROPRIETE_PRIORITE],
+          },
+        });
+        for (const banque of banques) {
+          chargerPastilleBanque(banque).then((image) => {
+            if (image && refCarte.current === carte && !carte.hasImage(`banque-${banque}`)) carte.addImage(`banque-${banque}`, image, { pixelRatio: 2 });
+          });
+        }
+      }
     });
     calquesActifs.current = { calques, couches: parCalque, regroupements };
 
