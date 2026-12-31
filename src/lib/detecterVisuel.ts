@@ -417,6 +417,7 @@ const SERIES_PAR_DEFAUT: Record<string, string> = {
   "diplomes-superieur-algerie": "Informatique et numérique",
   "emploi-secteurs-algerie": "Tous les secteurs",
   "salaires-algerie": "Tous les salariés",
+  "cinema-algerien": "Tous les films",
 };
 
 /** Série choisie pour cette donnée si elle existe dans le fichier, sinon la première de la liste. */
