@@ -27,12 +27,16 @@ export function domaineEmail(email: string | null | undefined): string | null {
   return domaine && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(domaine) ? domaine : null;
 }
 
-/** Messageries grand public : leur domaine ne dit rien de l'école ni de l'organisme. */
-const MESSAGERIES = /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|aol|proton|protonmail|gmx|mail|yandex|zoho)\.[a-z.]+$/;
+/**
+ * Messageries grand public et fournisseurs d'accès : leur domaine ne dit rien de l'école ni de l'organisme.
+ * Même motif dans classement_email() (migration 20270122000092, un test le vérifie) : le changer demande une migration.
+ */
+export const MESSAGERIES = /^((gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|icloud|aol|proton|protonmail|gmx|yandex|zoho|tutanota|tuta|yopmail|mailinator)\.([a-z]{2,4}|(co|com)\.[a-z]{2})|(me|mac|mail|email|duck|fastmail|hey|qq|163|126|naver|rediffmail|caramail)\.com|(mail|list|bk|inbox|rambler)\.ru|(free|orange|wanadoo|laposte|sfr|neuf|bbox|numericable|aliceadsl|club-internet|cegetel|voila|noos|9online)\.(fr|net)|pm\.me|privaterelay\.appleid\.com|(web|t-online|freenet)\.de|(libero|virgilio|tiscali)\.it|(skynet|telenet)\.be|(videotron|sympatico)\.ca|bluewin\.ch|(btinternet|sky)\.com|djaweb\.dz)$/;
 export const estMessagerieGrandPublic = (domaine: string) => MESSAGERIES.test(domaine);
 
 /** Domaine d'université ou d'école (.edu.dz, univ-…, ac.…) sans établissement connu. */
-export const estDomaineAcademique = (domaine: string) => /(^|\.)(edu|ac)(\.|$)|(^|[.-])univ/.test(domaine);
+export const ACADEMIQUE = /(^|\.)(edu|ac)(\.|$)|(^|[.-])univ(ersi|[.-]|$)/;
+export const estDomaineAcademique = (domaine: string) => ACADEMIQUE.test(domaine);
 
 /** Lit « ensia.edu.dz, @esi.dz » (champ de l'admin) en domaines valides, sans doublon. */
 export function lireDomaines(texte: string): string[] {

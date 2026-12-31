@@ -716,7 +716,7 @@
         {
           "id": "purpose",
           "titre": "Pourquoi ?",
-          "texte": "- vous connecter et sécuriser votre compte (emails de confirmation et de réinitialisation du mot de passe) ;\n- afficher votre profil public et faire fonctionner les votes, favoris, commentaires, propositions et la boîte à idées ;\n- vous prévenir par notification et par email (réponse à une proposition, nouvelle version d'une donnée suivie…) ;\n- répondre à vos questions avec DjazAI ;\n- comprendre quelles données sont utiles, pour améliorer le catalogue.\n\nCes traitements reposent sur votre accord, donné en créant votre compte, et sur le fonctionnement du service que vous utilisez. **Pas de publicité, pas de revente de données, pas de profilage.**"
+          "texte": "- vous connecter et sécuriser votre compte (emails de confirmation et de réinitialisation du mot de passe) ;\n- afficher votre profil public et faire fonctionner les votes, favoris, commentaires, propositions et la boîte à idées ;\n- vous prévenir par notification et par email (réponse à une proposition, nouvelle version d'une donnée suivie…) ;\n- répondre à vos questions avec DjazAI ;\n- savoir de quels établissements et organismes viennent nos membres, d'après le domaine de leur adresse email (la partie après le @) : visible de l'équipe seulement, jamais publié pour un organisme ;\n- comprendre quelles données sont utiles, pour améliorer le catalogue.\n\nCes traitements reposent sur votre accord, donné en créant votre compte, et sur le fonctionnement du service que vous utilisez. **Pas de publicité, pas de revente de données, pas de profilage.**"
         },
         {
           "id": "public",
@@ -1422,7 +1422,15 @@
           "dormants": "Dormants (90 j)",
           "jamais": "Jamais téléchargé"
         },
-        "effacer": "Effacer les filtres"
+        "effacer": "Effacer les filtres",
+        "typeEmail": "Type d'email",
+        "tousTypesEmail": "Tous les emails",
+        "typesEmail": {
+          "organisme": "Organismes et entreprises",
+          "academique": "Écoles à ajouter",
+          "etablissement": "Écoles connues (email)",
+          "personnel": "Messageries personnelles"
+        }
       },
       "tri": {
         "trierPar": "Trier par {{colonne}}",
@@ -1448,6 +1456,29 @@
         "tout": "Voir tout",
         "declares_one": "dont {{count}} déclaré",
         "declares_other": "dont {{count}} déclarés"
+      },
+      "domaines": {
+        "titre": "Domaines à découvrir",
+        "texte": "Organismes et entreprises probables, d'après l'email. Un clic filtre la liste.",
+        "aClasser": "{{nombre}} à classer",
+        "classer": "Classer ce domaine",
+        "classerDomaine": "Classer {{domaine}}",
+        "aucun": "Aucun domaine à découvrir pour l'instant.",
+        "voirTout": "Afficher les {{nombre}} domaines",
+        "reduire": "Réduire",
+        "ignores": "Ignorés : {{nombre}}",
+        "aide": "Ton choix vaut aussi pour ses sous-domaines. Un domaine indique un employeur probable, jamais certain.",
+        "voirSite": "Ouvrir le site",
+        "genre": "C'est quoi ?",
+        "choix": {
+          "organisme": "Un organisme ou une entreprise",
+          "academique": "Un établissement d'enseignement",
+          "personnel": "Une messagerie personnelle, à ignorer"
+        },
+        "nom": "Nom (facultatif)",
+        "ajouterEcole": "Ajouter comme école",
+        "automatique": "Remettre en automatique",
+        "enregistre": "Domaine classé"
       },
       "fiche": {
         "ouvrir": "Voir la fiche de {{nom}}",
@@ -1497,7 +1528,8 @@
           "retiree": "Photo retirée de l'accueil.",
           "remise": "Photo remise sur l'accueil.",
           "erreur": "Le changement n'a pas pu être enregistré."
-        }
+        },
+        "domaine": "Domaine"
       }
     },
     "premiere": "Première page",

@@ -62,6 +62,8 @@ export const routes = {
   /** L'équipe modifie le projet d'un membre. */
   moderationReutilisation: (id: string) => `/moderation/reuses/${encodeURIComponent(id)}`,
   adminEtablissements: "/admin/schools",
+  /** « Ajouter un établissement » prérempli avec un domaine d'email (/admin/users). */
+  adminAjouterEcole: (domaine: string) => `/admin/schools?domain=${encodeURIComponent(domaine)}`,
   /** Défis data-dz pour les écoles : le défi en cours (ou le prochain, ou le dernier), puis un défi précis. */
   defis: "/challenges",
   defi: (slug: string) => `/challenges/${encodeURIComponent(slug)}`,

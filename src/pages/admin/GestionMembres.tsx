@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, Ban, CalendarDays, ChevronLeft, Chevro
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { AvatarMembre } from "@/components/AvatarMembre";
 import { IndicesCompte } from "@/components/admin/IndicesCompte";
+import { BandeauDomaines } from "@/components/admin/BandeauDomaines";
 import { BandeauEcoles } from "@/components/admin/BandeauEcoles";
 import { FicheMembreAdmin } from "@/components/admin/FicheMembreAdmin";
 import { PastilleActivite } from "@/components/admin/PastilleActivite";
@@ -56,7 +57,8 @@ import {
   type MembreEtendu,
   type TriMembres,
 } from "@/lib/admin-membres";
-import { chargerComptesMembres, type CompteMembre } from "@/lib/comptes";
+import { chargerComptesMembres, type CompteMembre, type GenreDomaine } from "@/lib/comptes";
+import { chargerDomainesEmail, GENRES_FILTRE } from "@/lib/domaines-email";
 import { useEtablissements } from "@/hooks/use-reutilisations";
 import { cleErreur } from "@/lib/erreurs";
 import { formaterNombre, localeNombres } from "@/lib/fichiers";
@@ -155,15 +157,18 @@ const GestionMembres = () => {
   // ?school=<id> : filtre école préchoisi (lien « Voir les membres » de /admin/schools).
   const [ecole, setEcole] = useState<string>(() => parametres.get(PARAMETRE_ECOLE) || TOUS);
   const [activite, setActivite] = useState<string>(TOUS);
+  // Type d'email et domaine : l'un ou l'autre (un domaine a déjà son type).
+  const [genreEmail, setGenreEmail] = useState<string>(TOUS);
+  const [domaine, setDomaine] = useState<string | null>(null);
   const [tri, setTri] = useState<{ tri: TriMembres; croissant: boolean }>({ tri: "inscription", croissant: false });
   const [fiche, setFiche] = useState<MembreEtendu | null>(null);
   // Bornes recalculées seulement quand le filtre change (pas à chaque rendu : « maintenant » bougerait la clé de cache).
   const { depuis, avant } = useMemo(() => bornesInscription(periode, du, au), [periode, du, au]);
 
-  useEffect(() => setPage(0), [terme, filtreRole, depuis, avant, statut, fournisseur, ecole, activite, tri]);
+  useEffect(() => setPage(0), [terme, filtreRole, depuis, avant, statut, fournisseur, ecole, activite, genreEmail, domaine, tri]);
 
   const requete = useQuery({
-    queryKey: ["admin", "membres", terme, filtreRole, page, statut, depuis, avant, fournisseur, ecole, activite, tri.tri, tri.croissant],
+    queryKey: ["admin", "membres", terme, filtreRole, page, statut, depuis, avant, fournisseur, ecole, activite, genreEmail, domaine, tri.tri, tri.croissant],
     queryFn: () =>
       chargerMembresAvances({
         terme,
@@ -175,6 +180,8 @@ const GestionMembres = () => {
         fournisseur: fournisseur === TOUS ? null : (fournisseur as FournisseurFiltre),
         ecole: ecole === TOUS ? null : ecole,
         activite: activite === TOUS ? null : (activite as ActiviteFiltre),
+        genreEmail: genreEmail === TOUS ? null : (genreEmail as GenreDomaine),
+        domaine,
         tri: tri.tri,
         croissant: tri.croissant,
       }),
@@ -191,12 +198,23 @@ const GestionMembres = () => {
     staleTime: 5 * 60 * 1000,
   });
   const etablissements = useEtablissements(true);
+  // Domaines à découvrir (migration 20270122000092) : null sans elle, bandeau et filtre masqués.
+  const { data: domaines } = useQuery({
+    queryKey: ["admin", "membres", "domaines"],
+    queryFn: chargerDomainesEmail,
+    enabled: avance,
+    staleTime: 5 * 60 * 1000,
+  });
+  // Domaine choisi puis ignoré, renommé en école ou regroupé : le filtre n'aurait plus de sens.
+  useEffect(() => {
+    if (domaine && domaines && !domaines.some((d) => d.domaine === domaine && d.genre !== "personnel")) setDomaine(null);
+  }, [domaine, domaines]);
   // La fiche suit la ligne rechargée (après un changement de rôle ou un blocage).
   const ficheActuelle = fiche ? (requete.data?.membres.find((m) => m.id === fiche.id) ?? fiche) : null;
   const compteDe = (m: MembreEtendu): CompteMembre | undefined =>
     avance ? { id: m.id, email: m.email ?? null, fournisseurs: m.fournisseurs ?? [] } : comptes.data?.get(m.id);
   const filtresActifs =
-    saisie.trim() !== "" || fournisseur !== TOUS || ecole !== TOUS || activite !== TOUS || statut !== "tous" || filtreRole !== TOUS || periode !== "tout";
+    saisie.trim() !== "" || fournisseur !== TOUS || ecole !== TOUS || activite !== TOUS || genreEmail !== TOUS || domaine !== null || statut !== "tous" || filtreRole !== TOUS || periode !== "tout";
   const effacerFiltres = () => {
     setSaisie("");
     setDu("");
@@ -204,6 +222,8 @@ const GestionMembres = () => {
     setFournisseur(TOUS);
     setEcole(TOUS);
     setActivite(TOUS);
+    setGenreEmail(TOUS);
+    setDomaine(null);
     setStatut("tous");
     setFiltreRole(TOUS);
     setPeriode("tout");
@@ -350,6 +370,16 @@ const GestionMembres = () => {
       {avance && (
         <BandeauEcoles etablissements={etablissements.data ?? []} ecoleChoisie={ecole === TOUS ? null : ecole} onChoisir={(id) => setEcole(id ?? TOUS)} />
       )}
+      {avance && domaines && (
+        <BandeauDomaines
+          domaines={domaines}
+          domaineChoisi={domaine}
+          onChoisir={(choisi) => {
+            setDomaine(choisi);
+            setGenreEmail(TOUS);
+          }}
+        />
+      )}
       <div className="mb-4 flex flex-wrap gap-3">
         <div className="relative min-w-[14rem] flex-1">
           <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
@@ -448,6 +478,27 @@ const GestionMembres = () => {
               ))}
             </SelectContent>
           </Select>
+          {domaines && (
+            <Select
+              value={genreEmail}
+              onValueChange={(valeur) => {
+                setGenreEmail(valeur);
+                setDomaine(null);
+              }}
+            >
+              <SelectTrigger className="w-[calc(50%-0.375rem)] bg-white dark:bg-gray-900 sm:w-56" aria-label={t("admin.membres.filtres.typeEmail")}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={TOUS}>{t("admin.membres.filtres.tousTypesEmail")}</SelectItem>
+                {GENRES_FILTRE.map((valeur) => (
+                  <SelectItem key={valeur} value={valeur}>
+                    {t(`admin.membres.filtres.typesEmail.${valeur}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
           <Select value={activite} onValueChange={setActivite}>
             <SelectTrigger className="w-[calc(50%-0.375rem)] bg-white dark:bg-gray-900 sm:w-52" aria-label={t("admin.membres.filtres.activite")}>
               <SelectValue />
@@ -525,6 +576,8 @@ const GestionMembres = () => {
                                   compte={compteDe(membre)}
                                   etablissements={etablissements.data ?? []}
                                   ecoleDeclaree={membre.ecole_source === "declaree" ? membre.etablissement_id : null}
+                                  genreEmail={membre.domaine_genre}
+                                  nomDomaine={membre.domaine_nom}
                                 />
                               </span>
                               <span className="block truncate text-xs text-muted-foreground" dir="ltr">
