@@ -60,6 +60,7 @@ export const LIENS_DONNEES: LienDonnees[] = [
     "patrimoine-unesco-algerie",
     "barrages-surface-eau",
     "transports-urbains-algerie",
+    "noms-de-rues",
     // Robot OpenStreetMap (`scripts/osm/`) : wilaya de chaque objet.
     "gas-stations",
     "dams",
