@@ -22,6 +22,8 @@ const TYPES_MIME: Record<string, string> = {
   parquet: "application/vnd.apache.parquet",
   "3tz": "application/vnd.maxar.archive.3tz+zip",
   glb: "model/gltf-binary",
+  obj: "model/obj",
+  stl: "model/stl",
 };
 
 /** Texte brut : sans Markdown ni liens, espaces regroupés. */

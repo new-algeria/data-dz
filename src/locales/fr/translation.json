@@ -236,7 +236,8 @@
       "batiments-3d": {
         "modele-3d-alger": "Modèle 3D : Alger",
         "modele-3d-oran": "Modèle 3D : Oran",
-        "modele-3d-constantine": "Modèle 3D : Constantine"
+        "modele-3d-constantine": "Modèle 3D : Constantine",
+        "modele-3d-bejaia": "Modèle 3D : Béjaïa"
       }
     },
     "sources": {
@@ -435,6 +436,21 @@
       "titre": "Gratuit",
       "batiments-3d": "Ailleurs, un modèle 3D d'Alger se vend de {{min}} à {{max}} $",
       "releve": "Prix relevés en {{date}}"
+    },
+    "types3d": {
+      "maquettes": {
+        "titre": "Maquettes 3D",
+        "aide": "Pour Blender, SketchUp, 3ds Max ou l'impression 3D. Le format se choisit au téléchargement.",
+        "aideVilles": "Le centre de chaque ville, un carré de 4 km, pour Blender, SketchUp, 3ds Max ou l'impression 3D. Le format se choisit au téléchargement."
+      },
+      "web": {
+        "titre": "Modèles 3D pour le web",
+        "aide": "Le modèle entier de cette page, en 3D Tiles : CesiumJS, Unreal, Unity.",
+        "aideVilles": "L'agglomération entière, celle affichée sur cette page, en 3D Tiles : CesiumJS, Unreal, Unity."
+      },
+      "autres": {
+        "titre": "Autres fichiers"
+      }
     }
   },
   "attribution": {
@@ -1586,8 +1602,16 @@
         "aide": "3D Tiles pour CesiumJS, Unreal, Unity"
       },
       "glb": {
-        "nom": "Maquette 3D (GLB)",
-        "aide": "Blender, SketchUp, jeux, impression 3D"
+        "nom": "Maquette (GLB)",
+        "aide": "Blender, SketchUp, moteurs de jeu"
+      },
+      "obj": {
+        "nom": "Maquette (OBJ)",
+        "aide": "3ds Max, Maya, Cinema 4D, Rhino"
+      },
+      "stl": {
+        "nom": "Maquette (STL)",
+        "aide": "Impression 3D, socle inclus"
       }
     },
     "formatsCourts": {
@@ -1597,7 +1621,9 @@
       "geojson": "GeoJSON",
       "parquet": "Parquet",
       "3tz": "3D Tiles",
-      "glb": "GLB"
+      "glb": "GLB",
+      "obj": "OBJ",
+      "stl": "STL"
     },
     "connexion": {
       "titre": "Connectez-vous pour télécharger",
@@ -2334,7 +2360,7 @@
     },
     "ville3d": {
       "texte": "Zoome, tourne autour des immeubles et touche un bâtiment pour voir sa hauteur estimée.",
-      "lien": "Voir les trois villes et télécharger le modèle"
+      "lien": "Voir toutes les villes et télécharger le modèle"
     },
     "climat": {
       "titre": "Le climat d'ici",
@@ -3896,6 +3922,7 @@
       "alger": "Alger",
       "oran": "Oran",
       "constantine": "Constantine",
+      "bejaia": "Béjaïa",
       "casbah": "Casbah d'Alger"
     },
     "explorer": "Explorer {{ville}} en 3D",

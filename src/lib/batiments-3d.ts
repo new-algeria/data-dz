@@ -31,6 +31,7 @@ export const VUES_VILLES: Record<string, Vue> = {
   alger: { lon: 3.0595, lat: 36.7705, cap: 215, inclinaison: -28, distance: 3200 },
   oran: { lon: -0.6405, lat: 35.701, cap: 150, inclinaison: -30, distance: 3000 },
   constantine: { lon: 6.6135, lat: 36.3655, cap: 330, inclinaison: -32, distance: 2600 },
+  bejaia: { lon: 5.082, lat: 36.7525, cap: 312, inclinaison: -29, distance: 2700 },
   casbah: { lon: 3.0598, lat: 36.7857, cap: 235, inclinaison: -34, distance: 1380, altitude: 40 },
 };
 
@@ -58,11 +59,36 @@ export function modeles3D(fichiers: Fichier[], jeton?: Modele3D["jeton"]): Model
     .sort((a, b) => ordre.indexOf(a.ville) - ordre.indexOf(b.ville));
 }
 
+/** Ville d'un fichier 3D d'après son nom (`modele-3d-oran`, `centre-oran`, `casbah-maquette`) ; `null` si aucune. */
+export const villeDuFichier = (nom: string): string | null => nom.toLowerCase().split("-").find((morceau) => morceau in VUES_VILLES) ?? null;
+
+export type TypeFichier = "maquettes" | "web" | "autres";
+const FORMATS_MAQUETTE: readonly string[] = ["glb", "obj", "stl"];
+
+/**
+ * Fichiers d'une donnée 3D rangés par type : les maquettes à ouvrir dans un logiciel d'abord, puis les modèles pour le
+ * web, puis le reste ; dans chaque type, les villes dans l'ordre de la visionneuse. `null` sans maquette : la liste
+ * habituelle suffit.
+ */
+export function rangerParType<T>(elements: T[], lire: (element: T) => { nom: string; formats: string[] }): { type: TypeFichier; elements: T[] }[] | null {
+  const typeDe = (element: T): TypeFichier => {
+    const formats = lire(element).formats.map((format) => format.toLowerCase());
+    return formats.some((format) => FORMATS_MAQUETTE.includes(format)) ? "maquettes" : formats.includes("3tz") ? "web" : "autres";
+  };
+  const villes = Object.keys(VUES_VILLES);
+  const rang = (element: T) => {
+    const ville = villeDuFichier(lire(element).nom);
+    return ville ? villes.indexOf(ville) : villes.length;
+  };
+  const types = (["maquettes", "web", "autres"] as const).map((type) => ({ type, elements: elements.filter((element) => typeDe(element) === type).sort((a, b) => rang(a) - rang(b)) }));
+  return types[0].elements.length > 0 ? types.filter((groupe) => groupe.elements.length > 0) : null;
+}
+
 /** Donnée du catalogue qui porte les modèles. */
 export const SLUG_VILLES_3D = "batiments-3d";
 
 /** Ville montrée sur la page de chaque wilaya qui a son modèle. */
-export const VILLES_PAR_WILAYA: Record<string, string> = { "16": "alger", "25": "constantine", "31": "oran" };
+export const VILLES_PAR_WILAYA: Record<string, string> = { "06": "bejaia", "16": "alger", "25": "constantine", "31": "oran" };
 
 /** Modèle de la ville d'une wilaya, d'après les fichiers du catalogue ; `null` si elle n'en a pas. */
 export function modele3DWilaya(code: string, ressources: Ressource[] | undefined): Modele3D | null {
