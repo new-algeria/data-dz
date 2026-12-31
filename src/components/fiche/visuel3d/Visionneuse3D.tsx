@@ -9,11 +9,13 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useLangue } from "@/hooks/use-langue";
 import { useModeSombre } from "@/hooks/use-mode-sombre";
 import { usePleinEcran } from "@/hooks/use-plein-ecran";
-import { adresseVoisine, etagesEstimes, fondMemorise, FONDS_3D, MAQUETTES, memoriserFond, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, TEINTES_MAQUETTE, type Avancement, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
+import { adresseVoisine, etagesEstimes, fondMemorise, FONDS_3D, MAQUETTES, memoriserFond, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, TEINTES_MAQUETTE, VUES_VILLES, type Avancement, type Fond3D, type Modele3D } from "@/lib/batiments-3d";
 import { formaterNombre } from "@/lib/fichiers";
 import { lazyAvecRechargement } from "@/lib/rechargement";
+import type { PositionSoleil } from "@/lib/soleil";
 import { cn } from "@/lib/utils";
 import { Chargement3D } from "./Chargement3D";
+import { PanneauSoleil } from "./PanneauSoleil";
 import type { BatimentChoisi, CommandesScene } from "./Scene3D";
 
 // CesiumJS (plus d'un mégaoctet) n'est chargé qu'au clic sur « Explorer en 3D ».
@@ -45,7 +47,7 @@ const BoutonScene = ({ libelle, actif, onClick, children }: { libelle: string; a
   </button>
 );
 
-const CREDITS: Record<Fond3D, string> = { realiste: "https://www.openstreetmap.org/copyright", carte: "https://www.openstreetmap.org/copyright" };
+const CREDIT_OSM = "https://www.openstreetmap.org/copyright";
 
 const GROUPE = "divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200 bg-white/95 text-gray-800 shadow-md dark:divide-white/10 dark:border-white/10 dark:bg-gray-900/90 dark:text-gray-100";
 
@@ -81,12 +83,19 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
   // Un modèle calculé avant le mode réaliste n'a pas de sol : la carte seule, sans choix.
   const [sansRealiste, setSansRealiste] = useState<ReadonlySet<string>>(new Set());
   const avecRealiste = !maquette && !sansRealiste.has(modele.id);
-  const realiste = avecRealiste && lancee && fond === "realiste";
+  const fonds = FONDS_3D.filter((nom) => nom !== "realiste" || avecRealiste);
+  const fondMontre = fonds.includes(fond) ? fond : "carte";
+  const realiste = lancee && fondMontre === "realiste";
+  const soleil = lancee && fondMontre === "soleil";
+  // L'heure change à chaque image pendant la lecture : elle passe à la scène sans redessiner la page.
+  const positionSoleil = useRef<PositionSoleil>({ azimut: 180, hauteur: 45 });
+  const [point, setPoint] = useState(0);
 
   const changerVille = (valeur: string) => {
     if (!valeur || valeur === ville) return;
     setVille(valeur);
     setChoisi(null);
+    setPoint(0);
     setEtat("chargement");
     setAvancement({ etape: "batiments", part: 0 });
   };
@@ -97,6 +106,15 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
     // Le modèle a pu être remplacé depuis l'ouverture de la page : son adresse est relue.
     void requetes.invalidateQueries({ queryKey: ["fiche"] });
     void requetes.invalidateQueries({ queryKey: ["catalogue"] });
+  };
+  const changerFond = (valeur: string) => {
+    if (!valeur) return;
+    setFond(valeur as Fond3D);
+    memoriserFond(valeur as Fond3D);
+    setPoint(0);
+    // Le mode « Soleil » suit un point, pas un bâtiment.
+    setChoisi(null);
+    commandes.current?.effacerChoix();
   };
   const approche = () => preparer(modele);
 
@@ -157,7 +175,8 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                     commandes={commandes}
                     modele={modele}
                     theme={theme}
-                    fond={avecRealiste ? fond : "carte"}
+                    fond={fondMontre}
+                    position={positionSoleil}
                     tourner={tourner}
                     reduireAnimations={reduireAnimations}
                     onPret={() => (setEtat("pret"), setAvancement(null))}
@@ -165,12 +184,13 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                     onErreur={() => setEtat("erreur")}
                     onRealisteAbsent={() => setSansRealiste((villes) => new Set(villes).add(modele.id))}
                     onChoix={setChoisi}
+                    onPoint={(touche) => setPoint((avant) => (touche ? avant + 1 : 0))}
                     onGeste={() => setTourner(false)}
                   />
                 </Suspense>
               </div>
 
-              {avancement && <Chargement3D key={`${modele.id}-${fond}`} avancement={avancement} ville={nomVille} />}
+              {avancement && <Chargement3D key={`${modele.id}-${fondMontre}`} avancement={avancement} ville={nomVille} />}
 
               <div className="absolute end-3 top-3 flex flex-col gap-2">
                 <div className={GROUPE}>
@@ -188,19 +208,19 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
                 </div>
               </div>
 
-              {avecRealiste && <ToggleGroup
+              <ToggleGroup
                 type="single"
-                value={fond}
-                onValueChange={(valeur) => valeur && (setFond(valeur as Fond3D), memoriserFond(valeur as Fond3D))}
+                value={fondMontre}
+                onValueChange={changerFond}
                 className="absolute bottom-3 start-3 gap-0.5 rounded-xl border border-gray-200 bg-white/95 p-1 shadow-md dark:border-white/10 dark:bg-gray-900/90"
                 aria-label={t("modele3d.fond")}
               >
-                {FONDS_3D.map((nom) => (
+                {fonds.map((nom) => (
                   <ToggleGroupItem key={nom} value={nom} size="sm" className="px-3 text-gray-800 data-[state=on]:bg-emerald-700 data-[state=on]:text-white dark:text-gray-100">
-                    {t(`modele3d.fonds.${nom}`)}
+                    {t(maquette && nom === "carte" ? "modele3d.fonds.maquette" : `modele3d.fonds.${nom}`)}
                   </ToggleGroupItem>
                 ))}
-              </ToggleGroup>}
+              </ToggleGroup>
 
               <div aria-live="polite">
                 {choisi && (
@@ -222,7 +242,19 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
           )}
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-700 dark:text-gray-300">
+        {soleil && (
+          <PanneauSoleil
+            vue={VUES_VILLES[modele.ville]}
+            onSoleil={(position) => {
+              positionSoleil.current = position;
+              commandes.current?.eclairer(position);
+            }}
+            point={point}
+            suivreSoleil={(positions) => commandes.current?.suivreSoleil(positions) ?? Promise.resolve(null)}
+          />
+        )}
+
+        <div className={cn("mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-700 dark:text-gray-300", soleil && "hidden")}>
           {realiste && <span>{t("modele3d.realiste.legende")}</span>}
           {!maquette && !realiste && <span className="font-semibold">{t("modele3d.legende")}</span>}
           {!realiste && legende.map(({ libelle, teinte }) => (
@@ -236,14 +268,14 @@ const Visionneuse3D = ({ modeles, source, sansTitre = false }: { modeles: Modele
 
       {lancee && (
         <p className="mt-2 text-xs text-muted-foreground">
-          <span className="hidden [@media(pointer:fine)]:inline">{t("modele3d.aide")}</span>
-          <span className="[@media(pointer:fine)]:hidden">{t("modele3d.aideTactile")}</span>
+          <span className="hidden [@media(pointer:fine)]:inline">{t(soleil ? "modele3d.soleil.aide" : "modele3d.aide")}</span>
+          <span className="[@media(pointer:fine)]:hidden">{t(soleil ? "modele3d.soleil.aideTactile" : "modele3d.aideTactile")}</span>
         </p>
       )}
-      <p className="mt-2 text-xs text-muted-foreground">{t(maquette ? "modele3d.maquette.note" : realiste ? "modele3d.realiste.note" : "modele3d.note")}</p>
+      <p className="mt-2 text-xs text-muted-foreground">{t(soleil ? `modele3d.soleil.${maquette ? "noteMaquette" : "note"}` : maquette ? "modele3d.maquette.note" : realiste ? "modele3d.realiste.note" : "modele3d.note")}</p>
       <p className="mt-1 text-xs text-muted-foreground">
         {source && <>{t("visuel.source", { source })} · </>}
-        <a href={CREDITS[realiste ? "realiste" : "carte"]} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t(maquette ? "modele3d.maquette.credit" : `modele3d.credits.${realiste ? "realiste" : "carte"}`)}</a>
+        <a href={CREDIT_OSM} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">{t(maquette ? "modele3d.maquette.credit" : `modele3d.credits.${fondMontre}`)}</a>
         {" · "}
         <a href="https://cesium.com/platform/cesiumjs/" target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">CesiumJS</a>
       </p>

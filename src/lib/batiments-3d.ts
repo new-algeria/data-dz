@@ -35,6 +35,9 @@ export const VUES_VILLES: Record<string, Vue> = {
   casbah: { lon: 3.0598, lat: 36.7857, cap: 235, inclinaison: -34, distance: 1380, altitude: 40 },
 };
 
+/** Mode « Soleil » : le même endroit de plus près et de plus haut, pour voir les ombres dans les rues. */
+export const vueSoleil = (vue: Vue): Vue => ({ ...vue, inclinaison: -42, distance: Math.min(900, vue.distance * 0.45) });
+
 /**
  * Modèles qui portent leur propre sol et leur mer : montrés seuls, comme une maquette sur une table, sans carte dessous.
  * Leurs bâtiments sont colorés selon ce qu'ils sont (`genre`), pas selon leur hauteur.
@@ -100,9 +103,10 @@ export function modele3DWilaya(code: string, ressources: Ressource[] | undefined
 
 /**
  * « Carte » : bâtiments colorés selon leur hauteur, sur OpenStreetMap. « Réaliste » : vraie couleur des toits, façades
- * illustratives, soleil et sol dessiné (`src/lib/sol-3d.ts`). Le premier est celui par défaut.
+ * illustratives, soleil et sol dessiné (`src/lib/sol-3d.ts`). « Soleil » : volumes clairs et ombres d'un jour et d'une
+ * heure choisis (`src/lib/soleil.ts`). Le premier est celui par défaut.
  */
-export const FONDS_3D = ["carte", "realiste"] as const;
+export const FONDS_3D = ["carte", "realiste", "soleil"] as const;
 export type Fond3D = (typeof FONDS_3D)[number];
 
 /**
@@ -123,7 +127,8 @@ const CLE_FOND = "data-dz:modele-3d:fond:v1";
 /** Dernier fond choisi dans ce navigateur ; carte par défaut. */
 export function fondMemorise(): Fond3D {
   try {
-    return window.localStorage.getItem(CLE_FOND) === "realiste" ? "realiste" : FONDS_3D[0];
+    const choix = window.localStorage.getItem(CLE_FOND);
+    return FONDS_3D.find((fond) => fond === choix) ?? FONDS_3D[0];
   } catch {
     return FONDS_3D[0];
   }
@@ -163,11 +168,13 @@ export function conditionsMaquette(theme: "light" | "dark"): [string, string][] 
   return [...GENRES_MAQUETTE.slice(1).map((genre, i): [string, string] => ["${genre} === " + (i + 1), `color('${teintes[genre]}')`]), ["true", `color('${teintes.autour}')`]];
 }
 
+/** Mode « Soleil » : un plâtre clair, comme une maquette d'architecte ; à peine plus blanc en hauteur, pour séparer les toits. */
+export const PLATRES = ["#E6DAC6", "#EDE3D2", "#F3EBDD", "#F8F2E8", "#FCF8F1", "#FFFDFA"] as const;
+
 /** Conditions de couleur au format « 3D Tiles Styling ». Une hauteur inconnue vaut `undefined` (valeur « noData » du modèle). */
-export function conditionsCouleur(theme: "light" | "dark"): [string, string][] {
-  const teintes = TEINTES_HAUTEUR[theme];
+export function conditionsCouleur(teintes: readonly string[], inconnue: string): [string, string][] {
   return [
-    ["${hauteur} === undefined", `color('${TEINTE_INCONNUE[theme]}')`],
+    ["${hauteur} === undefined", `color('${inconnue}')`],
     ...SEUILS_HAUTEUR.map((seuil, i): [string, string] => ["${hauteur} < " + seuil, `color('${teintes[i]}')`]),
     ["true", `color('${teintes[teintes.length - 1]}')`],
   ];
