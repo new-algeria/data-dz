@@ -108,6 +108,8 @@ export interface ResumeDonnee extends CompteursDonnee {
   /** Première publication dans le catalogue (et création) : une donnée de moins de 4 jours est « Récente ». */
   publie_le?: string | null;
   cree_le?: string;
+  /** Présentée comme une nouveauté après sa publication (choix fait en publiant, vrai par défaut). */
+  mise_en_avant?: boolean;
   /** Illustration choisie par un administrateur (sinon image par défaut du slug). */
   illustration_url?: string | null;
   /** Fichiers non redistribuables par data-dz : pas de téléchargement ni d'API, lien vers le paquet de la source. */

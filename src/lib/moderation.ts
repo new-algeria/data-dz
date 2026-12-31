@@ -26,6 +26,18 @@ export async function chargerDatasetsModeration(): Promise<DatasetModeration[]> 
   return (data ?? []) as unknown as DatasetModeration[];
 }
 
+/** Donnée déjà préparée pour une proposition, qui sera publiée toute seule à une date choisie ; `null` sinon. */
+export async function chargerProgrammation(soumissionId: string): Promise<{ slug: string; publication_prevue: string } | null> {
+  const { data, error } = await supabase
+    .from("datasets")
+    .select("slug, publication_prevue")
+    .eq("infos_source->>soumission_id", soumissionId)
+    .not("publication_prevue", "is", null)
+    .limit(1);
+  if (error) throw error;
+  return (data?.[0] as { slug: string; publication_prevue: string } | undefined) ?? null;
+}
+
 export async function changerStatutDataset(id: string, statut: StatutDataset): Promise<void> {
   const { error } = await supabase.from("datasets").update({ statut }).eq("id", id);
   if (error) throw error;

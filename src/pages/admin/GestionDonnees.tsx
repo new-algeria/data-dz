@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Eye, EyeOff, ExternalLink, FileSearch, Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { CalendarClock, Eye, EyeOff, ExternalLink, FileSearch, Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { EtatErreur } from "@/components/EtatErreur";
+import { ChoixPublication } from "@/components/admin/ChoixPublication";
 import { DialogueDonnee } from "@/components/admin/DialogueDonnee";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,9 +24,10 @@ import {
 } from "@/components/ui/alert-dialog";
 import { useLangue } from "@/hooks/use-langue";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
-import { chargerDonneesAdmin, modifierDonnee, STATUTS_DONNEE, supprimerDonnee, type DonneeAdmin, type StatutDonnee } from "@/lib/admin-donnees";
+import { chargerDonneesAdmin, modifierDonnee, STATUTS_DONNEE, supprimerDonnee, type ChampsDonnee, type DonneeAdmin, type StatutDonnee } from "@/lib/admin-donnees";
 import { formaterNombre, localeNombres } from "@/lib/fichiers";
 import { urlIllustration } from "@/lib/illustrations";
+import { dateValide, formaterPublication, instantAlger, publicationInitiale, type ValeurPublication } from "@/lib/publication";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
 import { cn } from "@/lib/utils";
@@ -53,6 +55,7 @@ const GestionDonnees = () => {
   const [edition, setEdition] = useState<{ donnee: DonneeAdmin | null } | null>(null);
   const [aSupprimer, setASupprimer] = useState<DonneeAdmin | null>(null);
   const [aPublier, setAPublier] = useState<DonneeAdmin | null>(null);
+  const [publication, setPublication] = useState<ValeurPublication>(publicationInitiale);
   const [confirmation, setConfirmation] = useState("");
   const [enCours, setEnCours] = useState<string | null>(null);
 
@@ -69,18 +72,24 @@ const GestionDonnees = () => {
     for (const cle of ["catalogue", "fiche", "statistiques", "moderation"]) clientRequetes.invalidateQueries({ queryKey: [cle] });
   };
 
-  const basculerVisibilite = async (donnee: DonneeAdmin) => {
-    const statut: StatutDonnee = donnee.statut === "publie" ? "archive" : "publie";
+  const changer = async (donnee: DonneeAdmin, champs: Partial<ChampsDonnee>, message: string) => {
     setEnCours(donnee.id);
     try {
-      await modifierDonnee(donnee.slug, { statut });
+      await modifierDonnee(donnee.slug, champs);
       await rafraichir();
-      toast.success(t(statut === "publie" ? "adminDonnees.publiee" : "adminDonnees.masquee", { titre: texteTraduit(donnee.titre, langue) }));
+      toast.success(message);
     } catch (erreur) {
       toast.error(erreur instanceof Error ? erreur.message : t("adminDonnees.erreur"));
     } finally {
       setEnCours(null);
     }
+  };
+
+  const publier = (donnee: DonneeAdmin) => {
+    const titre = texteTraduit(donnee.titre, langue);
+    if (!publication.programmer) return changer(donnee, { statut: "publie", mise_en_avant: publication.nouveau }, t("adminDonnees.publiee", { titre }));
+    const prevue = instantAlger(publication.date);
+    return changer(donnee, { publication_prevue: prevue, mise_en_avant: publication.nouveau }, t("adminDonnees.publication.programmee", { titre, date: formaterPublication(prevue, langue) }));
   };
 
   const supprimer = async () => {
@@ -181,6 +190,14 @@ const GestionDonnees = () => {
                     {donnee.versions && ` · v${donnee.versions.numero}`}
                     {donnee.versions?.nb_lignes != null && ` · ${formaterNombre(donnee.versions.nb_lignes, langue)} ${t("fiche.lignes").toLowerCase()}`}
                   </p>
+                  {donnee.publication_prevue && (
+                    <p className="mt-0.5 flex items-start gap-1.5 text-xs font-medium text-sky-700 dark:text-sky-300">
+                      <CalendarClock className="h-4 w-4 shrink-0" aria-hidden />
+                      {Date.parse(donnee.publication_prevue) < Date.now() && !donnee.versions
+                        ? t("adminDonnees.publication.sansFichier")
+                        : t("adminDonnees.publication.prevueLe", { date: formaterPublication(donnee.publication_prevue, langue) })}
+                    </p>
+                  )}
                   <p className="text-xs text-muted-foreground">{t("adminDonnees.majLe", { date: formatDate.format(new Date(donnee.mis_a_jour_le)) })}</p>
                 </div>
                 <div className="col-span-2 grid grid-cols-2 items-center gap-2 sm:col-auto sm:flex sm:justify-end sm:gap-1">
@@ -204,7 +221,11 @@ const GestionDonnees = () => {
                     size="icon"
                     variant="ghost"
                     disabled={enCours === donnee.id}
-                    onClick={() => (donnee.statut === "publie" ? void basculerVisibilite(donnee) : setAPublier(donnee))}
+                    onClick={() => {
+                      if (donnee.statut === "publie") return void changer(donnee, { statut: "archive" }, t("adminDonnees.masquee", { titre }));
+                      setPublication(publicationInitiale(donnee));
+                      setAPublier(donnee);
+                    }}
                     title={donnee.statut === "publie" ? t("adminDonnees.masquer") : t("adminDonnees.publier")}
                     className={ACTION}
                   >
@@ -251,10 +272,19 @@ const GestionDonnees = () => {
             <AlertDialogTitle>{t("adminDonnees.publierTitre")}</AlertDialogTitle>
             <AlertDialogDescription>{t("adminDonnees.publierTexte", { titre: aPublier ? texteTraduit(aPublier.titre, langue) : "" })}</AlertDialogDescription>
           </AlertDialogHeader>
+          <ChoixPublication valeur={publication} onChange={setPublication} />
           <AlertDialogFooter>
             <AlertDialogCancel>{t("adminDonnees.annuler")}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => aPublier && void basculerVisibilite(aPublier)} className="bg-emerald-700 text-white hover:bg-emerald-800">
-              {t("adminDonnees.publier")}
+            {aPublier?.publication_prevue && (
+              <AlertDialogAction
+                onClick={() => void changer(aPublier, { publication_prevue: null }, t("adminDonnees.publication.annulee", { titre: texteTraduit(aPublier.titre, langue) }))}
+                className="mt-2 border border-input bg-background text-foreground hover:bg-accent sm:mt-0"
+              >
+                {t("adminDonnees.publication.annuler")}
+              </AlertDialogAction>
+            )}
+            <AlertDialogAction disabled={!dateValide(publication)} onClick={() => aPublier && void publier(aPublier)} className="bg-emerald-700 text-white hover:bg-emerald-800">
+              {publication.programmer ? t("adminDonnees.publication.programmer") : t("adminDonnees.publier")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

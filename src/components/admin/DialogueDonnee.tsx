@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { CheckCircle2, ImagePlus, Loader2, RotateCcw, Star, Trash2, Upload, XCircle } from "lucide-react";
 import { toast } from "sonner";
+import { CocheNouveau, DatePublication } from "@/components/admin/ChoixPublication";
 import { ChoixSource } from "@/components/admin/ChoixSource";
 import { PropositionsImages } from "@/components/admin/PropositionsImages";
 import { useSourcesAdmin } from "@/hooks/use-sources-admin";
@@ -33,6 +34,7 @@ import {
 import { chargerCategories } from "@/lib/catalogue";
 import { formaterTaille } from "@/lib/fichiers";
 import { aUneImageDuPack, urlIllustration } from "@/lib/illustrations";
+import { dateValide, instantAlger, publicationInitiale, type ValeurPublication } from "@/lib/publication";
 import { texteTraduit } from "@/lib/traduction";
 import { useLangue } from "@/hooks/use-langue";
 import { useValeurDifferee } from "@/hooks/use-valeur-differee";
@@ -40,6 +42,8 @@ import { LANGUES as LANGUES_SITE } from "@/lib/langues";
 import { cn } from "@/lib/utils";
 
 const AUCUNE = "aucune";
+/** Choix du menu « Statut » : brouillon que la base publiera à la date choisie. */
+const PROGRAMMEE = "programmee";
 const MOTIF_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LANGUES = LANGUES_SITE.map((langue) => langue.code);
 
@@ -66,6 +70,7 @@ interface Formulaire {
   motsCles: string;
   readme: string;
   statut: StatutDonnee;
+  publication: ValeurPublication;
   numero: string;
   notes: string;
 }
@@ -82,6 +87,7 @@ const vide = (): Formulaire => ({
   motsCles: "",
   readme: "",
   statut: "brouillon",
+  publication: publicationInitiale(),
   numero: "",
   notes: "",
 });
@@ -100,6 +106,7 @@ function depuisDonnee(donnee: DonneeAdmin): Formulaire {
     motsCles: (donnee.mots_cles ?? []).join(", "),
     readme: donnee.readme ?? "",
     statut: donnee.statut,
+    publication: publicationInitiale(donnee),
   };
 }
 
@@ -208,6 +215,12 @@ export const DialogueDonnee = ({ donnee, ouvert, onFermer, onEnregistre }: Dialo
     if (!slugValide) return setErreur(t("adminDonnees.slugInvalide"));
     if (slugPris) return setErreur(t("adminDonnees.identifiant.pris", { slug: verification.data?.utilise_par }));
 
+    const { publication } = formulaire;
+    const prevue = publication.programmer ? instantAlger(publication.date) : null;
+    // Une date gardée telle quelle n'est pas renvoyée : elle peut être passée si la donnée attend encore ses fichiers.
+    const dateChangee = publication.programmer !== Boolean(donnee?.publication_prevue) || publication.date !== publicationInitiale(donnee).date;
+    if (dateChangee && !dateValide(publication)) return setErreur(t("adminDonnees.publication.datePassee"));
+
     const champs: ChampsDonnee = {
       titre: { ...sansVides(formulaire.titre), fr: formulaire.titre.fr.trim() },
       description: Object.keys(sansVides(formulaire.description)).length ? sansVides(formulaire.description) : null,
@@ -219,6 +232,8 @@ export const DialogueDonnee = ({ donnee, ouvert, onFermer, onEnregistre }: Dialo
       mots_cles: formulaire.motsCles.split(",").map((mot) => mot.trim()).filter(Boolean),
       readme: formulaire.readme.trim() || null,
       statut: formulaire.statut,
+      mise_en_avant: publication.nouveau,
+      ...(dateChangee && (publication.programmer || donnee?.publication_prevue) ? { publication_prevue: prevue } : {}),
     };
 
     try {
@@ -387,7 +402,16 @@ export const DialogueDonnee = ({ donnee, ouvert, onFermer, onEnregistre }: Dialo
             </div>
             <div className="grid gap-1.5">
               <Label>{t("adminDonnees.champs.statut")}</Label>
-              <Select value={formulaire.statut} onValueChange={(valeur) => modifier("statut", valeur as StatutDonnee)}>
+              <Select
+                value={formulaire.publication.programmer ? PROGRAMMEE : formulaire.statut}
+                onValueChange={(valeur) =>
+                  setFormulaire((actuel) => ({
+                    ...actuel,
+                    statut: valeur === PROGRAMMEE ? "brouillon" : (valeur as StatutDonnee),
+                    publication: { ...actuel.publication, programmer: valeur === PROGRAMMEE },
+                  }))
+                }
+              >
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -397,8 +421,15 @@ export const DialogueDonnee = ({ donnee, ouvert, onFermer, onEnregistre }: Dialo
                       {t(`adminDonnees.statuts.${statut}`)}
                     </SelectItem>
                   ))}
+                  <SelectItem value={PROGRAMMEE}>{t("adminDonnees.publication.statut")}</SelectItem>
                 </SelectContent>
               </Select>
+              {formulaire.publication.programmer && (
+                <DatePublication valeur={formulaire.publication} onChange={(valeur) => modifier("publication", valeur)} desactive={enCours} />
+              )}
+            </div>
+            <div className="sm:col-span-2">
+              <CocheNouveau valeur={formulaire.publication} onChange={(valeur) => modifier("publication", valeur)} desactive={enCours} />
             </div>
             <div className="grid gap-1.5">
               <Label>{t("adminDonnees.champs.categorie")}</Label>

@@ -27,6 +27,9 @@ export interface DonneeAdmin {
   frequence_maj?: string | null;
   infos_source?: Record<string, unknown> | null;
   publie_le?: string | null;
+  mise_en_avant?: boolean;
+  /** Date à laquelle la base publiera la donnée toute seule. */
+  publication_prevue?: string | null;
   statut: StatutDonnee;
   categorie_slug: string | null;
   licence_code: string | null;
@@ -55,6 +58,8 @@ export interface ChampsDonnee {
   url_source?: string | null;
   mots_cles?: string[];
   statut?: StatutDonnee;
+  mise_en_avant?: boolean;
+  publication_prevue?: string | null;
 }
 
 export interface SourceApi {
@@ -250,11 +255,11 @@ export interface MiseEnLigne {
 
 /**
  * Met en ligne une proposition acceptée : l'API crée la donnée (avec la source choisie) ou sa nouvelle version,
- * puis marque la proposition publiée.
+ * puis marque la proposition publiée. Avec `publication_prevue`, la donnée reste invisible jusqu'à cette date.
  */
-export const mettreEnLigneProposition = (id: string, sourceSlug?: string) =>
+export const mettreEnLigneProposition = (id: string, options: { source_slug?: string; mise_en_avant?: boolean; publication_prevue?: string } = {}) =>
   appelerApi<MiseEnLigne>(`/v1/admin/submissions/${id}/publish`, {
     method: "POST",
     authentifie: true,
-    ...json(sourceSlug ? { source_slug: sourceSlug } : {}),
+    ...json(options),
   });
