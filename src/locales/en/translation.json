@@ -170,7 +170,8 @@
       "passeport": "See the countries",
       "satellites": "See them live",
       "voir3d": "See in 3D",
-      "chercher": "Search"
+      "chercher": "Search",
+      "films": "See the films"
     },
     "titre": "Data catalogue",
     "recherche": "Search (e.g. pharmacies, wilayas, schools…)",
@@ -296,7 +297,8 @@
         "satellites": "Live",
         "3d": "3D",
         "medicaments": "Search",
-        "activites": "Search"
+        "activites": "Search",
+        "films": "Films"
       },
       "voirPrix": "View prices",
       "voirAnimaux": "See the animals",
@@ -304,7 +306,8 @@
       "voirSatellites": "See them live",
       "voir3d": "See in 3D",
       "chercherMedicament": "Find a medicine",
-      "chercherActivite": "Find an activity"
+      "chercherActivite": "Find an activity",
+      "chercherFilm": "Find a film"
     },
     "developpeurs": {
       "titre": "For developers",
@@ -422,7 +425,8 @@
       "satellites": "Live",
       "3d": "3D",
       "medicaments": "Search",
-      "activites": "Search"
+      "activites": "Search",
+      "films": "Films"
     },
     "djazai": {
       "titre": "Ask this dataset",
@@ -2171,7 +2175,63 @@
       "copier": "Copy code {{code}}",
       "note": "ANAE list as of 24 October 2026, compiled by UpGrowth. ANAE has the final say: check anae.dz before you register."
     },
-    "effacer": "Clear search"
+    "effacer": "Clear search",
+    "films": {
+      "titre": "Find an Algerian film",
+      "aide": "By title, director, year or genre.",
+      "chercher": "Hassan Terro, Allouache…",
+      "chercherLabel": "Search for a film",
+      "filtrer": "Filter films",
+      "filtres": {
+        "tous": "All",
+        "primes": "Award winners",
+        "guerre": "War",
+        "comedie": "Comedies",
+        "policier": "Crime",
+        "documentaire": "Documentaries",
+        "realisatrices": "Women directors"
+      },
+      "resultats_one": "{{nombre}} film",
+      "resultats_other": "{{nombre}} films",
+      "aucun": "No film found. Try another title or a director's name.",
+      "approche": "No exact match. These are the closest films.",
+      "plus": "Show more",
+      "affiche": "Poster of the film {{titre}}",
+      "photo": "Photo related to the film {{titre}}",
+      "portrait": "{{nom}}, director (no free image of the film)",
+      "auteurInconnu": "Unknown author",
+      "minutes": "{{nombre}} min",
+      "article": "Read the Wikipedia article (in French)",
+      "champs": {
+        "annee": "Year",
+        "realisation": "Director",
+        "genre": "Genre",
+        "duree": "Running time",
+        "pays": "Countries",
+        "prix": "Awards"
+      },
+      "types": {
+        "documentaire": "Documentary",
+        "animation": "Animation"
+      },
+      "note": "Films made or co-produced by Algeria. The list is not complete: is a film missing? Tell us in the comments.",
+      "credits": "Image credits",
+      "genres": {
+        "guerre": "War",
+        "historique": "Historical",
+        "biographique": "Biographical",
+        "action": "Action",
+        "aventure": "Adventure",
+        "musical": "Musical",
+        "western": "Western",
+        "romance": "Romance",
+        "drame": "Drama",
+        "comedie-dramatique": "Comedy drama",
+        "policier-et-thriller": "Crime and thriller",
+        "fantastique-et-horreur": "Fantasy and horror",
+        "comedie": "Comedy"
+      }
+    }
   },
   "pageApi": {
     "integrations": {
