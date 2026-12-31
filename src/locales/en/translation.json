@@ -3946,7 +3946,13 @@
     },
     "explorer": "Explore {{ville}} in 3D",
     "explorerCourt": "Explore in 3D",
-    "chargement": "Building the city…",
+    "etapes": {
+      "moteur": "Preparing the 3D view…",
+      "batiments": "Building {{ville}}…",
+      "sol": "Adding streets, roofs and parks…"
+    },
+    "progression": "Loading progress",
+    "patience": "A few more seconds, there are a lot of buildings.",
     "erreur": "The 3D view could not be displayed on this device.",
     "reessayer": "Try again",
     "aide": "Drag to move, Ctrl + drag to tilt, click a building to see its height.",

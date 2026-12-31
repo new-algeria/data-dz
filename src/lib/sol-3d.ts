@@ -85,6 +85,21 @@ export function morceauDuSol(sol: DescriptionSol, x: number, y: number, niveau: 
   return null;
 }
 
+/** Fichiers du sol autour d'un point, du plus proche au plus lointain : à demander d'avance, en parallèle. */
+export function solAutour(sol: DescriptionSol, lon: number, lat: number, rayon = 1): string[] {
+  const n = 2 ** sol.fin;
+  const phi = (lat * Math.PI) / 180;
+  const x = Math.floor(((lon + 180) / 360) * n);
+  const y = Math.floor(((1 - Math.asinh(Math.tan(phi)) / Math.PI) / 2) * n);
+  const voisins: { cle: string; ecart: number }[] = [];
+  for (let dx = -rayon; dx <= rayon; dx++)
+    for (let dy = -rayon; dy <= rayon; dy++) {
+      const morceau = morceauDuSol(sol, x + dx, y + dy, sol.fin);
+      if (morceau) voisins.push({ cle: morceau.cle, ecart: Math.hypot(dx, dy) });
+    }
+  return [...new Set(voisins.sort((a, b) => a.ecart - b.ecart).map(({ cle }) => cle))];
+}
+
 /** Mètres au sol sur le côté d'une tuile Web Mercator, à sa latitude. */
 export function coteTuile(y: number, niveau: number): number {
   const latitude = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / 2 ** niveau)));

@@ -3944,7 +3944,13 @@
     },
     "explorer": "Explorer {{ville}} en 3D",
     "explorerCourt": "Explorer en 3D",
-    "chargement": "Construction de la ville…",
+    "etapes": {
+      "moteur": "Préparation de la vue 3D…",
+      "batiments": "{{ville}} se construit…",
+      "sol": "On pose les rues, les toits et les parcs…"
+    },
+    "progression": "Avancement du chargement",
+    "patience": "Encore quelques secondes, il y a beaucoup de bâtiments.",
     "erreur": "La vue 3D n'a pas pu s'afficher sur cet appareil.",
     "reessayer": "Réessayer",
     "aide": "Glisse pour te déplacer, Ctrl + glisse pour incliner, clique sur un bâtiment pour voir sa hauteur.",
