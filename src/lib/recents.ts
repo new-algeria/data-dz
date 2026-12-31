@@ -4,7 +4,14 @@ import type { ResumeDonnee } from "./types";
 export const JOURS_RECENTS = 4;
 const DUREE_RECENTE = JOURS_RECENTS * 24 * 60 * 60 * 1000;
 
-type AvecDates = Pick<ResumeDonnee, "publie_le" | "cree_le">;
+export type AvecDates = Pick<ResumeDonnee, "publie_le" | "cree_le"> & { slug?: string };
+
+/**
+ * Données publiées sans être mises en avant (choix du responsable) : ni « Nouveau sur data-dz », ni place en tête,
+ * ni badge « Nouveau ». Elles restent dans le catalogue, la recherche et leur thématique.
+ */
+export const SANS_MISE_EN_AVANT = new Set(["arrets-et-lignes-de-transport-d-oran"]);
+const miseEnAvant = (donnee: AvecDates) => !donnee.slug || !SANS_MISE_EN_AVANT.has(donnee.slug);
 
 /** Date d'ajout au catalogue : première publication, sinon création (millisecondes), `null` si inconnue. */
 export function dateAjout(donnee: AvecDates): number | null {
@@ -34,7 +41,7 @@ export function seuilNouveautes(liste: AvecDates[]): number | null {
 /** Ajoutée après l'import initial (`seuil`) et depuis moins de `duree` millisecondes. */
 export function ajouteeDepuis(donnee: AvecDates, duree: number, seuil: number | null, maintenant = Date.now()): boolean {
   const date = dateAjout(donnee);
-  return date !== null && seuil !== null && date >= seuil && maintenant - date < duree;
+  return miseEnAvant(donnee) && date !== null && seuil !== null && date >= seuil && maintenant - date < duree;
 }
 
 export function estRecente(donnee: AvecDates, seuil: number | null, maintenant = Date.now()): boolean {
@@ -62,7 +69,7 @@ export const NB_NOUVEAUTES_ACCUEIL = 6;
 export function dernieresNouveautes<T extends AvecDates>(liste: T[], seuil: number | null, nombre = NB_NOUVEAUTES_ACCUEIL): T[] {
   if (seuil === null) return [];
   return liste
-    .filter((donnee) => (dateAjout(donnee) ?? -Infinity) >= seuil)
+    .filter((donnee) => miseEnAvant(donnee) && (dateAjout(donnee) ?? -Infinity) >= seuil)
     .sort((a, b) => (dateAjout(b) ?? 0) - (dateAjout(a) ?? 0))
     .slice(0, nombre);
 }
