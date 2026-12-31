@@ -749,7 +749,7 @@
         {
           "id": "providers",
           "titre": "Hosting and service providers",
-          "texte": "The site relies on these services, which only receive what they need:\n\n- **Supabase**: accounts, database, avatars and submission files;\n- **Vercel** (United States): website hosting and anonymous, cookie-free visit statistics;\n- **Cloudflare**: storage and delivery of data files;\n- **Resend** (United States): sending emails;\n- **OpenAI** (United States): DjazAI answers. Only your question and the conversation thread are sent; we attach neither your email nor your name. Avoid writing personal information there;\n- **OpenStreetMap**: map backgrounds;\n- **EOX IT Services** (Austria): satellite images under the 3D cities, loaded by your browser. No account data is sent;\n- **Wikimedia** (Wikidata and Wikimedia Commons, United States): photos of wilayas and of some places on maps and in previews, loaded by your browser. No account data is sent;\n- **Ko-fi** (United Kingdom): donations, only if you choose to support the project. Payment happens on Ko-fi's website: data-dz neither receives nor sees your payment details;\n- **Google, Facebook, GitHub**: only if you choose to sign in with one of them.\n\nAs with any website, these services receive technical information (IP address, browser type) needed to display pages and serve files."
+          "texte": "The site relies on these services, which only receive what they need:\n\n- **Supabase**: accounts, database, avatars and submission files;\n- **Vercel** (United States): website hosting and anonymous, cookie-free visit statistics;\n- **Cloudflare**: storage and delivery of data files;\n- **Resend** (United States): sending emails;\n- **OpenAI** (United States): DjazAI answers. Only your question and the conversation thread are sent; we attach neither your email nor your name. Avoid writing personal information there;\n- **OpenStreetMap**: map backgrounds;\n- **Wikimedia** (Wikidata and Wikimedia Commons, United States): photos of wilayas and of some places on maps and in previews, loaded by your browser. No account data is sent;\n- **Ko-fi** (United Kingdom): donations, only if you choose to support the project. Payment happens on Ko-fi's website: data-dz neither receives nor sees your payment details;\n- **Google, Facebook, GitHub**: only if you choose to sign in with one of them.\n\nAs with any website, these services receive technical information (IP address, browser type) needed to display pages and serve files."
         },
         {
           "id": "transfers",
@@ -3954,13 +3954,13 @@
     "inconnue": "unknown",
     "note": "Heights estimated from satellite in 2023, off by 4 m on average. Simplified volumes, flat ground.",
     "credits": {
-      "satellite": "Satellite view: Sentinel-2 cloudless 2016 by EOX IT Services (contains modified Copernicus Sentinel data 2016), CC BY 4.0, 10 m per pixel",
+      "realiste": "Colours: contains modified Copernicus Sentinel data (2026). Ground: © OpenStreetMap contributors",
       "carte": "Basemap: © OpenStreetMap contributors"
     },
-    "fond": "Background under the buildings",
+    "fond": "City rendering",
     "fonds": {
-      "satellite": "Satellite",
-      "carte": "Map"
+      "carte": "Map",
+      "realiste": "Realistic"
     },
     "maquette": {
       "quartier": "Casbah",
@@ -3968,6 +3968,10 @@
       "autour": "Surrounding districts",
       "note": "Simple volumes, without façades or minarets. Heights (2023) and terrain estimated from satellite. Part of the upper Casbah is drawn block by block, not house by house.",
       "credit": "Buildings: © OpenStreetMap contributors"
+    },
+    "realiste": {
+      "legende": "Roofs: colour taken from satellite, 10 m per pixel. Façades and windows are illustrative.",
+      "note": "Heights estimated from satellite in 2023, off by 4 m on average. Simplified volumes on flat ground; street widths are approximate."
     }
   },
   "carteBanques": {
