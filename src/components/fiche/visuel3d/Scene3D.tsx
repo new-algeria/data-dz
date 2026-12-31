@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, useState, type MutableRefObject } from "react";
 import "./base-cesium";
-import { BoundingSphere, Cartesian2, Cartesian3, Color, HeadingPitchRange, Math as CesiumMath, Matrix4 } from "@cesium/core";
+import { BoundingSphere, Cartesian2, Cartesian3, Cartographic, Color, HeadingPitchRange, Math as CesiumMath, Matrix4 } from "@cesium/core";
 import {
   Cesium3DTileFeature,
   Cesium3DTileset,
@@ -18,9 +18,11 @@ import {
   Transforms,
   type CustomShader,
 } from "@cesium/engine";
-import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, GENRES_MAQUETTE, MAQUETTES, suiviAvancement, VUES_VILLES, type Avancement, type Fond3D, type Modele3D, type Vue } from "@/lib/batiments-3d";
+import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, GENRES_MAQUETTE, MAQUETTES, PLATRES, suiviAvancement, TEINTE_INCONNUE, TEINTES_HAUTEUR, vueSoleil, VUES_VILLES, type Avancement, type Fond3D, type Modele3D, type Vue } from "@/lib/batiments-3d";
 import type { DescriptionSol } from "@/lib/sol-3d";
+import type { PositionSoleil } from "@/lib/soleil";
 import { CIEL, creerBrume, creerFacades, porteeBrume, soleil, SolImagerie, type LecteurModele } from "./rendu-realiste";
+import { couleursSoleil, creerTeinte, creerVolumes, OMBRE, porteeOmbres, reglerMarges, REGLAGES_SOLEIL, voitSoleil } from "./rendu-soleil";
 
 export interface BatimentChoisi {
   id: string | null;
@@ -35,6 +37,10 @@ export interface CommandesScene {
   zoomer: (facteur: number) => void;
   recentrer: () => void;
   effacerChoix: () => void;
+  /** Mode « Soleil » : change l'heure sans refaire la scène. */
+  eclairer: (position: PositionSoleil) => void;
+  /** Le dernier point touché est-il au soleil à chacun de ces moments ? `null` sans point, ou si un autre calcul l'a remplacé. */
+  suivreSoleil: (positions: PositionSoleil[]) => Promise<boolean[] | null>;
 }
 
 interface Scene3DProps {
@@ -43,6 +49,8 @@ interface Scene3DProps {
   modele: Modele3D;
   theme: "light" | "dark";
   fond: Fond3D;
+  /** Soleil du mode « Soleil » à son ouverture ; ensuite, `commandes.eclairer`. */
+  position: MutableRefObject<PositionSoleil>;
   /** La caméra tourne lentement autour du point regardé. */
   tourner: boolean;
   reduireAnimations: boolean;
@@ -53,6 +61,8 @@ interface Scene3DProps {
   /** Modèle sans sol dessiné : la visionneuse revient à la carte. */
   onRealisteAbsent: () => void;
   onChoix: (batiment: BatimentChoisi | null) => void;
+  /** Mode « Soleil » : un point a été touché, dans la rue ou sur un toit ; `null` en dehors de la ville. */
+  onPoint: (touche: boolean) => void;
   /** Le visiteur prend la main : la rotation s'arrête. */
   onGeste: () => void;
 }
@@ -88,8 +98,11 @@ async function adresseModele({ url, jeton }: Modele3D): Promise<string | Resourc
   });
 }
 
-const styleDe = (ville: string, theme: "light" | "dark") =>
-  new Cesium3DTileStyle({ color: { conditions: MAQUETTES.has(ville) ? conditionsMaquette(theme) : conditionsCouleur(theme) } });
+const styleDe = (ville: string, theme: "light" | "dark", fond: Fond3D) => {
+  if (MAQUETTES.has(ville)) return new Cesium3DTileStyle({ color: { conditions: conditionsMaquette(fond === "soleil" ? "light" : theme) } });
+  const conditions = fond === "soleil" ? conditionsCouleur(PLATRES, PLATRES[1]) : conditionsCouleur(TEINTES_HAUTEUR[theme], TEINTE_INCONNUE[theme]);
+  return new Cesium3DTileStyle({ color: { conditions } });
+};
 
 const pointRegarde = ({ lon, lat, altitude = 0 }: Vue) => Cartesian3.fromDegrees(lon, lat, altitude);
 
@@ -98,7 +111,7 @@ const pointRegarde = ({ lon, lat, altitude = 0 }: Vue) => Cartesian3.fromDegrees
 CreditDisplay.cesiumCredit = new Credit("");
 
 /** Scène CesiumJS : la ville sur sa carte, colorée selon les hauteurs, ou en mode réaliste. Chargée à la demande. */
-const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onGeste }: Scene3DProps) => {
+const Scene3D = ({ commandes, modele, theme, fond, position, tourner, reduireAnimations, onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onPoint, onGeste }: Scene3DProps) => {
   const conteneur = useRef<HTMLDivElement>(null);
   const widget = useRef<CesiumWidget | null>(null);
   const carte = useRef<ImageryLayer | null>(null);
@@ -106,10 +119,16 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
   const [charge, setCharge] = useState<Cesium3DTileset | null>(null);
   const choisi = useRef<Cesium3DTileFeature | null>(null);
   // Les fonctions du parent changent à chaque rendu : la scène, elle, ne doit pas être recréée.
-  const rappels = useRef({ onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onGeste });
-  rappels.current = { onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onGeste };
+  const rappels = useRef({ onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onPoint, onGeste });
+  rappels.current = { onPret, onAvancement, onErreur, onRealisteAbsent, onChoix, onPoint, onGeste };
   const premiere = useRef(true);
   const enVol = useRef(false);
+  const fondActuel = useRef(fond);
+  fondActuel.current = fond;
+  const lumiereSoleil = useRef(Color.WHITE);
+  const repere = useRef<HTMLSpanElement>(null);
+  const point = useRef<Cartesian3 | null>(null);
+  const calcul = useRef(0);
   const batimentsPrets = useRef(false);
   const solPret = useRef(false);
   const attendSol = fond === "realiste" && !MAQUETTES.has(modele.ville);
@@ -123,7 +142,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
   const viser = (ville: string, duree: number) => {
     const scene = widget.current;
     if (!scene || scene.isDestroyed()) return;
-    const vue = VUES_VILLES[ville];
+    const vue = fondActuel.current === "soleil" ? vueSoleil(VUES_VILLES[ville]) : VUES_VILLES[ville];
     const point = pointRegarde(vue);
     enVol.current = true;
     const arrive = () => (enVol.current = false);
@@ -134,6 +153,44 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
       complete: arrive,
       cancel: arrive,
     });
+  };
+
+  const eclairer = (nouvelle: PositionSoleil) => {
+    const scene = widget.current;
+    if (!scene || scene.isDestroyed() || fondActuel.current !== "soleil") return;
+    const { ciel, lumiere } = couleursSoleil(nouvelle.hauteur);
+    scene.scene.light = soleil(pointRegarde(VUES_VILLES[modele.ville]), nouvelle);
+    scene.scene.backgroundColor = scene.scene.globe.baseColor = ciel;
+    lumiereSoleil.current = lumiere;
+    scene.scene.requestRender();
+  };
+
+  /** Le repère suit son point : un élément de la page, que les rayons vers le soleil ne rencontrent pas. */
+  const placerRepere = () => {
+    const scene = widget.current;
+    if (!repere.current || !scene || scene.isDestroyed()) return;
+    const ecran = point.current && scene.scene.cartesianToCanvasCoordinates(point.current);
+    repere.current.hidden = !ecran;
+    if (ecran) repere.current.style.transform = `translate(${ecran.x}px, ${ecran.y}px)`;
+  };
+  const marquer = (nouveau: Cartesian3 | null) => {
+    point.current = nouveau;
+    calcul.current++;
+    placerRepere();
+  };
+
+  const suivreSoleil = async (positions: PositionSoleil[]): Promise<boolean[] | null> => {
+    const numero = ++calcul.current;
+    const resultat: boolean[] = [];
+    for (const position of positions) {
+      // Quelques rayons par image : la scène reste fluide.
+      if (resultat.length % 6 === 0) await new Promise(requestAnimationFrame);
+      const scene = widget.current;
+      if (numero !== calcul.current || !scene || scene.isDestroyed() || !point.current) return null;
+      resultat.push(voitSoleil(scene.scene, point.current, position));
+    }
+    widget.current?.scene.requestRender();
+    return resultat;
   };
 
   const effacerChoix = () => {
@@ -162,8 +219,11 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     recentrer: () => viser(modele.ville, reduireAnimations ? 0 : 1.2),
     effacerChoix: () => {
       effacerChoix();
+      marquer(null);
       widget.current?.scene.requestRender();
     },
+    eclairer,
+    suivreSoleil,
   }));
 
   // Création : une fois.
@@ -206,10 +266,20 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     toile.addEventListener("pointerdown", geste);
     toile.addEventListener("mouseleave", sortir);
 
+    const suivreRepere = scene.scene.postRender.addEventListener(placerRepere);
+
     const evenements = new ScreenSpaceEventHandler(toile);
     evenements.setInputAction(({ position }: ScreenSpaceEventHandler.PositionedEvent) => {
       const objet = scene.scene.pick(position);
       effacerChoix();
+      if (fondActuel.current === "soleil") {
+        // Dans la rue, sur un toit ou sur une façade : le point exact, pas le bâtiment entier.
+        const touche = scene.scene.pickPosition(position) as Cartesian3 | undefined;
+        const trouve = touche && Cartographic.fromCartesian(touche).height < 400 ? touche : null;
+        marquer(trouve);
+        rappels.current.onPoint(trouve !== null);
+        return;
+      }
       const genre = objet instanceof Cesium3DTileFeature ? GENRES_MAQUETTE[objet.getProperty("genre")] : undefined;
       if (objet instanceof Cesium3DTileFeature && genre !== "sol" && genre !== "mer") {
         choisi.current = objet;
@@ -227,6 +297,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
 
     return () => {
       evenements.destroy();
+      suivreRepere();
       toile.removeEventListener("pointerdown", entrer);
       toile.removeEventListener("pointerdown", geste);
       toile.removeEventListener("mouseleave", sortir);
@@ -235,6 +306,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
       widget.current = null;
       scene.destroy();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Ville : nouveau modèle, caméra à sa vue de départ.
@@ -285,7 +357,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     const scene = widget.current;
     if (!scene || !carte.current) return;
     // En mode réaliste, le thème ne change rien aux couleurs.
-    if (charge && !charge.customShader) charge.style = styleDe(modele.ville, theme);
+    if (charge && !charge.customShader) charge.style = styleDe(modele.ville, theme, fond);
     if (fond === "realiste" && !MAQUETTES.has(modele.ville)) {
       scene.scene.backgroundColor = scene.scene.globe.baseColor = Color.fromCssColorString(CIEL);
       return;
@@ -293,6 +365,8 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     // Retour à la carte avant la fin du sol : plus rien à attendre.
     if (charge) annoncerPret();
     carte.current.show = !MAQUETTES.has(modele.ville);
+    // Le ciel et la lumière suivent l'heure (plus bas), pas le thème.
+    if (fond === "soleil") return void Object.assign(carte.current, REGLAGES_SOLEIL);
     Object.assign(carte.current, REGLAGES_CARTE[theme]);
     scene.scene.backgroundColor = Color.fromCssColorString(FOND[theme]);
     scene.scene.globe.baseColor = Color.fromCssColorString(FOND[theme]);
@@ -338,7 +412,7 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
         const imagerie = new SolImagerie(description, lire);
         imagerie.precharger(vue.lon, vue.lat);
         sol = imageryLayers.addImageryProvider(imagerie);
-        scene.scene.light = soleil(pointRegarde(vue), azimutSoleil(vue.cap));
+        scene.scene.light = soleil(pointRegarde(vue), { azimut: azimutSoleil(vue.cap), hauteur: 46 });
         facades = creerFacades();
         charge.customShader = facades;
         charge.style = new Cesium3DTileStyle({ color: "color('#ffffff')" });
@@ -386,6 +460,45 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fond, charge]);
 
+  // Mode « Soleil » : volumes clairs, ombres de l'heure choisie sur les rues et sur les façades.
+  useEffect(() => {
+    const scene = widget.current;
+    if (!scene || !charge || fond !== "soleil") return;
+    const { shadowMap, globe } = scene.scene;
+    const lumiere = scene.scene.light;
+    const ordinateur = window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
+    const volumes = creerVolumes();
+    const teinte = scene.scene.postProcessStages.add(creerTeinte(() => lumiereSoleil.current));
+    reglerMarges(shadowMap);
+    charge.customShader = volumes;
+    charge.shadows = ShadowMode.ENABLED;
+    globe.shadows = ShadowMode.RECEIVE_ONLY;
+    Object.assign(shadowMap, { enabled: true, softShadows: ordinateur, size: ordinateur ? 2048 : 1024, darkness: OMBRE, fadingEnabled: false });
+    // Des ombres nettes : leur précision est partagée sur la distance couverte, limitée à ce que l'on regarde.
+    const suivre = scene.scene.preRender.addEventListener(() => {
+      shadowMap.maximumDistance = porteeOmbres(scene.camera);
+    });
+    eclairer(position.current);
+    // Les ombres se lisent de près, à l'échelle de la rue.
+    viser(modele.ville, reduireAnimations ? 0 : 1.6);
+    return () => {
+      if (scene.isDestroyed()) return;
+      suivre();
+      marquer(null);
+      shadowMap.enabled = false;
+      scene.scene.light = lumiere;
+      if (!charge.isDestroyed()) {
+        charge.customShader = undefined;
+        charge.shadows = ShadowMode.DISABLED;
+      }
+      volumes.destroy();
+      scene.scene.postProcessStages.remove(teinte);
+      scene.scene.requestRender();
+    };
+    // L'heure change par `commandes.eclairer`, sans refaire la scène.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fond, charge]);
+
   // Rotation lente ; arrêtée quand la scène ou l'onglet n'est pas à l'écran.
   useEffect(() => {
     const scene = widget.current;
@@ -394,20 +507,20 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
     const observateur = new IntersectionObserver(([entree]) => (visible = entree.isIntersecting));
     observateur.observe(conteneur.current);
     let precedent = performance.now();
-    let repere: Matrix4 | null = null;
+    let axe: Matrix4 | null = null;
     let image = requestAnimationFrame(function avancer(maintenant) {
       const ecart = Math.min(maintenant - precedent, 100) / 1000;
       precedent = maintenant;
       if (visible && !document.hidden && !enVol.current) {
-        if (!repere) {
+        if (!axe) {
           // Une maquette tourne sur elle-même ; une ville, autour du point au centre de l'écran.
           const centre = MAQUETTES.has(modele.ville)
             ? pointRegarde(VUES_VILLES[modele.ville])
             : scene.camera.pickEllipsoid(new Cartesian2(scene.canvas.clientWidth / 2, scene.canvas.clientHeight / 2));
-          if (centre) repere = Transforms.eastNorthUpToFixedFrame(centre);
+          if (centre) axe = Transforms.eastNorthUpToFixedFrame(centre);
         }
-        if (repere) {
-          scene.camera.lookAtTransform(repere);
+        if (axe) {
+          scene.camera.lookAtTransform(axe);
           scene.camera.rotateRight(VITESSE_ROTATION * ecart);
           scene.camera.lookAtTransform(Matrix4.IDENTITY);
           scene.scene.requestRender();
@@ -424,6 +537,10 @@ const Scene3D = ({ commandes, modele, theme, fond, tourner, reduireAnimations, o
   return (
     <div className="absolute inset-0" dir="ltr">
       <div ref={conteneur} className="h-full w-full [&_.cesium-widget]:h-full [&_canvas]:h-full [&_canvas]:w-full [&_canvas]:touch-none" />
+      <span ref={repere} hidden className="pointer-events-none absolute left-0 top-0" aria-hidden>
+        <span className="absolute -left-4 -top-4 h-8 w-8 rounded-full bg-amber-400/50 motion-safe:animate-ping" />
+        <span className="absolute -left-2 -top-2 h-4 w-4 rounded-full border-[3px] border-white bg-amber-500 shadow-md" />
+      </span>
     </div>
   );
 };

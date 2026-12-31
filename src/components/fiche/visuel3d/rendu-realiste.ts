@@ -2,6 +2,7 @@ import "./base-cesium";
 import { Cartesian3, Cartographic, Color, Math as CesiumMath, Matrix4, Rectangle } from "@cesium/core";
 import { CustomShader, DirectionalLight, LightingModel, Material, Transforms, UniformType, UrlTemplateImageryProvider, WebMercatorTilingScheme } from "@cesium/engine";
 import { coteTuile, dessinerSol, morceauDuSol, solAutour, type DescriptionSol, type TracesSol } from "@/lib/sol-3d";
+import type { PositionSoleil } from "@/lib/soleil";
 
 /** Lit un fichier du modèle (`sol.json`, tuiles du sol) ; joint la session pour un modèle privé. */
 export type LecteurModele = (nom: string) => Promise<Response>;
@@ -120,14 +121,16 @@ export const creerFacades = () =>
       }`,
   });
 
-/** Soleil fixe : l'éclairage ne dépend ni de l'heure ni de la saison du visiteur. */
-export function soleil(centre: Cartesian3, azimutDegres: number): DirectionalLight {
-  const azimut = CesiumMath.toRadians(azimutDegres);
-  const hauteur = CesiumMath.toRadians(46);
-  const local = new Cartesian3(-Math.sin(azimut) * Math.cos(hauteur), -Math.cos(azimut) * Math.cos(hauteur), -Math.sin(hauteur));
-  const direction = Matrix4.multiplyByPointAsVector(Transforms.eastNorthUpToFixedFrame(centre), local, new Cartesian3());
-  return new DirectionalLight({ direction });
+/** Vers le soleil, depuis un point de la Terre. */
+export function versSoleil(centre: Cartesian3, { azimut, hauteur }: PositionSoleil): Cartesian3 {
+  const [a, h] = [CesiumMath.toRadians(azimut), CesiumMath.toRadians(hauteur)];
+  const local = new Cartesian3(Math.sin(a) * Math.cos(h), Math.cos(a) * Math.cos(h), Math.sin(h));
+  return Matrix4.multiplyByPointAsVector(Transforms.eastNorthUpToFixedFrame(centre), local, new Cartesian3());
 }
+
+/** Lumière du soleil. Le mode réaliste garde un soleil fixe, qui ne dépend ni de l'heure ni de la saison. */
+export const soleil = (centre: Cartesian3, position: PositionSoleil): DirectionalLight =>
+  new DirectionalLight({ direction: Cartesian3.negate(versSoleil(centre, position), new Cartesian3()) });
 
 /** Brume légère au loin, sur le sol : elle fond le bord du modèle dans le ciel. Les bâtiments ont la même. */
 export const creerBrume = () =>

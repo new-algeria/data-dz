@@ -4093,12 +4093,15 @@
     "note": "Hauteurs estimées par satellite en 2023, à 4 m près en moyenne. Volumes simplifiés, sol plat.",
     "credits": {
       "realiste": "Couleurs : contient des données Copernicus Sentinel modifiées (2026). Sol : © contributeurs OpenStreetMap",
-      "carte": "Fond de carte : © contributeurs OpenStreetMap"
+      "carte": "Fond de carte : © contributeurs OpenStreetMap",
+      "soleil": "Fond de carte : © contributeurs OpenStreetMap"
     },
     "fond": "Rendu de la ville",
     "fonds": {
       "carte": "Carte",
-      "realiste": "Réaliste"
+      "realiste": "Réaliste",
+      "soleil": "Soleil",
+      "maquette": "Maquette"
     },
     "maquette": {
       "quartier": "Casbah",
@@ -4110,6 +4113,42 @@
     "realiste": {
       "legende": "Toits : couleur relevée par satellite, 10 m par pixel. Façades et fenêtres illustratives.",
       "note": "Hauteurs estimées par satellite en 2023, à 4 m près en moyenne. Volumes simplifiés sur un sol plat ; largeur des rues approximative."
+    },
+    "soleil": {
+      "jour": "Choisir un jour",
+      "jours": {
+        "ete": "soleil au plus haut",
+        "equinoxe": "jour = nuit",
+        "hiver": "soleil au plus bas"
+      },
+      "autreJour": "Un autre jour",
+      "heure": "Heure de la journée",
+      "lire": "Voir passer la journée",
+      "pause": "Pause",
+      "lever": "Lever {{heure}}",
+      "coucher": "Coucher {{heure}}",
+      "position": "Le soleil est à {{hauteur}}° au-dessus de l'horizon, {{direction}}.",
+      "ombre": "Un immeuble de 10 m fait une ombre de {{longueur}} m.",
+      "directions": [
+        "au nord",
+        "au nord-est",
+        "à l'est",
+        "au sud-est",
+        "au sud",
+        "au sud-ouest",
+        "à l'ouest",
+        "au nord-ouest"
+      ],
+      "toucher": "Touche une rue, une façade ou un toit pour compter ses heures de soleil.",
+      "calcul": "On suit le soleil à cet endroit…",
+      "ici": "À cet endroit : environ {{duree}} de soleil direct, sur {{jour}} de jour.",
+      "iciOmbre": "À cet endroit : pas de soleil direct ce jour-là, d'après le modèle.",
+      "duree": "{{heures}} h {{minutes}}",
+      "note": "Position du soleil calculée, ciel sans nuages. Les hauteurs sont estimées à 4 m près en moyenne et le sol est plat : ni les collines ni les arbres ne font d'ombre. Un ordre d'idée, pas une étude d'ensoleillement.",
+      "noteMaquette": "Position du soleil calculée, ciel sans nuages. Hauteurs et relief estimés par satellite, sans les arbres ni ce qui dépasse des façades. Un ordre d'idée, pas une étude d'ensoleillement.",
+      "aide": "Glisse pour te déplacer, Ctrl + glisse pour incliner, clique quelque part pour y compter les heures de soleil.",
+      "aideTactile": "Un doigt pour te déplacer, deux pour zoomer et incliner, touche un endroit pour y compter les heures de soleil.",
+      "aujourdhui": "Aujourd'hui"
     }
   },
   "carteBanques": {

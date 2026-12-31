@@ -4095,12 +4095,15 @@
     "note": "Heights estimated from satellite in 2023, off by 4 m on average. Simplified volumes, flat ground.",
     "credits": {
       "realiste": "Colours: contains modified Copernicus Sentinel data (2026). Ground: © OpenStreetMap contributors",
-      "carte": "Basemap: © OpenStreetMap contributors"
+      "carte": "Basemap: © OpenStreetMap contributors",
+      "soleil": "Basemap: © OpenStreetMap contributors"
     },
     "fond": "City rendering",
     "fonds": {
       "carte": "Map",
-      "realiste": "Realistic"
+      "realiste": "Realistic",
+      "soleil": "Sun",
+      "maquette": "Model"
     },
     "maquette": {
       "quartier": "Casbah",
@@ -4112,6 +4115,42 @@
     "realiste": {
       "legende": "Roofs: colour taken from satellite, 10 m per pixel. Façades and windows are illustrative.",
       "note": "Heights estimated from satellite in 2023, off by 4 m on average. Simplified volumes on flat ground; street widths are approximate."
+    },
+    "soleil": {
+      "jour": "Choose a day",
+      "jours": {
+        "ete": "highest sun",
+        "equinoxe": "day = night",
+        "hiver": "lowest sun"
+      },
+      "autreJour": "Another day",
+      "heure": "Time of day",
+      "lire": "Watch the day go by",
+      "pause": "Pause",
+      "lever": "Sunrise {{heure}}",
+      "coucher": "Sunset {{heure}}",
+      "position": "The sun is {{hauteur}}° above the horizon, {{direction}}.",
+      "ombre": "A 10 m building casts a {{longueur}} m shadow.",
+      "directions": [
+        "to the north",
+        "to the north-east",
+        "to the east",
+        "to the south-east",
+        "to the south",
+        "to the south-west",
+        "to the west",
+        "to the north-west"
+      ],
+      "toucher": "Tap a street, a wall or a roof to count its hours of sun.",
+      "calcul": "Following the sun at this spot…",
+      "ici": "At this spot: about {{duree}} of direct sun, out of {{jour}} of daylight.",
+      "iciOmbre": "At this spot: no direct sun that day, according to the model.",
+      "duree": "{{heures}} h {{minutes}}",
+      "note": "Calculated sun position, cloudless sky. Heights are estimates, 4 m off on average, and the ground is flat: neither hills nor trees cast shadows. A rough idea, not a sunlight study.",
+      "noteMaquette": "Calculated sun position, cloudless sky. Heights and terrain are satellite estimates, without trees or anything sticking out of the walls. A rough idea, not a sunlight study.",
+      "aide": "Drag to move, Ctrl + drag to tilt, click anywhere to count its hours of sun.",
+      "aideTactile": "One finger to move, two to zoom and tilt, tap anywhere to count its hours of sun.",
+      "aujourdhui": "Today"
     }
   },
   "carteBanques": {

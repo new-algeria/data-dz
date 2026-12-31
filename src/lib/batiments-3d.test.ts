@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/locales/ar/translation.json";
 import en from "@/locales/en/translation.json";
 import fr from "@/locales/fr/translation.json";
-import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, rangerParType, SEUILS_HAUTEUR, TEINTES_HAUTEUR, villeDuFichier, VILLES_PAR_WILAYA, suiviAvancement, VUES_VILLES } from "./batiments-3d";
+import { adresseVoisine, azimutSoleil, conditionsCouleur, conditionsMaquette, etagesEstimes, FONDS_3D, GENRES_MAQUETTE, MAQUETTES, modele3DWilaya, modeles3D, PLATRES, rangerParType, SEUILS_HAUTEUR, TEINTE_INCONNUE, TEINTES_HAUTEUR, villeDuFichier, VILLES_PAR_WILAYA, suiviAvancement, VUES_VILLES } from "./batiments-3d";
 import { actionVisuelle } from "./carte-catalogue";
 import { ressourceATelecharger, telechargementsRessource } from "./fiche";
 import { PRIX_AILLEURS, prixAilleurs } from "./prix-ailleurs";
@@ -76,9 +76,9 @@ describe("modèles 3D", () => {
   });
 
   it("colore du plus bas au plus haut, une hauteur inconnue à part", () => {
-    for (const theme of ["light", "dark"] as const) {
-      const conditions = conditionsCouleur(theme);
-      expect(TEINTES_HAUTEUR[theme]).toHaveLength(SEUILS_HAUTEUR.length + 1);
+    for (const [teintes, inconnue] of [[TEINTES_HAUTEUR.light, TEINTE_INCONNUE.light], [TEINTES_HAUTEUR.dark, TEINTE_INCONNUE.dark], [PLATRES, "#FFFFFF"]] as const) {
+      const conditions = conditionsCouleur(teintes, inconnue);
+      expect(teintes).toHaveLength(SEUILS_HAUTEUR.length + 1);
       expect(conditions[0][0]).toBe("${hauteur} === undefined");
       expect(conditions[conditions.length - 1][0]).toBe("true");
       expect(new Set(conditions.map(([, couleur]) => couleur)).size).toBe(conditions.length);
