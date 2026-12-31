@@ -82,7 +82,7 @@ $$;
 -- ---------------------------------------------------------------------
 insert into public.domaines_email as d (domaine, genre, nom, logo_url) values
   ('yassir.com',       'organisme', 'Yassir', 'https://www.data-dz.com/organismes/yassir.webp'),
-  ('danone.com',       'organisme', 'Danone', null),
+  ('danone.com',       'organisme', 'Danone', 'https://www.data-dz.com/organismes/danone.webp'),
   ('zte.com.cn',       'organisme', 'ZTE', 'https://www.data-dz.com/organismes/zte.webp'),
   ('easyfairs.com',    'organisme', 'Easyfairs', null),
   ('profert-dz.com',   'organisme', 'Profert', null),
