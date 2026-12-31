@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import { fonctionAbsente } from "./contributions";
+import type { GenreDomaine } from "./comptes";
 import { chargerMembres, MEMBRES_PAR_PAGE, type FiltresMembres, type MembreAdmin } from "./admin";
 
 // /admin/users enrichi (migration 20261225000064) : liste filtrée et triée côté base (rpc admin_membres),
@@ -26,6 +27,9 @@ export interface FiltresAvances extends FiltresMembres {
   fournisseur?: FournisseurFiltre | null;
   ecole?: string | null;
   activite?: ActiviteFiltre | null;
+  /** Type d'email et domaine (migration 20270122000092). */
+  genreEmail?: GenreDomaine | null;
+  domaine?: string | null;
   tri?: TriMembres;
   croissant?: boolean;
 }
@@ -40,6 +44,10 @@ export interface MembreEtendu extends MembreAdmin {
   etablissement_id?: string | null;
   /** D'où vient l'école (migration 20261228000067) : domaine de l'email ou école déclarée par le membre. */
   ecole_source?: SourceEcole | null;
+  /** Domaine de l'email, son genre et le nom donné par l'équipe (migration 20270122000092 ; absents sans elle). */
+  domaine?: string | null;
+  domaine_genre?: GenreDomaine | null;
+  domaine_nom?: string | null;
 }
 
 export type SourceEcole = "email" | "declaree";
@@ -68,6 +76,9 @@ interface LigneAdminMembres {
   telechargements_jour: number | string | null;
   etablissement_id: string | null;
   ecole_source?: SourceEcole | null;
+  domaine?: string | null;
+  domaine_genre?: GenreDomaine | null;
+  domaine_nom?: string | null;
   bloque_motif: string | null;
   bloque_le: string | null;
   total: number | string | null;
@@ -93,6 +104,9 @@ export function lireLigneMembre(ligne: LigneAdminMembres): MembreEtendu {
     telechargements_jour: Number(ligne.telechargements_jour ?? 0),
     etablissement_id: ligne.etablissement_id,
     ecole_source: ligne.ecole_source ?? (ligne.etablissement_id ? "email" : null),
+    domaine: ligne.domaine ?? null,
+    domaine_genre: ligne.domaine_genre ?? null,
+    domaine_nom: ligne.domaine_nom ?? null,
   };
 }
 
@@ -115,6 +129,9 @@ export async function chargerMembresAvances(filtres: FiltresAvances): Promise<Pa
       p_croissant: filtres.croissant ?? false,
       p_page: filtres.page,
       p_taille: MEMBRES_PAR_PAGE,
+      // Envoyés seulement s'ils servent : une base sans la migration 20270122000092 refuserait l'appel entier.
+      ...(filtres.genreEmail ? { p_genre_email: filtres.genreEmail } : {}),
+      ...(filtres.domaine ? { p_domaine: filtres.domaine } : {}),
     });
     if (!error) {
       const lignes = (data ?? []) as LigneAdminMembres[];

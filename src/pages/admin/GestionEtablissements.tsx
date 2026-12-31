@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { ImageUp, Loader2, PenLine, Pencil, Plus, Trash2, UsersRound, X } from "lucide-react";
@@ -26,6 +26,7 @@ import {
   type FamilleEtablissement,
 } from "@/lib/etablissements";
 import { lireDomaines } from "@/lib/comptes";
+import { PARAMETRE_DOMAINE } from "@/lib/domaines-email";
 import { chargerMembresParEcole } from "@/lib/admin-membres";
 import { chargerEcolesAutres } from "@/lib/ecole-membre";
 import { changerLogoEtablissement, enregistrerEtablissement, supprimerEtablissement, tableAbsente, type Etablissement } from "@/lib/reutilisations";
@@ -83,7 +84,18 @@ const GestionEtablissements = () => {
   const { t } = useTranslation();
   const client = useQueryClient();
   const requete = useEtablissements(true);
-  const [brouillon, setBrouillon] = useState<Brouillon | null>(null);
+  const [parametres, setParametres] = useSearchParams();
+  // ?domain= (« Ajouter comme école » de /admin/users) : formulaire ouvert avec ce domaine, puis paramètre retiré.
+  const [brouillon, setBrouillon] = useState<Brouillon | null>(() => {
+    const [domaine] = lireDomaines(parametres.get(PARAMETRE_DOMAINE) ?? "");
+    return domaine ? { ...vide, domaines: domaine } : null;
+  });
+  useEffect(() => {
+    if (!parametres.has(PARAMETRE_DOMAINE)) return;
+    const suite = new URLSearchParams(parametres);
+    suite.delete(PARAMETRE_DOMAINE);
+    setParametres(suite, { replace: true });
+  }, [parametres, setParametres]);
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const champLogo = useRef<HTMLInputElement>(null);
@@ -111,7 +123,11 @@ const GestionEtablissements = () => {
     setBrouillon({ ...brouillon, fichier, retirerLogo: false });
   };
 
-  const rafraichir = () => client.invalidateQueries({ queryKey: ["etablissements"] });
+  const rafraichir = () => {
+    // Un domaine ajouté ou retiré change aussi l'école des membres (/admin/users).
+    void client.invalidateQueries({ queryKey: ["admin", "membres"] });
+    return client.invalidateQueries({ queryKey: ["etablissements"] });
+  };
 
   const enregistrer = async (evenement: FormEvent) => {
     evenement.preventDefault();

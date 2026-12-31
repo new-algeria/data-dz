@@ -126,6 +126,14 @@ export const FicheMembreAdmin = ({
                           {t(d.email_confirme ? "admin.membres.fiche.emailConfirme" : "admin.membres.fiche.emailNonConfirme")}
                         </span>
                       </Ligne>
+                      {membre.domaine && (membre.domaine_genre === "organisme" || membre.domaine_genre === "academique") && (
+                        <Ligne libelle={t("admin.membres.fiche.domaine")}>
+                          {membre.domaine_nom && <span className="block" dir="auto">{membre.domaine_nom}</span>}
+                          <span className={membre.domaine_nom ? "text-xs text-muted-foreground" : undefined} dir="ltr">
+                            {membre.domaine}
+                          </span>
+                        </Ligne>
+                      )}
                       <Ligne libelle={t("admin.membres.fiche.ecole")}>
                         {ecole ? (
                           <span className="inline-flex items-center gap-2">

@@ -716,7 +716,7 @@
         {
           "id": "purpose",
           "titre": "Why?",
-          "texte": "- to sign you in and secure your account (confirmation and password reset emails);\n- to display your public profile and run votes, favourites, comments, submissions and the idea box;\n- to notify you in the app and by email (reply to a submission, new version of a dataset you follow…);\n- to answer your questions with DjazAI;\n- to understand which datasets are useful, to improve the catalogue.\n\nThis processing relies on your consent, given when you create your account, and on the operation of the service you use. **No ads, no data sales, no profiling.**"
+          "texte": "- to sign you in and secure your account (confirmation and password reset emails);\n- to display your public profile and run votes, favourites, comments, submissions and the idea box;\n- to notify you in the app and by email (reply to a submission, new version of a dataset you follow…);\n- to answer your questions with DjazAI;\n- to know which schools and organisations our members come from, based on their email domain (the part after the @): visible to the team only, never published for an organisation;\n- to understand which datasets are useful, to improve the catalogue.\n\nThis processing relies on your consent, given when you create your account, and on the operation of the service you use. **No ads, no data sales, no profiling.**"
         },
         {
           "id": "public",
@@ -1422,7 +1422,15 @@
           "dormants": "Dormant (90 d)",
           "jamais": "Never downloaded"
         },
-        "effacer": "Clear filters"
+        "effacer": "Clear filters",
+        "typeEmail": "Email type",
+        "tousTypesEmail": "All emails",
+        "typesEmail": {
+          "organisme": "Organisations and companies",
+          "academique": "Schools to add",
+          "etablissement": "Known schools (email)",
+          "personnel": "Personal email providers"
+        }
       },
       "tri": {
         "trierPar": "Sort by {{colonne}}",
@@ -1448,6 +1456,29 @@
         "tout": "Show all",
         "declares_one": "incl. {{count}} declared",
         "declares_other": "incl. {{count}} declared"
+      },
+      "domaines": {
+        "titre": "Domains to discover",
+        "texte": "Likely organisations and companies, based on email. Click to filter the list.",
+        "aClasser": "{{nombre}} to sort",
+        "classer": "Sort this domain",
+        "classerDomaine": "Sort {{domaine}}",
+        "aucun": "No domain to discover for now.",
+        "voirTout": "Show all {{nombre}} domains",
+        "reduire": "Show less",
+        "ignores": "Ignored: {{nombre}}",
+        "aide": "Your choice also applies to its subdomains. A domain points to a likely employer, never a certain one.",
+        "voirSite": "Open the website",
+        "genre": "What is it?",
+        "choix": {
+          "organisme": "An organisation or a company",
+          "academique": "An educational institution",
+          "personnel": "A personal email provider, to ignore"
+        },
+        "nom": "Name (optional)",
+        "ajouterEcole": "Add as a school",
+        "automatique": "Back to automatic",
+        "enregistre": "Domain sorted"
       },
       "fiche": {
         "ouvrir": "View {{nom}}'s details",
@@ -1497,7 +1528,8 @@
           "retiree": "Photo removed from the home page.",
           "remise": "Photo back on the home page.",
           "erreur": "The change could not be saved."
-        }
+        },
+        "domaine": "Domain"
       }
     },
     "premiere": "First page",
