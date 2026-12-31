@@ -4,14 +4,13 @@ import type { ResumeDonnee } from "./types";
 export const JOURS_RECENTS = 4;
 const DUREE_RECENTE = JOURS_RECENTS * 24 * 60 * 60 * 1000;
 
-export type AvecDates = Pick<ResumeDonnee, "publie_le" | "cree_le"> & { slug?: string };
+export type AvecDates = Pick<ResumeDonnee, "publie_le" | "cree_le" | "mise_en_avant">;
 
 /**
- * Données publiées sans être mises en avant (choix du responsable) : ni « Nouveau sur data-dz », ni place en tête,
- * ni badge « Nouveau ». Elles restent dans le catalogue, la recherche et leur thématique.
+ * Case « Présenter comme une nouveauté » décochée en publiant : ni « Nouveau sur data-dz », ni place en tête,
+ * ni badge « Nouveau ». La donnée reste dans le catalogue, la recherche et sa thématique.
  */
-export const SANS_MISE_EN_AVANT = new Set(["arrets-et-lignes-de-transport-d-oran"]);
-const miseEnAvant = (donnee: AvecDates) => !donnee.slug || !SANS_MISE_EN_AVANT.has(donnee.slug);
+const miseEnAvant = (donnee: AvecDates) => donnee.mise_en_avant !== false;
 
 /** Date d'ajout au catalogue : première publication, sinon création (millisecondes), `null` si inconnue. */
 export function dateAjout(donnee: AvecDates): number | null {

@@ -22,7 +22,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useLangue } from "@/hooks/use-langue";
+import { ChoixPublication } from "@/components/admin/ChoixPublication";
 import { mettreEnLigneProposition } from "@/lib/admin-donnees";
+import { chargerProgrammation } from "@/lib/moderation";
+import { dateValide, formaterPublication, instantAlger, publicationInitiale, type ValeurPublication } from "@/lib/publication";
 import { cleErreur } from "@/lib/erreurs";
 import { champsVides, valeursDepuisSoumission } from "@/lib/formulaire-soumission";
 import { localeNombres } from "@/lib/fichiers";
@@ -153,6 +156,7 @@ const BoutonMiseEnLigne = ({ soumission, surMiseEnLigne }: { soumission: Soumiss
   const { t } = useTranslation();
   const langue = useLangue();
   const [envoi, setEnvoi] = useState(false);
+  const [publication, setPublication] = useState<ValeurPublication>(publicationInitiale);
   const nouvelleDonnee = soumission.type === "nouvelle_donnee";
   const { data: sources = [] } = useSourcesAdmin();
   // La source tapée par l'auteur (texte libre) est reconnue si elle existe déjà ; sinon « communauté », à changer.
@@ -166,8 +170,17 @@ const BoutonMiseEnLigne = ({ soumission, surMiseEnLigne }: { soumission: Soumiss
   const mettreEnLigne = async () => {
     setEnvoi(true);
     try {
-      const resultat = await mettreEnLigneProposition(soumission.id, nouvelleDonnee ? source : undefined);
-      toast.success(t("moderation.revue.miseEnLigneFaite", { titre: texteTraduit(soumission.titre, langue) }));
+      const prevue = nouvelleDonnee && publication.programmer ? instantAlger(publication.date) : undefined;
+      const resultat = await mettreEnLigneProposition(
+        soumission.id,
+        nouvelleDonnee ? { source_slug: source, mise_en_avant: publication.nouveau, publication_prevue: prevue } : {}
+      );
+      const titre = texteTraduit(soumission.titre, langue);
+      toast.success(
+        prevue
+          ? t("adminDonnees.publication.programmee", { titre, date: formaterPublication(prevue, langue) })
+          : t("moderation.revue.miseEnLigneFaite", { titre })
+      );
       if (resultat.fichiers_ignores.length > 0) toast.warning(t("moderation.revue.fichiersIgnores", { noms: resultat.fichiers_ignores.join(", ") }));
       await surMiseEnLigne();
     } catch (erreur) {
@@ -197,13 +210,32 @@ const BoutonMiseEnLigne = ({ soumission, surMiseEnLigne }: { soumission: Soumiss
           )}
         </div>
       )}
+      {nouvelleDonnee && <ChoixPublication valeur={publication} onChange={setPublication} desactive={envoi} />}
       <div className="space-y-1.5">
-        <Button type="button" className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800" disabled={envoi} onClick={() => void mettreEnLigne()}>
+        <Button type="button" className="gap-2 bg-emerald-700 text-white hover:bg-emerald-800" disabled={envoi || (nouvelleDonnee && !dateValide(publication))} onClick={() => void mettreEnLigne()}>
           {envoi ? <Loader2 className="h-4 w-4 animate-spin" /> : <Rocket className="h-4 w-4" />}
-          {t("moderation.revue.mettreEnLigne")}
+          {nouvelleDonnee && publication.programmer ? t("adminDonnees.publication.programmer") : t("moderation.revue.mettreEnLigne")}
         </Button>
         <p className="text-xs opacity-80">{t("moderation.revue.mettreEnLigneAide")}</p>
       </div>
+    </div>
+  );
+};
+
+/** Proposition acceptée : à mettre en ligne, ou déjà programmée (la suite se règle dans la gestion des données). */
+const MiseEnLigne = ({ soumission, surMiseEnLigne }: { soumission: Soumission; surMiseEnLigne: () => Promise<void> }) => {
+  const { t } = useTranslation();
+  const langue = useLangue();
+  const programmation = useQuery({ queryKey: ["moderation", "programmation", soumission.id], queryFn: () => chargerProgrammation(soumission.id) });
+  if (programmation.isPending) return <Skeleton className="mt-3 h-24 rounded-xl" />;
+  if (!programmation.data) return <BoutonMiseEnLigne soumission={soumission} surMiseEnLigne={surMiseEnLigne} />;
+  return (
+    <div className="mt-3 space-y-2">
+      <p className="font-semibold">{t("adminDonnees.publication.prevueLe", { date: formaterPublication(programmation.data.publication_prevue, langue) })}</p>
+      <p className="opacity-90">{t("adminDonnees.publication.changer")}</p>
+      <Button asChild variant="outline" size="sm" className="text-foreground">
+        <Link to={routes.adminDonnees}>{t("adminDonnees.titre")}</Link>
+      </Button>
     </div>
   );
 };
@@ -291,7 +323,7 @@ const RevueProposition = () => {
               <div>
                 <p className="font-semibold">{t("propositions.enAttenteMiseEnLigne")}</p>
                 <p className="mt-0.5 opacity-90">{t("moderation.revue.aideAcceptee")}</p>
-                {profil?.role === "admin" && <BoutonMiseEnLigne soumission={soumission} surMiseEnLigne={apresMiseEnLigne} />}
+                {profil?.role === "admin" && <MiseEnLigne soumission={soumission} surMiseEnLigne={apresMiseEnLigne} />}
               </div>
             </div>
           )}
