@@ -250,6 +250,10 @@
     },
     "sourceNom": "Source : {{nom}}",
     "pageSource": "Page de la source",
+    "tour3d": {
+      "pause": "Arrêter la rotation",
+      "reprendre": "Reprendre la rotation"
+    },
     "entete": {
       "wilayas_one": "wilaya couverte",
       "wilayas_other": "wilayas couvertes",

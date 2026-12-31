@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
+import { Tour3D } from "@/components/Tour3D";
 import { BoutonFavori } from "@/components/communaute/BoutonFavori";
 import { actionVisuelle, chiffreCarte, compteurVisible, estRestreinte } from "@/lib/carte-catalogue";
 import { aSourceConvertible, deuxPhrases, fraicheurCourte, ressourcePrincipale, telechargementsRessource, wilayasCouvertes } from "@/lib/fiche";
@@ -271,6 +272,7 @@ export const EnTeteFiche = ({ donnee, nombreEvenementsCalendrier = null, nombreV
                 onError={(e) => (e.currentTarget.style.display = "none")}
                 className="h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal dark:sm:rounded-2xl"
               />
+              <Tour3D slug={donnee.slug} taille="grande" avecBouton className="dark:sm:rounded-2xl" />
             </div>
           </motion.div>
 

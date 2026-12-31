@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { BoutonFavori } from "@/components/communaute/BoutonFavori";
+import { Tour3D } from "@/components/Tour3D";
 import { DialogueTelechargement } from "@/components/fiche/DialogueTelechargement";
 import { chargerLicencesApi } from "@/lib/admin-donnees";
 import { useSeuilNouveautes } from "@/hooks/use-nouveautes";
@@ -84,6 +85,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
               montrerApercu && "opacity-0"
             )}
           />
+          <Tour3D slug={donnee.slug} taille="petite" className="group-hover:scale-105" />
           {/* Aperçu au survol : petite carte ou petit graphique de la donnée (vignette de l'API), chargé à la première intention. */}
           {apercu.demande && !apercu.echec && (
             <img
