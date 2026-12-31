@@ -168,6 +168,7 @@
       "prix": "Voir les prix",
       "animaux": "Voir les animaux",
       "passeport": "Voir les pays",
+      "satellites": "Voir en direct",
       "voir3d": "Voir en 3D",
       "chercher": "Chercher"
     },
@@ -292,6 +293,7 @@
         "prix": "Prix",
         "animaux": "Animaux",
         "passeport": "Pays",
+        "satellites": "En direct",
         "3d": "3D",
         "medicaments": "Chercher",
         "activites": "Chercher"
@@ -299,6 +301,7 @@
       "voirPrix": "Voir les prix",
       "voirAnimaux": "Voir les animaux",
       "voirPays": "Voir les pays",
+      "voirSatellites": "Voir en direct",
       "voir3d": "Voir en 3D",
       "chercherMedicament": "Chercher un médicament",
       "chercherActivite": "Chercher une activité"
@@ -416,6 +419,7 @@
       "prix": "Prix",
       "animaux": "Animaux",
       "passeport": "Pays",
+      "satellites": "En direct",
       "3d": "3D",
       "medicaments": "Recherche",
       "activites": "Recherche"
@@ -1990,6 +1994,68 @@
       "afficher": "Afficher les {{nombre}} pays",
       "reduire": "Afficher moins",
       "limites": "Passeport algérien ordinaire, court séjour (tourisme, visite). Avec un visa ou une carte de séjour d'un autre pays, les règles peuvent être plus simples."
+    },
+    "satellites": {
+      "globe": "Globe en 3D : position des satellites algériens autour de la Terre",
+      "chargement": "Les satellites arrivent…",
+      "direct": "En direct",
+      "horsDirect": "Pas en direct",
+      "heureAlger": "{{jour}}, à Alger",
+      "maintenant": "Maintenant",
+      "vitesseTemps": "Vitesse du temps",
+      "vitesses": {
+        "60": "1 min/s",
+        "600": "10 min/s"
+      },
+      "vueDepart": "Revenir à la vue de départ",
+      "genres": {
+        "observation": "Observation de la Terre",
+        "telecom": "Télécommunications",
+        "nano": "Nanosatellite éducatif"
+      },
+      "etats": {
+        "orbite": "en orbite",
+        "termine": "mission terminée",
+        "inconnu": "activité non confirmée"
+      },
+      "altitude": "Altitude",
+      "vitesse": "Vitesse",
+      "distance": "Distance {{lieu}}",
+      "tour": "Tour de la Terre",
+      "tourFixe": "24 h, comme elle",
+      "lancement": "Lancement",
+      "fusee": "Fusée",
+      "detail": "Détail des images",
+      "masse": "Masse",
+      "base": "Parti de {{base}}",
+      "km": "{{valeur}} km",
+      "kmh": "{{valeur}} km/h",
+      "min": "{{valeur}} min",
+      "metres": "{{valeur}} m",
+      "kg": "{{valeur}} kg",
+      "reste": {
+        "jours": "{{jours}} j {{heures}} h",
+        "heures": "{{heures}} h {{minutes}} min",
+        "minutes": "{{minutes}} min {{secondes}} s",
+        "secondes": "{{secondes}} s"
+      },
+      "passages": {
+        "titre": "Prochain passage près de",
+        "choisir": "Choisir une wilaya",
+        "dans": "passe dans",
+        "phrase": "{{jour}} à {{heure}}, à {{distance}} km {{lieu}} au plus près. Il montera à {{hauteur}}° au-dessus de l'horizon (90° = juste au-dessus de ta tête).",
+        "voir": "Voir ce passage",
+        "hauteur": "Hauteur dans le ciel",
+        "deJour": "De jour",
+        "deNuit": "De nuit",
+        "aucun": "Aucun passage à moins de 500 km dans les 60 prochaines heures."
+      },
+      "note": "Positions calculées à partir des orbites publiques, pas mesurées en direct : quelques kilomètres d'écart sont normaux. Les distances sont vraies, mais les satellites sont dessinés bien plus gros. À l'œil nu, ils sont trop petits pour être vus. Un passage ne veut pas dire que le satellite prend une photo.",
+      "credits": "Images de la Terre : NASA. Contour de l'Algérie : GeoAlgeria (ODbL). Orbites : US Space Force, lues sur SatNOGS (CC BY-SA 4.0).",
+      "luLe": "Orbites relues le {{date}}.",
+      "sansGlobe": "Ton navigateur ne peut pas afficher le globe en 3D. Les passages et les fiches restent disponibles.",
+      "sansPosition": "Il n'est plus suivi : sa position n'est pas montrée sur le globe.",
+      "sansOrbites": "Les orbites sont indisponibles pour le moment. Les fiches des satellites restent disponibles."
     },
     "medicaments": {
       "titre": "Cherche ton médicament",

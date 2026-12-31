@@ -168,6 +168,7 @@
       "prix": "View prices",
       "animaux": "See the animals",
       "passeport": "See the countries",
+      "satellites": "See them live",
       "voir3d": "See in 3D",
       "chercher": "Search"
     },
@@ -292,6 +293,7 @@
         "prix": "Prices",
         "animaux": "Animals",
         "passeport": "Countries",
+        "satellites": "Live",
         "3d": "3D",
         "medicaments": "Search",
         "activites": "Search"
@@ -299,6 +301,7 @@
       "voirPrix": "View prices",
       "voirAnimaux": "See the animals",
       "voirPays": "See the countries",
+      "voirSatellites": "See them live",
       "voir3d": "See in 3D",
       "chercherMedicament": "Find a medicine",
       "chercherActivite": "Find an activity"
@@ -416,6 +419,7 @@
       "prix": "Prices",
       "animaux": "Animals",
       "passeport": "Countries",
+      "satellites": "Live",
       "3d": "3D",
       "medicaments": "Search",
       "activites": "Search"
@@ -1990,6 +1994,68 @@
       "afficher": "Show all {{nombre}} countries",
       "reduire": "Show less",
       "limites": "Ordinary Algerian passport, short stay (tourism, visits). With a visa or residence permit from another country, the rules may be easier."
+    },
+    "satellites": {
+      "globe": "3D globe: where Algeria's satellites are around the Earth",
+      "chargement": "Satellites on their way…",
+      "direct": "Live",
+      "horsDirect": "Not live",
+      "heureAlger": "{{jour}}, in Algiers",
+      "maintenant": "Now",
+      "vitesseTemps": "Speed of time",
+      "vitesses": {
+        "60": "1 min/s",
+        "600": "10 min/s"
+      },
+      "vueDepart": "Back to the starting view",
+      "genres": {
+        "observation": "Earth observation",
+        "telecom": "Telecommunications",
+        "nano": "Educational nanosatellite"
+      },
+      "etats": {
+        "orbite": "in orbit",
+        "termine": "mission over",
+        "inconnu": "activity unconfirmed"
+      },
+      "altitude": "Altitude",
+      "vitesse": "Speed",
+      "distance": "Distance from {{lieu}}",
+      "tour": "One lap of the Earth",
+      "tourFixe": "24 h, like it",
+      "lancement": "Launch",
+      "fusee": "Rocket",
+      "detail": "Image detail",
+      "masse": "Mass",
+      "base": "Launched from {{base}}",
+      "km": "{{valeur}} km",
+      "kmh": "{{valeur}} km/h",
+      "min": "{{valeur}} min",
+      "metres": "{{valeur}} m",
+      "kg": "{{valeur}} kg",
+      "reste": {
+        "jours": "{{jours}} d {{heures}} h",
+        "heures": "{{heures}} h {{minutes}} min",
+        "minutes": "{{minutes}} min {{secondes}} s",
+        "secondes": "{{secondes}} s"
+      },
+      "passages": {
+        "titre": "Next pass near",
+        "choisir": "Choose a wilaya",
+        "dans": "passes in",
+        "phrase": "{{jour}} at {{heure}}, {{distance}} km from {{lieu}} at its closest. It will climb to {{hauteur}}° above the horizon (90° = right above your head).",
+        "voir": "See this pass",
+        "hauteur": "Height in the sky",
+        "deJour": "In daylight",
+        "deNuit": "At night",
+        "aucun": "No pass within 500 km in the next 60 hours."
+      },
+      "note": "Positions are calculated from public orbits, not measured live: a few kilometres off is normal. Distances are true, but the satellites are drawn far bigger than they are. They are too small to be seen with the naked eye. A pass does not mean the satellite is taking a picture.",
+      "credits": "Earth images: NASA. Outline of Algeria: GeoAlgeria (ODbL). Orbits: US Space Force, read from SatNOGS (CC BY-SA 4.0).",
+      "luLe": "Orbits last read on {{date}}.",
+      "sansGlobe": "Your browser cannot show the 3D globe. Passes and satellite details are still available.",
+      "sansPosition": "It is no longer tracked, so its position is not shown on the globe.",
+      "sansOrbites": "Orbits are unavailable for now. Satellite details are still available."
     },
     "medicaments": {
       "titre": "Find your medicine",

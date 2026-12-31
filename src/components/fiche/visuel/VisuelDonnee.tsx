@@ -23,6 +23,7 @@ const CarteDepuisLignes = lazyAvecRechargement(() => import("./CarteDepuisLignes
 const GraphiqueVisuel = lazyAvecRechargement(() => import("./GraphiqueVisuel"));
 const GalerieAnimaux = lazyAvecRechargement(() => import("./GalerieAnimaux").then((module) => ({ default: module.GalerieAnimaux })));
 const CartePasseport = lazyAvecRechargement(() => import("./CartePasseport").then((module) => ({ default: module.CartePasseport })));
+const GlobeSatellites = lazyAvecRechargement(() => import("@/components/fiche/satellites/GlobeSatellites").then((module) => ({ default: module.GlobeSatellites })));
 const CalendrierICS = lazyAvecRechargement(() => import("./CalendrierICS"));
 const Visionneuse3D = lazyAvecRechargement(() => import("@/components/fiche/visuel3d/Visionneuse3D"));
 const RechercheMedicaments = lazyAvecRechargement(() => import("./RechercheMedicaments"));
@@ -143,6 +144,8 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
           <GalerieAnimaux lignes={lignes} />
         ) : graphique.genre === "passeport" ? (
           <CartePasseport lignes={lignes} />
+        ) : graphique.genre === "satellites" ? (
+          <GlobeSatellites lignes={lignes} />
         ) : (
           <GraphiqueVisuel visuel={graphique} lignes={lignes} titreJeu={titre} source={source} slug={slug} categorie={categorie} hauteur={HAUTEUR_VISUEL} />
         );
@@ -180,7 +183,8 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
 
       <Suspense fallback={<Squelette />}>{contenu}</Suspense>
 
-      {source && <p className="mt-2 text-xs text-muted-foreground">{t("visuel.source", { source })}</p>}
+      {/* Le globe des satellites cite ses propres sources, sur son fond sombre. */}
+      {source && graphique?.genre !== "satellites" && <p className="mt-2 text-xs text-muted-foreground">{t("visuel.source", { source })}</p>}
     </motion.section>
   );
 };
