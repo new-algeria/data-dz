@@ -167,6 +167,7 @@
       "telechargements_other": "téléchargements",
       "prix": "Voir les prix",
       "animaux": "Voir les animaux",
+      "passeport": "Voir les pays",
       "voir3d": "Voir en 3D",
       "chercher": "Chercher"
     },
@@ -290,12 +291,14 @@
         "calendrier": "Calendrier",
         "prix": "Prix",
         "animaux": "Animaux",
+        "passeport": "Pays",
         "3d": "3D",
         "medicaments": "Chercher",
         "activites": "Chercher"
       },
       "voirPrix": "Voir les prix",
       "voirAnimaux": "Voir les animaux",
+      "voirPays": "Voir les pays",
       "voir3d": "Voir en 3D",
       "chercherMedicament": "Chercher un médicament",
       "chercherActivite": "Chercher une activité"
@@ -412,6 +415,7 @@
       "commentaires": "Commentaires",
       "prix": "Prix",
       "animaux": "Animaux",
+      "passeport": "Pays",
       "3d": "3D",
       "medicaments": "Recherche",
       "activites": "Recherche"
@@ -1939,6 +1943,36 @@
       "fermer": "Fermer",
       "credits": "Crédits des photos (Wikimedia Commons)",
       "note": "Une sélection, pas la liste de toutes les espèces. Statuts de protection : UICN, au niveau mondial. Toutes les photos n'ont pas été prises en Algérie. Pour protéger les espèces menacées, aucun lieu précis n'est donné."
+    },
+    "passeport": {
+      "chercher": "Turquie, Dubaï, Malaisie…",
+      "chercherLabel": "Chercher un pays",
+      "filtrer": "Choisir ce que demande le pays",
+      "acces": {
+        "libre": "Sans visa",
+        "eta": "Autorisation en ligne",
+        "arrivee": "Visa à l'arrivée",
+        "evisa": "Visa en ligne",
+        "visa": "Visa avant le départ",
+        "restreint": "Entrée restreinte",
+        "inconnu": "Non connu"
+      },
+      "jours_zero": "{{count}} jour",
+      "jours_one": "{{count}} jour",
+      "jours_other": "{{count}} jours",
+      "aConfirmer": "À confirmer : les sources ne disent pas toutes la même chose.",
+      "mondeEntier": "Voir le monde entier",
+      "carteLibelle": "Carte du monde : ce que chaque pays demande à un passeport algérien",
+      "fermer": "Fermer",
+      "note": "Les règles changent vite : vérifie auprès de l'ambassade avant d'acheter ton billet.",
+      "verifieLe": "Dernière relecture : {{date}}.",
+      "nombre_zero": "Aucun pays",
+      "nombre_one": "{{count}} pays",
+      "nombre_other": "{{count}} pays",
+      "aucun": "Aucun pays trouvé. Essaie un autre nom.",
+      "afficher": "Afficher les {{nombre}} pays",
+      "reduire": "Afficher moins",
+      "limites": "Passeport algérien ordinaire, court séjour (tourisme, visite). Avec un visa ou une carte de séjour d'un autre pays, les règles peuvent être plus simples."
     },
     "medicaments": {
       "titre": "Cherche ton médicament",

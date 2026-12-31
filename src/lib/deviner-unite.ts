@@ -111,6 +111,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "salaires-algerie": { fr: "secteurs d'activité", en: "economic sectors", ar: "قطاع نشاط" },
   "horaires-priere-ramadan": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "reserves-eau-grace": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
+  "passeport-algerien": { fr: "destinations", en: "destinations", ar: "وجهة" },
   "animaux-algerie": { fr: "animaux", en: "animals", ar: "حيوانًا" },
   "darija-algerienne": { fr: "textes", en: "texts", ar: "نص" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },

@@ -167,6 +167,7 @@
       "telechargements_other": "downloads",
       "prix": "View prices",
       "animaux": "See the animals",
+      "passeport": "See the countries",
       "voir3d": "See in 3D",
       "chercher": "Search"
     },
@@ -290,12 +291,14 @@
         "calendrier": "Calendar",
         "prix": "Prices",
         "animaux": "Animals",
+        "passeport": "Countries",
         "3d": "3D",
         "medicaments": "Search",
         "activites": "Search"
       },
       "voirPrix": "View prices",
       "voirAnimaux": "See the animals",
+      "voirPays": "See the countries",
       "voir3d": "See in 3D",
       "chercherMedicament": "Find a medicine",
       "chercherActivite": "Find an activity"
@@ -412,6 +415,7 @@
       "commentaires": "Comments",
       "prix": "Prices",
       "animaux": "Animals",
+      "passeport": "Countries",
       "3d": "3D",
       "medicaments": "Search",
       "activites": "Search"
@@ -1939,6 +1943,36 @@
       "fermer": "Close",
       "credits": "Photo credits (Wikimedia Commons)",
       "note": "A selection, not a list of every species. Conservation status: IUCN, worldwide. Not all photos were taken in Algeria. To protect threatened species, no precise location is given."
+    },
+    "passeport": {
+      "chercher": "Turkey, Dubai, Malaysia…",
+      "chercherLabel": "Search for a country",
+      "filtrer": "Choose what the country asks for",
+      "acces": {
+        "libre": "Visa-free",
+        "eta": "Online authorisation",
+        "arrivee": "Visa on arrival",
+        "evisa": "E-visa",
+        "visa": "Visa before departure",
+        "restreint": "Restricted entry",
+        "inconnu": "Not known"
+      },
+      "jours_zero": "{{count}} days",
+      "jours_one": "{{count}} day",
+      "jours_other": "{{count}} days",
+      "aConfirmer": "To be confirmed: sources do not all agree.",
+      "mondeEntier": "See the whole world",
+      "carteLibelle": "World map: what each country asks of an Algerian passport",
+      "fermer": "Close",
+      "note": "Rules change fast: check with the embassy before buying your ticket.",
+      "verifieLe": "Last reviewed: {{date}}.",
+      "nombre_zero": "No countries",
+      "nombre_one": "{{count}} country",
+      "nombre_other": "{{count}} countries",
+      "aucun": "No country found. Try another name.",
+      "afficher": "Show all {{nombre}} countries",
+      "reduire": "Show less",
+      "limites": "Ordinary Algerian passport, short stay (tourism, visits). With a visa or residence permit from another country, the rules may be easier."
     },
     "medicaments": {
       "titre": "Find your medicine",

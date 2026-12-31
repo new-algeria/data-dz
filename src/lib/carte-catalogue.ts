@@ -1,6 +1,7 @@
 import { estGalerieAnimaux } from "./galerie-animaux";
 import { genreRecherche, type GenreRecherche } from "./genre-recherche";
 import { estReleveDePrix } from "./liste-prix";
+import { estPasseport } from "./passeport";
 import { devinerUnite, type LangueUnite } from "./deviner-unite";
 import { normaliserCle } from "./detecterVisuel";
 import { ajouteeDepuis, type AvecDates } from "./recents";
@@ -58,7 +59,7 @@ export const compteurVisible = (nombre: number | null | undefined): nombre is nu
 export const estRestreinte = (donnee: { diffusion_restreinte?: boolean }) => donnee.diffusion_restreinte === true;
 
 /** Ce que montre le haut de la fiche. */
-export type ActionVisuelle = "carte" | "graphique" | "calendrier" | "prix" | "animaux" | "3d" | GenreRecherche;
+export type ActionVisuelle = "carte" | "graphique" | "calendrier" | "prix" | "animaux" | "passeport" | "3d" | GenreRecherche;
 
 export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versions" | "diffusion_restreinte">): ActionVisuelle | null {
   // Rien à montrer sans les fichiers.
@@ -72,6 +73,7 @@ export function actionVisuelle(donnee: Pick<ResumeDonnee, "ressources" | "versio
   const noms = (donnee.versions?.colonnes ?? []).map((colonne) => colonne.nom);
   if (estReleveDePrix(noms)) return "prix";
   if (estGalerieAnimaux(noms)) return "animaux";
+  if (estPasseport(noms)) return "passeport";
   const recherche = genreRecherche(noms);
   if (recherche) return recherche;
   if (aDesWilayas(donnee)) return "carte";
