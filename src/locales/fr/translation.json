@@ -170,7 +170,8 @@
       "passeport": "Voir les pays",
       "satellites": "Voir en direct",
       "voir3d": "Voir en 3D",
-      "chercher": "Chercher"
+      "chercher": "Chercher",
+      "films": "Voir les films"
     },
     "titre": "Catalogue des données",
     "recherche": "Rechercher (ex. pharmacies, wilayas, écoles…)",
@@ -296,7 +297,8 @@
         "satellites": "En direct",
         "3d": "3D",
         "medicaments": "Chercher",
-        "activites": "Chercher"
+        "activites": "Chercher",
+        "films": "Films"
       },
       "voirPrix": "Voir les prix",
       "voirAnimaux": "Voir les animaux",
@@ -304,7 +306,8 @@
       "voirSatellites": "Voir en direct",
       "voir3d": "Voir en 3D",
       "chercherMedicament": "Chercher un médicament",
-      "chercherActivite": "Chercher une activité"
+      "chercherActivite": "Chercher une activité",
+      "chercherFilm": "Chercher un film"
     },
     "developpeurs": {
       "titre": "Pour les développeurs",
@@ -422,7 +425,8 @@
       "satellites": "En direct",
       "3d": "3D",
       "medicaments": "Recherche",
-      "activites": "Recherche"
+      "activites": "Recherche",
+      "films": "Films"
     },
     "djazai": {
       "titre": "Demande à cette donnée",
@@ -2171,7 +2175,63 @@
       "copier": "Copier le code {{code}}",
       "note": "Liste de l'ANAE au 24 octobre 2026, compilée par UpGrowth. L'ANAE a le dernier mot : vérifie sur anae.dz avant de t'inscrire."
     },
-    "effacer": "Effacer la recherche"
+    "effacer": "Effacer la recherche",
+    "films": {
+      "titre": "Cherche un film algérien",
+      "aide": "Par titre, réalisateur, année ou genre.",
+      "chercher": "Hassan Terro, Allouache…",
+      "chercherLabel": "Chercher un film",
+      "filtrer": "Filtrer les films",
+      "filtres": {
+        "tous": "Tous",
+        "primes": "Primés",
+        "guerre": "Guerre",
+        "comedie": "Comédies",
+        "policier": "Policiers",
+        "documentaire": "Documentaires",
+        "realisatrices": "Réalisatrices"
+      },
+      "resultats_one": "{{nombre}} film",
+      "resultats_other": "{{nombre}} films",
+      "aucun": "Aucun film trouvé. Essaie un autre titre ou un nom de réalisateur.",
+      "approche": "Rien d'exact. Voici les films les plus proches.",
+      "plus": "Afficher plus",
+      "affiche": "Affiche du film {{titre}}",
+      "photo": "Photo liée au film {{titre}}",
+      "portrait": "{{nom}}, réalisation (pas d'image libre du film)",
+      "auteurInconnu": "Auteur inconnu",
+      "minutes": "{{nombre}} min",
+      "article": "Lire l'article Wikipédia",
+      "champs": {
+        "annee": "Année",
+        "realisation": "Réalisation",
+        "genre": "Genre",
+        "duree": "Durée",
+        "pays": "Pays",
+        "prix": "Prix"
+      },
+      "types": {
+        "documentaire": "Documentaire",
+        "animation": "Animation"
+      },
+      "note": "Films produits ou coproduits par l'Algérie. La liste n'est pas complète : il manque un film ? Dis-le en commentaire.",
+      "credits": "Crédits des images",
+      "genres": {
+        "guerre": "Guerre",
+        "historique": "Historique",
+        "biographique": "Biographique",
+        "action": "Action",
+        "aventure": "Aventure",
+        "musical": "Musical",
+        "western": "Western",
+        "romance": "Romance",
+        "drame": "Drame",
+        "comedie-dramatique": "Comédie dramatique",
+        "policier-et-thriller": "Policier et thriller",
+        "fantastique-et-horreur": "Fantastique et horreur",
+        "comedie": "Comédie"
+      }
+    }
   },
   "pageApi": {
     "integrations": {

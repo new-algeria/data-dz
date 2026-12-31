@@ -198,7 +198,8 @@
       "passeport": "شاهد البلدان",
       "satellites": "شاهدها مباشرة",
       "voir3d": "شاهد بالأبعاد الثلاثية",
-      "chercher": "بحث"
+      "chercher": "بحث",
+      "films": "شاهد الأفلام"
     },
     "titre": "فهرس البيانات",
     "recherche": "ابحث (مثلا: صيدليات، ولايات، مدارس…)",
@@ -379,7 +380,8 @@
         "satellites": "مباشر",
         "3d": "3D",
         "medicaments": "بحث",
-        "activites": "بحث"
+        "activites": "بحث",
+        "films": "الأفلام"
       },
       "voirPrix": "عرض الأسعار",
       "voirAnimaux": "شاهد الحيوانات",
@@ -387,7 +389,8 @@
       "voirSatellites": "شاهدها مباشرة",
       "voir3d": "شاهد بالأبعاد الثلاثية",
       "chercherMedicament": "ابحث عن دواء",
-      "chercherActivite": "ابحث عن نشاط"
+      "chercherActivite": "ابحث عن نشاط",
+      "chercherFilm": "ابحث عن فيلم"
     },
     "developpeurs": {
       "titre": "للمطوّرين",
@@ -509,7 +512,8 @@
       "satellites": "مباشر",
       "3d": "3D",
       "medicaments": "البحث",
-      "activites": "البحث"
+      "activites": "البحث",
+      "films": "الأفلام"
     },
     "djazai": {
       "titre": "اسأل هذه البيانات",
@@ -2344,7 +2348,62 @@
       "copier": "نسخ الرمز {{code}}",
       "note": "قائمة الوكالة الوطنية للمقاول الذاتي في 24 أكتوبر 2026، جمعتها UpGrowth. القرار النهائي للوكالة: تحقق من anae.dz قبل التسجيل."
     },
-    "effacer": "مسح البحث"
+    "effacer": "مسح البحث",
+    "films": {
+      "titre": "ابحث عن فيلم جزائري",
+      "aide": "بالعنوان أو المخرج أو السنة.",
+      "chercher": "حسان طيرو…",
+      "chercherLabel": "ابحث عن فيلم",
+      "filtrer": "تصفية الأفلام",
+      "filtres": {
+        "tous": "الكل",
+        "primes": "أفلام متوّجة",
+        "guerre": "حرب",
+        "comedie": "كوميديا",
+        "policier": "بوليسية",
+        "documentaire": "وثائقية",
+        "realisatrices": "من إخراج نساء"
+      },
+      "resultats": "عدد الأفلام: {{nombre}}",
+      "aucun": "لم يُعثر على أي فيلم. جرّب عنوانًا آخر أو اسم مخرج.",
+      "approche": "لا يوجد فيلم مطابق. هذه أقرب الأفلام.",
+      "plus": "عرض المزيد",
+      "affiche": "ملصق فيلم {{titre}}",
+      "photo": "صورة متعلقة بفيلم {{titre}}",
+      "portrait": "{{nom}}، الإخراج (لا توجد صورة حرة للفيلم)",
+      "auteurInconnu": "مؤلف مجهول",
+      "minutes": "{{nombre}} دقيقة",
+      "article": "اقرأ مقال ويكيبيديا (بالفرنسية)",
+      "champs": {
+        "annee": "السنة",
+        "realisation": "الإخراج",
+        "genre": "النوع",
+        "duree": "المدة",
+        "pays": "البلدان",
+        "prix": "الجوائز"
+      },
+      "types": {
+        "documentaire": "وثائقي",
+        "animation": "رسوم متحركة"
+      },
+      "note": "أفلام من إنتاج الجزائر أو بمشاركتها. القائمة غير كاملة: هل ينقص فيلم؟ أخبرنا في التعليقات.",
+      "credits": "حقوق الصور",
+      "genres": {
+        "guerre": "حرب",
+        "historique": "تاريخي",
+        "biographique": "سيرة ذاتية",
+        "action": "حركة",
+        "aventure": "مغامرات",
+        "musical": "موسيقي",
+        "western": "ويسترن",
+        "romance": "رومانسي",
+        "drame": "دراما",
+        "comedie-dramatique": "كوميديا درامية",
+        "policier-et-thriller": "بوليسي وإثارة",
+        "fantastique-et-horreur": "خيال ورعب",
+        "comedie": "كوميديا"
+      }
+    }
   },
   "pageApi": {
     "integrations": {
