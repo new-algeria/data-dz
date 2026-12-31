@@ -1482,7 +1482,7 @@
       },
       "domaines": {
         "titre": "Domains to discover",
-        "texte": "Likely organisations and companies, based on email. Click to filter the list.",
+        "texte": "Email domains to sort. The crossed-out envelope ignores one in a click.",
         "aClasser": "{{nombre}} to sort",
         "classer": "Sort this domain",
         "classerDomaine": "Sort {{domaine}}",
@@ -1501,7 +1501,10 @@
         "nom": "Name (optional)",
         "ajouterEcole": "Add as a school",
         "automatique": "Back to automatic",
-        "enregistre": "Domain sorted"
+        "enregistre": "Domain sorted",
+        "ignorer": "Ignore this domain",
+        "ignorerDomaine": "Ignore {{domaine}}",
+        "ignore": "{{domaine}} ignored"
       },
       "fiche": {
         "ouvrir": "View {{nom}}'s details",
@@ -1553,6 +1556,13 @@
           "erreur": "The change could not be saved."
         },
         "domaine": "Domain"
+      },
+      "organismes": {
+        "titre": "Companies and organisations",
+        "texte": "Likely employers, based on email. Click to filter the list.",
+        "modifier": "Edit the name or logo",
+        "modifierNom": "Edit {{nom}}",
+        "aideLogo": "PNG, JPEG or WebP, 512 KB max. Only used to recognise it here, never on a public page."
       }
     },
     "premiere": "First page",
@@ -3552,8 +3562,15 @@
     },
     "autres": {
       "titre": "Schools typed by members",
-      "texte": "Schools typed by hand (“Other institution”) in the “Are you or were you a student?” window. Click to prepare adding one to the list; the members concerned are not linked automatically.",
-      "ajouter": "Add to the list"
+      "texte": "Schools typed by hand (“Other institution”) in the “Are you or were you a student?” window. Click to link a school to the list, along with its members.",
+      "rattacher": "Link to a school in the list",
+      "chercher": "Acronym, name or city…",
+      "introuvable": "No school found.",
+      "creer": "Create this school",
+      "aide_one": "Pick the matching school: {{count}} member will be linked to it.",
+      "aide_other": "Pick the matching school: {{count}} members will be linked to it.",
+      "rattaches_one": "{{count}} member linked",
+      "rattaches_other": "{{count}} members linked"
     },
     "accueil": {
       "ordre": "Order on the home page",

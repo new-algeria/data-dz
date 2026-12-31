@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { ImageUp, Loader2, PenLine, Pencil, Plus, Trash2, UsersRound, X } from "lucide-react";
+import { ImageUp, Link2, Loader2, PenLine, Pencil, Plus, Trash2, UsersRound, X } from "lucide-react";
 import { MiseEnPage } from "@/components/MiseEnPage";
 import { EtatErreur } from "@/components/EtatErreur";
 import { MessageAuth } from "@/components/auth/MessageAuth";
@@ -28,12 +28,15 @@ import {
 import { lireDomaines } from "@/lib/comptes";
 import { PARAMETRE_DOMAINE } from "@/lib/domaines-email";
 import { chargerMembresParEcole } from "@/lib/admin-membres";
-import { chargerEcolesAutres } from "@/lib/ecole-membre";
+import { DialogueRattachement } from "@/components/admin/DialogueRattachement";
+import { chargerEcolesAutres, rattacherEcoleAutre, type EcoleAutre } from "@/lib/ecole-membre";
 import { changerLogoEtablissement, enregistrerEtablissement, supprimerEtablissement, tableAbsente, type Etablissement } from "@/lib/reutilisations";
 import { routes } from "@/lib/routes";
 
 interface Brouillon {
   id?: string;
+  /** École tapée par des membres à rattacher une fois l'établissement créé. */
+  depuis?: string;
   nom: string;
   sigle: string;
   ville: string;
@@ -96,6 +99,7 @@ const GestionEtablissements = () => {
     suite.delete(PARAMETRE_DOMAINE);
     setParametres(suite, { replace: true });
   }, [parametres, setParametres]);
+  const [aRattacher, setARattacher] = useState<EcoleAutre | null>(null);
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const champLogo = useRef<HTMLInputElement>(null);
@@ -127,6 +131,13 @@ const GestionEtablissements = () => {
     // Un domaine ajouté ou retiré change aussi l'école des membres (/admin/users).
     void client.invalidateQueries({ queryKey: ["admin", "membres"] });
     return client.invalidateQueries({ queryKey: ["etablissements"] });
+  };
+
+  const rattacher = async (nom: string, etablissementId: string) => {
+    const nombre = await rattacherEcoleAutre(nom, etablissementId);
+    // La liste des écoles tapées, l'école des membres et leur nombre changent.
+    await Promise.all([client.invalidateQueries({ queryKey: ["admin", "ecoles-autres"] }), rafraichir()]);
+    toast.success(t("etablissements.autres.rattaches", { count: nombre }));
   };
 
   const enregistrer = async (evenement: FormEvent) => {
@@ -162,6 +173,8 @@ const GestionEtablissements = () => {
       await rafraichir();
       toast.success(t("reutilisations.etablissements.enregistre"));
       setBrouillon(null);
+      // L'école est créée : un rattachement raté se refait depuis la liste, sans la recréer.
+      if (brouillon.depuis) await rattacher(brouillon.depuis, id).catch((e) => toast.error(t(cleErreur(e))));
     } catch (e) {
       setErreur(t(cleErreur(e)));
     } finally {
@@ -265,18 +278,35 @@ const GestionEtablissements = () => {
               <li key={a.nom}>
                 <button
                   type="button"
-                  onClick={() => (setErreur(null), setBrouillon({ ...vide, nom: a.nom }))}
-                  title={t("etablissements.autres.ajouter")}
+                  onClick={() => setARattacher(a)}
+                  title={t("etablissements.autres.rattacher")}
                   className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1 text-sm transition-colors hover:border-emerald-300 hover:bg-emerald-50 dark:border-white/10 dark:hover:bg-white/5"
                 >
                   <span dir="auto">{a.nom}</span>
                   <span className="text-xs tabular-nums text-muted-foreground">· {a.membres}</span>
-                  <Plus className="h-3 w-3 text-emerald-700 dark:text-emerald-400" aria-hidden />
+                  <Link2 className="h-3 w-3 text-emerald-700 dark:text-emerald-400" aria-hidden />
                 </button>
               </li>
             ))}
           </ul>
         </section>
+      )}
+
+      {aRattacher && (
+        <DialogueRattachement
+          ecole={aRattacher}
+          etablissements={requete.data ?? []}
+          onFermer={() => setARattacher(null)}
+          onRattacher={async (e) => {
+            await rattacher(aRattacher.nom, e.id);
+            setARattacher(null);
+          }}
+          onCreer={() => {
+            setErreur(null);
+            setBrouillon({ ...vide, nom: aRattacher.nom, depuis: aRattacher.nom });
+            setARattacher(null);
+          }}
+        />
       )}
 
       <Dialog open={Boolean(brouillon)} onOpenChange={(ouvert) => !ouvert && setBrouillon(null)}>

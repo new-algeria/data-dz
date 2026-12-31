@@ -18,6 +18,7 @@ import { chargerDetailMembre, etatActivite, type MembreEtendu } from "@/lib/admi
 import { LIMITE_JOUR } from "@/lib/analytics";
 import { NOMS_FOURNISSEURS } from "@/lib/auth";
 import { fournisseurAffiche } from "@/lib/comptes";
+import { identiteDomaine, type DomaineEmail } from "@/lib/domaines-email";
 import { formaterNombre, localeNombres } from "@/lib/fichiers";
 import type { Etablissement } from "@/lib/reutilisations";
 import { routes } from "@/lib/routes";
@@ -46,11 +47,14 @@ export const FicheMembreAdmin = ({
   membre,
   onFermer,
   etablissements,
+  organisme,
   actions,
 }: {
   membre: MembreEtendu | null;
   onFermer: () => void;
   etablissements: Etablissement[];
+  /** Organisme reconnu d'après l'email, pour son logo. */
+  organisme?: DomaineEmail;
   actions?: ReactNode;
 }) => {
   const { t } = useTranslation();
@@ -128,7 +132,12 @@ export const FicheMembreAdmin = ({
                       </Ligne>
                       {membre.domaine && (membre.domaine_genre === "organisme" || membre.domaine_genre === "academique") && (
                         <Ligne libelle={t("admin.membres.fiche.domaine")}>
-                          {membre.domaine_nom && <span className="block" dir="auto">{membre.domaine_nom}</span>}
+                          {membre.domaine_nom && (
+                            <span className="flex items-center justify-end gap-2">
+                              {organisme?.logo_url && <LogoEtablissement etablissement={identiteDomaine(organisme)} taille="xs" />}
+                              <span dir="auto">{membre.domaine_nom}</span>
+                            </span>
+                          )}
                           <span className={membre.domaine_nom ? "text-xs text-muted-foreground" : undefined} dir="ltr">
                             {membre.domaine}
                           </span>
