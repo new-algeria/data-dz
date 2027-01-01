@@ -3086,18 +3086,18 @@
       "djazai": "اسأل DjazAI"
     },
     "catalogue": {
-      "bandeauRecherche_zero": "لا توجد موارد عالمية تطابق «{{recherche}}»",
-      "bandeauRecherche_one": "مورد عالمي واحد للذكاء الاصطناعي يطابق «{{recherche}}»",
-      "bandeauRecherche_two": "موردان عالميان للذكاء الاصطناعي يطابقان «{{recherche}}»",
-      "bandeauRecherche_few": "{{count}} موارد عالمية للذكاء الاصطناعي تطابق «{{recherche}}»",
-      "bandeauRecherche_many": "{{count}} موردًا عالميًا للذكاء الاصطناعي يطابق «{{recherche}}»",
-      "bandeauRecherche_other": "{{count}} مورد عالمي للذكاء الاصطناعي يطابق «{{recherche}}»",
-      "bandeauCategorie_zero": "لا توجد موارد عالمية في هذا المحور",
-      "bandeauCategorie_one": "مورد عالمي واحد للذكاء الاصطناعي في هذا المحور",
-      "bandeauCategorie_two": "موردان عالميان للذكاء الاصطناعي في هذا المحور",
-      "bandeauCategorie_few": "{{count}} موارد عالمية للذكاء الاصطناعي في هذا المحور",
-      "bandeauCategorie_many": "{{count}} موردًا عالميًا للذكاء الاصطناعي في هذا المحور",
-      "bandeauCategorie_other": "{{count}} مورد عالمي للذكاء الاصطناعي في هذا المحور",
+      "bandeauRecherche_zero": "لا توجد موارد تطابق «{{recherche}}»",
+      "bandeauRecherche_one": "مورد واحد للذكاء الاصطناعي يطابق «{{recherche}}»",
+      "bandeauRecherche_two": "موردان للذكاء الاصطناعي يطابقان «{{recherche}}»",
+      "bandeauRecherche_few": "{{count}} موارد للذكاء الاصطناعي تطابق «{{recherche}}»",
+      "bandeauRecherche_many": "{{count}} موردًا للذكاء الاصطناعي يطابق «{{recherche}}»",
+      "bandeauRecherche_other": "{{count}} مورد للذكاء الاصطناعي يطابق «{{recherche}}»",
+      "bandeauCategorie_zero": "لا توجد موارد في هذا المحور",
+      "bandeauCategorie_one": "مورد واحد للذكاء الاصطناعي في هذا المحور",
+      "bandeauCategorie_two": "موردان للذكاء الاصطناعي في هذا المحور",
+      "bandeauCategorie_few": "{{count}} موارد للذكاء الاصطناعي في هذا المحور",
+      "bandeauCategorie_many": "{{count}} موردًا للذكاء الاصطناعي في هذا المحور",
+      "bandeauCategorie_other": "{{count}} مورد للذكاء الاصطناعي في هذا المحور",
       "voir": "عرض في بيانات للذكاء الاصطناعي"
     },
     "ressources": {
@@ -3157,6 +3157,26 @@
       "openstreetmap": {
         "description": "خريطة OpenStreetMap الكاملة للجزائر (طرق ومبانٍ وأماكن) في ملف واحد.",
         "idee": "حساب المسارات أو أوقات الوصول"
+      },
+      "cafe-darija": {
+        "description": "الدارجة والفرنسية والإنجليزية ممزوجة، لأكثر من 100 متحدث. ساعتان و35 دقيقة مكتوبة يدويًا والباقي بالذكاء الاصطناعي.",
+        "idee": "ذكاء اصطناعي يكتب الدارجة الممزوجة بالفرنسية",
+        "chiffre": "ساعة من المحادثات بالدارجة"
+      },
+      "commentaires-darija": {
+        "description": "تعليقات يوتيوب باللهجة الجزائرية مصنفة في خمسة مستويات، من سلبي جدًا إلى إيجابي جدًا.",
+        "idee": "قياس المزاج في التعليقات بالدارجة",
+        "chiffre": "تعليق مصنف"
+      },
+      "tatoeba-kabyle": {
+        "description": "جمل قصيرة بالقبائلية كتبها متطوعون، وغالبًا ما ترتبط بترجمتها.",
+        "idee": "مترجم قبائلي ↔ فرنسي",
+        "chiffre": "جملة بالقبائلية"
+      },
+      "feux-forets-algerie": {
+        "description": "بيانات الطقس ومؤشرات الخطر، مع حريق أو بدونه، في تسع مناطق من شمال الجزائر.",
+        "idee": "توقّع الأيام المعرضة لخطر الحرائق",
+        "chiffre": "سجل، مع حريق أو بدونه"
       }
     },
     "licences": {
@@ -3168,7 +3188,10 @@
       "cc-by-annotations": "CC BY 4.0 (الشروح)",
       "conditions-fao": "شروط منظمة الفاو"
     },
-    "metaTitre": "بيانات للذكاء الاصطناعي: مجموعات جزائرية وعالمية | data-dz"
+    "metaTitre": "بيانات للذكاء الاصطناعي: مجموعات جزائرية وعالمية | data-dz",
+    "badgeAlgerie": "بيانات جزائرية",
+    "ressourcesAlgeriennes": "بيانات أخرى عن الجزائر يستضيفها أصحابها",
+    "auteurs": "يُرجى ذكر: {{noms}}"
   },
   "balade": {
     "menu": "الجولة",

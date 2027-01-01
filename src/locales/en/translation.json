@@ -2891,10 +2891,10 @@
       "djazai": "Ask DjazAI"
     },
     "catalogue": {
-      "bandeauRecherche_one": "{{count}} global resource for AI matches “{{recherche}}”",
-      "bandeauRecherche_other": "{{count}} global resources for AI match “{{recherche}}”",
-      "bandeauCategorie_one": "{{count}} global resource for AI in this theme",
-      "bandeauCategorie_other": "{{count}} global resources for AI in this theme",
+      "bandeauRecherche_one": "{{count}} resource for AI matches “{{recherche}}”",
+      "bandeauRecherche_other": "{{count}} resources for AI match “{{recherche}}”",
+      "bandeauCategorie_one": "{{count}} resource for AI in this theme",
+      "bandeauCategorie_other": "{{count}} resources for AI in this theme",
       "voir": "See in Data for AI"
     },
     "ressources": {
@@ -2954,6 +2954,26 @@
       "openstreetmap": {
         "description": "The whole OpenStreetMap map of Algeria (roads, buildings, places) in one file.",
         "idee": "Compute routes or travel times"
+      },
+      "cafe-darija": {
+        "description": "Darija, French and English mixed together, by more than 100 speakers. 2 h 35 transcribed by hand, the rest by an AI.",
+        "idee": "An AI that transcribes Darija mixed with French",
+        "chiffre": "hours of conversations in Darija"
+      },
+      "commentaires-darija": {
+        "description": "YouTube comments in Algerian dialect, sorted into five levels, from very negative to very positive.",
+        "idee": "Measure the mood of comments in Darija",
+        "chiffre": "labelled comments"
+      },
+      "tatoeba-kabyle": {
+        "description": "Short sentences in Kabyle written by volunteers, often linked to their translation.",
+        "idee": "A Kabyle ↔ French translator",
+        "chiffre": "sentences in Kabyle"
+      },
+      "feux-forets-algerie": {
+        "description": "Weather and fire-risk indices, with or without a fire, in nine regions of northern Algeria.",
+        "idee": "Predict the days at risk of wildfire",
+        "chiffre": "records, with or without fire"
       }
     },
     "licences": {
@@ -2965,7 +2985,10 @@
       "cc-by-annotations": "CC BY 4.0 (annotations)",
       "conditions-fao": "FAO terms"
     },
-    "metaTitre": "Data for AI: Algerian and global datasets | data-dz"
+    "metaTitre": "Data for AI: Algerian and global datasets | data-dz",
+    "badgeAlgerie": "Algerian data",
+    "ressourcesAlgeriennes": "More data about Algeria, hosted by their authors",
+    "auteurs": "Please cite: {{noms}}"
   },
   "balade": {
     "menu": "The walk",

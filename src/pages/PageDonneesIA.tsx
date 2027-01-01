@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -20,7 +20,7 @@ const DONNEES_PAR_DOMAINE = 3;
 
 /**
  * Page « Données pour l'IA » (/ai-datasets) : par domaine (santé en premier), les données algériennes du catalogue
- * puis une sélection de ressources mondiales reconnues, hébergées par leurs auteurs (`src/lib/ressources-ia.ts`).
+ * puis des jeux reconnus hébergés par leurs auteurs, sur l'Algérie d'abord, mondiaux ensuite (`src/lib/ressources-ia.ts`).
  */
 const PageDonneesIA = () => {
   const { t } = useTranslation();
@@ -187,20 +187,25 @@ const PageDonneesIA = () => {
               </>
             )}
 
-            {domaine.ressources.length > 0 && (
-              <>
-                <h3 className="mb-3 mt-6 text-sm font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
-                  🌍 {t("ressourcesIA.ressourcesMondiales")}
+            {/* Jeux hébergés par leurs auteurs : ceux sur l'Algérie d'abord, puis les ressources mondiales */}
+            {[
+              { cle: "ressourcesAlgeriennes", liste: domaine.ressources.filter((ressource) => ressource.algerienne) },
+              { cle: "ressourcesMondiales", liste: domaine.ressources.filter((ressource) => !ressource.algerienne) },
+            ].map(({ cle, liste }) => liste.length > 0 && (
+              <Fragment key={cle}>
+                <h3 className="mb-3 mt-6 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">
+                  {cle === "ressourcesAlgeriennes" ? <DrapeauAlgerie className="h-3.5 w-auto shrink-0 rounded-sm" /> : <span aria-hidden>🌍</span>}
+                  {t(`ressourcesIA.${cle}`)}
                 </h3>
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {domaine.ressources.map((ressource, indice) => (
+                  {liste.map((ressource, indice) => (
                     <Apparition key={ressource.id} indice={indice}>
                       <CarteRessourceIA ressource={ressource} />
                     </Apparition>
                   ))}
                 </div>
-              </>
-            )}
+              </Fragment>
+            ))}
 
             {domaine.code === "sante" && (
               <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">

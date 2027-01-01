@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Check, ExternalLink, Globe2, GraduationCap } from "lucide-react";
+import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ConnexionTelechargement } from "@/components/fiche/ConnexionTelechargement";
@@ -14,8 +15,8 @@ interface CarteRessourceIAProps {
 }
 
 /**
- * Carte d'une ressource mondiale pour l'IA, au gabarit des cartes du catalogue mais avec sa propre identité
- * (cadre indigo en pointillés, badge « Ressource mondiale », « Hébergé par… »). Rien n'est hébergé par data-dz :
+ * Carte d'une ressource pour l'IA hébergée ailleurs (mondiale, ou sur l'Algérie : `algerienne`), au gabarit des cartes du catalogue mais avec sa propre identité
+ * (cadre indigo en pointillés, badge « Ressource mondiale » ou « Donnée algérienne », « Hébergé par… »). Rien n'est hébergé par data-dz :
  * la carte ouvre la source officielle dans un nouvel onglet, après connexion (comme les téléchargements).
  */
 export function CarteRessourceIA({ ressource }: CarteRessourceIAProps) {
@@ -49,9 +50,9 @@ export function CarteRessourceIA({ ressource }: CarteRessourceIAProps) {
           />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/45 to-transparent" aria-hidden />
           <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white shadow-sm">
-              <Globe2 className="h-3.5 w-3.5" aria-hidden />
-              {t("ressourcesIA.badge")}
+            <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-indigo-600 px-2.5 py-0.5 text-xs font-semibold text-white shadow-sm">
+              {ressource.algerienne ? <DrapeauAlgerie className="h-3 w-auto rounded-[2px]" /> : <Globe2 className="h-3.5 w-3.5" aria-hidden />}
+              {t(ressource.algerienne ? "ressourcesIA.badgeAlgerie" : "ressourcesIA.badge")}
             </span>
             {domaine && (
               <span className="truncate rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-semibold text-gray-900 shadow-sm dark:bg-gray-900/85 dark:text-white">
@@ -80,7 +81,7 @@ export function CarteRessourceIA({ ressource }: CarteRessourceIAProps) {
                 {ressource.nom}
               </button>
             </h3>
-            <p className="line-clamp-2 text-sm text-gray-600 dark:text-gray-400">{t(`${cle}.description`)}</p>
+            <p className="line-clamp-3 text-sm text-gray-600 dark:text-gray-400">{t(`${cle}.description`)}</p>
           </div>
 
           {ressource.chiffre && (
@@ -116,6 +117,7 @@ export function CarteRessourceIA({ ressource }: CarteRessourceIAProps) {
               </span>
               <span>{t(`ressourcesIA.acces.${ressource.acces}`)}</span>
             </p>
+            {ressource.auteurs && <p className="truncate" title={ressource.auteurs}>{t("ressourcesIA.auteurs", { noms: ressource.auteurs })}</p>}
             <p className="truncate">{t("ressourcesIA.hebergePar", { nom: ressource.hebergeur })}</p>
           </div>
 

@@ -32,6 +32,12 @@ describe("liste des ressources", () => {
     }
   });
 
+  it("un jeu algérien sous licence CC BY cite toujours ses auteurs", () => {
+    const algeriennes = RESSOURCES_IA.filter((ressource) => ressource.algerienne);
+    expect(algeriennes.length).toBeGreaterThan(0);
+    for (const ressource of algeriennes) expect(ressource.auteurs, ressource.id).toBeTruthy();
+  });
+
   it("chaque ressource et chaque domaine ont leurs textes en fr, en et ar", () => {
     for (const traduction of [fr, en, ar]) {
       const textes = traduction.ressourcesIA as {
@@ -73,6 +79,14 @@ describe("ressourcesCorrespondantes", () => {
     expect(ids("abcdefgh")).toEqual([]);
   });
 
+  it("darija et kabyle : les jeux algériens répondent", () => {
+    const ids = (terme: string) => ressourcesCorrespondantes(RESSOURCES_IA, { terme, categorie: null }).map((ressource) => ressource.id);
+    expect(ids("darija")).toEqual(["cafe-darija", "commentaires-darija"]);
+    expect(ids("الدارجة")).toEqual(["cafe-darija", "commentaires-darija"]);
+    expect(ids("kabyle")).toEqual(["tatoeba-kabyle", "common-voice"]);
+    expect(ids("incendies")).toEqual(["feux-forets-algerie"]);
+  });
+
   it("utilise aussi les textes traduits fournis", () => {
     const ids = ressourcesCorrespondantes(RESSOURCES_IA, { terme: "زلزال", categorie: null }, (ressource) =>
       ressource.id === "opus" ? ["زلزال"] : []
@@ -93,5 +107,10 @@ describe("par domaine", () => {
     const catalogue = [donnee("a", "sante", 1, 50), donnee("b", "sante", 9), donnee("c", "transport", 99), donnee("d", "sante", 1, 80), donnee("e", null, 5)];
     expect(donneesDuDomaine("sante", catalogue, 2).map((element) => element.slug)).toEqual(["b", "d"]);
     expect(donneesDuDomaine("satellite", catalogue)).toEqual([]);
+  });
+
+  it("donneesDuDomaine : le corpus darija est montré dans « Langues », sa catégorie non", () => {
+    const catalogue = [donnee("darija-algerienne", "culture-tourisme", 1), donnee("patrimoine", "culture-tourisme", 9)];
+    expect(donneesDuDomaine("langues", catalogue).map((element) => element.slug)).toEqual(["darija-algerienne"]);
   });
 });

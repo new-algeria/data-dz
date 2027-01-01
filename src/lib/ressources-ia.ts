@@ -1,15 +1,18 @@
 /**
- * Ressources mondiales pour l'IA : jeux de données reconnus, hébergés par leurs auteurs, que data-dz présente
+ * Ressources pour l'IA : jeux de données reconnus, hébergés par leurs auteurs (mondiaux, ou sur l'Algérie), que data-dz présente
  * (page /ai-datasets et fin du catalogue) sans jamais les héberger. Les textes visibles (description, idée de projet,
  * unité du chiffre) sont dans i18n : `ressourcesIA.ressources.<id>.*`. Pour ajouter une ressource : une entrée ici,
  * ses textes en fr / en / ar, et son image libre de droits dans `public/ressources-ia/<id>.webp` (crédit ci-dessous).
  */
 import type { ResumeDonnee } from "./types";
 
-/** Domaines de la page, dans l'ordre d'affichage (santé en premier). */
+/**
+ * Domaines de la page, dans l'ordre d'affichage (santé en premier). `donnees` : données du catalogue à montrer en plus de
+ * celles des `categories` (une donnée de langue n'a pas de catégorie à elle).
+ */
 export const DOMAINES_IA = [
   { code: "sante", icone: "🩺", categories: ["sante"] },
-  { code: "langues", icone: "🗣️", categories: [] },
+  { code: "langues", icone: "🗣️", categories: [], donnees: ["darija-algerienne"] },
   { code: "climat", icone: "🌦️", categories: ["environnement"] },
   { code: "satellite", icone: "🛰️", categories: [] },
   { code: "economie", icone: "📈", categories: ["economie", "emploi"] },
@@ -33,6 +36,8 @@ export interface CreditImage {
 export interface RessourceIA {
   id: string;
   nom: string;
+  /** Jeu sur l'Algérie (badge « Donnée algérienne », bloc à part sur la page), sinon ressource mondiale. */
+  algerienne?: boolean;
   domaine: DomaineIA;
   /** Catégorie du catalogue où la ressource apparaît (filtre « catégorie »), null : seulement pour une recherche. */
   categorie: string | null;
@@ -43,6 +48,8 @@ export interface RessourceIA {
   licenceRestreinte?: boolean;
   acces: AccesIA;
   hebergeur: string;
+  /** À citer (obligatoire avec une licence CC BY), affiché sur la carte. */
+  auteurs?: string;
   url: string;
   /** Chiffre de la carte : valeur affichée telle quelle, unité dans i18n (`…chiffre`). */
   chiffre?: string;
@@ -89,6 +96,24 @@ export const RESSOURCES_IA: RessourceIA[] = [
     motsCles: ["médical", "santé", "health", "diabete", "diabète", "cardiaque", "heart disease", "cancer", "tabulaire", "machine learning", "سكري"],
   },
   {
+    id: "cafe-darija", nom: "CAFE", algerienne: true, domaine: "langues", categorie: "culture-tourisme", types: ["audio", "texte"],
+    licence: "CC BY 4.0", acces: "libre", hebergeur: "Zenodo", auteurs: "Lachemat et al. (University of Bouira)", url: "https://zenodo.org/records/16964503", chiffre: "37",
+    credit: { auteur: "Yves Jalabert", licence: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Terrasse_casbah_alger.jpg" },
+    motsCles: ["voix", "audio", "parole", "speech", "darija", "derja", "dialecte", "dialect", "algérien", "algerian", "code-switching", "conversation", "transcription", "whisper", "reconnaissance vocale", "الدارجة", "صوت"],
+  },
+  {
+    id: "commentaires-darija", nom: "Algerian Dialect", algerienne: true, domaine: "langues", categorie: "culture-tourisme", types: ["texte"],
+    licence: "CC BY 4.0", acces: "libre", hebergeur: "Mendeley Data", auteurs: "Benmounah & Boulesnane", url: "https://data.mendeley.com/datasets/zzwg3nnhsz", chiffre: "45 000",
+    credit: { auteur: "Chettouh Nabil", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:La_Grande_Poste_d'Alger.jpg" },
+    motsCles: ["darija", "derja", "dialecte", "dialect", "algérien", "algerian", "sentiment", "opinion", "youtube", "commentaires", "comments", "nlp", "الدارجة", "مشاعر"],
+  },
+  {
+    id: "tatoeba-kabyle", nom: "Tatoeba", algerienne: true, domaine: "langues", categorie: "culture-tourisme", types: ["texte"],
+    licence: "CC BY 2.0", acces: "libre", hebergeur: "Tatoeba", auteurs: "Tatoeba contributors", url: "https://tatoeba.org/en/downloads", chiffre: "790 000+",
+    credit: { auteur: "Yelles", licence: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Beni_Yenni.jpg" },
+    motsCles: ["kabyle", "taqbaylit", "tamazight", "amazigh", "berbère", "phrases", "sentences", "traduction", "translation", "ترجمة", "أمازيغية", "قبائلية"],
+  },
+  {
     id: "common-voice", nom: "Mozilla Common Voice", domaine: "langues", categorie: "culture-tourisme", types: ["audio", "texte"],
     licence: "CC0", acces: "libre", hebergeur: "Mozilla", url: "https://commonvoice.mozilla.org/", chiffre: "100+",
     credit: { auteur: "Will Fisher", licence: "CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Neumann_U87_Condenser_Microphone_-_Studio_A,_In_Your_Ear_Studios.jpg" },
@@ -99,6 +124,12 @@ export const RESSOURCES_IA: RessourceIA[] = [
     licence: "selon-corpus", licenceRestreinte: true, acces: "libre", hebergeur: "University of Helsinki", url: "https://opus.nlpl.eu/",
     credit: { auteur: "Vermondo", licence: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Tizi_Ouzou_Tasdawit.jpg" },
     motsCles: ["traduction", "translation", "parallele", "parallèle", "corpus", "arabe", "français", "ترجمة"],
+  },
+  {
+    id: "feux-forets-algerie", nom: "Extended Algerian Forest Fires", algerienne: true, domaine: "climat", categorie: "environnement", types: ["tableaux"],
+    licence: "CC BY 4.0", acces: "libre", hebergeur: "Mendeley Data", auteurs: "Faroudja Abid", url: "https://data.mendeley.com/datasets/8rkd9cdgs5", chiffre: "1 215",
+    credit: { auteur: "CastielSagan", licence: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Atlas_Cedar_Forest_in_Mount_Chelia.jpg" },
+    motsCles: ["feux", "incendies", "forêt", "fire", "wildfire", "forest", "météo", "weather", "classification", "prévision", "حرائق", "غابات"],
   },
   {
     id: "eurosat", nom: "EuroSAT", domaine: "satellite", categorie: "environnement", types: ["images"],
@@ -161,12 +192,14 @@ export const ressourcesDuDomaine = (domaine: DomaineIA, ressources: RessourceIA[
   ressources.filter((ressource) => ressource.domaine === domaine);
 
 /**
- * Données algériennes du catalogue pour un domaine (ses catégories), les plus téléchargées puis les plus vues d'abord.
+ * Données algériennes du catalogue pour un domaine (ses catégories et ses données choisies), les plus téléchargées puis les plus vues d'abord.
  */
 export function donneesDuDomaine(domaine: DomaineIA, catalogue: ResumeDonnee[], limite = 3): ResumeDonnee[] {
-  const categories: readonly string[] = DOMAINES_IA.find((element) => element.code === domaine)?.categories ?? [];
+  const trouve = DOMAINES_IA.find((element) => element.code === domaine);
+  const categories: readonly string[] = trouve?.categories ?? [];
+  const choisies: readonly string[] = trouve && "donnees" in trouve ? trouve.donnees : [];
   return catalogue
-    .filter((donnee) => donnee.categorie_slug !== null && categories.includes(donnee.categorie_slug))
+    .filter((donnee) => choisies.includes(donnee.slug) || (donnee.categorie_slug !== null && categories.includes(donnee.categorie_slug)))
     .sort((a, b) => (b.nb_telechargements ?? 0) - (a.nb_telechargements ?? 0) || (b.nb_vues ?? 0) - (a.nb_vues ?? 0) || a.slug.localeCompare(b.slug))
     .slice(0, limite);
 }
