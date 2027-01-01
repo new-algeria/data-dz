@@ -1,0 +1,26 @@
+/* Bateaux de « Les ports algériens » : ils vont du large au port, ou l'inverse. */
+@keyframes vue-ports-trajet {
+  0% { transform: translate(var(--depart)); opacity: 0; }
+  12% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { transform: translate(var(--arrivee)); opacity: 0; }
+}
+@keyframes vue-ports-onde {
+  from { transform: scale(0.6); opacity: 0.9; }
+  to { transform: scale(2.1); opacity: 0; }
+}
+.vue-ports-bateau {
+  transform: translate(var(--depart));
+  animation: vue-ports-trajet var(--duree) linear var(--retard) infinite;
+}
+.vue-ports-onde {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vue-ports-onde 2.4s ease-out infinite;
+}
+.vue-ports-arret .vue-ports-bateau,
+.vue-ports-arret .vue-ports-onde { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .vue-ports-bateau { animation: none; transform: translate(var(--repos)); }
+  .vue-ports-onde { animation: none; opacity: 0; }
+}

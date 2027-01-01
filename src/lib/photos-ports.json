@@ -1,0 +1,37 @@
+{
+  "Alger": {
+    "fichier": "Alger-Belcourt-front-de-mer.jpg",
+    "image": "/photos-ports/alger.webp",
+    "auteur": "Ludovic Courtès",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alger-Belcourt-front-de-mer.jpg"
+  },
+  "Annaba": {
+    "fichier": "Nouvelle Gare Maritime de Annaba - 20230827.jpg",
+    "image": "/photos-ports/annaba.webp",
+    "auteur": "عبد الحكيم أمين",
+    "licence": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nouvelle_Gare_Maritime_de_Annaba_-_20230827.jpg"
+  },
+  "Arzew": {
+    "fichier": "Port darzew.jpg"
+  },
+  "Béjaïa": {
+    "fichier": "Port de Béjaia ميناء بجاية (51944674483).jpg"
+  },
+  "Djen Djen": {
+    "fichier": "Cnan nord kherrata.jpg"
+  },
+  "Ghazaouet": {
+    "fichier": "Ghazaouet - 20240425 065403.jpg"
+  },
+  "Mostaganem": {
+    "fichier": "Port de Mostaganem.JPG"
+  },
+  "Oran": {
+    "fichier": "Oran - le port الميناء - وهران - panoramio (1).jpg"
+  },
+  "Skikda": {
+    "fichier": "Summer day in skikda.jpg"
+  }
+}

@@ -2233,6 +2233,71 @@
         "fantastique-et-horreur": "Fantasy and horror",
         "comedie": "Comedy"
       }
+    },
+    "ports": {
+      "portDe": "Port of {{nom}}",
+      "wilaya": "Wilaya of {{nom}}",
+      "millions": "{{nombre}} million tonnes",
+      "tonnes": "{{nombre}} tonnes",
+      "millionsCourt": "{{nombre}} Mt",
+      "tonnesCourt": "{{nombre}} t",
+      "pourcent": "{{nombre}}%",
+      "rythme": {
+        "minutes_one": "One ship a minute on average",
+        "minutes_other": "One ship every {{count}} minutes on average",
+        "heures_one": "One ship an hour on average",
+        "heures_other": "One ship every {{count}} hours on average",
+        "jours_one": "One ship a day on average",
+        "jours_other": "One ship every {{count}} days on average"
+      },
+      "specialites": {
+        "porte_conteneurs": "Mostly container ships",
+        "navires_citernes": "Mostly tankers",
+        "cargos": "Mostly general cargo ships",
+        "vraquiers": "Mostly bulk carriers",
+        "rouliers": "Mostly ro-ro ships",
+        "mixte": "A bit of every kind of ship"
+      },
+      "navires": {
+        "porte_conteneurs": "Container ships",
+        "navires_citernes": "Tankers (oil, gas…)",
+        "cargos": "General cargo ships",
+        "vraquiers": "Bulk carriers (grain, ores…)",
+        "rouliers": "Ro-ro ships (cars, trucks)"
+      },
+      "mesures": {
+        "escales": "Port calls",
+        "dechargees_t": "Cargo unloaded",
+        "chargees_t": "Cargo loaded"
+      },
+      "onglets": {
+        "escales": "Port calls",
+        "dechargees_t": "Unloaded",
+        "chargees_t": "Loaded"
+      },
+      "valeurs": {
+        "escales": "{{valeur}} port calls",
+        "dechargees_t": "{{valeur}} unloaded",
+        "chargees_t": "{{valeur}} loaded"
+      },
+      "titres": {
+        "escales": "{{valeur}} ship calls in {{annee}}",
+        "dechargees_t": "About {{valeur}} unloaded in {{annee}}",
+        "chargees_t": "About {{valeur}} loaded in {{annee}}"
+      },
+      "sousTitre": "{{rythme}}, across the {{nombre}} ports tracked. Tap a port to explore it.",
+      "choixMesure": "What the map shows",
+      "choixAnnee": "Year",
+      "lecture": "Play the years",
+      "pause": "Pause",
+      "carteLibelle": "The Algerian coast and its ports",
+      "mediterranee": "Mediterranean Sea",
+      "echelle": "On the map, one ship stands for about {{nombre}} port calls in the year. Their routes are illustrative.",
+      "depuis": "{{evolution}}% since {{annee}}",
+      "quelsBateaux": "Which ships call here?",
+      "anneeParAnnee": "{{mesure}}, year by year",
+      "tousLesPorts": "The {{nombre}} ports in pictures",
+      "note": "Mt: million tonnes. Tonnes are estimated from each ship’s size and how deep it sits in the water: they are not official figures. A port call is the arrival of a merchant ship; passenger ferries are not counted separately. “Unloaded” and “loaded” include transport between Algerian ports. Free photos from Wikimedia Commons, taken on different dates and sometimes cropped."
     }
   },
   "pageApi": {
