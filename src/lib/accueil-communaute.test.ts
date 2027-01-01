@@ -119,7 +119,7 @@ describe("nombreCompact", () => {
 
 describe("listeEcoles", () => {
   it("relie les sigles comme une phrase", () => {
-    expect(listeEcoles([logo("ENP"), logo("ESI"), logo("USTHB")], "fr")).toBe("ENP, ESI ou USTHB");
+    expect(listeEcoles([logo("ENP"), logo("ESI"), logo("USTHB")], "fr")).toBe("ENP, ESI et USTHB");
     expect(listeEcoles([{ sigle: null, nom: "Université de Béjaïa", logo_url: "https://a/l" }], "fr")).toBe("Université de Béjaïa");
     expect(listeEcoles([], "fr")).toBe("");
   });
