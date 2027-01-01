@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { LogosQuiTournent, CLASSES_CASE } from "@/components/accueil/LogosQuiTournent";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, User } from "lucide-react";
@@ -8,6 +9,8 @@ import { useLangue } from "@/hooks/use-langue";
 import { usePageAffichee } from "@/hooks/use-page-affichee";
 import {
   MAX_VISAGES,
+  NB_CASES,
+  ORGANISMES_ACCUEIL,
   chargerCommunauteAccueil,
   communauteEnJson,
   communautePreparee,
@@ -19,9 +22,6 @@ import { routes } from "@/lib/routes";
 
 const CLASSES_VISAGE =
   "-ms-2.5 first:ms-0 group-hover:-ms-1 group-hover:first:ms-0 transition-[margin] duration-300 relative inline-grid place-items-center size-8 rounded-full overflow-hidden ring-[2.5px] ring-background bg-emerald-100 text-emerald-700/50 dark:bg-emerald-950 dark:text-emerald-400/50";
-// Logos côte à côte, sans chevauchement : ils doivent rester lisibles.
-const CLASSES_LOGO =
-  "inline-grid place-items-center size-10 rounded-xl bg-white p-1 shadow-sm ring-1 ring-border transition-transform duration-300 group-hover:-translate-y-0.5";
 
 // Arrivée en cascade, en CSS : elle joue dès que la page s'affiche, sans attendre React (`reprendreAnimations()`).
 const RETARD_ROND_MS = 80;
@@ -57,16 +57,6 @@ const Visage = ({ src, rang, dejaLa }: { src: string | null; rang: number; dejaL
   );
 };
 
-const Logo = ({ src, nom, attente }: { src: string; nom: string; attente: number }) => {
-  const [visible, setVisible] = useState(true);
-  if (!visible) return null;
-  return (
-    <span title={nom} className={`${CLASSES_LOGO} ${ENTREE_ROND}`} style={retard(attente)}>
-      <img src={src} alt={nom} decoding="async" referrerPolicy="no-referrer" onError={() => setVisible(false)} className="size-full object-contain" />
-    </span>
-  );
-};
-
 const CLASSES_LIGNE =
   "group mt-5 inline-flex max-w-full flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 rounded-2xl px-2 py-1.5 text-sm sm:text-base text-gray-700 dark:text-gray-300 [@media(max-height:820px)]:mt-4";
 
@@ -75,13 +65,14 @@ const LigneEnAttente = () => (
   <div className={CLASSES_LIGNE} aria-hidden="true">
     <span className="flex">{Array.from({ length: MAX_VISAGES }, (_, i) => <Visage key={i} src={null} rang={i} />)}</span>
     <span className="h-4 w-36 rounded-full bg-gray-900/5 dark:bg-white/10" />
-    <span className="flex flex-wrap gap-2">{Array.from({ length: 4 }, (_, i) => <span key={i} className={CLASSES_LOGO} />)}</span>
+    <span className="flex flex-wrap gap-2">{Array.from({ length: NB_CASES }, (_, i) => <span key={i} className={CLASSES_CASE} />)}</span>
   </div>
 );
 
 /**
- * Sous les boutons du hero : « Rejoins 610 membres venus de [logos] » (visiteur, lien vers l'inscription)
- * ou « 610 membres venus de [logos] » (membre connecté). Photos sans nom ; rien sans la migration.
+ * Sous les boutons du hero : « Rejoins 610 membres. Tu viens de [logos] ? » (visiteur, lien vers l'inscription)
+ * ou « 610 membres. Invite ceux de [logos] » (membre connecté). Photos sans nom ; rien sans la migration. Les cases montrent
+ * d'abord les écoles, puis tournent avec `ORGANISMES_ACCUEIL` (`LogosQuiTournent`).
  * Le nombre et les logos sont dans la page préparée pendant la build : la ligne est là dès l'arrivée, seules les
  * photos des membres se posent ensuite, à la place des silhouettes. Tout arrive en cascade : ronds, texte, logos.
  */
@@ -102,7 +93,9 @@ export const LigneCommunaute = () => {
   if (!data) return isPending ? <LigneEnAttente /> : null;
 
   const visages = visagesAffiches(data);
-  const ecoles = listeEcoles(data.ecoles, langue);
+  // Les écoles en premier : ce sont elles qu'on voit à l'arrivée.
+  const logos = [...data.ecoles, ...ORGANISMES_ACCUEIL];
+  const ecoles = listeEcoles(logos, langue);
   const debutTexte = enAttente ? 0 : visages.length * RETARD_ROND_MS;
   const contenu: ReactNode = (
     <>
@@ -114,19 +107,18 @@ export const LigneCommunaute = () => {
       <span className={ENTREE_TEXTE} style={retard(debutTexte)}>
         {session ? null : `${t("accueil.communaute.rejoins")} `}
         <strong className="font-extrabold tabular-nums text-foreground">{nombreCompact(data.nbMembres, langue)}</strong>{" "}
-        {t("accueil.communaute.membres", { count: data.nbMembres })}
+        {t("accueil.communaute.membres", { count: data.nbMembres })}.
       </span>
-      {data.ecoles.length > 0 && (
+      {logos.length > 0 && (
         <span className="inline-flex items-center gap-2 text-muted-foreground">
-          <span className={ENTREE_TEXTE} style={retard(debutTexte + 120)}>{t("accueil.communaute.venusDe")}</span>
-          <span className="flex flex-wrap gap-2" aria-hidden="true">
-            {data.ecoles.map((e, i) => <Logo key={e.logo_url} src={e.logo_url} nom={e.sigle ?? e.nom} attente={debutTexte + 220 + i * RETARD_ROND_MS} />)}
-          </span>
+          <span className={ENTREE_TEXTE} style={retard(debutTexte + 120)}>{t(session ? "accueil.communaute.invite" : "accueil.communaute.tuViensDe")}</span>
+          <LogosQuiTournent key={logos.map((l) => l.logo_url).join(" ")} logos={logos} entree={ENTREE_ROND} retard={(i) => retard(debutTexte + 220 + i * RETARD_ROND_MS)} />
+          {!session && <span className={ENTREE_TEXTE} style={retard(debutTexte + 220 + Math.min(NB_CASES, logos.length) * RETARD_ROND_MS)}>{t("accueil.communaute.fin")}</span>}
         </span>
       )}
     </>
   );
-  const libelle = data.ecoles.length > 0
+  const libelle = logos.length > 0
     ? t(session ? "accueil.communaute.libelleMembreEcoles" : "accueil.communaute.libelleEcoles", { nombre: data.nbMembres, ecoles })
     : t(session ? "accueil.communaute.libelleMembre" : "accueil.communaute.libelle", { nombre: data.nbMembres });
 
@@ -137,8 +129,8 @@ export const LigneCommunaute = () => {
       {contenu}
       <ArrowRight
         aria-hidden="true"
-        style={retard(debutTexte + 220 + data.ecoles.length * RETARD_ROND_MS)}
-        className={`${ENTREE_TEXTE} size-4 text-emerald-700 dark:text-emerald-400 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5`}
+        style={retard(debutTexte + 220 + Math.min(NB_CASES, logos.length) * RETARD_ROND_MS)}
+        className={`${ENTREE_TEXTE} hidden size-4 sm:block text-emerald-700 dark:text-emerald-400 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5`}
       />
     </Link>
   );

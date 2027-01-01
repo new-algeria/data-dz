@@ -111,7 +111,7 @@ const GestionEtablissements = () => {
   const logosDisponibles = (requete.data ?? []).some((e) => "codes_mesrs" in e);
   // Migration 20261224000063 : domaines d'email (école des membres dans /admin/users).
   const domainesDisponibles = (requete.data ?? []).some((e) => "domaines" in e);
-  // Migration 20270104000074 : écoles sur l'accueil (« Rejoins N membres venus de … »).
+  // Migration 20270104000074 : écoles sur l'accueil (« Rejoins N membres. Tu viens de … ? »).
   const accueilDisponible = (requete.data ?? []).some((e) => "masque_accueil" in e);
 
   const choisirLogo = (evenement: ChangeEvent<HTMLInputElement>) => {

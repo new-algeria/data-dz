@@ -1,8 +1,9 @@
+import { existsSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./supabase", () => ({ supabase: {} }));
 
-import { communauteEnJson, communautePreparee, listeEcoles, nettoyerCommunaute, nombreCompact, sansPhotos, visagesAffiches } from "./accueil-communaute";
+import { ORGANISMES_ACCUEIL, communauteEnJson, communautePreparee, debutRotation, listeEcoles, nettoyerCommunaute, nombreCompact, rotationSuivante, sansPhotos, visagesAffiches } from "./accueil-communaute";
 
 const logo = (sigle: string) => ({ sigle, nom: `École ${sigle}`, logo_url: `https://www.data-dz.com/etablissements/${sigle}.webp` });
 
@@ -36,6 +37,42 @@ describe("nettoyerCommunaute", () => {
     expect(nettoyerCommunaute({ nb_membres: 0 })).toBeNull();
     expect(nettoyerCommunaute(null)).toBeNull();
     expect(nettoyerCommunaute("610")).toBeNull();
+  });
+});
+
+describe("organismes de l'accueil", () => {
+  it("chaque logo existe, sans doublon", () => {
+    for (const { logo_url } of ORGANISMES_ACCUEIL) expect(existsSync(`public${logo_url}`), logo_url).toBe(true);
+    expect(new Set(ORGANISMES_ACCUEIL.map((o) => o.nom)).size).toBe(ORGANISMES_ACCUEIL.length);
+  });
+});
+
+describe("rotation des logos", () => {
+  const derouler = (nb: number, pas: number, lisible?: (rang: number) => boolean) => {
+    const etapes = [debutRotation(nb)];
+    for (let i = 0; i < pas; i++) etapes.push(rotationSuivante(etapes[i], nb, lisible));
+    return etapes.map((e) => e.cases);
+  };
+  it("montre d'abord les 4 écoles, puis les organismes prennent les cases l'une après l'autre", () => {
+    expect(derouler(6, 3)).toEqual([[0, 1, 2, 3], [4, 1, 2, 3], [4, 5, 2, 3], [4, 5, 0, 3]]);
+  });
+  it("ne montre jamais deux fois le même logo et les montre tous", () => {
+    for (const nb of [5, 6, 9, 13]) {
+      const etapes = derouler(nb, nb * 4);
+      for (const cases of etapes) expect(new Set(cases).size).toBe(4);
+      expect(new Set(etapes.flat()).size).toBe(nb);
+    }
+  });
+  it("rien de plus à montrer : rien ne bouge", () => {
+    for (const nb of [0, 2, 4]) {
+      const debut = debutRotation(nb);
+      expect(rotationSuivante(debut, nb)).toBe(debut);
+    }
+  });
+  it("saute un logo illisible", () => {
+    expect(derouler(6, 12, (rang) => rang !== 4).flat()).not.toContain(4);
+    const debut = debutRotation(5);
+    expect(rotationSuivante(debut, 5, (rang) => rang !== 4)).toBe(debut);
   });
 });
 
@@ -82,7 +119,7 @@ describe("nombreCompact", () => {
 
 describe("listeEcoles", () => {
   it("relie les sigles comme une phrase", () => {
-    expect(listeEcoles([logo("ENP"), logo("ESI"), logo("USTHB")], "fr")).toBe("ENP, ESI et USTHB");
+    expect(listeEcoles([logo("ENP"), logo("ESI"), logo("USTHB")], "fr")).toBe("ENP, ESI ou USTHB");
     expect(listeEcoles([{ sigle: null, nom: "Université de Béjaïa", logo_url: "https://a/l" }], "fr")).toBe("Université de Béjaïa");
     expect(listeEcoles([], "fr")).toBe("");
   });

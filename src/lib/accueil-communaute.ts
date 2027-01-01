@@ -2,10 +2,11 @@ import { ID_PAGE_PRETE } from "./page-prete";
 import { supabase } from "./supabase";
 
 /**
- * « Rejoins N membres venus de … » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
+ * « Rejoins N membres. Tu viens de … ? » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
  * photos de profil de membres tirées au hasard (sans nom ni lien), nombre de membres, logos de quelques écoles.
  * Sans la migration, rien ne s'affiche.
  */
+/** École, entreprise ou organisme. */
 export interface EcoleAccueil {
   sigle: string | null;
   nom: string;
@@ -22,6 +23,25 @@ export interface CommunauteAccueil {
 /** Au plus 5 photos et 5 écoles. */
 export const MAX_VISAGES = 5;
 export const MAX_ECOLES = 5;
+/**
+ * Entreprises et organismes qui tournent avec les écoles : liste écrite à la main, au choix du responsable. Elle
+ * s'adresse au visiteur (« Tu viens de … ? ») et ne dit jamais que des membres en viennent, ni qu'ils sont partenaires.
+ * Logos dans `public/`, retirés si une entreprise le demande.
+ */
+export const ORGANISMES_ACCUEIL: EcoleAccueil[] = [
+  { sigle: null, nom: "Yassir", logo_url: "/organismes/yassir-lettres.webp" },
+  { sigle: null, nom: "Djezzy", logo_url: "/organismes/djezzy.webp" },
+  { sigle: null, nom: "Ooredoo", logo_url: "/organismes/ooredoo.webp" },
+  { sigle: null, nom: "Algérie Télécom", logo_url: "/organismes/algerie-telecom.webp" },
+  { sigle: null, nom: "Air Algérie", logo_url: "/organismes/air-algerie.webp" },
+  { sigle: null, nom: "Sonatrach", logo_url: "/organismes/sonatrach.webp" },
+  { sigle: "CRAAG", nom: "Centre de recherche en astronomie, astrophysique et géophysique", logo_url: "/organismes/craag.webp" },
+  { sigle: null, nom: "Danone", logo_url: "/organismes/danone.webp" },
+  { sigle: "ASAL", nom: "Agence spatiale algérienne", logo_url: "/sources/asal.webp" },
+  { sigle: null, nom: "ZTE", logo_url: "/organismes/zte.webp" },
+];
+/** Cases de logos : les écoles d'abord, puis tout tourne. */
+export const NB_CASES = 4;
 /** Sous 3 photos, seuls les logos des écoles s'affichent. */
 export const MIN_VISAGES = 3;
 
@@ -67,20 +87,49 @@ export function communautePreparee(): CommunauteAccueil | null {
 /** Même forme que la réponse de la base, relue par `nettoyerCommunaute()`. */
 export const communauteEnJson = ({ nbMembres, ecoles }: CommunauteAccueil) => JSON.stringify({ nb_membres: nbMembres, ecoles });
 
+/** Ce que montrent les cases (positions dans la liste des logos) et le dernier logo entré. */
+export interface Rotation {
+  cases: number[];
+  dernier: number;
+  pas: number;
+}
+
+/** Au départ, une case par logo, dans l'ordre : les écoles. */
+export const debutRotation = (nbLogos: number): Rotation => {
+  const cases = Array.from({ length: Math.min(NB_CASES, nbLogos) }, (_, i) => i);
+  return { cases, dernier: cases.length - 1, pas: 0 };
+};
+
+/**
+ * Un pas : une seule case change, chacune son tour, pour le prochain logo qui n'est pas déjà à l'écran. `lisible`
+ * écarte un logo qui n'a pas pu être chargé. Rien à faire tourner : la même rotation.
+ */
+export function rotationSuivante(rotation: Rotation, nbLogos: number, lisible: (rang: number) => boolean = () => true): Rotation {
+  const { cases, dernier, pas } = rotation;
+  for (let i = 1; i <= nbLogos; i++) {
+    const rang = (dernier + i) % nbLogos;
+    if (cases.includes(rang) || !lisible(rang)) continue;
+    const suivantes = [...cases];
+    suivantes[pas % cases.length] = rang;
+    return { cases: suivantes, dernier: rang, pas: pas + 1 };
+  }
+  return rotation;
+}
+
 /** 610 → « 610 » ; 5 605 → « 5,6 k » (fr), « 5.6K » (en). */
 export function nombreCompact(valeur: number, langue: string): string {
   const options: Intl.NumberFormatOptions = valeur >= 1000 ? { notation: "compact", maximumFractionDigits: 1 } : {};
   return new Intl.NumberFormat(langue, options).format(valeur);
 }
 
-/** Nom court de chaque école (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI et USTHB ». */
+/** Nom court de chaque école ou organisme (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI ou USTHB ». */
 export function listeEcoles(ecoles: EcoleAccueil[], langue: string): string {
   const noms = ecoles.map((e) => e.sigle ?? e.nom);
   if (noms.length === 0) return "";
   try {
     // Intl.ListFormat n'est pas dans la bibliothèque TypeScript du projet (ES2020).
     const ListFormat = (Intl as unknown as { ListFormat: new (l: string, o: object) => { format: (v: string[]) => string } }).ListFormat;
-    return new ListFormat(langue, { type: "conjunction" }).format(noms);
+    return new ListFormat(langue, { type: "disjunction" }).format(noms);
   } catch {
     return noms.join(", ");
   }

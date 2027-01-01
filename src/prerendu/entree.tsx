@@ -80,7 +80,7 @@ export function rendre(chemin: string, langue: Langue): Promise<PageRendue> {
   });
 }
 
-/** « Rejoins N membres venus de … » : nombre et écoles seulement, les photos des membres n'entrent jamais dans une page préparée. */
+/** « Rejoins N membres. Tu viens de … ? » : nombre et écoles seulement, les photos des membres n'entrent jamais dans une page préparée. */
 export async function chargerCommunaute() {
   const communaute = await chargerCommunauteAccueil();
   clientRequetes.setQueryData(["accueil-communaute"], communaute && sansPhotos(communaute));
