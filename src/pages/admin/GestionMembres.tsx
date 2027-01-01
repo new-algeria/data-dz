@@ -733,7 +733,7 @@ const GestionMembres = () => {
               />
             </label>
           )}
-          {blocage?.blocage?.motif && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">« {blocage.blocage.motif} »</p>}
+          {blocage?.blocage?.motif && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground [overflow-wrap:anywhere]">« {blocage.blocage.motif} »</p>}
           <AlertDialogFooter>
             <AlertDialogCancel>{t("propositions.detail.annuler")}</AlertDialogCancel>
             <AlertDialogAction
