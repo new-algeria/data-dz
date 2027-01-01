@@ -3,6 +3,7 @@ import { PastilleEcole } from "@/components/ecole/PastilleEcole";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Globe, ShieldCheck } from "lucide-react";
+import { BadgeEpingle } from "@/components/membres/BadgesMembre";
 import { AvatarOrne } from "@/components/ornement/AvatarOrne";
 import { TitreOrnement } from "@/components/ornement/TitreOrnement";
 import { useEcoleAffichee } from "@/hooks/use-ecole-membre";
@@ -92,6 +93,7 @@ export const EnTeteMembre = ({ membre, surPhoto, onEcole, onBio, actions, childr
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="relative shrink-0">
             <AvatarOrne grand profil={membre} className="h-[84px] w-[84px] text-2xl shadow-lg ring-4 ring-white sm:h-28 sm:w-28 sm:text-3xl dark:ring-gray-800" />
+            <BadgeEpingle membre={membre} />
             {surPhoto}
           </div>
           <PastilleEcole idMembre={membre.id} onOuvrir={onEcole} />

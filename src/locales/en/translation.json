@@ -605,47 +605,49 @@
       "aGagner": "Badge to earn",
       "liste": {
         "premiereDonnee": {
-          "nom": "First dataset",
+          "nom": "The tile",
           "texte": "Proposed a dataset published on data-dz",
           "objectif": "Propose a dataset and get it published"
         },
         "cinqDonnees": {
-          "nom": "Catalogue pillar",
+          "nom": "The palm tree",
           "texte": "5 datasets proposed and published",
           "objectif": "Get 5 datasets published"
         },
         "premierProjet": {
-          "nom": "First project",
+          "nom": "The coding fennec",
           "texte": "Published a project built with the data",
           "objectif": "Show a project built with the data"
         },
         "premierCommentaire": {
-          "nom": "First comment",
+          "nom": "The tea glass",
           "texte": "Joined the discussion",
           "objectif": "Leave a comment on a dataset"
         },
         "dixCommentaires": {
-          "nom": "Community voice",
+          "nom": "The teapot",
           "texte": "10 comments on datasets",
           "objectif": "Reach 10 comments"
         },
         "unAn": {
-          "nom": "One year on data-dz",
+          "nom": "The pottery",
           "texte": "Member for over a year",
           "objectif": "Stay with us for a year"
         },
         "participantDefi": {
-          "nom": "Challenge participant",
+          "nom": "The olive",
           "texte": "Took part in a data-dz challenge",
           "objectif": "Take part in a data-dz challenge"
         },
         "laureatDefi": {
-          "nom": "Challenge winner",
+          "nom": "The olive crown",
           "texte": "Awarded by the jury of a data-dz challenge",
           "objectif": "Get awarded by a challenge jury"
         }
       },
-      "compte": "{{obtenus}} of {{total}}"
+      "compte": "{{obtenus}} of {{total}}",
+      "epingler": "Pin to my photo",
+      "retirer": "Remove from my photo"
     },
     "voirPlus": "Show more",
     "voirMoins": "Show less"
@@ -756,7 +758,7 @@
         {
           "id": "public",
           "titre": "What is public",
-          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nThe zellige border around your photo and its title (“Rosette”…) show the **number** of your approved contributions online: datasets, updates, projects and challenge prizes.\n\nYour school also appears on your public page if you gave it and left “Visible on my public page” on.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home pages of data-dz (“Join N members”) and New Algeria. You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile), for both sites. On the New Algeria home page, your school's logo may appear with your photo, only if you chose that school and left it visible on your public page: never a school inferred from your email address. On the “Join N members” line of data-dz, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
+          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nThe zellige border around your photo and its title (“Rosette”…) show the **number** of your approved contributions online: datasets, updates, projects and challenge prizes. The badge you choose to pin to your photo is public too.\n\nYour school also appears on your public page if you gave it and left “Visible on my public page” on.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home pages of data-dz (“Join N members”) and New Algeria. You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile), for both sites. On the New Algeria home page, your school's logo may appear with your photo, only if you chose that school and left it visible on your public page: never a school inferred from your email address. On the “Join N members” line of data-dz, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
         },
         {
           "id": "providers",
