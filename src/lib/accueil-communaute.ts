@@ -33,6 +33,7 @@ export const ORGANISMES_ACCUEIL: EcoleAccueil[] = [
   { sigle: null, nom: "Djezzy", logo_url: "/organismes/djezzy.webp" },
   { sigle: null, nom: "Ooredoo", logo_url: "/organismes/ooredoo.webp" },
   { sigle: null, nom: "Algérie Télécom", logo_url: "/organismes/algerie-telecom.webp" },
+  { sigle: null, nom: "Air Algérie", logo_url: "/organismes/air-algerie.webp" },
   { sigle: null, nom: "Sonatrach", logo_url: "/organismes/sonatrach.webp" },
   { sigle: "CRAAG", nom: "Centre de recherche en astronomie, astrophysique et géophysique", logo_url: "/organismes/craag.webp" },
   { sigle: null, nom: "Danone", logo_url: "/organismes/danone.webp" },
