@@ -19,6 +19,7 @@ describe("unité des données connues (table par identifiant)", () => {
     ["poste", "bureaux et GAB", "offices and ATMs", "مكاتب وصرافات"],
     ["divisions-administratives", "communes", "municipalities", "بلديات"],
     ["mobilis", "points de vente", "outlets", "نقاط بيع"],
+    ["activite-ports-algerie", "ports suivis", "ports tracked", "موانئ متابَعة"],
     ["barrages-surface-eau", "barrages suivis", "dams tracked", "سدود متابَعة"],
     ["patrimoine-unesco-algerie", "inscriptions à l'UNESCO", "UNESCO inscriptions", "عناصر مسجَّلة لدى اليونسكو"],
     ["alimentation-algerie", "aliments", "foods", "مادة غذائية"],
@@ -32,8 +33,8 @@ describe("unité des données connues (table par identifiant)", () => {
     expect(devinerUnite("أي", "ar", slug)).toBe(ar);
   });
 
-  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation, barrages, solaire, éolien, lumières de la nuit, végétation, Barrage vert, recherche scientifique, population par âge, mer, alimentation, diplômés, emploi, animaux, darija, salaires, bâtiments 3D, Casbah, médicaments, bus d’Alger, transports d’Oran, noms de rues, cinéma, satellites, cimetières et ambassades", () => {
-    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(108);
+  it("couvre les 33 données initiales, les 11 données OpenStreetMap, les datasets sismique, électrique, biodiversité, football, températures, pétrole-gaz, pêche, Banque mondiale, agriculture, commerce extérieur, urbanisation, barrages, solaire, éolien, lumières de la nuit, végétation, Barrage vert, recherche scientifique, population par âge, mer, alimentation, diplômés, emploi, animaux, darija, salaires, bâtiments 3D, Casbah, médicaments, bus d’Alger, transports d’Oran, noms de rues, cinéma, satellites, cimetières, ambassades et ports", () => {
+    expect(Object.keys(UNITES_PAR_SLUG)).toHaveLength(109);
     for (const unites of Object.values(UNITES_PAR_SLUG)) {
       expect(unites.fr && unites.en && unites.ar).toBeTruthy();
     }

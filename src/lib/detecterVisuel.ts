@@ -413,6 +413,7 @@ export function optionsSeries(lignes: Ligne[], dimensions: string[], langue = "f
 
 /** Série affichée à l'ouverture de la fiche, quand la première par ordre alphabétique n'est pas la plus parlante. */
 const SERIES_PAR_DEFAUT: Record<string, string> = {
+  "activite-ports-algerie": "Tous les ports : escales",
   "alimentation-algerie": "Farine et semoule de blé",
   "diplomes-superieur-algerie": "Informatique et numérique",
   "emploi-secteurs-algerie": "Tous les secteurs",
