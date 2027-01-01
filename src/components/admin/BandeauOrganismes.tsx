@@ -11,8 +11,7 @@ import { cn } from "@/lib/utils";
 /**
  * Sous les écoles dans /admin/users : entreprises et organismes reconnus d'après le domaine de l'email, avec leur logo
  * (annuaire de départ, puis ceux que l'équipe nomme). Un clic filtre la liste, le crayon change nom et logo.
- * Un employeur probable, jamais certain : en public, seulement un logo parmi ceux de l'accueil (réglable ici).
- * Rien sans organisme reconnu.
+ * Un employeur probable, jamais certain ; jamais sur une page publique. Rien sans organisme reconnu.
  */
 export const BandeauOrganismes = ({
   domaines,

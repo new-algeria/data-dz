@@ -10,17 +10,12 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePermissions } from "@/hooks/use-roles";
-import { classerDomaine, dossierLogoDomaine, GENRES_CLASSABLES, identiteDomaine, LONGUEUR_MAX_NOM_DOMAINE, reglerAccueilOrganisme, SEUIL_ORGANISME_ACCUEIL, type DomaineEmail, type GenreClasse } from "@/lib/domaines-email";
+import { classerDomaine, dossierLogoDomaine, GENRES_CLASSABLES, identiteDomaine, LONGUEUR_MAX_NOM_DOMAINE, type DomaineEmail, type GenreClasse } from "@/lib/domaines-email";
 import { cleErreur } from "@/lib/erreurs";
 import { envoyerLogo, problemeLogo, supprimerLogo } from "@/lib/etablissements";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-const CHOIX_ACCUEIL = [
-  { cle: "auto", valeur: null },
-  { cle: "toujours", valeur: true },
-  { cle: "jamais", valeur: false },
-] as const;
 const ICONES = { organisme: Building2, academique: GraduationCap, personnel: MailX };
 
 /** Classer un domaine d'email (bandeau « Domaines à découvrir ») : nom, genre, retour au classement automatique, école. */
@@ -30,7 +25,6 @@ export const DialogueDomaine = ({ domaine, onFermer }: { domaine: DomaineEmail |
   const { admin } = usePermissions();
   const [nom, setNom] = useState(domaine?.nom ?? "");
   const [genre, setGenre] = useState<GenreClasse>(domaine?.genre ?? "organisme");
-  const [surAccueil, setSurAccueil] = useState<boolean | null>(domaine?.sur_accueil ?? null);
   const [enCours, setEnCours] = useState(false);
   // Logo : fichier à déposer à l'enregistrement, son aperçu, ou logo actuel retiré.
   const [fichier, setFichier] = useState<File | null>(null);
@@ -56,10 +50,6 @@ export const DialogueDomaine = ({ domaine, onFermer }: { domaine: DomaineEmail |
       } catch (e) {
         await supprimerLogo(envoye).catch(() => undefined);
         throw e;
-      }
-      if (admin && nouveau === "organisme" && "sur_accueil" in domaine && surAccueil !== (domaine.sur_accueil ?? null)) {
-        await reglerAccueilOrganisme(domaine.domaine, surAccueil);
-        await client.invalidateQueries({ queryKey: ["accueil-communaute"] });
       }
       if (ancien && ancien !== logo) await supprimerLogo(ancien).catch(() => undefined);
       await client.invalidateQueries({ queryKey: ["admin", "membres"] });
@@ -151,24 +141,6 @@ export const DialogueDomaine = ({ domaine, onFermer }: { domaine: DomaineEmail |
                 )}
               </div>
               <p className="text-xs text-muted-foreground">{t("admin.membres.organismes.aideLogo")}</p>
-            </div>
-          )}
-          {admin && genre === "organisme" && "sur_accueil" in domaine && (
-            <div className="space-y-1.5">
-              <Label htmlFor="accueil-domaine">{t("admin.membres.organismes.accueil.titre")}</Label>
-              <select
-                id="accueil-domaine"
-                value={String(surAccueil)}
-                onChange={(e) => setSurAccueil(CHOIX_ACCUEIL.find((c) => String(c.valeur) === e.target.value)?.valeur ?? null)}
-                className="h-10 w-full rounded-md border border-input bg-background px-3 text-base text-foreground sm:text-sm"
-              >
-                {CHOIX_ACCUEIL.map(({ cle, valeur }) => (
-                  <option key={cle} value={String(valeur)}>
-                    {t(`admin.membres.organismes.accueil.${cle}`, { nombre: SEUIL_ORGANISME_ACCUEIL })}
-                  </option>
-                ))}
-              </select>
-              <p className="text-xs text-muted-foreground">{t("admin.membres.organismes.accueil.aide")}</p>
             </div>
           )}
           {admin && genre === "academique" && (

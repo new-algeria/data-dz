@@ -3,8 +3,7 @@ import { fonctionAbsente } from "./contributions";
 import type { GenreDomaine } from "./comptes";
 
 // /admin/users : domaines d'email des membres qui ne sont ni une école connue ni une messagerie personnelle
-// (migration 20270122000092). Réservé aux admins et à membres.gerer (la base vérifie) ; sur une page publique, seulement le logo
-// d'un organisme parmi ceux de l'accueil, jamais à côté d'un membre.
+// (migration 20270122000092). Réservé aux admins et à membres.gerer (la base vérifie) ; jamais sur une page publique.
 
 /** Genres que l'équipe peut donner à un domaine ; « etablissement » vient seulement de /admin/schools. */
 export type GenreClasse = Exclude<GenreDomaine, "etablissement">;
@@ -30,12 +29,7 @@ export interface DomaineEmail {
   nouveaux_30j: number;
   /** Logo de l'organisme (migration 20270124000094) ; absent sans elle. */
   logo_url?: string | null;
-  /** Sur l'accueil : null = automatique, true = toujours, false = jamais (migration 20270201000102) ; absent sans elle. */
-  sur_accueil?: boolean | null;
 }
-
-/** Membres à partir desquels un organisme s'affiche de lui-même sur l'accueil (même nombre que la base). */
-export const SEUIL_ORGANISME_ACCUEIL = 3;
 
 type LigneDomaine = Omit<DomaineEmail, "membres" | "nouveaux_30j"> & { membres: number | string; nouveaux_30j: number | string };
 
@@ -60,12 +54,6 @@ export async function classerDomaine(domaine: string, genre: GenreClasse | null,
     p_nom: nom?.trim() || null,
     ...(logo ? { p_logo_url: logo } : {}),
   });
-  if (error) throw error;
-}
-
-/** Réglage d'un organisme sur l'accueil (admins) ; `null` : automatique. */
-export async function reglerAccueilOrganisme(domaine: string, visible: boolean | null): Promise<void> {
-  const { error } = await supabase.rpc("admin_accueil_organisme", { p_domaine: domaine, p_visible: visible });
   if (error) throw error;
 }
 

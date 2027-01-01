@@ -128,11 +128,13 @@
       "rejoins": "Join",
       "membres_one": "member",
       "membres_other": "members",
-      "venusDe": "from",
+      "tuViensDe": "Are you from",
+      "fin": "?",
+      "invite": "Invite people from",
       "libelle": "Join {{nombre}} members",
-      "libelleEcoles": "Join {{nombre}} members, from {{ecoles}} and more",
+      "libelleEcoles": "Join {{nombre}} members. Are you from {{ecoles}}?",
       "libelleMembre": "{{nombre}} members",
-      "libelleMembreEcoles": "{{nombre}} members, from {{ecoles}} and more"
+      "libelleMembreEcoles": "{{nombre}} members. Invite people from {{ecoles}}"
     }
   },
   "statistiques": {
@@ -756,7 +758,7 @@
         {
           "id": "public",
           "titre": "What is public",
-          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nThe zellige border around your photo and its title (“Rosette”…) show the **number** of your approved contributions online: datasets, updates, projects and challenge prizes.\n\nYour school also appears on your public page if you gave it and left “Visible on my public page” on.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home pages of data-dz (“Join N members”) and New Algeria. You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile), for both sites. On the New Algeria home page, your school's logo may appear with your photo, only if you chose that school and left it visible on your public page: never a school inferred from your email address. On the “Join N members” line of data-dz, the logos of a few schools, companies and organisations are chosen from the number of members of each (school given or email domain): only that total is used, never the list of members, and no logo is linked to a photo.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
+          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nThe zellige border around your photo and its title (“Rosette”…) show the **number** of your approved contributions online: datasets, updates, projects and challenge prizes.\n\nYour school also appears on your public page if you gave it and left “Visible on my public page” on.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home pages of data-dz (“Join N members”) and New Algeria. You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile), for both sites. On the New Algeria home page, your school's logo may appear with your photo, only if you chose that school and left it visible on your public page: never a school inferred from your email address. On the “Join N members” line of data-dz, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
         },
         {
           "id": "providers",
@@ -1574,14 +1576,7 @@
         "texte": "Likely employers, based on email. Click to filter the list.",
         "modifier": "Edit the name or logo",
         "modifierNom": "Edit {{nom}}",
-        "aideLogo": "PNG, JPEG or WebP, 512 KB at most. Used to recognise it here, and on the home page if it is shown there.",
-        "accueil": {
-          "titre": "On the home page (“Join N members from…”)",
-          "auto": "Automatic: from {{nombre}} members",
-          "toujours": "Always, from the first member",
-          "jamais": "Never",
-          "aide": "It needs a name and a logo. Only if a member confirmed an email from this organisation."
-        }
+        "aideLogo": "PNG, JPEG or WebP, 512 KB max. Only used to recognise it here, never on a public page."
       }
     },
     "premiere": "First page",

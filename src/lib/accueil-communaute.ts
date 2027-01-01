@@ -2,9 +2,8 @@ import { ID_PAGE_PRETE } from "./page-prete";
 import { supabase } from "./supabase";
 
 /**
- * « Rejoins N membres venus de … » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
- * photos de profil de membres tirées au hasard (sans nom ni lien), nombre de membres, logos de quelques écoles, puis
- * entreprises et organismes d'où viennent des membres (migration `20270201000102_accueil_organismes.sql`).
+ * « Rejoins N membres. Tu viens de … ? » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
+ * photos de profil de membres tirées au hasard (sans nom ni lien), nombre de membres, logos de quelques écoles.
  * Sans la migration, rien ne s'affiche.
  */
 /** École, entreprise ou organisme. */
@@ -19,28 +18,31 @@ export interface CommunauteAccueil {
   /** `null` : pas encore connues (page préparée pendant la build, qui ne contient jamais de photo de membre). */
   visages: string[] | null;
   ecoles: EcoleAccueil[];
-  /** Vide sans la migration, ou tant qu'aucun organisme n'a de membre. */
-  organismes: EcoleAccueil[];
 }
 
-/** Au plus 5 photos, 5 écoles et 8 organismes. */
+/** Au plus 5 photos et 5 écoles. */
 export const MAX_VISAGES = 5;
 export const MAX_ECOLES = 5;
-export const MAX_ORGANISMES = 8;
+/**
+ * Entreprises et organismes qui tournent avec les écoles : liste écrite à la main, au choix du responsable. Elle
+ * s'adresse au visiteur (« Tu viens de … ? ») et ne dit jamais que des membres en viennent, ni qu'ils sont partenaires.
+ * Logos dans `public/`, retirés si une entreprise le demande.
+ */
+export const ORGANISMES_ACCUEIL: EcoleAccueil[] = [
+  { sigle: null, nom: "Yassir", logo_url: "/organismes/yassir-lettres.webp" },
+  { sigle: null, nom: "Ooredoo", logo_url: "/organismes/ooredoo.webp" },
+  { sigle: null, nom: "Sonatrach", logo_url: "/organismes/sonatrach.webp" },
+  { sigle: "CRAAG", nom: "Centre de recherche en astronomie, astrophysique et géophysique", logo_url: "/organismes/craag.webp" },
+  { sigle: null, nom: "Danone", logo_url: "/organismes/danone.webp" },
+  { sigle: "ASAL", nom: "Agence spatiale algérienne", logo_url: "/sources/asal.webp" },
+  { sigle: null, nom: "ZTE", logo_url: "/organismes/zte.webp" },
+];
 /** Cases de logos : les écoles d'abord, puis tout tourne. */
 export const NB_CASES = 4;
 /** Sous 3 photos, seuls les logos des écoles s'affichent. */
 export const MIN_VISAGES = 3;
 
 const estHttps = (valeur: unknown): valeur is string => typeof valeur === "string" && /^https:\/\/\S+$/.test(valeur);
-
-/** Logos affichables : adresse https et nom, `max` au plus. */
-const nettoyerLogos = (brut: unknown, max: number): EcoleAccueil[] =>
-  (Array.isArray(brut) ? brut : [])
-    .filter((e): e is Record<string, unknown> => !!e && typeof e === "object")
-    .filter((e) => estHttps(e.logo_url) && typeof e.nom === "string" && e.nom.trim() !== "")
-    .slice(0, max)
-    .map((e) => ({ sigle: typeof e.sigle === "string" && e.sigle.trim() ? e.sigle.trim() : null, nom: String(e.nom).trim(), logo_url: e.logo_url as string }));
 
 /** Garde ce qui peut s'afficher sans risque : adresses https seulement, 5 au plus, nombre entier positif. */
 export function nettoyerCommunaute(brut: unknown): CommunauteAccueil | null {
@@ -49,12 +51,12 @@ export function nettoyerCommunaute(brut: unknown): CommunauteAccueil | null {
   const nbMembres = Number(objet.nb_membres);
   if (!Number.isFinite(nbMembres) || nbMembres <= 0) return null;
   const visages = (Array.isArray(objet.visages) ? objet.visages : []).filter(estHttps).slice(0, MAX_VISAGES);
-  return {
-    nbMembres: Math.floor(nbMembres),
-    visages,
-    ecoles: nettoyerLogos(objet.ecoles, MAX_ECOLES),
-    organismes: nettoyerLogos(objet.organismes, MAX_ORGANISMES),
-  };
+  const ecoles = (Array.isArray(objet.ecoles) ? objet.ecoles : [])
+    .filter((e): e is Record<string, unknown> => !!e && typeof e === "object")
+    .filter((e) => estHttps(e.logo_url) && typeof e.nom === "string" && e.nom.trim() !== "")
+    .slice(0, MAX_ECOLES)
+    .map((e) => ({ sigle: typeof e.sigle === "string" && e.sigle.trim() ? e.sigle.trim() : null, nom: String(e.nom).trim(), logo_url: e.logo_url as string }));
+  return { nbMembres: Math.floor(nbMembres), visages, ecoles };
 }
 
 /**
@@ -64,7 +66,7 @@ export function nettoyerCommunaute(brut: unknown): CommunauteAccueil | null {
 export const visagesAffiches = (communaute: CommunauteAccueil): (string | null)[] =>
   communaute.visages === null ? Array(MAX_VISAGES).fill(null) : communaute.visages.length >= MIN_VISAGES ? communaute.visages : [];
 
-/** Ce que la page préparée peut contenir : le nombre de membres et les logos, jamais les photos. */
+/** Ce que la page préparée peut contenir : le nombre de membres et les écoles, jamais les photos. */
 export const sansPhotos = (communaute: CommunauteAccueil): CommunauteAccueil => ({ ...communaute, visages: null });
 
 /** Relit la ligne écrite dans la page préparée : React l'affiche tout de suite, sans attendre la base. */
@@ -80,7 +82,7 @@ export function communautePreparee(): CommunauteAccueil | null {
 }
 
 /** Même forme que la réponse de la base, relue par `nettoyerCommunaute()`. */
-export const communauteEnJson = ({ nbMembres, ecoles, organismes }: CommunauteAccueil) => JSON.stringify({ nb_membres: nbMembres, ecoles, organismes });
+export const communauteEnJson = ({ nbMembres, ecoles }: CommunauteAccueil) => JSON.stringify({ nb_membres: nbMembres, ecoles });
 
 /** Ce que montrent les cases (positions dans la liste des logos) et le dernier logo entré. */
 export interface Rotation {
@@ -117,14 +119,14 @@ export function nombreCompact(valeur: number, langue: string): string {
   return new Intl.NumberFormat(langue, options).format(valeur);
 }
 
-/** Nom court de chaque école ou organisme (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI et USTHB ». */
+/** Nom court de chaque école ou organisme (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI ou USTHB ». */
 export function listeEcoles(ecoles: EcoleAccueil[], langue: string): string {
   const noms = ecoles.map((e) => e.sigle ?? e.nom);
   if (noms.length === 0) return "";
   try {
     // Intl.ListFormat n'est pas dans la bibliothèque TypeScript du projet (ES2020).
     const ListFormat = (Intl as unknown as { ListFormat: new (l: string, o: object) => { format: (v: string[]) => string } }).ListFormat;
-    return new ListFormat(langue, { type: "conjunction" }).format(noms);
+    return new ListFormat(langue, { type: "disjunction" }).format(noms);
   } catch {
     return noms.join(", ");
   }

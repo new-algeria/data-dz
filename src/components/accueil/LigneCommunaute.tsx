@@ -10,6 +10,7 @@ import { usePageAffichee } from "@/hooks/use-page-affichee";
 import {
   MAX_VISAGES,
   NB_CASES,
+  ORGANISMES_ACCUEIL,
   chargerCommunauteAccueil,
   communauteEnJson,
   communautePreparee,
@@ -69,9 +70,9 @@ const LigneEnAttente = () => (
 );
 
 /**
- * Sous les boutons du hero : « Rejoins 610 membres venus de [logos] » (visiteur, lien vers l'inscription)
- * ou « 610 membres venus de [logos] » (membre connecté). Photos sans nom ; rien sans la migration. Les cases montrent
- * d'abord les écoles, puis tournent avec les entreprises et organismes des membres (`LogosQuiTournent`).
+ * Sous les boutons du hero : « Rejoins 610 membres. Tu viens de [logos] ? » (visiteur, lien vers l'inscription)
+ * ou « 610 membres. Invite ceux de [logos] » (membre connecté). Photos sans nom ; rien sans la migration. Les cases montrent
+ * d'abord les écoles, puis tournent avec `ORGANISMES_ACCUEIL` (`LogosQuiTournent`).
  * Le nombre et les logos sont dans la page préparée pendant la build : la ligne est là dès l'arrivée, seules les
  * photos des membres se posent ensuite, à la place des silhouettes. Tout arrive en cascade : ronds, texte, logos.
  */
@@ -93,7 +94,7 @@ export const LigneCommunaute = () => {
 
   const visages = visagesAffiches(data);
   // Les écoles en premier : ce sont elles qu'on voit à l'arrivée.
-  const logos = [...data.ecoles, ...data.organismes];
+  const logos = [...data.ecoles, ...ORGANISMES_ACCUEIL];
   const ecoles = listeEcoles(logos, langue);
   const debutTexte = enAttente ? 0 : visages.length * RETARD_ROND_MS;
   const contenu: ReactNode = (
@@ -106,12 +107,13 @@ export const LigneCommunaute = () => {
       <span className={ENTREE_TEXTE} style={retard(debutTexte)}>
         {session ? null : `${t("accueil.communaute.rejoins")} `}
         <strong className="font-extrabold tabular-nums text-foreground">{nombreCompact(data.nbMembres, langue)}</strong>{" "}
-        {t("accueil.communaute.membres", { count: data.nbMembres })}
+        {t("accueil.communaute.membres", { count: data.nbMembres })}.
       </span>
       {logos.length > 0 && (
         <span className="inline-flex items-center gap-2 text-muted-foreground">
-          <span className={ENTREE_TEXTE} style={retard(debutTexte + 120)}>{t("accueil.communaute.venusDe")}</span>
+          <span className={ENTREE_TEXTE} style={retard(debutTexte + 120)}>{t(session ? "accueil.communaute.invite" : "accueil.communaute.tuViensDe")}</span>
           <LogosQuiTournent key={logos.map((l) => l.logo_url).join(" ")} logos={logos} entree={ENTREE_ROND} retard={(i) => retard(debutTexte + 220 + i * RETARD_ROND_MS)} />
+          {!session && <span className={ENTREE_TEXTE} style={retard(debutTexte + 220 + Math.min(NB_CASES, logos.length) * RETARD_ROND_MS)}>{t("accueil.communaute.fin")}</span>}
         </span>
       )}
     </>
@@ -128,7 +130,7 @@ export const LigneCommunaute = () => {
       <ArrowRight
         aria-hidden="true"
         style={retard(debutTexte + 220 + Math.min(NB_CASES, logos.length) * RETARD_ROND_MS)}
-        className={`${ENTREE_TEXTE} size-4 text-emerald-700 dark:text-emerald-400 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5`}
+        className={`${ENTREE_TEXTE} hidden size-4 sm:block text-emerald-700 dark:text-emerald-400 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5`}
       />
     </Link>
   );
