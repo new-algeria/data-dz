@@ -4333,6 +4333,11 @@
     }
   },
   "ornements": {
+    "equipe": {
+      "moderateur": "Le Gardien",
+      "admin": "Le Maître mosaïste",
+      "note": "Ta photo porte l'ornement de l'équipe, « {{ornement}} ». Tes carreaux comptent toujours : ton titre s'affiche à côté de ton nom."
+    },
     "niveaux": {
       "premierCarreau": "Premier carreau",
       "motif": "Motif",

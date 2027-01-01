@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { dessinZellige, VUE_ZELLIGE } from "./dessin-zellige";
-import { creerLecteurGroupe, niveauAFeter, niveauAtteint, NIVEAUX, prochainNiveau } from "./ornements";
+import { dessinEquipe } from "./dessin-equipe";
+import { creerLecteurGroupe, niveauAFeter, niveauAtteint, NIVEAUX, prochainNiveau, roleEquipe } from "./ornements";
 
 describe("niveaux de l'ornement", () => {
   it("donne le niveau atteint aux seuils 1, 3, 5 et 10", () => {
@@ -26,7 +27,7 @@ describe("niveaux de l'ornement", () => {
 describe("lecture groupée des carreaux", () => {
   it("fait un seul appel, sans doublon, et rend 0 à qui n'a rien", async () => {
     const lire = vi.fn(async () => new Map([["amina", 5]]));
-    const charger = creerLecteurGroupe(lire, 1);
+    const charger = creerLecteurGroupe(lire, 0, 1);
     expect(await Promise.all([charger("amina"), charger("karim"), charger("amina")])).toEqual([5, 0, 5]);
     expect(lire.mock.calls).toEqual([[["amina", "karim"]]]);
     expect(await charger("amina")).toBe(5);
@@ -35,10 +36,10 @@ describe("lecture groupée des carreaux", () => {
 
   it("coupe en lots de 100 et transmet une erreur", async () => {
     const lire = vi.fn(async (p: string[]) => new Map(p.map((x) => [x, 1])));
-    const charger = creerLecteurGroupe(lire, 1);
+    const charger = creerLecteurGroupe(lire, 0, 1);
     await Promise.all(Array.from({ length: 150 }, (_, i) => charger(`m${i}`)));
     expect(lire.mock.calls.map(([p]) => p.length)).toEqual([100, 50]);
-    await expect(creerLecteurGroupe(() => Promise.reject(new Error("non")), 1)("amina")).rejects.toThrow("non");
+    await expect(creerLecteurGroupe(() => Promise.reject(new Error("non")), 0, 1)("amina")).rejects.toThrow("non");
   });
 });
 
@@ -48,9 +49,27 @@ describe("dessin du zellige", () => {
     for (const { niveau } of NIVEAUX)
       for (const simple of [false, true]) {
         const nombres = dessinZellige(niveau, simple).flatMap((f) =>
-          "points" in f ? f.points.split(/[ ,]/).map(Number) : "rayon" in f ? [100 - f.rayon - f.epaisseur / 2, 100 + f.rayon + f.epaisseur / 2] : []
+          "points" in f ? f.points.split(/[ ,]/).map(Number) : "epaisseur" in f && "rayon" in f ? [100 - f.rayon - f.epaisseur / 2, 100 + f.rayon + f.epaisseur / 2] : []
         );
         expect(nombres.every((n) => n >= debut - (niveau === 4 ? 10 : 1) && n <= debut + taille + 1)).toBe(true);
+      }
+  });
+});
+
+describe("ornements de l'équipe", () => {
+  it("ne les donne qu'à la modération et à l'administration", () => {
+    expect(["admin", "moderateur", "contributeur", "membre", null, undefined].map(roleEquipe)).toEqual(["admin", "moderateur", null, null, null, null]);
+  });
+
+  it("restent dans le même cadre que ceux des membres, sans laisser de valeur impossible", () => {
+    const { debut, taille } = VUE_ZELLIGE;
+    for (const role of ["moderateur", "admin"] as const)
+      for (const simple of [false, true]) {
+        const formes = dessinEquipe(role, simple);
+        expect(JSON.stringify(formes)).not.toMatch(/NaN|null/);
+        const nombres = formes.flatMap((f) => ("points" in f ? f.points.split(/[ ,]/).map(Number) : "ligne" in f ? f.ligne.split(/[ ,]/).map(Number) : []));
+        expect(Math.min(...nombres)).toBeGreaterThanOrEqual(debut - 11);
+        expect(Math.max(...nombres)).toBeLessThanOrEqual(debut + taille + 1);
       }
   });
 });

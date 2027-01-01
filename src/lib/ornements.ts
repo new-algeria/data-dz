@@ -1,4 +1,5 @@
 import { fonctionAbsente } from "./contributions";
+import type { RoleUtilisateur } from "./profils";
 import { supabase } from "./supabase";
 
 /**
@@ -41,28 +42,43 @@ async function lireCarreaux(pseudos: string[]): Promise<Map<string, number>> {
 /**
  * Regroupe les demandes faites presque en même temps (une liste de commentaires, par exemple) en un seul appel.
  */
-export function creerLecteurGroupe(lire: (pseudos: string[]) => Promise<Map<string, number>>, delai = 20) {
-  let attente = new Map<string, { ok: (n: number) => void; ko: (e: unknown) => void }[]>();
+export function creerLecteurGroupe<T>(lire: (pseudos: string[]) => Promise<Map<string, T>>, absent: T, delai = 20) {
+  let attente = new Map<string, { ok: (valeur: T) => void; ko: (e: unknown) => void }[]>();
   const envoyer = () => {
     const demandes = [...attente];
     attente = new Map();
     for (let i = 0; i < demandes.length; i += LOT) {
       const lot = demandes.slice(i, i + LOT);
       lire(lot.map(([pseudo]) => pseudo)).then(
-        (resultat) => lot.forEach(([pseudo, suites]) => suites.forEach((s) => s.ok(resultat.get(pseudo) ?? 0))),
+        (resultat) => lot.forEach(([pseudo, suites]) => suites.forEach((s) => s.ok(resultat.get(pseudo) ?? absent))),
         (erreur) => lot.forEach(([, suites]) => suites.forEach((s) => s.ko(erreur)))
       );
     }
   };
   return (pseudo: string) =>
-    new Promise<number>((ok, ko) => {
+    new Promise<T>((ok, ko) => {
       if (attente.size === 0) setTimeout(envoyer, delai);
       attente.set(pseudo, [...(attente.get(pseudo) ?? []), { ok, ko }]);
     });
 }
 
 /** Carreaux d'un membre (0 s'il n'en a pas). */
-export const chargerCarreaux = creerLecteurGroupe(lireCarreaux);
+export const chargerCarreaux = creerLecteurGroupe(lireCarreaux, 0);
+
+/** Rôle qui a son propre ornement, à la place de celui des carreaux (src/lib/dessin-equipe.ts). */
+export type RoleEquipe = Extract<RoleUtilisateur, "moderateur" | "admin">;
+
+/** Un rôle personnalisé suit son niveau de base (`profils.role`). */
+export const roleEquipe = (role: string | null | undefined): RoleEquipe | null => (role === "moderateur" || role === "admin" ? role : null);
+
+async function lireRolesEquipe(pseudos: string[]): Promise<Map<string, RoleEquipe | null>> {
+  const { data, error } = await supabase.from("profils").select("pseudo, role").in("pseudo", pseudos).in("role", ["moderateur", "admin"]);
+  if (error) throw error;
+  return new Map((data ?? []).map((l) => [l.pseudo as string, roleEquipe(l.role as string)]));
+}
+
+/** Rôle d'un membre dans l'équipe, ou null. */
+export const chargerRoleEquipe = creerLecteurGroupe<RoleEquipe | null>(lireRolesEquipe, null);
 
 export interface MonOrnement {
   carreaux: number;
