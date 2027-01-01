@@ -15,7 +15,7 @@ import { formaterTaille, localeNombres, nomSansFormat } from "@/lib/fichiers";
 import { mesuresCommunes, TEINTES_COMMUNES } from "@/lib/couleurs-communes";
 import { estLiaisons } from "@/lib/liaisons";
 import { lazyAvecRechargement } from "@/lib/rechargement";
-import { calculerEmprise, empriseLocale, type Emprise } from "@/lib/emprise";
+import { calculerEmprise, EMPRISE_ALGERIE, empriseLocale, type Emprise } from "@/lib/emprise";
 import { useLangue } from "@/hooks/use-langue";
 import type { Fichier } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -173,7 +173,6 @@ export interface ZoneAffichee {
 
 // Au-delà, les points sont regroupés (clusters) pour rester lisibles et fluides.
 const SEUIL_REGROUPEMENT = 2000;
-const EMPRISE_ALGERIE: [number, number, number, number] = [-8.7, 18.9, 12, 37.2];
 
 const nbPoints = (donnees: GeoJsonObject) =>
   "features" in donnees && Array.isArray(donnees.features)

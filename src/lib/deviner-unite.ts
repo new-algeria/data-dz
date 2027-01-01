@@ -114,6 +114,8 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "satellites-algeriens": { fr: "satellites", en: "satellites", ar: "قمرًا صناعيًا" },
   "passeport-algerien": { fr: "destinations", en: "destinations", ar: "وجهة" },
   "cinema-algerien": { fr: "films", en: "films", ar: "فيلمًا" },
+  "cimetieres-d-algerie": { fr: "cimetières", en: "cemeteries", ar: "مقبرة" },
+  "ambassades-et-consulats-d-algerie-dans-le-monde": { fr: "ambassades et consulats", en: "embassies and consulates", ar: "سفارة وقنصلية" },
   "noms-de-rues": { fr: "noms de rues", en: "street names", ar: "اسم شارع" },
   "animaux-algerie": { fr: "animaux", en: "animals", ar: "حيوانًا" },
   "darija-algerienne": { fr: "textes", en: "texts", ar: "نص" },

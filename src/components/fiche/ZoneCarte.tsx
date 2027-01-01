@@ -7,6 +7,7 @@ import { Building2, Loader2, MapPin, Search, X } from "lucide-react";
 import { useChargementJSON } from "@/hooks/use-chargement-fichier";
 import { useLangue } from "@/hooks/use-langue";
 import { chargerFicheDonnee } from "@/lib/catalogue";
+import { surtoutHorsAlgerie } from "@/lib/emprise";
 import { chargerWilayas } from "@/lib/referentiels";
 import {
   aDesCommunes,
@@ -66,9 +67,9 @@ interface OptionsZone {
 export function useZoneCarte({ couches, unite, estimee, active = true }: OptionsZone) {
   const langue = useLangue();
   const [parametres, setParametres] = useSearchParams();
-  // Sur une carte à points ou de contours de communes (pas sur une carte colorée des wilayas).
+  // Sur une carte à points ou de contours de communes (pas sur une carte colorée des wilayas, ni sur une carte du monde).
   const cherchable = useMemo(
-    () => active && couches.some((couche) => !couche.choroplethe && (nombrePoints(couche.donnees as GeoJsonObject) > 0 || aDesCommunes(couche.donnees as GeoJsonObject))),
+    () => active && !couches.every((couche) => surtoutHorsAlgerie(couche.donnees)) && couches.some((couche) => !couche.choroplethe && (nombrePoints(couche.donnees as GeoJsonObject) > 0 || aDesCommunes(couche.donnees as GeoJsonObject))),
     [active, couches]
   );
   const identifiant = cherchable ? parametres.get(PARAMETRE_ZONE) : null;

@@ -74,3 +74,18 @@ export function empriseLocale(collection: GeoJSON.FeatureCollection): Emprise | 
   }
   return estLocale(empriseCentrale(points, 0.01)) ? empriseCentrale(points, 0.05) : null;
 }
+
+/** Cadre de l'Algérie : [ouest, sud, est, nord]. */
+export const EMPRISE_ALGERIE: Emprise = [-8.7, 18.9, 12, 37.2];
+
+/**
+ * Vrai si la plupart des points sont à l'étranger (ambassades) : chercher une wilaya sur la carte n'a alors pas de sens.
+ * La majorité décide, et non l'étendue : un seul point mal saisi ne doit pas retirer la recherche d'une donnée algérienne.
+ */
+export function surtoutHorsAlgerie(geojson: GeoJsonObject): boolean {
+  if (geojson.type !== "FeatureCollection") return false;
+  const points = (geojson as GeoJSON.FeatureCollection).features.flatMap(({ geometry }) => (geometry?.type === "Point" ? [geometry.coordinates] : []));
+  const [ouest, sud, est, nord] = EMPRISE_ALGERIE;
+  const dedans = points.filter(([longitude, latitude]) => longitude >= ouest && longitude <= est && latitude >= sud && latitude <= nord);
+  return points.length > 0 && dedans.length * 2 < points.length;
+}

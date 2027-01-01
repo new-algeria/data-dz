@@ -60,6 +60,14 @@ export const IconeMosquee: LucideIcon = createLucideIcon("Mosquee", [
   ["path", { d: "M18 12h3", key: "balcon" }],
 ]);
 
+/** Stèle au trait, sans signe religieux (les cimetières sont de toutes confessions) : dessin data-dz. */
+export const IconeStele: LucideIcon = createLucideIcon("Stele", [
+  ["path", { d: "M3 21h18", key: "sol" }],
+  ["path", { d: "M7 21V9a5 5 0 0 1 10 0v12", key: "stele" }],
+  ["path", { d: "M10 11h4", key: "ligne-1" }],
+  ["path", { d: "M10 15h4", key: "ligne-2" }],
+]);
+
 /**
  * Icône de chaque donnée comptée par wilaya : la même partout (« Ma wilaya », page d'une wilaya, thèmes).
  * La couleur, elle, est celle de la catégorie. Une donnée absente d'ici prend l'icône de sa catégorie.
@@ -114,6 +122,7 @@ export const ICONES_DONNEES: Record<string, LucideIcon> = {
   "potentiel-eolien-wilayas": Wind,
   "seismes-algerie": Activity,
   wildfires: Flame,
+  "cimetieres-d-algerie": IconeStele,
 };
 
 /** Marron : ne se confond pas avec l'orange clair d'une catégorie. */

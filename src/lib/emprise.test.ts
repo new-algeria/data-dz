@@ -1,6 +1,6 @@
 import type { FeatureCollection, Geometry } from "geojson";
 import { describe, expect, it } from "vitest";
-import { empriseLocale } from "./emprise";
+import { empriseLocale, surtoutHorsAlgerie } from "./emprise";
 
 const collection = (geometries: (Geometry | null)[]) =>
   ({ type: "FeatureCollection", features: geometries.map((geometry) => ({ type: "Feature", properties: {}, geometry })) }) as FeatureCollection;
@@ -32,5 +32,16 @@ describe("empriseLocale", () => {
   it("ignore les objets sans position", () => {
     expect(empriseLocale(collection([null]))).toBeNull();
     expect(empriseLocale(points([]))).toBeNull();
+  });
+});
+
+describe("donnée surtout à l'étranger", () => {
+  it("reconnaît les ambassades, même avec un poste proche de l'Algérie ou sans position", () => {
+    expect(surtoutHorsAlgerie(points([[2.35, 48.85], [-77.04, 38.91], [10.2, 36.8]]))).toBe(true);
+  });
+
+  it("garde la recherche pour une donnée algérienne avec un point mal saisi", () => {
+    expect(surtoutHorsAlgerie(points([[3.05, 36.75], [5.52, 22.78], [120, 40]]))).toBe(false);
+    expect(surtoutHorsAlgerie(collection([null]))).toBe(false);
   });
 });
