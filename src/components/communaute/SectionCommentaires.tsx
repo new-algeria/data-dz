@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Loader2, MessageSquare, Pencil, Reply, Trash2 } from "lucide-react";
-import { AvatarMembre } from "@/components/AvatarMembre";
+import { AvatarOrne } from "@/components/ornement/AvatarOrne";
 import { EtatErreur } from "@/components/EtatErreur";
 import { MessageAuth } from "@/components/auth/MessageAuth";
 import { Button } from "@/components/ui/button";
@@ -169,14 +169,14 @@ const ElementCommentaire = ({ commentaire: c, cible, moderateur, idUtilisateur, 
       id={ancre}
       aria-label={t("commentaires.par", { nom })}
       className={cn(
-        "scroll-mt-32 flex gap-3 rounded-xl p-2 transition-colors",
+        "scroll-mt-32 flex gap-4 rounded-xl p-2 transition-colors",
         cible === ancre && "bg-emerald-50 ring-2 ring-emerald-500/60 dark:bg-emerald-500/10",
         c.masque && "bg-amber-50 dark:bg-amber-400/10"
       )}
     >
       {c.auteur ? (
         <Link to={routes.membre(c.auteur.pseudo)} className="shrink-0" tabIndex={-1} aria-hidden>
-          <AvatarMembre profil={c.auteur} className="h-9 w-9 text-xs" />
+          <AvatarOrne profil={c.auteur} className="h-9 w-9 text-xs" />
         </Link>
       ) : (
         <span className="h-9 w-9 shrink-0 rounded-full bg-gray-200 dark:bg-white/10" aria-hidden />

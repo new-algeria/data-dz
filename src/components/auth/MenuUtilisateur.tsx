@@ -6,7 +6,10 @@ import { BoutonDeconnexion, CasesMonEspace, Lien, LienSoutien, SectionAdministra
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AvatarMembre } from "@/components/AvatarMembre";
+import { AvatarOrne } from "@/components/ornement/AvatarOrne";
+import { useCarreaux } from "@/hooks/use-ornement";
+import { niveauAtteint } from "@/lib/ornements";
+import { ProgressionCompacte } from "@/components/ornement/ProgressionOrnement";
 import { useAuth } from "@/contexte/ContexteAuth";
 import { useLangue } from "@/hooks/use-langue";
 import { useRoles } from "@/hooks/use-roles";
@@ -23,6 +26,7 @@ export const MenuUtilisateur = () => {
   const langue = useLangue();
   const emplacement = useLocation();
   const naviguer = useNavigate();
+  const niveau = niveauAtteint(useCarreaux(profil?.pseudo) ?? 0);
   const [ouvert, setOuvert] = useState(false);
 
   if (chargement) return <Skeleton className="h-9 w-28 rounded-full" />;
@@ -50,10 +54,10 @@ export const MenuUtilisateur = () => {
     <Popover open={ouvert} onOpenChange={setOuvert}>
       <PopoverTrigger asChild>
         <button
-          className="group flex items-center gap-2 rounded-full py-0.5 pe-2 ps-0.5 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 data-[state=open]:bg-gray-100 dark:hover:bg-white/10 dark:data-[state=open]:bg-white/10"
+          className="group flex items-center gap-3.5 rounded-full py-0.5 pe-2 ps-0.5 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 data-[state=open]:bg-gray-100 dark:hover:bg-white/10 dark:data-[state=open]:bg-white/10"
           aria-label={t("auth.menuCompte")}
         >
-          {profil ? <AvatarMembre profil={profil} className="h-8 w-8" /> : <Skeleton className="h-8 w-8 rounded-full" />}
+          {profil ? <AvatarOrne profil={profil} className="h-8 w-8" /> : <Skeleton className="h-8 w-8 rounded-full" />}
           <span className="hidden max-w-[9rem] truncate text-sm font-medium lg:inline" dir="auto">
             {nom}
           </span>
@@ -69,8 +73,8 @@ export const MenuUtilisateur = () => {
         onClick={surClicLien(() => setOuvert(false))}
       >
         {profil && (
-          <Link to={routes.profil} className="mb-3 flex items-center gap-3 rounded-xl">
-            <AvatarMembre profil={profil} className="h-11 w-11" />
+          <Link to={routes.profil} className="mb-3 flex items-center gap-5 rounded-xl pb-2 ps-3 pt-3">
+            <AvatarOrne profil={profil} className="h-11 w-11" />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold" dir="auto">
                 {nom}
@@ -78,10 +82,14 @@ export const MenuUtilisateur = () => {
               <span className="block truncate text-[13px] text-muted-foreground">{t("navbar.voirProfil")}</span>
             </span>
             <span className="max-w-[45%] shrink-0 truncate rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
-              {nomRole(trouverRole(roles, codeRole(profil)), codeRole(profil), langue, (cle) => t(cle))}
+              {/* « Membre » n'apprend rien : le titre gagné prend sa place, jamais celle d'un vrai rôle. */}
+              {niveau && codeRole(profil) === "membre"
+                ? t(`ornements.niveaux.${niveau.code}`)
+                : nomRole(trouverRole(roles, codeRole(profil)), codeRole(profil), langue, (cle) => t(cle))}
             </span>
           </Link>
         )}
+        {profil && <ProgressionCompacte pseudo={profil.pseudo} />}
         <nav aria-label={t("auth.menuCompte")}>
           <CasesMonEspace />
           <div className="mt-2">

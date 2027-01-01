@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { AvatarMembre } from "@/components/AvatarMembre";
+import { AvatarOrne } from "@/components/ornement/AvatarOrne";
+import { useCarreaux } from "@/hooks/use-ornement";
+import { niveauAtteint } from "@/lib/ornements";
 import { chargerProposeur } from "@/lib/contributions";
 import { routes } from "@/lib/routes";
 
@@ -16,6 +18,7 @@ export const ProposePar = ({ datasetId }: { datasetId: string }) => {
     queryFn: () => chargerProposeur(datasetId),
     staleTime: 10 * 60 * 1000,
   });
+  const niveau = niveauAtteint(useCarreaux(proposeur?.pseudo) ?? 0);
   if (!proposeur) return null;
   const nom = proposeur.nom_affiche || proposeur.pseudo;
 
@@ -24,12 +27,13 @@ export const ProposePar = ({ datasetId }: { datasetId: string }) => {
       <span>{t("fiche.proposePar")}</span>
       <Link
         to={routes.membre(proposeur.pseudo)}
-        className="group inline-flex min-w-0 items-center gap-2 rounded-full border border-gray-200 bg-white/80 py-0.5 pe-3 ps-0.5 font-medium text-gray-900 transition-colors hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/10 dark:bg-white/5 dark:text-gray-100 dark:hover:text-emerald-300"
+        className="group ms-1.5 inline-flex min-w-0 items-center gap-3 rounded-full border border-gray-200 bg-white/80 py-0.5 pe-3 ps-0.5 font-medium text-gray-900 transition-colors hover:border-emerald-500/60 hover:text-emerald-800 dark:border-white/10 dark:bg-white/5 dark:text-gray-100 dark:hover:text-emerald-300"
       >
-        <AvatarMembre profil={proposeur} className="h-6 w-6 text-[10px]" />
+        <AvatarOrne profil={proposeur} className="h-7 w-7 text-[11px]" />
         <span className="truncate" dir="auto">
           {nom}
         </span>
+        {niveau && <span className="shrink-0 font-normal text-muted-foreground">· {t(`ornements.niveaux.${niveau.code}`)}</span>}
       </Link>
     </p>
   );

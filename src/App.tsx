@@ -8,6 +8,7 @@ import { LimiteErreurParPage } from "./components/LimiteErreur";
 import { BulleIA } from "./components/BulleIA";
 import { BienvenueMembre } from "./components/BienvenueMembre";
 import { PropositionEnLigne } from "./components/PropositionEnLigne";
+import { NouvelOrnement } from "./components/ornement/NouvelOrnement";
 import { InvitationEcole } from "./components/ecole/InvitationEcole";
 import { FaviconSection } from "./components/FaviconSection";
 import { RouteProtegee } from "./components/auth/RouteProtegee";
@@ -99,6 +100,7 @@ export function ContenuSite() {
       <BulleIA />
       <BienvenueMembre />
       <PropositionEnLigne />
+      <NouvelOrnement />
       <InvitationEcole />
       <Toaster position="bottom-center" richColors closeButton dir={i18n.dir()} />
       <LimiteErreurParPage>

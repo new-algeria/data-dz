@@ -3,7 +3,8 @@ import { PastilleEcole } from "@/components/ecole/PastilleEcole";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import { Globe, ShieldCheck } from "lucide-react";
-import { AvatarMembre } from "@/components/AvatarMembre";
+import { AvatarOrne } from "@/components/ornement/AvatarOrne";
+import { TitreOrnement } from "@/components/ornement/TitreOrnement";
 import { useEcoleAffichee } from "@/hooks/use-ecole-membre";
 import { useLangue } from "@/hooks/use-langue";
 import { useRoles } from "@/hooks/use-roles";
@@ -90,7 +91,7 @@ export const EnTeteMembre = ({ membre, surPhoto, onEcole, onBio, actions, childr
       >
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="relative shrink-0">
-            <AvatarMembre profil={membre} className="h-[84px] w-[84px] text-2xl shadow-lg ring-4 ring-white sm:h-28 sm:w-28 sm:text-3xl dark:ring-gray-800" />
+            <AvatarOrne grand profil={membre} className="h-[84px] w-[84px] text-2xl shadow-lg ring-4 ring-white sm:h-28 sm:w-28 sm:text-3xl dark:ring-gray-800" />
             {surPhoto}
           </div>
           <PastilleEcole idMembre={membre.id} onOuvrir={onEcole} />
@@ -100,6 +101,7 @@ export const EnTeteMembre = ({ membre, surPhoto, onEcole, onBio, actions, childr
           <h1 className="min-w-0 break-words text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl dark:text-white" dir="auto">
             {membre.nom_affiche || membre.pseudo}
           </h1>
+          <TitreOrnement pseudo={membre.pseudo} />
           <BadgeRole membre={membre} />
         </div>
         <p className="mt-1 text-sm text-muted-foreground">

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Award, Code2, ExternalLink, Flag, GraduationCap, Trophy, Users } from "lucide-react";
-import { AvatarMembre } from "@/components/AvatarMembre";
+import { AvatarOrne } from "@/components/ornement/AvatarOrne";
 import { useLangue } from "@/hooks/use-langue";
 import { urlIllustration } from "@/lib/illustrations";
 import { LogoEtablissement } from "@/components/etablissements/LogoEtablissement";
@@ -116,8 +116,8 @@ export const CarteReutilisation = ({ reutilisation: r, catalogue, sansDonnees = 
             </p>
           )}
           {r.profils && (
-            <Link to={routes.membre(r.profils.pseudo)} className="flex w-fit items-center gap-2 text-muted-foreground hover:text-foreground">
-              <AvatarMembre profil={r.profils} className="h-6 w-6 text-[10px]" />
+            <Link to={routes.membre(r.profils.pseudo)} className="flex w-fit items-center gap-3 text-muted-foreground hover:text-foreground">
+              <AvatarOrne profil={r.profils} className="h-6 w-6 text-[10px]" />
               <span className="truncate" dir="auto">{r.profils.nom_affiche || `@${r.profils.pseudo}`}</span>
             </Link>
           )}

@@ -756,7 +756,7 @@
         {
           "id": "public",
           "titre": "What is public",
-          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nYour school also appears on your public page if you gave it and left “Visible on my public page” on.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home pages of data-dz (“Join N members”) and New Algeria. You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile), for both sites. On the New Algeria home page, your school's logo may appear with your photo, only if you chose that school and left it visible on your public page: never a school inferred from your email address. On the “Join N members” line of data-dz, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
+          "texte": "On your public page (`/members/your-username`), anyone can see your username, display name, bio, website, avatar, sign-up date, your role if any, and the datasets you submitted that were published.\n\nThe zellige border around your photo and its title (“Rosette”…) show the **number** of your approved contributions online: datasets, updates, projects and challenge prizes.\n\nYour school also appears on your public page if you gave it and left “Visible on my public page” on.\n\nYour **avatar** may also appear, **without your name or a link to your page**, among the member photos on the home pages of data-dz (“Join N members”) and New Algeria. You can remove it at any time with the “Appear on the home page” switch in [My profile](/profile), for both sites. On the New Algeria home page, your school's logo may appear with your photo, only if you chose that school and left it visible on your public page: never a school inferred from your email address. On the “Join N members” line of data-dz, a few school logos are chosen from the number of members of each school: only that total is used, never the list of members.\n\nYour comments and ideas are public, with your username. **Your email address is never shown.**\n\nA project you submitted becomes public once approved by the team: title, description, links, screenshot, school, listed co-authors and your username. Only list co-authors with their consent.\n\nA DjazAI answer you choose to share is public for anyone with the link, without your name."
         },
         {
           "id": "providers",
@@ -4308,5 +4308,41 @@
       "position": "Around me",
       "positionIndisponible": "Location unavailable"
     }
+  },
+  "ornements": {
+    "niveaux": {
+      "premierCarreau": "First tile",
+      "motif": "Pattern",
+      "rosace": "Rosette",
+      "grandeMosaique": "Grand mosaic"
+    },
+    "expliqueUn": "One approved contribution on data-dz. Each contribution adds a zellige tile.",
+    "explique": "{{n}} approved contributions on data-dz. Each contribution adds a zellige tile.",
+    "premier": "Lay your first tile: publish a dataset or a project",
+    "resteUn": "One more tile to unlock “{{niveau}}”",
+    "reste": "{{n}} more tiles to unlock “{{niveau}}”",
+    "complet": "Your grand mosaic is complete. Thank you for everything!",
+    "compte": "{{n}} of {{total}}",
+    "total": "Tiles laid: {{n}}",
+    "prochain": "Next: {{niveau}}",
+    "comment": "How do I earn a tile?",
+    "fait": "Done",
+    "premiersPas": {
+      "photo": "Add your photo",
+      "suivre": "Follow a dataset you like",
+      "contribuer": "Propose your first dataset"
+    },
+    "missions": {
+      "donnee": "Propose a new dataset",
+      "miseAJour": "Update an existing dataset",
+      "projet": "Show a project built with the data",
+      "defi": "Win a challenge (one extra tile)"
+    },
+    "seuilUn": "1 tile",
+    "seuil": "{{n}} tiles",
+    "regle": "A tile is laid once the team approves your contribution and it is online. Only one update counts per dataset and per month.",
+    "nouveau": "New ornament",
+    "merci": "Thank you for your contributions!",
+    "fermer": "Close"
   }
 }
