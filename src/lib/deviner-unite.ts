@@ -113,6 +113,7 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "reserves-eau-grace": { fr: "wilayas couvertes", en: "wilayas covered", ar: "ولاية مشمولة" },
   "satellites-algeriens": { fr: "satellites", en: "satellites", ar: "قمرًا صناعيًا" },
   "passeport-algerien": { fr: "destinations", en: "destinations", ar: "وجهة" },
+  "activite-ports-algerie": { fr: "ports suivis", en: "ports tracked", ar: "موانئ متابَعة" },
   "cinema-algerien": { fr: "films", en: "films", ar: "فيلمًا" },
   "cimetieres-d-algerie": { fr: "cimetières", en: "cemeteries", ar: "مقبرة" },
   "ambassades-et-consulats-d-algerie-dans-le-monde": { fr: "ambassades et consulats", en: "embassies and consulates", ar: "سفارة وقنصلية" },
