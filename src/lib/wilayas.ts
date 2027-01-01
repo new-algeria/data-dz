@@ -65,9 +65,9 @@ export const DONNEES_ESSENTIELLES = [
 
 /**
  * Sujets délicats : jamais mis en avant, sans rang ni médaille, en orange et marron. Être « 2e wilaya » pour les feux
- * n'est pas une fierté, et un visiteur peut avoir été touché.
+ * n'est pas une fierté, et un visiteur peut avoir été touché. Les cimetières non plus ne se classent pas.
  */
-const SUJETS_DELICATS = new Set(["seismes-algerie", "wildfires", "torcheres-gaz-algerie", "surfaces-brulees-algerie"]);
+const SUJETS_DELICATS = new Set(["seismes-algerie", "wildfires", "torcheres-gaz-algerie", "surfaces-brulees-algerie", "cimetieres-d-algerie"]);
 
 export const estDelicate = (slug: string) => SUJETS_DELICATS.has(slug);
 

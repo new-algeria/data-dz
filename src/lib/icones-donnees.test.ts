@@ -18,6 +18,7 @@ describe("icônes des données", () => {
 
   it("met les sujets délicats en marron", () => {
     expect(estDelicate("wildfires")).toBe(true);
+    expect(estDelicate("cimetieres-d-algerie")).toBe(true);
     expect(estDelicate("pharmacies")).toBe(false);
     expect(apparenceDonnee("seismes-algerie", "leaf").couleurs).toContain("#7a4016");
   });
