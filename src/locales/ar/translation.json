@@ -1964,6 +1964,30 @@
       "erreur": "تعذر تحميل معاينة هذه البيانات.",
       "retour": "العودة إلى إدارة البيانات",
       "bouton": "معاينة"
+    },
+    "calendrier": {
+      "choixVue": "طريقة العرض",
+      "vues": {
+        "liste": "قائمة",
+        "calendrier": "تقويم"
+      },
+      "moisPrecedent": "الشهر السابق",
+      "moisSuivant": "الشهر التالي",
+      "aujourdhui": "اليوم",
+      "prochaine": "النشر القادم {{quand}}:",
+      "rienDePrevu": "لا يوجد نشر مبرمج.",
+      "planifier": "برمجة",
+      "planifierLe": "برمجة ليوم {{date}}",
+      "autres_zero": "لا شيء آخر منشور",
+      "autres_one": "+ بيانات أخرى منشورة",
+      "autres_two": "+ اثنتان أخريان منشورتان",
+      "autres_few": "+ {{count}} أخرى منشورة",
+      "autres_many": "+ {{count}} أخرى منشورة",
+      "autres_other": "+ {{count}} أخرى منشورة",
+      "legendePrevue": "مبرمجة",
+      "legendePubliee": "منشورة",
+      "heure": "بتوقيت الجزائر",
+      "sansDate": "غير مبرمجة بعد ({{nombre}})"
     }
   },
   "visuel": {
