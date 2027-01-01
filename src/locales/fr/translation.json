@@ -2885,10 +2885,10 @@
       "djazai": "Demander à DjazAI"
     },
     "catalogue": {
-      "bandeauRecherche_one": "{{count}} ressource mondiale pour l'IA correspond à « {{recherche}} »",
-      "bandeauRecherche_other": "{{count}} ressources mondiales pour l'IA correspondent à « {{recherche}} »",
-      "bandeauCategorie_one": "{{count}} ressource mondiale pour l'IA dans cette thématique",
-      "bandeauCategorie_other": "{{count}} ressources mondiales pour l'IA dans cette thématique",
+      "bandeauRecherche_one": "{{count}} ressource pour l'IA correspond à « {{recherche}} »",
+      "bandeauRecherche_other": "{{count}} ressources pour l'IA correspondent à « {{recherche}} »",
+      "bandeauCategorie_one": "{{count}} ressource pour l'IA dans cette thématique",
+      "bandeauCategorie_other": "{{count}} ressources pour l'IA dans cette thématique",
       "voir": "Voir dans Données pour l'IA"
     },
     "ressources": {
@@ -2948,6 +2948,26 @@
       "openstreetmap": {
         "description": "Toute la carte OpenStreetMap de l'Algérie (routes, bâtiments, lieux) en un fichier.",
         "idee": "Calculer des itinéraires ou des temps d'accès"
+      },
+      "cafe-darija": {
+        "description": "Darija, français et anglais mélangés, par plus de 100 personnes. 2 h 35 transcrites à la main, le reste par une IA.",
+        "idee": "Une IA qui transcrit la darija mélangée au français",
+        "chiffre": "heures de conversations en darija"
+      },
+      "commentaires-darija": {
+        "description": "Des commentaires YouTube en dialecte algérien, classés en cinq niveaux, de très négatif à très positif.",
+        "idee": "Mesurer l'humeur des commentaires en darija",
+        "chiffre": "commentaires classés"
+      },
+      "tatoeba-kabyle": {
+        "description": "Des phrases courtes en kabyle écrites par des bénévoles, souvent reliées à leur traduction.",
+        "idee": "Un traducteur kabyle ↔ français",
+        "chiffre": "phrases en kabyle"
+      },
+      "feux-forets-algerie": {
+        "description": "Météo et indices de risque, avec ou sans feu, dans neuf régions du nord de l'Algérie.",
+        "idee": "Prévoir les jours à risque d'incendie",
+        "chiffre": "relevés, avec ou sans feu"
       }
     },
     "licences": {
@@ -2959,7 +2979,10 @@
       "cc-by-annotations": "CC BY 4.0 (annotations)",
       "conditions-fao": "Conditions de la FAO"
     },
-    "metaTitre": "Données pour l'IA : jeux de données algériens et mondiaux | data-dz"
+    "metaTitre": "Données pour l'IA : jeux de données algériens et mondiaux | data-dz",
+    "badgeAlgerie": "Donnée algérienne",
+    "ressourcesAlgeriennes": "D'autres données sur l'Algérie, hébergées par leurs auteurs",
+    "auteurs": "À citer : {{noms}}"
   },
   "balade": {
     "menu": "La balade",

@@ -14,7 +14,7 @@ interface BandeauRessourcesIAProps {
 }
 
 /**
- * Bandeau discret du catalogue : des ressources mondiales pour l'IA correspondent à la recherche ou à la catégorie.
+ * Bandeau discret du catalogue : des ressources pour l'IA hébergées ailleurs correspondent à la recherche ou à la catégorie.
  * Le catalogue reste 100 % algérien ; le lien mène au bon domaine de la page /ai-datasets.
  */
 export function BandeauRessourcesIA({ ressources, recherche }: BandeauRessourcesIAProps) {
