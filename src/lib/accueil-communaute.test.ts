@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("./supabase", () => ({ supabase: {} }));
 
-import { communauteEnJson, communautePreparee, listeEcoles, nettoyerCommunaute, nombreCompact, sansPhotos, visagesAffiches } from "./accueil-communaute";
+import { communauteEnJson, communautePreparee, debutRotation, listeEcoles, nettoyerCommunaute, nombreCompact, rotationSuivante, sansPhotos, visagesAffiches } from "./accueil-communaute";
 
 const logo = (sigle: string) => ({ sigle, nom: `École ${sigle}`, logo_url: `https://www.data-dz.com/etablissements/${sigle}.webp` });
 
@@ -17,6 +17,7 @@ describe("nettoyerCommunaute", () => {
       nbMembres: 610,
       visages: ["https://a.test/1.webp", "https://a.test/2.webp"],
       ecoles: [logo("ENP"), logo("ESI")],
+      organismes: [],
     });
   });
 
@@ -39,18 +40,55 @@ describe("nettoyerCommunaute", () => {
   });
 });
 
+describe("organismes", () => {
+  it("mêmes contrôles que les écoles, 8 au plus", () => {
+    const c = nettoyerCommunaute({ nb_membres: 9, organismes: [{ nom: "X", logo_url: "http://a.test/x.png" }, ...Array.from({ length: 10 }, (_, i) => logo(`O${i}`))] });
+    expect(c?.ecoles).toEqual([]);
+    expect(c?.organismes.map((o) => o.sigle)).toEqual(["O0", "O1", "O2", "O3", "O4", "O5", "O6", "O7"]);
+  });
+});
+
+describe("rotation des logos", () => {
+  const derouler = (nb: number, pas: number, lisible?: (rang: number) => boolean) => {
+    const etapes = [debutRotation(nb)];
+    for (let i = 0; i < pas; i++) etapes.push(rotationSuivante(etapes[i], nb, lisible));
+    return etapes.map((e) => e.cases);
+  };
+  it("montre d'abord les 4 écoles, puis les organismes prennent les cases l'une après l'autre", () => {
+    expect(derouler(6, 3)).toEqual([[0, 1, 2, 3], [4, 1, 2, 3], [4, 5, 2, 3], [4, 5, 0, 3]]);
+  });
+  it("ne montre jamais deux fois le même logo et les montre tous", () => {
+    for (const nb of [5, 6, 9, 13]) {
+      const etapes = derouler(nb, nb * 4);
+      for (const cases of etapes) expect(new Set(cases).size).toBe(4);
+      expect(new Set(etapes.flat()).size).toBe(nb);
+    }
+  });
+  it("rien de plus à montrer : rien ne bouge", () => {
+    for (const nb of [0, 2, 4]) {
+      const debut = debutRotation(nb);
+      expect(rotationSuivante(debut, nb)).toBe(debut);
+    }
+  });
+  it("saute un logo illisible", () => {
+    expect(derouler(6, 12, (rang) => rang !== 4).flat()).not.toContain(4);
+    const debut = debutRotation(5);
+    expect(rotationSuivante(debut, 5, (rang) => rang !== 4)).toBe(debut);
+  });
+});
+
 describe("visagesAffiches", () => {
   it("aucune photo sous 3", () => {
-    expect(visagesAffiches({ nbMembres: 5, visages: ["https://a/1", "https://a/2"], ecoles: [] })).toEqual([]);
-    expect(visagesAffiches({ nbMembres: 5, visages: ["https://a/1", "https://a/2", "https://a/3"], ecoles: [] })).toHaveLength(3);
+    expect(visagesAffiches({ nbMembres: 5, visages: ["https://a/1", "https://a/2"], ecoles: [], organismes: [] })).toEqual([]);
+    expect(visagesAffiches({ nbMembres: 5, visages: ["https://a/1", "https://a/2", "https://a/3"], ecoles: [], organismes: [] })).toHaveLength(3);
   });
   it("photos pas encore connues : cinq places gardées", () => {
-    expect(visagesAffiches({ nbMembres: 5, visages: null, ecoles: [] })).toEqual([null, null, null, null, null]);
+    expect(visagesAffiches({ nbMembres: 5, visages: null, ecoles: [], organismes: [] })).toEqual([null, null, null, null, null]);
   });
 });
 
 describe("ligne de la page préparée", () => {
-  const complete = { nbMembres: 771, visages: ["https://a.test/membre.webp"], ecoles: [logo("ENP"), logo("ESI")] };
+  const complete = { nbMembres: 771, visages: ["https://a.test/membre.webp"], ecoles: [logo("ENP"), logo("ESI")], organismes: [logo("Yassir")] };
   const avecPage = (json?: string) => vi.stubGlobal("document", { querySelector: () => (json === undefined ? null : { dataset: { communaute: json } }) });
   afterEach(() => vi.unstubAllGlobals());
 

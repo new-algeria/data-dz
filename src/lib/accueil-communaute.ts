@@ -3,9 +3,11 @@ import { supabase } from "./supabase";
 
 /**
  * « Rejoins N membres venus de … » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
- * photos de profil de membres tirées au hasard (sans nom ni lien), nombre de membres, logos de quelques écoles.
+ * photos de profil de membres tirées au hasard (sans nom ni lien), nombre de membres, logos de quelques écoles, puis
+ * entreprises et organismes d'où viennent des membres (migration `20270131000101_accueil_organismes.sql`).
  * Sans la migration, rien ne s'affiche.
  */
+/** École, entreprise ou organisme. */
 export interface EcoleAccueil {
   sigle: string | null;
   nom: string;
@@ -17,15 +19,28 @@ export interface CommunauteAccueil {
   /** `null` : pas encore connues (page préparée pendant la build, qui ne contient jamais de photo de membre). */
   visages: string[] | null;
   ecoles: EcoleAccueil[];
+  /** Vide sans la migration, ou tant qu'aucun organisme n'a de membre. */
+  organismes: EcoleAccueil[];
 }
 
-/** Au plus 5 photos et 5 écoles. */
+/** Au plus 5 photos, 5 écoles et 8 organismes. */
 export const MAX_VISAGES = 5;
 export const MAX_ECOLES = 5;
+export const MAX_ORGANISMES = 8;
+/** Cases de logos : les écoles d'abord, puis tout tourne. */
+export const NB_CASES = 4;
 /** Sous 3 photos, seuls les logos des écoles s'affichent. */
 export const MIN_VISAGES = 3;
 
 const estHttps = (valeur: unknown): valeur is string => typeof valeur === "string" && /^https:\/\/\S+$/.test(valeur);
+
+/** Logos affichables : adresse https et nom, `max` au plus. */
+const nettoyerLogos = (brut: unknown, max: number): EcoleAccueil[] =>
+  (Array.isArray(brut) ? brut : [])
+    .filter((e): e is Record<string, unknown> => !!e && typeof e === "object")
+    .filter((e) => estHttps(e.logo_url) && typeof e.nom === "string" && e.nom.trim() !== "")
+    .slice(0, max)
+    .map((e) => ({ sigle: typeof e.sigle === "string" && e.sigle.trim() ? e.sigle.trim() : null, nom: String(e.nom).trim(), logo_url: e.logo_url as string }));
 
 /** Garde ce qui peut s'afficher sans risque : adresses https seulement, 5 au plus, nombre entier positif. */
 export function nettoyerCommunaute(brut: unknown): CommunauteAccueil | null {
@@ -34,12 +49,12 @@ export function nettoyerCommunaute(brut: unknown): CommunauteAccueil | null {
   const nbMembres = Number(objet.nb_membres);
   if (!Number.isFinite(nbMembres) || nbMembres <= 0) return null;
   const visages = (Array.isArray(objet.visages) ? objet.visages : []).filter(estHttps).slice(0, MAX_VISAGES);
-  const ecoles = (Array.isArray(objet.ecoles) ? objet.ecoles : [])
-    .filter((e): e is Record<string, unknown> => !!e && typeof e === "object")
-    .filter((e) => estHttps(e.logo_url) && typeof e.nom === "string" && e.nom.trim() !== "")
-    .slice(0, MAX_ECOLES)
-    .map((e) => ({ sigle: typeof e.sigle === "string" && e.sigle.trim() ? e.sigle.trim() : null, nom: String(e.nom).trim(), logo_url: e.logo_url as string }));
-  return { nbMembres: Math.floor(nbMembres), visages, ecoles };
+  return {
+    nbMembres: Math.floor(nbMembres),
+    visages,
+    ecoles: nettoyerLogos(objet.ecoles, MAX_ECOLES),
+    organismes: nettoyerLogos(objet.organismes, MAX_ORGANISMES),
+  };
 }
 
 /**
@@ -49,7 +64,7 @@ export function nettoyerCommunaute(brut: unknown): CommunauteAccueil | null {
 export const visagesAffiches = (communaute: CommunauteAccueil): (string | null)[] =>
   communaute.visages === null ? Array(MAX_VISAGES).fill(null) : communaute.visages.length >= MIN_VISAGES ? communaute.visages : [];
 
-/** Ce que la page préparée peut contenir : le nombre de membres et les écoles, jamais les photos. */
+/** Ce que la page préparée peut contenir : le nombre de membres et les logos, jamais les photos. */
 export const sansPhotos = (communaute: CommunauteAccueil): CommunauteAccueil => ({ ...communaute, visages: null });
 
 /** Relit la ligne écrite dans la page préparée : React l'affiche tout de suite, sans attendre la base. */
@@ -65,7 +80,36 @@ export function communautePreparee(): CommunauteAccueil | null {
 }
 
 /** Même forme que la réponse de la base, relue par `nettoyerCommunaute()`. */
-export const communauteEnJson = ({ nbMembres, ecoles }: CommunauteAccueil) => JSON.stringify({ nb_membres: nbMembres, ecoles });
+export const communauteEnJson = ({ nbMembres, ecoles, organismes }: CommunauteAccueil) => JSON.stringify({ nb_membres: nbMembres, ecoles, organismes });
+
+/** Ce que montrent les cases (positions dans la liste des logos) et le dernier logo entré. */
+export interface Rotation {
+  cases: number[];
+  dernier: number;
+  pas: number;
+}
+
+/** Au départ, une case par logo, dans l'ordre : les écoles. */
+export const debutRotation = (nbLogos: number): Rotation => {
+  const cases = Array.from({ length: Math.min(NB_CASES, nbLogos) }, (_, i) => i);
+  return { cases, dernier: cases.length - 1, pas: 0 };
+};
+
+/**
+ * Un pas : une seule case change, chacune son tour, pour le prochain logo qui n'est pas déjà à l'écran. `lisible`
+ * écarte un logo qui n'a pas pu être chargé. Rien à faire tourner : la même rotation.
+ */
+export function rotationSuivante(rotation: Rotation, nbLogos: number, lisible: (rang: number) => boolean = () => true): Rotation {
+  const { cases, dernier, pas } = rotation;
+  for (let i = 1; i <= nbLogos; i++) {
+    const rang = (dernier + i) % nbLogos;
+    if (cases.includes(rang) || !lisible(rang)) continue;
+    const suivantes = [...cases];
+    suivantes[pas % cases.length] = rang;
+    return { cases: suivantes, dernier: rang, pas: pas + 1 };
+  }
+  return rotation;
+}
 
 /** 610 → « 610 » ; 5 605 → « 5,6 k » (fr), « 5.6K » (en). */
 export function nombreCompact(valeur: number, langue: string): string {
@@ -73,7 +117,7 @@ export function nombreCompact(valeur: number, langue: string): string {
   return new Intl.NumberFormat(langue, options).format(valeur);
 }
 
-/** Nom court de chaque école (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI et USTHB ». */
+/** Nom court de chaque école ou organisme (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI et USTHB ». */
 export function listeEcoles(ecoles: EcoleAccueil[], langue: string): string {
   const noms = ecoles.map((e) => e.sigle ?? e.nom);
   if (noms.length === 0) return "";

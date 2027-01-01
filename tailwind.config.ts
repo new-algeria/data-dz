@@ -38,6 +38,8 @@ export default {
         "entree-rond": "entree-rond .5s cubic-bezier(.34,1.56,.64,1) both",
         "entree-texte": "entree-texte .5s cubic-bezier(.16,1,.3,1) both",
         "pose-photo": "pose-photo .55s cubic-bezier(.34,1.56,.64,1) both",
+        "logo-entre": "logo-entre .55s cubic-bezier(.3,.9,.3,1) both",
+        "logo-sort": "logo-sort .55s cubic-bezier(.3,.9,.3,1) both",
       },
       colors: {
         border: "hsl(var(--border))",
@@ -153,6 +155,14 @@ export default {
         "entree-texte": {
           from: { opacity: "0", translate: "0 8px" },
           to: { opacity: "1", translate: "0 0" },
+        },
+        "logo-entre": {
+          from: { opacity: "0", translate: "0 100%" },
+          to: { opacity: "1", translate: "0 0" },
+        },
+        "logo-sort": {
+          from: { opacity: "1", translate: "0 0" },
+          to: { opacity: "0", translate: "0 -100%" },
         },
         "pose-photo": {
           from: { opacity: "0", scale: "0.3" },
