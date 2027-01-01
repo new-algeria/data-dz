@@ -1,60 +1,26 @@
-import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { CalendarHeart, Database, Flag, FolderGit2, MessageCircle, MessagesSquare, Sparkles, Trophy, type LucideIcon } from "lucide-react";
-import { badgesAffiches, badgesMembre, type CodeBadge } from "@/lib/badges";
-import { compterCommentairesMembre } from "@/lib/commentaires";
-import { chargerDonneesProposees } from "@/lib/contributions";
-import { chargerReutilisationsMembre } from "@/lib/reutilisations";
-import { compterPrixMembre } from "@/lib/defis";
+import { Pin, PinOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useBadgeEpingle, useBadges, useEpinglerBadge } from "@/hooks/use-badges";
+import { badgesAffiches, imageBadge } from "@/lib/badges";
 import type { Profil } from "@/lib/profils";
 import { cn } from "@/lib/utils";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-const ICONES: Record<CodeBadge, LucideIcon> = {
-  premiereDonnee: Database,
-  cinqDonnees: Sparkles,
-  premierProjet: FolderGit2,
-  participantDefi: Flag,
-  laureatDefi: Trophy,
-  premierCommentaire: MessageCircle,
-  dixCommentaires: MessagesSquare,
-  unAn: CalendarHeart,
-};
+type Membre = Pick<Profil, "id" | "pseudo" | "cree_le">;
 
 /**
- * Badges de contribution en une ligne de médailles ; un clic explique chacune (logique dans `src/lib/badges.ts`). Page publique : seulement les badges obtenus, rien
- * s'il n'y en a aucun. Son propre profil (`soi`) : aussi les prochains à gagner, grisés, avec ce qu'il faut faire.
- * Jamais de classement entre membres.
+ * Badges de contribution en une ligne de médailles ; un clic explique chacune (logique dans `src/lib/badges.ts`). Page
+ * publique : seulement les badges obtenus, rien s'il n'y en a aucun. Son propre profil (`soi`) : aussi les prochains à
+ * gagner, en gris, et de quoi épingler un badge obtenu sur sa photo. Jamais de classement entre membres.
  */
-export const BadgesMembre = ({ membre, soi = false, className }: { membre: Pick<Profil, "id" | "pseudo" | "cree_le">; soi?: boolean; className?: string }) => {
+export const BadgesMembre = ({ membre, soi = false, className }: { membre: Membre; soi?: boolean; className?: string }) => {
   const { t } = useTranslation();
-  // Mêmes clés que « Données proposées » et « Projets » de la page : une seule requête chacune.
-  const donnees = useQuery({ queryKey: ["donnees-proposees", membre.pseudo], queryFn: () => chargerDonneesProposees(membre.pseudo) });
-  const projets = useQuery({
-    queryKey: ["reutilisations", "membre", membre.id],
-    queryFn: () => chargerReutilisationsMembre(membre.id).catch(() => []),
-  });
-  // Prix du jury des défis : 0 si la migration des défis manque (ou en cas d'erreur), sans retarder les autres badges.
-  const prix = useQuery({
-    queryKey: ["defis", "prix-membre", membre.id],
-    queryFn: () => compterPrixMembre(membre.id).catch(() => 0),
-    staleTime: 5 * 60 * 1000,
-  });
-  const commentaires = useQuery({ queryKey: ["commentaires-membre", membre.id], queryFn: () => compterCommentairesMembre(membre.id), staleTime: 5 * 60 * 1000 });
-  // Tout doit être lu (ou en erreur) avant d'afficher : sinon des badges apparaîtraient un à un.
-  if (donnees.isPending || projets.isPending || commentaires.isPending || prix.isPending) return null;
-
-  const badges = badgesAffiches(
-    badgesMembre({
-      donnees: donnees.data?.length ?? 0,
-      projets: projets.data?.length ?? 0,
-      commentaires: commentaires.data ?? 0,
-      inscription: membre.cree_le,
-      projetsDefi: projets.data?.filter((r) => r.defi_id).length ?? 0,
-      prixDefi: prix.data ?? 0,
-    }),
-    soi
-  );
+  const tous = useBadges(membre);
+  const epingle = useBadgeEpingle(membre.id);
+  const epingler = useEpinglerBadge(membre.id);
+  if (!tous) return null;
+  const badges = badgesAffiches(tous, soi);
   if (!badges.some((b) => b.obtenu) && !soi) return null;
 
   return (
@@ -66,29 +32,42 @@ export const BadgesMembre = ({ membre, soi = false, className }: { membre: Pick<
         {soi && <p className="text-sm text-muted-foreground">{t("membre.badges.compte", { obtenus: badges.filter((b) => b.obtenu).length, total: badges.length })}</p>}
       </div>
       {/* Toujours une seule ligne : les médailles rétrécissent sur un petit écran. */}
-      <ul className="mt-2.5 flex gap-1.5 sm:gap-2.5">
+      <ul className="mt-2.5 flex gap-1.5 sm:gap-3">
         {badges.map(({ code, obtenu }) => {
-          const Icone = ICONES[code];
           const nom = t(`membre.badges.liste.${code}.nom`);
+          const pose = epingle === code;
           return (
-            <li key={code} className="min-w-0 max-w-[44px] flex-1">
+            <li key={code} className="min-w-0 max-w-[56px] flex-1">
               <Popover>
                 <PopoverTrigger
                   title={nom}
                   aria-label={`${nom} (${t(obtenu ? "membre.badges.obtenu" : "membre.badges.aGagner")})`}
-                  className={cn(
-                    "flex aspect-square w-full items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 motion-reduce:transform-none dark:focus-visible:ring-offset-gray-900",
-                    obtenu
-                      ? "bg-amber-500 text-white shadow-sm shadow-amber-500/30"
-                      : "border border-dashed border-gray-300 bg-gray-100 text-gray-400 dark:border-white/20 dark:bg-white/5 dark:text-gray-500"
-                  )}
+                  className="block aspect-square w-full rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 motion-reduce:transform-none dark:focus-visible:ring-offset-gray-900"
                 >
-                  <Icone className="h-1/2 w-1/2 max-w-5" aria-hidden />
+                  <img src={imageBadge(code)} alt="" width={56} height={56} className={cn("h-full w-full", !obtenu && "opacity-35 grayscale")} />
                 </PopoverTrigger>
-                <PopoverContent className="w-64 p-3.5 text-sm" collisionPadding={12}>
-                  <p className="text-xs font-medium text-muted-foreground">{t(obtenu ? "membre.badges.obtenu" : "membre.badges.aGagner")}</p>
-                  <p className="mt-0.5 font-semibold">{nom}</p>
-                  <p className="mt-1 text-muted-foreground">{t(`membre.badges.liste.${code}.${obtenu ? "texte" : "objectif"}`)}</p>
+                <PopoverContent className="w-72 rounded-2xl p-4 text-sm" collisionPadding={12}>
+                  <div className="flex items-center gap-3.5">
+                    <img src={imageBadge(code)} alt="" width={56} height={56} className={cn("h-14 w-14 shrink-0", !obtenu && "opacity-35 grayscale")} />
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground">{t(obtenu ? "membre.badges.obtenu" : "membre.badges.aGagner")}</p>
+                      <p className="text-base font-bold leading-tight">{nom}</p>
+                      <p className="mt-0.5 text-muted-foreground">{t(`membre.badges.liste.${code}.${obtenu ? "texte" : "objectif"}`)}</p>
+                    </div>
+                  </div>
+                  {/* Épinglage inconnu (migration absente) : pas de bouton. */}
+                  {soi && obtenu && epingle !== undefined && (
+                    <Button
+                      type="button"
+                      variant={pose ? "outline" : "default"}
+                      disabled={epingler.isPending}
+                      onClick={() => epingler.mutate(pose ? null : code)}
+                      className={cn("mt-3.5 h-11 w-full gap-2 rounded-xl", !pose && "bg-emerald-700 text-white hover:bg-emerald-800")}
+                    >
+                      {pose ? <PinOff className="h-4 w-4" aria-hidden /> : <Pin className="h-4 w-4" aria-hidden />}
+                      {t(pose ? "membre.badges.retirer" : "membre.badges.epingler")}
+                    </Button>
+                  )}
                 </PopoverContent>
               </Popover>
             </li>
@@ -96,5 +75,24 @@ export const BadgesMembre = ({ membre, soi = false, className }: { membre: Pick<
         })}
       </ul>
     </section>
+  );
+};
+
+/** Badge épinglé, en bas de la photo (côté opposé à l'appareil photo) ; rien s'il n'est pas vraiment obtenu. */
+export const BadgeEpingle = ({ membre }: { membre: Membre }) => {
+  const { t } = useTranslation();
+  const code = useBadgeEpingle(membre.id);
+  const badges = useBadges(membre);
+  if (!code || !badges?.some((b) => b.code === code && b.obtenu)) return null;
+  const nom = t(`membre.badges.liste.${code}.nom`);
+  return (
+    <img
+      src={imageBadge(code)}
+      alt={nom}
+      title={`${nom} : ${t(`membre.badges.liste.${code}.texte`)}`}
+      width={40}
+      height={40}
+      className="absolute -bottom-1 -start-1 h-8 w-8 rounded-full bg-white p-[2px] shadow-md motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-50 sm:h-10 sm:w-10"
+    />
   );
 };

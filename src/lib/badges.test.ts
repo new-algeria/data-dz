@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import fr from "@/locales/fr/translation.json";
 import en from "@/locales/en/translation.json";
 import ar from "@/locales/ar/translation.json";
-import { badgesAffiches, badgesMembre } from "./badges";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { badgesAffiches, badgesMembre, CODES_BADGES, imageBadge } from "./badges";
 
 const maintenant = Date.parse("2026-12-08T12:00:00Z");
 const actif = { donnees: 1, projets: 0, commentaires: 12, inscription: "2026-11-01T00:00:00Z" };
@@ -48,6 +49,17 @@ describe("textes des badges", () => {
       for (const { code } of badgesMembre(actif, maintenant)) {
         expect(liste[code]?.nom && liste[code]?.texte && liste[code]?.objectif, code).toBeTruthy();
       }
+    }
+  });
+});
+
+describe("badges épinglables", () => {
+  it("chaque badge a son dessin et figure dans la contrainte de la base", () => {
+    expect(CODES_BADGES).toEqual(badgesMembre(actif, maintenant).map((b) => b.code));
+    const migration = readFileSync(`supabase/migrations/${readdirSync("supabase/migrations").find((f) => f.endsWith("_badge_epingle.sql"))}`, "utf8");
+    for (const code of CODES_BADGES) {
+      expect(existsSync(`public${imageBadge(code)}`), code).toBe(true);
+      expect(migration).toContain(`'${code}'`);
     }
   });
 });

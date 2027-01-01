@@ -607,47 +607,49 @@
       "aGagner": "Badge à gagner",
       "liste": {
         "premiereDonnee": {
-          "nom": "Première donnée",
+          "nom": "Le carreau",
           "texte": "A proposé une donnée publiée sur data-dz",
           "objectif": "Propose une donnée et fais-la publier"
         },
         "cinqDonnees": {
-          "nom": "Pilier du catalogue",
+          "nom": "Le palmier",
           "texte": "5 données proposées et publiées",
           "objectif": "Fais publier 5 données"
         },
         "premierProjet": {
-          "nom": "Premier projet",
+          "nom": "Le fennec codeur",
           "texte": "A publié un projet fait avec les données",
           "objectif": "Montre un projet fait avec les données"
         },
         "premierCommentaire": {
-          "nom": "Premier commentaire",
+          "nom": "Le verre de thé",
           "texte": "A pris part à la discussion",
           "objectif": "Laisse un commentaire sur une donnée"
         },
         "dixCommentaires": {
-          "nom": "Voix de la communauté",
+          "nom": "La théière",
           "texte": "10 commentaires sur les données",
           "objectif": "Atteins 10 commentaires"
         },
         "unAn": {
-          "nom": "Un an sur data-dz",
+          "nom": "La poterie",
           "texte": "Membre depuis plus d'un an",
           "objectif": "Reste avec nous un an"
         },
         "participantDefi": {
-          "nom": "Participant à un défi",
+          "nom": "L'olive",
           "texte": "A relevé un défi data-dz",
           "objectif": "Participe à un défi data-dz"
         },
         "laureatDefi": {
-          "nom": "Lauréat d'un défi",
+          "nom": "La couronne d'olivier",
           "texte": "Primé par le jury d'un défi data-dz",
           "objectif": "Sois primé par le jury d'un défi"
         }
       },
-      "compte": "{{obtenus}} sur {{total}}"
+      "compte": "{{obtenus}} sur {{total}}",
+      "epingler": "Épingler sur ma photo",
+      "retirer": "Retirer de ma photo"
     },
     "voirPlus": "Voir plus",
     "voirMoins": "Voir moins"
@@ -758,7 +760,7 @@
         {
           "id": "public",
           "titre": "Ce qui est public",
-          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nLa bordure de zellige autour de votre photo et son titre (« Rosace »…) montrent le **nombre** de vos contributions validées et en ligne : données, mises à jour, projets et prix de défis.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé « Visible sur ma page publique » activé.\n\nVotre **avatar** peut aussi apparaître, **sans votre nom ni lien vers votre page**, parmi les photos de membres de la page d'accueil de data-dz (« Rejoins N membres ») et de celle de New Algeria. Vous pouvez l'en retirer à tout moment avec la case « Apparaître sur l'accueil » dans [Mon profil](/profile), pour les deux sites. Sur l'accueil de New Algeria, le logo de votre école peut accompagner votre photo, seulement si vous avez choisi cette école et l'avez laissée « Visible sur ma page publique » : jamais une école déduite de votre adresse email. Sur la ligne « Rejoins N membres » de data-dz, les logos de quelques écoles sont choisis d'après le nombre de membres de chaque école : seul ce total est utilisé, jamais la liste des membres.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord.\n\nUne réponse de DjazAI que vous choisissez de partager est publique pour toute personne ayant le lien, sans votre nom."
+          "texte": "Sur votre page publique (`/members/votre-pseudo`), tout le monde peut voir votre pseudo, votre nom affiché, votre bio, votre site web, votre avatar, votre date d'inscription, votre rôle le cas échéant et les données que vous avez proposées et qui ont été publiées.\n\nLa bordure de zellige autour de votre photo et son titre (« Rosace »…) montrent le **nombre** de vos contributions validées et en ligne : données, mises à jour, projets et prix de défis. Le badge que vous choisissez d'épingler sur votre photo est public aussi.\n\nVotre école apparaît aussi sur votre page publique si vous l'avez indiquée et laissé « Visible sur ma page publique » activé.\n\nVotre **avatar** peut aussi apparaître, **sans votre nom ni lien vers votre page**, parmi les photos de membres de la page d'accueil de data-dz (« Rejoins N membres ») et de celle de New Algeria. Vous pouvez l'en retirer à tout moment avec la case « Apparaître sur l'accueil » dans [Mon profil](/profile), pour les deux sites. Sur l'accueil de New Algeria, le logo de votre école peut accompagner votre photo, seulement si vous avez choisi cette école et l'avez laissée « Visible sur ma page publique » : jamais une école déduite de votre adresse email. Sur la ligne « Rejoins N membres » de data-dz, les logos de quelques écoles sont choisis d'après le nombre de membres de chaque école : seul ce total est utilisé, jamais la liste des membres.\n\nVos commentaires et vos idées sont publics, avec votre pseudo. **Votre adresse email n'est jamais affichée.**\n\nUn projet que vous avez proposé est public une fois validé par l'équipe : titre, description, liens, capture, établissement, coauteurs indiqués et votre pseudo. Ne citez des coauteurs qu'avec leur accord.\n\nUne réponse de DjazAI que vous choisissez de partager est publique pour toute personne ayant le lien, sans votre nom."
         },
         {
           "id": "providers",

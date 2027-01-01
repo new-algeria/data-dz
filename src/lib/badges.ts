@@ -1,3 +1,5 @@
+import { supabase } from "./supabase";
+
 /**
  * Badges de contribution d'un membre (page publique et « Mon profil »). Calculés dans le navigateur à partir de ce
  * qui est déjà public : données proposées et publiées, projets publiés, commentaires visibles, ancienneté.
@@ -12,6 +14,20 @@ export type CodeBadge =
   | "premierCommentaire"
   | "dixCommentaires"
   | "unAn";
+
+export const CODES_BADGES: CodeBadge[] = [
+  "premiereDonnee",
+  "cinqDonnees",
+  "premierProjet",
+  "participantDefi",
+  "laureatDefi",
+  "premierCommentaire",
+  "dixCommentaires",
+  "unAn",
+];
+
+/** Médaille dessinée pour data-dz (symbole algérien : théière, palmier, poterie…). */
+export const imageBadge = (code: CodeBadge) => `/badges/${code}.svg`;
 
 export type Badge = { code: CodeBadge; obtenu: boolean };
 
@@ -60,4 +76,17 @@ export function badgesAffiches(badges: Badge[], soi: boolean): Badge[] {
     if (b.code === "laureatDefi") return etat.get("participantDefi") === true;
     return true;
   });
+}
+
+/** Badge qu'un membre a choisi de poser sur sa photo, ou null. Lève une erreur sans la migration 20270201000102. */
+export async function chargerBadgeEpingle(id: string): Promise<CodeBadge | null> {
+  const { data, error } = await supabase.from("membres_badges").select("badge").eq("membre_id", id).maybeSingle();
+  if (error) throw error;
+  return CODES_BADGES.find((code) => code === data?.badge) ?? null;
+}
+
+/** Épingle un badge sur sa photo ; null le retire. */
+export async function epinglerBadge(badge: CodeBadge | null): Promise<void> {
+  const { error } = await supabase.rpc("epingler_badge", { p_badge: badge });
+  if (error) throw error;
 }
