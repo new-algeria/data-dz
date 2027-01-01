@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { estNouvelle } from "./carte-catalogue";
+import { NOUVEAUTE_NETTOYAGE } from "./carte-twiza";
 import { dernieresNouveautes, estRecente, recentsEnPremier, seuilNouveautes } from "./recents";
 
 const maintenant = Date.parse("2026-10-29T12:00:00Z");
@@ -61,6 +62,13 @@ describe("dernieresNouveautes", () => {
     const liste = [d("ancien", "2026-10-01T00:00:00Z"), d("a", "2026-11-05T00:00:00Z"), d("b", "2026-12-01T00:00:00Z"), d("sans", null)];
     expect(dernieresNouveautes(liste, seuil).map((x) => x.slug)).toEqual(["b", "a"]);
     expect(dernieresNouveautes(liste, seuil, 1).map((x) => x.slug)).toEqual(["b"]);
+  });
+  it("range la carte « Où nettoyer en premier ? » à sa date, puis la laisse sortir", () => {
+    const avant = d("avant", "2026-12-30T17:42:57Z");
+    const apres = d("apres", "2027-01-01T16:51:04Z");
+    const slugs = (liste: ReturnType<typeof d>[], nombre?: number) => dernieresNouveautes([...liste, NOUVEAUTE_NETTOYAGE], seuil, nombre).map((x) => x.slug);
+    expect(slugs([avant, apres])).toEqual(["apres", "cleanup", "avant"]);
+    expect(slugs([avant, apres], 1)).toEqual(["apres"]);
   });
   it("rien tant que le seuil est inconnu", () => {
     expect(dernieresNouveautes([d("a", "2026-12-01T00:00:00Z")], null)).toEqual([]);
