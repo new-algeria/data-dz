@@ -254,7 +254,8 @@ const FichePort = ({ port, historique, mesure, onAnnee }: FicheProps) => {
           <h3 className="text-3xl font-extrabold leading-tight tracking-tight [text-shadow:0_1px_12px_rgb(0_0_0/.5)] md:text-4xl">{textes.nomPort(port.nom)}</h3>
           <p className="mt-1 text-base font-medium text-white/95">{textes.specialite(port)}</p>
         </figcaption>
-        {photo?.image && <CreditImage auteur={photo.auteur} licence={photo.licence} page={photo.page} />}
+        {photo?.illustration && <span className="absolute start-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white">{t("visuel.ports.illustration")}</span>}
+        {photo?.auteur && <CreditImage auteur={photo.auteur} licence={photo.licence} page={photo.page} />}
       </figure>
 
       <div className="flex min-w-0 flex-col gap-6 p-5 text-start md:p-6">

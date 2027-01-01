@@ -30,7 +30,7 @@ describe("les ports algériens", () => {
     expect(fichierPorts("activite-ports-algerie", fichiers.slice(0, 2))).toBeNull();
   });
 
-  it("chaque port a sa place sur la carte, des routes en mer, et sa photo libre avec son auteur", () => {
+  it("chaque port a sa place sur la carte, des routes en mer, et son image, avec auteur et licence si elle vient de Commons", () => {
     const ports = Object.keys(CARTE_PORTS.ports);
     expect(ports).toHaveLength(9);
     expect(Object.keys(PHOTOS_PORTS).sort()).toEqual([...ports].sort());
@@ -39,9 +39,11 @@ describe("les ports algériens", () => {
       expect(x > 0 && x < CARTE_PORTS.largeur && y > 0 && y < CARTE_PORTS.hauteur, port).toBe(true);
       expect(routes.length, port).toBeGreaterThan(3);
       const photo = PHOTOS_PORTS[port];
-      expect(photo.licence, port).toMatch(/^(CC0|CC BY(-SA)? \d\.\d|Public domain)/);
-      expect(photo.auteur, port).toBeTruthy();
-      expect(photo.page, port).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      if (photo.fichier) {
+        expect(photo.licence, port).toMatch(/^(CC0|CC BY(-SA)? \d\.\d|Public domain)/);
+        expect(photo.auteur, port).toBeTruthy();
+        expect(photo.page, port).toMatch(/^https:\/\/commons\.wikimedia\.org\//);
+      }
       for (const image of [photo.image, petitePhoto(photo)]) expect(existsSync(`public${image}`), image).toBe(true);
     }
     expect(petitePhoto(PHOTOS_PORTS.Oran)).toBe("/photos-ports/oran-480.webp");

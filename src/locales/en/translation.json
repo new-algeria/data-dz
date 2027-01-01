@@ -2297,7 +2297,8 @@
       "quelsBateaux": "Which ships call here?",
       "anneeParAnnee": "{{mesure}}, year by year",
       "tousLesPorts": "The {{nombre}} ports in pictures",
-      "note": "Mt: million tonnes. Tonnes are estimated from each ship’s size and how deep it sits in the water: they are not official figures. A port call is the arrival of a merchant ship; passenger ferries are not counted separately. “Unloaded” and “loaded” include transport between Algerian ports. Free photos from Wikimedia Commons, taken on different dates and sometimes cropped."
+      "note": "Mt: million tonnes. Tonnes are estimated from each ship’s size and how deep it sits in the water: they are not official figures. A port call is the arrival of a merchant ship; passenger ferries are not counted separately. “Unloaded” and “loaded” include transport between Algerian ports. Pictures taken on different dates and sometimes cropped.",
+      "illustration": "Illustration, not a photo"
     }
   },
   "pageApi": {

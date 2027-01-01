@@ -2296,8 +2296,9 @@
       "depuis": "{{evolution}} % depuis {{annee}}",
       "quelsBateaux": "Quels bateaux y font escale ?",
       "anneeParAnnee": "{{mesure}}, année par année",
-      "tousLesPorts": "Les {{nombre}} ports en photos",
-      "note": "Mt : millions de tonnes. Les tonnes sont estimées d’après la taille des navires et leur enfoncement dans l’eau : ce ne sont pas des chiffres officiels. Une escale est l’arrivée d’un navire de commerce ; les ferries de passagers ne sont pas comptés à part. « Déchargé » et « chargé » comprennent les transports entre ports algériens. Photos libres de Wikimedia Commons, prises à des dates différentes et parfois recadrées."
+      "tousLesPorts": "Les {{nombre}} ports en images",
+      "note": "Mt : millions de tonnes. Les tonnes sont estimées d’après la taille des navires et leur enfoncement dans l’eau : ce ne sont pas des chiffres officiels. Une escale est l’arrivée d’un navire de commerce ; les ferries de passagers ne sont pas comptés à part. « Déchargé » et « chargé » comprennent les transports entre ports algériens. Images prises à des dates différentes et parfois recadrées.",
+      "illustration": "Illustration, pas une photo"
     }
   },
   "pageApi": {

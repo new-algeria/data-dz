@@ -49,9 +49,6 @@ def importer(photo, nom, vignette, taille, dossier=DOSSIER):
     if not LICENCES.match(licence):
         raise ValueError(f"{photo['fichier']} : licence « {licence} » non acceptée")
     image = ImageOps.exif_transpose(Image.open(io.BytesIO(lire(info["thumburl"])))).convert("RGB")
-    if "recadrage" in photo:  # Part de la photo gardée : gauche, haut, droite, bas (0 à 1).
-        largeur, hauteur = image.size
-        image = image.crop(tuple(round(part * cote) for part, cote in zip(photo["recadrage"], (largeur, hauteur, largeur, hauteur))))
     image.thumbnail(taille, Image.LANCZOS)
     dossier.mkdir(parents=True, exist_ok=True)
     image.save(dossier / f"{nom}.webp", quality=68, method=6)
@@ -79,7 +76,7 @@ def main():
         if photo.get("fichier") and not photo.get("image"):
             nom = unicodedata.normalize("NFD", port).encode("ascii", "ignore").decode().lower().replace(" ", "-")
             dossier = RACINE / "public/photos-ports"
-            image = importer(photo, nom, 3840 if "recadrage" in photo else 1280, (1200, 1200), dossier)
+            image = importer(photo, nom, 1280, (1200, 1200), dossier)
             image.thumbnail((480, 480), Image.LANCZOS)
             image.save(dossier / f"{nom}-480.webp", quality=68, method=6)
             PORTS.write_text(json.dumps(ports, ensure_ascii=False, indent=2) + "\n")

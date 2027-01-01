@@ -38,11 +38,15 @@ export interface PortAnnee {
 }
 
 export interface PhotoPort {
-  fichier: string;
+  /** Fichier Wikimedia Commons ; null pour une image fournie par l'équipe. */
+  fichier: string | null;
   image: string;
-  auteur: string;
-  licence: string;
-  page: string;
+  /** Null tant que l'auteur n'est pas connu : jamais un nom deviné. */
+  auteur: string | null;
+  licence: string | null;
+  page: string | null;
+  /** Un dessin du port, à présenter comme tel. */
+  illustration?: boolean;
   /** Point important de la photo (`object-position`). */
   cadrage?: string;
 }

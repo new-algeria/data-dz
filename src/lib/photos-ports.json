@@ -7,37 +7,62 @@
     "page": "https://commons.wikimedia.org/wiki/File:Alger-Belcourt-front-de-mer.jpg"
   },
   "Annaba": {
-    "fichier": "Annaba (Argelia) (39792090062).jpg",
-    "recadrage": [
-      0.5,
-      0.1,
-      1,
-      0.56
-    ],
+    "fichier": null,
     "image": "/photos-ports/annaba.webp",
-    "auteur": "Jose A.",
-    "licence": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Annaba_(Argelia)_(39792090062).jpg"
+    "auteur": null,
+    "licence": null,
+    "page": null,
+    "cadrage": "85% 50%"
   },
   "Arzew": {
-    "fichier": "Port darzew.jpg"
+    "fichier": null,
+    "image": "/photos-ports/arzew.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null,
+    "cadrage": "100% 50%"
   },
   "Béjaïa": {
-    "fichier": "Port de Béjaia ميناء بجاية (51944674483).jpg"
+    "fichier": null,
+    "image": "/photos-ports/bejaia.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null
   },
   "Djen Djen": {
-    "fichier": "Cnan nord kherrata.jpg"
+    "fichier": null,
+    "image": "/photos-ports/djen-djen.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null,
+    "illustration": true
   },
   "Ghazaouet": {
-    "fichier": "Ghazaouet - 20240425 065403.jpg"
+    "fichier": null,
+    "image": "/photos-ports/ghazaouet.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null
   },
   "Mostaganem": {
-    "fichier": "Port de Mostaganem.JPG"
+    "fichier": "Port de Mostaganem.JPG",
+    "image": "/photos-ports/mostaganem.webp",
+    "auteur": "Yelles",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Port_de_Mostaganem.JPG"
   },
   "Oran": {
-    "fichier": "Oran - le port الميناء - وهران - panoramio (1).jpg"
+    "fichier": null,
+    "image": "/photos-ports/oran.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null
   },
   "Skikda": {
-    "fichier": "Summer day in skikda.jpg"
+    "fichier": "Summer day in skikda.jpg",
+    "image": "/photos-ports/skikda.webp",
+    "auteur": "Ayabouguerra",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Summer_day_in_skikda.jpg"
   }
 }
