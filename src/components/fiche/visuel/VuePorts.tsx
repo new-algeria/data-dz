@@ -243,10 +243,12 @@ const FichePort = ({ port, historique, mesure, onAnnee }: FicheProps) => {
   const total = NAVIRES.reduce((somme, navire) => somme + port.navires[navire], 0);
   const maximum = Math.max(1, ...historique.map((h) => h[mesure]));
   const rythme = textes.rythme(port.escales, port.annee);
+  // « < 1 % » plutôt que « 0 % » pour quelques bateaux.
+  const partDe = (part: number) => `${part < 0.005 ? "< " : ""}${t("visuel.ports.pourcent", { nombre: textes.nombre(Math.max(1, Math.round(100 * part))) })}`;
 
   return (
     <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm md:grid-cols-2 dark:border-white/10 dark:bg-gray-900/40">
-      <figure className="relative min-h-64 bg-[#0b2f47] max-md:aspect-[4/3] md:min-h-[26rem]">
+      <figure className="relative bg-[#0b2f47] max-md:aspect-[4/3] md:min-h-[26rem]">
         <PhotoPort key={port.port} port={port.port} className="absolute inset-0 h-full w-full motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500" />
         <figcaption className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/75 via-black/15 to-transparent p-5 pb-9 text-white">
           <h3 className="text-3xl font-extrabold leading-tight tracking-tight [text-shadow:0_1px_12px_rgb(0_0_0/.5)] md:text-4xl">{textes.nomPort(port.nom)}</h3>
@@ -266,7 +268,7 @@ const FichePort = ({ port, historique, mesure, onAnnee }: FicheProps) => {
           )}
         </div>
 
-        <dl className="grid grid-cols-3 gap-3">
+        <dl className="grid grid-cols-[2fr_2fr_3fr] gap-3 sm:grid-cols-3">
           {MESURES.map((cle) => {
             // Les escales sont comptées ; les tonnes, estimées, varient trop d'une année à l'autre pour en tirer un pourcentage.
             const evolution = cle === "escales" && debut && debut.annee < port.annee ? evolutionDe(port.escales, debut.escales) : null;
@@ -278,7 +280,7 @@ const FichePort = ({ port, historique, mesure, onAnnee }: FicheProps) => {
                     <span className="mt-0.5 block font-medium text-foreground/80">{t("visuel.ports.depuis", { evolution: `${evolution > 0 ? "+" : evolution < 0 ? "−" : ""}${textes.nombre(Math.abs(evolution))}`, annee: debut.annee })}</span>
                   )}
                 </dt>
-                <dd className="whitespace-nowrap text-lg font-extrabold leading-tight tracking-tight tabular-nums sm:text-2xl">{textes.mesure(cle, port[cle])}</dd>
+                <dd className="whitespace-nowrap text-base font-extrabold min-[380px]:text-lg leading-tight tracking-tight tabular-nums sm:text-2xl">{textes.mesure(cle, port[cle])}</dd>
               </div>
             );
           })}
@@ -297,7 +299,7 @@ const FichePort = ({ port, historique, mesure, onAnnee }: FicheProps) => {
                 <IconeNavire navire={navire} className="h-3.5 w-6 shrink-0 rtl:-scale-x-100" />
                 <span className="min-w-0 flex-1">{t(`visuel.ports.navires.${navire}`)}</span>
                 <span className="font-semibold tabular-nums">{textes.nombre(port.navires[navire])}</span>
-                <span className="w-10 text-end tabular-nums text-muted-foreground">{t("visuel.ports.pourcent", { nombre: textes.nombre(Math.round((100 * port.navires[navire]) / total)) })}</span>
+                <span dir="ltr" className="w-12 whitespace-nowrap text-right rtl:text-left tabular-nums text-muted-foreground">{partDe(port.navires[navire] / total)}</span>
               </li>
             ))}
           </ul>
