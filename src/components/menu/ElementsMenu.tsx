@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Activity, Braces, BrainCircuit, ChartColumn, ChevronDown, Database, Flag, FolderGit2, Footprints, GraduationCap, Heart, Inbox, KeyRound, LogOut, MapPin, RefreshCw, ShieldCheck, Sprout, Star, UsersRound, type LucideIcon } from "lucide-react";
+import { Activity, Braces, BrainCircuit, ChartColumn, ChevronDown, Database, Flag, FolderGit2, Footprints, GraduationCap, Heart, Inbox, KeyRound, LogOut, MapPin, RefreshCw, ShieldCheck, Star, UsersRound, type LucideIcon } from "lucide-react";
 import logoDjazAI from "@/assets/img/data-dz-logo-djazai-bleu.png";
 import { useNouveautesActivites } from "@/hooks/use-nouveautes-activites";
 import { useEstModerateur, useNbEnAttente } from "@/hooks/use-moderateur";
@@ -95,7 +95,7 @@ export const TuilesExplorer = ({ className }: { className?: string }) => {
   );
 };
 
-/** Les autres pages à découvrir : projets, défis, dépôts à nettoyer, données pour l'IA, API. */
+/** Les autres pages à découvrir : projets, défis, données pour l'IA, API. */
 export const LiensDecouvrir = () => {
   const { t } = useTranslation();
   return (
@@ -105,9 +105,6 @@ export const LiensDecouvrir = () => {
       </Lien>
       <Lien vers={routes.defis} icone={Flag}>
         {t("defis.menu")}
-      </Lien>
-      <Lien vers={routes.nettoyage} icone={Sprout}>
-        {t("nettoyage.menu")}
       </Lien>
       <Lien vers={routes.donneesIA} icone={BrainCircuit}>
         {t("navbar.court.donneesIA")}
