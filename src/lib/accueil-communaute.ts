@@ -4,7 +4,7 @@ import { supabase } from "./supabase";
 /**
  * « Rejoins N membres venus de … » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
  * photos de profil de membres tirées au hasard (sans nom ni lien), nombre de membres, logos de quelques écoles, puis
- * entreprises et organismes d'où viennent des membres (migration `20270131000101_accueil_organismes.sql`).
+ * entreprises et organismes d'où viennent des membres (migration `20270201000102_accueil_organismes.sql`).
  * Sans la migration, rien ne s'affiche.
  */
 /** École, entreprise ou organisme. */

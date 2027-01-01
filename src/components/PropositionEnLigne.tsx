@@ -4,12 +4,16 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { DrapeauAlgerie } from "@/components/DrapeauAlgerie";
+import { AvatarMembre } from "@/components/AvatarMembre";
+import { OrnementZellige } from "@/components/ornement/OrnementZellige";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/contexte/ContexteAuth";
+import { useMonOrnement } from "@/hooks/use-ornement";
 import { usePropositionsAFeter } from "@/hooks/use-propositions-a-feter";
 import { accueilEnAttente, modeBienvenue, prenomBienvenue } from "@/lib/bienvenue";
 import { feterPublication } from "@/lib/confettis";
 import { urlIllustration } from "@/lib/illustrations";
+import { niveauAFeter, noterOrnementVu } from "@/lib/ornements";
 import { noterPropositionsFetees, type PropositionFetee } from "@/lib/proposition-fetee";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
@@ -50,6 +54,13 @@ export const PropositionEnLigne = () => {
       .then(() => clientRequetes.invalidateQueries({ queryKey: ["notifications", uid] }))
       .catch(() => undefined);
   }, [uid, pageOk, data, clientRequetes]);
+
+  // La donnée mise en ligne fait gagner un niveau : il est annoncé ici, et la carte « Nouvel ornement » n'apparaît pas.
+  const niveau = niveauAFeter(useMonOrnement(uid, ouvert).data);
+  const aNoter = ouvert ? niveau?.niveau : undefined;
+  useEffect(() => {
+    if (aNoter) void noterOrnementVu(aNoter).catch(() => undefined);
+  }, [aNoter]);
 
   const prenom = prenomBienvenue(profil, utilisateur);
   const plusieurs = propositions.length > 1;
@@ -110,6 +121,18 @@ export const PropositionEnLigne = () => {
             </li>
           ))}
         </ul>
+        {niveau && profil && (
+          <div className="mb-5 flex items-center justify-center gap-6 text-start motion-safe:animate-in motion-safe:fade-in">
+            <span className="relative m-3 inline-flex shrink-0">
+              <AvatarMembre profil={profil} className="h-12 w-12 text-sm" />
+              <OrnementZellige niveau={niveau.niveau} className="absolute -left-[30%] -top-[30%] h-[160%] w-[160%]" />
+            </span>
+            <span>
+              <span className="block text-sm text-muted-foreground">{t("ornements.nouveau")}</span>
+              <span className="block text-xl font-extrabold tracking-tight">{t(`ornements.niveaux.${niveau.code}`)}</span>
+            </span>
+          </div>
+        )}
         {!plusieurs && propositions[0] && (
           <button
             type="button"

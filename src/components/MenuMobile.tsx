@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FilePlus2, LogIn, Menu, Moon, Sun } from "lucide-react";
 import logoDataDz from "@/assets/img/data_dz_logo_icon.png";
-import { AvatarMembre } from "@/components/AvatarMembre";
+import { AvatarOrne } from "@/components/ornement/AvatarOrne";
 import { BoutonDeconnexion, CasesMonEspace, Lien, LienSoutien, LiensDecouvrir, SectionAdministration, TuilesExplorer } from "@/components/menu/ElementsMenu";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -76,10 +76,10 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
         {session && profil ? (
           <button
             type="button"
-            className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 md:hidden"
+            className="relative ms-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 md:hidden"
             aria-label={t("navbar.ouvrirMenu")}
           >
-            <AvatarMembre profil={profil} className="h-9 w-9" />
+            <AvatarOrne profil={profil} className="h-8 w-8 text-xs" />
             {moderateur && enAttente > 0 && <span className="absolute -end-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white dark:ring-gray-950" aria-hidden />}
           </button>
         ) : (
@@ -100,8 +100,8 @@ export const MenuMobile = ({ theme, basculerTheme }: { theme: "light" | "dark"; 
         {/* Hauteur fixe : la croix du panneau est centrée sur cette ligne. */}
         <div className="flex h-[76px] shrink-0 items-center pe-16 ps-5">
           {session && profil ? (
-            <Link to={routes.profil} className="flex min-w-0 items-center gap-3">
-              <AvatarMembre profil={profil} className="h-11 w-11" />
+            <Link to={routes.profil} className="flex min-w-0 items-center gap-5 ps-2">
+              <AvatarOrne profil={profil} className="h-11 w-11" />
               <span className="min-w-0">
                 <span className="block truncate font-semibold" dir="auto">
                   {profil.nom_affiche || profil.pseudo}

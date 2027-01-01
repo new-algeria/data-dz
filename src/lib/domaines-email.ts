@@ -30,7 +30,7 @@ export interface DomaineEmail {
   nouveaux_30j: number;
   /** Logo de l'organisme (migration 20270124000094) ; absent sans elle. */
   logo_url?: string | null;
-  /** Sur l'accueil : null = automatique, true = toujours, false = jamais (migration 20270131000101) ; absent sans elle. */
+  /** Sur l'accueil : null = automatique, true = toujours, false = jamais (migration 20270201000102) ; absent sans elle. */
   sur_accueil?: boolean | null;
 }
 
