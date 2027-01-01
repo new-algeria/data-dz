@@ -1,8 +1,8 @@
 """Grandes photos des pages wilaya : `python3 scripts/photos-hebergees.py` (dépendance : Pillow).
 
-Pour chaque photo de `src/lib/couvertures-wilayas.json` et `src/lib/specialites-wilayas.json` qui a un `fichier`
-Wikimedia Commons mais pas encore d'`image`, écrit le WebP dans `public/photos-wilayas/grandes/` et complète
-auteur, licence et page d'origine. Changer une photo : modifier son `fichier`, retirer son `image`, puis relancer.
+Pour chaque photo de `src/lib/couvertures-wilayas.json`, `src/lib/specialites-wilayas.json` et `src/lib/photos-ports.json`
+qui a un `fichier` Wikimedia Commons mais pas encore d'`image`, écrit le WebP dans `public/photos-wilayas/grandes/`
+(ou `public/photos-ports/`, avec une petite copie de 480 px) et complète auteur, licence et page d'origine. Changer une photo : modifier son `fichier`, retirer son `image`, puis relancer.
 Photo confiée par un membre : la déposer à la main, avec `auteur`, `licence` et `page` à null.
 Un appel à la fois, en respectant le délai demandé par Wikimedia.
 """
@@ -11,6 +11,7 @@ import io
 import json
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -22,6 +23,7 @@ RACINE = Path(__file__).resolve().parent.parent
 DOSSIER = RACINE / "public/photos-wilayas/grandes"
 COUVERTURES = RACINE / "src/lib/couvertures-wilayas.json"
 SPECIALITES = RACINE / "src/lib/specialites-wilayas.json"
+PORTS = RACINE / "src/lib/photos-ports.json"
 LICENCES = re.compile(r"^(CC0|CC BY(-SA)? \d\.\d.*|Public domain)$", re.I)
 
 
@@ -36,7 +38,7 @@ def lire(url):
     raise RuntimeError(f"Wikimedia limite les appels : {url}")
 
 
-def importer(photo, nom, vignette, taille):
+def importer(photo, nom, vignette, taille, dossier=DOSSIER):
     parametres = urllib.parse.urlencode({
         "action": "query", "format": "json", "formatversion": 2, "prop": "imageinfo", "iiprop": "url|size|extmetadata",
         "iiurlwidth": vignette, "iiextmetadatafilter": "Artist|LicenseShortName", "titles": f"File:{photo['fichier']}",
@@ -48,10 +50,11 @@ def importer(photo, nom, vignette, taille):
         raise ValueError(f"{photo['fichier']} : licence « {licence} » non acceptée")
     image = ImageOps.exif_transpose(Image.open(io.BytesIO(lire(info["thumburl"])))).convert("RGB")
     image.thumbnail(taille, Image.LANCZOS)
-    DOSSIER.mkdir(parents=True, exist_ok=True)
-    image.save(DOSSIER / f"{nom}.webp", quality=68, method=6)
-    photo.update(image=f"/photos-wilayas/grandes/{nom}.webp", auteur=champ("Artist")[:60] or "Wikimedia Commons", licence=licence, page=info["descriptionurl"])
+    dossier.mkdir(parents=True, exist_ok=True)
+    image.save(dossier / f"{nom}.webp", quality=68, method=6)
+    photo.update(image=f"/{dossier.relative_to(RACINE / 'public').as_posix()}/{nom}.webp", auteur=champ("Artist")[:60] or "Wikimedia Commons", licence=licence, page=info["descriptionurl"])
     print(nom, image.size, licence, photo["auteur"], flush=True)
+    return image
 
 
 def main():
@@ -67,6 +70,16 @@ def main():
             if photo and photo.get("fichier") and not photo.get("image"):
                 importer(photo, f"{code}-{specialite['id']}", 960, (960, 960))
                 SPECIALITES.write_text(json.dumps(specialites, ensure_ascii=False, indent=2) + "\n")
+
+    ports = json.loads(PORTS.read_text())
+    for port, photo in ports.items():
+        if photo.get("fichier") and not photo.get("image"):
+            nom = unicodedata.normalize("NFD", port).encode("ascii", "ignore").decode().lower().replace(" ", "-")
+            dossier = RACINE / "public/photos-ports"
+            image = importer(photo, nom, 1280, (1200, 1200), dossier)
+            image.thumbnail((480, 480), Image.LANCZOS)
+            image.save(dossier / f"{nom}-480.webp", quality=68, method=6)
+            PORTS.write_text(json.dumps(ports, ensure_ascii=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":

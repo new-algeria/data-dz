@@ -2405,6 +2405,84 @@
         "fantastique-et-horreur": "خيال ورعب",
         "comedie": "كوميديا"
       }
+    },
+    "ports": {
+      "portDe": "ميناء {{nom}}",
+      "wilaya": "ولاية {{nom}}",
+      "millions": "{{nombre}} مليون طن",
+      "tonnes": "{{nombre}} طن",
+      "millionsCourt": "{{nombre}} م.ط",
+      "tonnesCourt": "{{nombre}} طن",
+      "pourcent": "{{nombre}}%",
+      "rythme": {
+        "minutes_zero": "سفينة كل {{count}} دقيقة في المتوسط",
+        "minutes_one": "سفينة كل دقيقة في المتوسط",
+        "minutes_two": "سفينة كل دقيقتين في المتوسط",
+        "minutes_few": "سفينة كل {{count}} دقائق في المتوسط",
+        "minutes_many": "سفينة كل {{count}} دقيقة في المتوسط",
+        "minutes_other": "سفينة كل {{count}} دقيقة في المتوسط",
+        "heures_zero": "سفينة كل {{count}} ساعة في المتوسط",
+        "heures_one": "سفينة كل ساعة في المتوسط",
+        "heures_two": "سفينة كل ساعتين في المتوسط",
+        "heures_few": "سفينة كل {{count}} ساعات في المتوسط",
+        "heures_many": "سفينة كل {{count}} ساعة في المتوسط",
+        "heures_other": "سفينة كل {{count}} ساعة في المتوسط",
+        "jours_zero": "سفينة كل {{count}} يوم في المتوسط",
+        "jours_one": "سفينة كل يوم في المتوسط",
+        "jours_two": "سفينة كل يومين في المتوسط",
+        "jours_few": "سفينة كل {{count}} أيام في المتوسط",
+        "jours_many": "سفينة كل {{count}} يوما في المتوسط",
+        "jours_other": "سفينة كل {{count}} يوم في المتوسط"
+      },
+      "specialites": {
+        "porte_conteneurs": "سفن الحاويات في المقام الأول",
+        "navires_citernes": "ناقلات السوائل في المقام الأول",
+        "cargos": "سفن البضائع العامة في المقام الأول",
+        "vraquiers": "سفن البضائع السائبة في المقام الأول",
+        "rouliers": "سفن الدحرجة في المقام الأول",
+        "mixte": "مزيج من كل أنواع السفن"
+      },
+      "navires": {
+        "porte_conteneurs": "سفن الحاويات",
+        "navires_citernes": "ناقلات السوائل (نفط، غاز…)",
+        "cargos": "سفن البضائع العامة",
+        "vraquiers": "سفن البضائع السائبة (حبوب، معادن…)",
+        "rouliers": "سفن الدحرجة (سيارات، شاحنات)"
+      },
+      "mesures": {
+        "escales": "رسو السفن",
+        "dechargees_t": "البضائع المفرغة",
+        "chargees_t": "البضائع المشحونة"
+      },
+      "onglets": {
+        "escales": "الرسو",
+        "dechargees_t": "المفرغ",
+        "chargees_t": "المشحون"
+      },
+      "valeurs": {
+        "escales": "{{valeur}} عملية رسو",
+        "dechargees_t": "{{valeur}} مفرغة",
+        "chargees_t": "{{valeur}} مشحونة"
+      },
+      "titres": {
+        "escales": "{{valeur}} عملية رسو للسفن سنة {{annee}}",
+        "dechargees_t": "نحو {{valeur}} مفرغة سنة {{annee}}",
+        "chargees_t": "نحو {{valeur}} مشحونة سنة {{annee}}"
+      },
+      "sousTitre": "{{rythme}}، في الموانئ الـ{{nombre}} المتابعة. المس ميناء لاكتشافه.",
+      "choixMesure": "ما تعرضه الخريطة",
+      "choixAnnee": "السنة",
+      "lecture": "تشغيل السنوات",
+      "pause": "إيقاف مؤقت",
+      "carteLibelle": "الساحل الجزائري وموانئه",
+      "mediterranee": "البحر الأبيض المتوسط",
+      "echelle": "على الخريطة، تمثل كل سفينة نحو {{nombre}} عملية رسو في السنة. مساراتها توضيحية.",
+      "depuis": "{{evolution}}% منذ {{annee}}",
+      "quelsBateaux": "ما السفن التي ترسو فيه؟",
+      "anneeParAnnee": "{{mesure}}، سنة بعد سنة",
+      "tousLesPorts": "الموانئ الـ{{nombre}} بالصور",
+      "note": "م.ط: مليون طن. الأطنان تقديرات محسوبة حسب حجم السفن وعمق غاطسها في الماء، وليست أرقاما رسمية. عملية الرسو هي وصول سفينة تجارية؛ ولا تُحسب عبّارات الركاب على حدة. يشمل «المفرغ» و«المشحون» النقل بين الموانئ الجزائرية. التُقطت الصور في تواريخ مختلفة وقُصّ بعضها.",
+      "illustration": "رسم توضيحي وليس صورة"
     }
   },
   "pageApi": {

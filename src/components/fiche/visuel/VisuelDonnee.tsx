@@ -12,6 +12,7 @@ import { useApercuFiche } from "@/contexte/ContexteApercu";
 import { jetonSession } from "@/lib/api";
 import { modeles3D } from "@/lib/batiments-3d";
 import type { GenreRecherche } from "@/lib/genre-recherche";
+import { fichierPorts } from "@/lib/ports";
 import { fichierRecherche } from "@/lib/recherche-fiche";
 import type { Fichier } from "@/lib/types";
 import { useLangue } from "@/hooks/use-langue";
@@ -29,6 +30,7 @@ const Visionneuse3D = lazyAvecRechargement(() => import("@/components/fiche/visu
 const RechercheMedicaments = lazyAvecRechargement(() => import("./RechercheMedicaments"));
 const RechercheActivites = lazyAvecRechargement(() => import("./RechercheActivites"));
 const RechercheFilms = lazyAvecRechargement(() => import("./RechercheFilms"));
+const VuePorts = lazyAvecRechargement(() => import("./VuePorts").then((module) => ({ default: module.VuePorts })));
 const AUCUN_FICHIER: Fichier[] = [];
 
 const estFichierICS = (fichier: Fichier) => {
@@ -81,6 +83,7 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
   const [vueDemandee, setVueDemandee] = useState<VueVisuel | null>(null);
   const fichierICS = useMemo(() => fichiers.find(estFichierICS) ?? null, [fichiers]);
   const modeles = useMemo(() => modeles3D(fichiers, apercu ? jetonSession : undefined), [fichiers, apercu]);
+  const ports = useMemo(() => fichierPorts(slug, fichiers), [slug, fichiers]);
   const aChercher = recherche ? fichierRecherche(fichiers) : null;
   // Une recherche, un calendrier ou un modèle 3D est prioritaire et ne déclenche aucun téléchargement du JSON pour carte/graphique.
   const etat = useVisuel(slug, fichierICS || modeles.length > 0 || aChercher ? AUCUN_FICHIER : fichiers, vueDemandee);
@@ -128,10 +131,12 @@ export const VisuelDonnee = ({ slug, categorie = null, titre, source, sourceUrl,
   const graphique = detection?.graphique ?? null;
   const deuxVues = Boolean(detection?.carte && detection?.graphique);
   const carteGeojson = detection?.carte?.genre === "points" && detection.carte.origine === "geojson";
+  const vuePorts = vue === "carte" && ports;
   const besoinLignes = vue === "graphique" || (vue === "carte" && !carteGeojson);
 
   let contenu = <Squelette />;
-  if (detection && vue) {
+  if (vuePorts) contenu = <VuePorts fichier={vuePorts} />;
+  else if (detection && vue) {
     if (besoinLignes && etat.erreurLignes) contenu = <EtatErreur message={t("visuel.erreur")} />;
     else if (vue === "carte" && detection.carte?.genre === "points" && detection.carte.origine === "geojson") {
       // Tous les GeoJSON du jeu restent proposés dans le sélecteur de la carte.

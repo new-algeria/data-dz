@@ -1,0 +1,68 @@
+{
+  "Alger": {
+    "fichier": "Alger-Belcourt-front-de-mer.jpg",
+    "image": "/photos-ports/alger.webp",
+    "auteur": "Ludovic Courtès",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alger-Belcourt-front-de-mer.jpg"
+  },
+  "Annaba": {
+    "fichier": null,
+    "image": "/photos-ports/annaba.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null,
+    "cadrage": "85% 50%"
+  },
+  "Arzew": {
+    "fichier": null,
+    "image": "/photos-ports/arzew.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null,
+    "cadrage": "100% 50%"
+  },
+  "Béjaïa": {
+    "fichier": null,
+    "image": "/photos-ports/bejaia.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null
+  },
+  "Djen Djen": {
+    "fichier": null,
+    "image": "/photos-ports/djen-djen.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null,
+    "illustration": true
+  },
+  "Ghazaouet": {
+    "fichier": null,
+    "image": "/photos-ports/ghazaouet.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null
+  },
+  "Mostaganem": {
+    "fichier": "Port de Mostaganem.JPG",
+    "image": "/photos-ports/mostaganem.webp",
+    "auteur": "Yelles",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Port_de_Mostaganem.JPG"
+  },
+  "Oran": {
+    "fichier": null,
+    "image": "/photos-ports/oran.webp",
+    "auteur": null,
+    "licence": null,
+    "page": null
+  },
+  "Skikda": {
+    "fichier": "Summer day in skikda.jpg",
+    "image": "/photos-ports/skikda.webp",
+    "auteur": "Ayabouguerra",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Summer_day_in_skikda.jpg"
+  }
+}

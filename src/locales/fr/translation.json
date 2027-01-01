@@ -2233,6 +2233,72 @@
         "fantastique-et-horreur": "Fantastique et horreur",
         "comedie": "Comédie"
       }
+    },
+    "ports": {
+      "portDe": "Port {{de}}",
+      "wilaya": "Wilaya {{de}}",
+      "millions": "{{nombre}} millions de tonnes",
+      "tonnes": "{{nombre}} tonnes",
+      "millionsCourt": "{{nombre}} Mt",
+      "tonnesCourt": "{{nombre}} t",
+      "pourcent": "{{nombre}} %",
+      "rythme": {
+        "minutes_one": "Un bateau par minute en moyenne",
+        "minutes_other": "Un bateau toutes les {{count}} minutes en moyenne",
+        "heures_one": "Un bateau par heure en moyenne",
+        "heures_other": "Un bateau toutes les {{count}} heures en moyenne",
+        "jours_one": "Un bateau par jour en moyenne",
+        "jours_other": "Un bateau tous les {{count}} jours en moyenne"
+      },
+      "specialites": {
+        "porte_conteneurs": "Surtout des porte-conteneurs",
+        "navires_citernes": "Surtout des navires-citernes",
+        "cargos": "Surtout des cargos",
+        "vraquiers": "Surtout des vraquiers",
+        "rouliers": "Surtout des rouliers",
+        "mixte": "Un peu de tous les bateaux"
+      },
+      "navires": {
+        "porte_conteneurs": "Porte-conteneurs",
+        "navires_citernes": "Navires-citernes (pétrole, gaz…)",
+        "cargos": "Cargos (marchandises diverses)",
+        "vraquiers": "Vraquiers (céréales, minerais…)",
+        "rouliers": "Rouliers (voitures, camions)"
+      },
+      "mesures": {
+        "escales": "Escales",
+        "dechargees_t": "Marchandises déchargées",
+        "chargees_t": "Marchandises chargées"
+      },
+      "onglets": {
+        "escales": "Escales",
+        "dechargees_t": "Déchargé",
+        "chargees_t": "Chargé"
+      },
+      "valeurs": {
+        "escales": "{{valeur}} escales",
+        "dechargees_t": "{{valeur}} déchargées",
+        "chargees_t": "{{valeur}} chargées"
+      },
+      "titres": {
+        "escales": "{{valeur}} escales de bateaux en {{annee}}",
+        "dechargees_t": "Environ {{valeur}} déchargées en {{annee}}",
+        "chargees_t": "Environ {{valeur}} chargées en {{annee}}"
+      },
+      "sousTitre": "{{rythme}}, dans les {{nombre}} ports suivis. Touche un port pour le découvrir.",
+      "choixMesure": "Ce que montre la carte",
+      "choixAnnee": "Année",
+      "lecture": "Voir passer les années",
+      "pause": "Pause",
+      "carteLibelle": "La côte algérienne et ses ports",
+      "mediterranee": "Mer Méditerranée",
+      "echelle": "Sur la carte, un bateau dessiné représente environ {{nombre}} escales dans l’année. Leurs trajets sont illustratifs.",
+      "depuis": "{{evolution}} % depuis {{annee}}",
+      "quelsBateaux": "Quels bateaux y font escale ?",
+      "anneeParAnnee": "{{mesure}}, année par année",
+      "tousLesPorts": "Les {{nombre}} ports en images",
+      "note": "Mt : millions de tonnes. Les tonnes sont estimées d’après la taille des navires et leur enfoncement dans l’eau : ce ne sont pas des chiffres officiels. Une escale est l’arrivée d’un navire de commerce ; les ferries de passagers ne sont pas comptés à part. « Déchargé » et « chargé » comprennent les transports entre ports algériens. Images prises à des dates différentes et parfois recadrées.",
+      "illustration": "Illustration, pas une photo"
     }
   },
   "pageApi": {
