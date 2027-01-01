@@ -2,7 +2,7 @@ import { ID_PAGE_PRETE } from "./page-prete";
 import { supabase } from "./supabase";
 
 /**
- * « Rejoins N membres. Tu viens de … ? » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
+ * « Rejoins N membres venus de … » sous les boutons du hero (migration `20270104000074_accueil_communaute.sql`) :
  * photos de profil de membres tirées au hasard (sans nom ni lien), nombre de membres, logos de quelques écoles.
  * Sans la migration, rien ne s'affiche.
  */
@@ -24,8 +24,8 @@ export interface CommunauteAccueil {
 export const MAX_VISAGES = 5;
 export const MAX_ECOLES = 5;
 /**
- * Entreprises et organismes qui tournent avec les écoles : liste écrite à la main, au choix du responsable. Elle
- * s'adresse au visiteur (« Tu viens de … ? ») et ne dit jamais que des membres en viennent, ni qu'ils sont partenaires.
+ * Entreprises et organismes qui tournent avec les écoles : liste écrite à la main, au choix du responsable. Jamais
+ * présentés comme des partenaires.
  * Logos dans `public/`, retirés si une entreprise le demande.
  */
 export const ORGANISMES_ACCUEIL: EcoleAccueil[] = [
@@ -122,14 +122,14 @@ export function nombreCompact(valeur: number, langue: string): string {
   return new Intl.NumberFormat(langue, options).format(valeur);
 }
 
-/** Nom court de chaque école ou organisme (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI ou USTHB ». */
+/** Nom court de chaque école ou organisme (sigle, sinon nom), pour les lecteurs d'écran : « ENP, ESI et USTHB ». */
 export function listeEcoles(ecoles: EcoleAccueil[], langue: string): string {
   const noms = ecoles.map((e) => e.sigle ?? e.nom);
   if (noms.length === 0) return "";
   try {
     // Intl.ListFormat n'est pas dans la bibliothèque TypeScript du projet (ES2020).
     const ListFormat = (Intl as unknown as { ListFormat: new (l: string, o: object) => { format: (v: string[]) => string } }).ListFormat;
-    return new ListFormat(langue, { type: "disjunction" }).format(noms);
+    return new ListFormat(langue, { type: "conjunction" }).format(noms);
   } catch {
     return noms.join(", ");
   }

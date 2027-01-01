@@ -128,13 +128,11 @@
       "rejoins": "Join",
       "membres_one": "member",
       "membres_other": "members",
-      "tuViensDe": "Are you from",
-      "fin": "?",
-      "invite": "Invite people from",
+      "venusDe": "from",
       "libelle": "Join {{nombre}} members",
-      "libelleEcoles": "Join {{nombre}} members. Are you from {{ecoles}}?",
+      "libelleEcoles": "Join {{nombre}} members, from {{ecoles}} and more",
       "libelleMembre": "{{nombre}} members",
-      "libelleMembreEcoles": "{{nombre}} members. Invite people from {{ecoles}}"
+      "libelleMembreEcoles": "{{nombre}} members, from {{ecoles}} and more"
     }
   },
   "statistiques": {

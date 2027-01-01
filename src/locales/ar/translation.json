@@ -140,13 +140,11 @@
       "membres_few": "أعضاء",
       "membres_many": "عضوًا",
       "membres_other": "عضو",
-      "tuViensDe": "هل أنت من",
-      "fin": "؟",
-      "invite": "ادعُ زملاءك من",
+      "venusDe": "من",
       "libelle": "انضمّ إلى {{nombre}} عضو",
-      "libelleEcoles": "انضمّ إلى {{nombre}} عضو. هل أنت من {{ecoles}}؟",
+      "libelleEcoles": "انضمّ إلى {{nombre}} عضو، من بينهم أعضاء من {{ecoles}}",
       "libelleMembre": "{{nombre}} عضو",
-      "libelleMembreEcoles": "{{nombre}} عضو. ادعُ زملاءك من {{ecoles}}"
+      "libelleMembreEcoles": "{{nombre}} عضو، من بينهم أعضاء من {{ecoles}}"
     }
   },
   "statistiques": {
