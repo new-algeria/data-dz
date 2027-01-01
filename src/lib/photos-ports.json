@@ -7,11 +7,17 @@
     "page": "https://commons.wikimedia.org/wiki/File:Alger-Belcourt-front-de-mer.jpg"
   },
   "Annaba": {
-    "fichier": "Nouvelle Gare Maritime de Annaba - 20230827.jpg",
+    "fichier": "Annaba (Argelia) (39792090062).jpg",
+    "recadrage": [
+      0.5,
+      0.1,
+      1,
+      0.56
+    ],
     "image": "/photos-ports/annaba.webp",
-    "auteur": "عبد الحكيم أمين",
+    "auteur": "Jose A.",
     "licence": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Nouvelle_Gare_Maritime_de_Annaba_-_20230827.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Annaba_(Argelia)_(39792090062).jpg"
   },
   "Arzew": {
     "fichier": "Port darzew.jpg"
