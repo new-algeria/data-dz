@@ -1806,6 +1806,26 @@
       "erreur": "Couldn't load the preview of this dataset.",
       "retour": "Back to dataset management",
       "bouton": "Preview"
+    },
+    "calendrier": {
+      "choixVue": "Display",
+      "vues": {
+        "liste": "List",
+        "calendrier": "Calendar"
+      },
+      "moisPrecedent": "Previous month",
+      "moisSuivant": "Next month",
+      "aujourdhui": "Today",
+      "prochaine": "Next publication {{quand}}:",
+      "rienDePrevu": "Nothing scheduled.",
+      "planifier": "Schedule",
+      "planifierLe": "Schedule for {{date}}",
+      "autres_one": "+ {{count}} more published",
+      "autres_other": "+ {{count}} more published",
+      "legendePrevue": "Scheduled",
+      "legendePubliee": "Already online",
+      "heure": "Algiers time",
+      "sansDate": "Not scheduled yet ({{nombre}})"
     }
   },
   "visuel": {

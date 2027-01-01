@@ -1806,6 +1806,26 @@
       "erreur": "Impossible de charger l’aperçu de cette donnée.",
       "retour": "Retour à la gestion des données",
       "bouton": "Aperçu"
+    },
+    "calendrier": {
+      "choixVue": "Affichage",
+      "vues": {
+        "liste": "Liste",
+        "calendrier": "Calendrier"
+      },
+      "moisPrecedent": "Mois précédent",
+      "moisSuivant": "Mois suivant",
+      "aujourdhui": "Aujourd'hui",
+      "prochaine": "Prochaine publication {{quand}} :",
+      "rienDePrevu": "Aucune publication programmée.",
+      "planifier": "Planifier",
+      "planifierLe": "Planifier pour le {{date}}",
+      "autres_one": "+ {{count}} autre publiée",
+      "autres_other": "+ {{count}} autres publiées",
+      "legendePrevue": "Programmée",
+      "legendePubliee": "Déjà en ligne",
+      "heure": "Heure d'Alger",
+      "sansDate": "Pas encore planifiées ({{nombre}})"
     }
   },
   "visuel": {
