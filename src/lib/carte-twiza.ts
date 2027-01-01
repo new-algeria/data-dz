@@ -41,6 +41,8 @@ export interface ResumeNettoyage {
 
 /** Thématique du catalogue où la carte apparaît, à côté des vraies données. */
 export const CATEGORIE_NETTOYAGE = "environnement";
+/** Sa place dans « Nouveau sur data-dz » : rangée à sa date de mise en ligne, comme une donnée, puis elle sort avec le temps. */
+export const NOUVEAUTE_NETTOYAGE = { slug: "cleanup", publie_le: "2026-12-31T17:58:14Z" } as const;
 /** Photo fournie par le responsable, hébergée avec le site : grande pour l'en-tête, petite pour la carte. */
 export const ILLUSTRATION_NETTOYAGE = { grande: "/illustrations/nettoyage.webp", petite: "/illustrations/nettoyage-600.webp" };
 
