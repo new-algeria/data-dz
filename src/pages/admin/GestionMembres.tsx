@@ -361,6 +361,7 @@ const GestionMembres = () => {
       await clientRequetes.invalidateQueries({ queryKey: ["admin", "membres"] });
       // Le rôle change aussi l'affichage de sa page publique et ses droits de modération.
       clientRequetes.invalidateQueries({ queryKey: ["membre"] });
+      clientRequetes.invalidateQueries({ queryKey: ["role-equipe"] });
       toast.success(t("admin.roleChange", { nom: nom(membre), role: libelle(nouveau) }));
     } catch (e) {
       toast.error(t("admin.erreurRole"), { description: t(cleErreur(e)) });

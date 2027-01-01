@@ -6,7 +6,7 @@ import { BarreCarreaux } from "@/components/ornement/BarreCarreaux";
 import { OrnementZellige } from "@/components/ornement/OrnementZellige";
 import { useMesFavoris } from "@/hooks/use-communaute";
 import { useCarreaux } from "@/hooks/use-ornement";
-import { CARREAUX_MAX, NIVEAUX, prochainNiveau } from "@/lib/ornements";
+import { CARREAUX_MAX, NIVEAUX, prochainNiveau, roleEquipe } from "@/lib/ornements";
 import type { Profil } from "@/lib/profils";
 import { routes } from "@/lib/routes";
 
@@ -57,6 +57,7 @@ export const ProgressionOrnement = ({ profil }: { profil: Profil }) => {
   const carreaux = useCarreaux(profil.pseudo);
   // Sans réponse de la base, rien plutôt qu'un faux zéro.
   if (carreaux === undefined) return null;
+  const role = roleEquipe(profil.role);
   const suivant = prochainNiveau(carreaux);
   const nom = suivant ? t(`ornements.niveaux.${suivant.code}`) : "";
   const titre = !suivant
@@ -86,6 +87,7 @@ export const ProgressionOrnement = ({ profil }: { profil: Profil }) => {
           </p>
         </div>
       </div>
+      {role && <p className="mt-3 text-[13px] text-muted-foreground">{t("ornements.equipe.note", { ornement: t(`ornements.equipe.${role}`) })}</p>}
       {carreaux === 0 && <PremiersPas profil={profil} />}
       <details className="group mt-3 border-t border-gray-100 pt-1 dark:border-white/10">
         <summary className="flex min-h-[40px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg text-sm font-medium text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-400 [&::-webkit-details-marker]:hidden">

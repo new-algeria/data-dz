@@ -12,10 +12,18 @@ export const VUE_ZELLIGE = { debut: -12, taille: 224 };
 /** Taille de l'ornement par rapport à celle de la photo. */
 export const RAPPORT_ORNEMENT = VUE_ZELLIGE.taille / (2 * RAYON_PHOTO);
 
-export type Forme = { points: string; couleur: string } | { rayon: number; epaisseur: number; couleur: string } | { chemin: string; epaisseur: number; couleur: string };
+/** Polygone, anneau centré, rond plein, tracé (trait, ou `rempli`) ou ligne brisée. */
+export type Forme = { couleur: string } & (
+  | { points: string }
+  | { rayon: number; epaisseur: number }
+  | { point: [number, number]; rayon: number }
+  | { chemin: string; epaisseur: number }
+  | { chemin: string; rempli: true }
+  | { ligne: string; epaisseur: number }
+);
 
-const TOUR = 2 * Math.PI;
-const point = (r: number, a: number) => `${(100 + r * Math.sin(a)).toFixed(2)},${(100 - r * Math.cos(a)).toFixed(2)}`;
+export const TOUR = 2 * Math.PI;
+export const point = (r: number, a: number) => `${(100 + r * Math.sin(a)).toFixed(2)},${(100 - r * Math.cos(a)).toFixed(2)}`;
 const polygone = (sommets: [number, number][], couleur: string): Forme => ({ points: sommets.map(([r, a]) => point(r, a)).join(" "), couleur });
 
 /** Étoile à 8 branches posée à l'angle `a`, à la distance `r` du centre. */

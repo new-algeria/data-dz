@@ -4335,6 +4335,11 @@
     }
   },
   "ornements": {
+    "equipe": {
+      "moderateur": "The Gatekeeper",
+      "admin": "The Master Mosaicist",
+      "note": "Your photo wears the team ornament, “{{ornement}}”. Your tiles still count: your title shows next to your name."
+    },
     "niveaux": {
       "premierCarreau": "First tile",
       "motif": "Pattern",
