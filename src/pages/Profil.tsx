@@ -8,6 +8,7 @@ import { CustomMetaTags } from "@/components/MetaTags";
 import { BadgesMembre } from "@/components/membres/BadgesMembre";
 import { EnTeteMembre } from "@/components/membres/FicheMembre";
 import { FenetreEcole } from "@/components/ecole/FenetreEcole";
+import { ProgressionOrnement } from "@/components/ornement/ProgressionOrnement";
 import { Fenetre } from "@/components/profil/Fenetre";
 import { FenetreReglages } from "@/components/profil/FenetreReglages";
 import { FormulaireProfil } from "@/components/profil/FormulaireProfil";
@@ -85,6 +86,7 @@ const Profil = () => {
             </EnTeteMembre>
             {/* Marge du bas : la place du fennec du pied de page. */}
             <div className="container mx-auto max-w-3xl space-y-5 px-4 pb-28 pt-1">
+              <ProgressionOrnement profil={profil} />
               <BadgesMembre membre={profil} soi />
               <OngletsProfil profil={profil} />
             </div>
