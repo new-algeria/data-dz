@@ -101,7 +101,8 @@ export const FicheMembreAdmin = ({
               </div>
             </SheetHeader>
 
-            <div className="mt-5 grid gap-3">
+            {/* grid-cols-1 : sans elle, un titre de donnée long élargit la colonne au-delà du panneau. */}
+            <div className="mt-5 grid grid-cols-1 gap-3">
               {detail.isPending ? (
                 <>
                   <Skeleton className="h-40 rounded-xl" />
@@ -135,10 +136,10 @@ export const FicheMembreAdmin = ({
                           {membre.domaine_nom && (
                             <span className="flex items-center justify-end gap-2">
                               {organisme?.logo_url && <LogoEtablissement etablissement={identiteDomaine(organisme)} taille="xs" />}
-                              <span dir="auto">{membre.domaine_nom}</span>
+                              <span className="min-w-0 [overflow-wrap:anywhere]" dir="auto">{membre.domaine_nom}</span>
                             </span>
                           )}
-                          <span className={membre.domaine_nom ? "text-xs text-muted-foreground" : undefined} dir="ltr">
+                          <span className={membre.domaine_nom ? "break-all text-xs text-muted-foreground" : "break-all"} dir="ltr">
                             {membre.domaine}
                           </span>
                         </Ligne>
@@ -160,8 +161,8 @@ export const FicheMembreAdmin = ({
                             return (
                               <span className="inline-flex items-center gap-2">
                                 {e && <LogoEtablissement etablissement={e} taille="xs" />}
-                                <span dir="auto">{e ? e.sigle || e.nom : ecoleDeclaree.data.etablissement_autre}</span>
-                                {!ecoleDeclaree.data.publique && <Lock className="h-3 w-3 text-muted-foreground" aria-label={t("ecoleMembre.privee")} />}
+                                <span className="min-w-0 [overflow-wrap:anywhere]" dir="auto">{e ? e.sigle || e.nom : ecoleDeclaree.data.etablissement_autre}</span>
+                                {!ecoleDeclaree.data.publique && <Lock className="h-3 w-3 shrink-0 text-muted-foreground" aria-label={t("ecoleMembre.privee")} />}
                               </span>
                             );
                           })()}
@@ -203,7 +204,7 @@ export const FicheMembreAdmin = ({
                           </p>
                         )}
                         <p className="mt-3 text-xs font-semibold text-muted-foreground">{t("admin.membres.fiche.donneesPreferees")}</p>
-                        <ul className="mt-1.5 grid gap-1">
+                        <ul className="mt-1.5 grid grid-cols-1 gap-1">
                           {d.telechargements.donnees.map((donnee) => (
                             <li key={donnee.slug} className="flex items-center justify-between gap-3 text-sm">
                               <Link to={routes.donnee(donnee.slug)} className="min-w-0 truncate hover:underline" dir="auto">
@@ -257,7 +258,7 @@ export const FicheMembreAdmin = ({
                               ? t("admin.membres.fiche.bloquePar", { date: formatDate.format(new Date(d.blocage.bloque_le)), pseudo: d.blocage.bloque_par })
                               : t("admin.membres.fiche.bloqueLe", { date: formatDate.format(new Date(d.blocage.bloque_le)) })}
                           </span>
-                          {d.blocage.motif && <span className="mt-1 block">« {d.blocage.motif} »</span>}
+                          {d.blocage.motif && <span className="mt-1 block [overflow-wrap:anywhere]">« {d.blocage.motif} »</span>}
                         </p>
                       )}
                       {actions}

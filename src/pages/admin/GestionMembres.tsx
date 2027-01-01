@@ -361,6 +361,7 @@ const GestionMembres = () => {
       await clientRequetes.invalidateQueries({ queryKey: ["admin", "membres"] });
       // Le rôle change aussi l'affichage de sa page publique et ses droits de modération.
       clientRequetes.invalidateQueries({ queryKey: ["membre"] });
+      clientRequetes.invalidateQueries({ queryKey: ["role-equipe"] });
       toast.success(t("admin.roleChange", { nom: nom(membre), role: libelle(nouveau) }));
     } catch (e) {
       toast.error(t("admin.erreurRole"), { description: t(cleErreur(e)) });
@@ -733,7 +734,7 @@ const GestionMembres = () => {
               />
             </label>
           )}
-          {blocage?.blocage?.motif && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">« {blocage.blocage.motif} »</p>}
+          {blocage?.blocage?.motif && <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground [overflow-wrap:anywhere]">« {blocage.blocage.motif} »</p>}
           <AlertDialogFooter>
             <AlertDialogCancel>{t("propositions.detail.annuler")}</AlertDialogCancel>
             <AlertDialogAction
