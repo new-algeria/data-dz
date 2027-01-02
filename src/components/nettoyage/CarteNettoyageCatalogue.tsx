@@ -30,7 +30,7 @@ export const CarteNettoyageCatalogue = ({ categorie }: { categorie?: Categorie }
     <div className="relative h-full w-full">
       <Card className="group relative isolate flex h-full flex-col overflow-hidden bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-900/10 focus-within:ring-2 focus-within:ring-emerald-500 dark:bg-gray-800">
         <BorderBeam size={300} duration={20} colorFrom="#1a365d" colorTo="#10b981" className="opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        <div className="relative h-[125px] w-full shrink-0 overflow-hidden bg-muted sm:h-[150px]">
+        <div className="relative [container-type:inline-size] h-[125px] w-full shrink-0 overflow-hidden bg-muted sm:h-[150px]">
           <img
             src={ILLUSTRATION_NETTOYAGE.petite}
             alt=""
@@ -42,7 +42,7 @@ export const CarteNettoyageCatalogue = ({ categorie }: { categorie?: Categorie }
           <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" aria-hidden />
           {categorie && (
             <div className="absolute inset-x-3 top-3 flex items-start">
-              <BadgeCategorie nom={categorie.nom} icone={categorie.icone} className="shadow-sm dark:bg-gray-900/85" />
+              <BadgeCategorie nom={categorie.nom} icone={categorie.icone} court className="shadow-sm dark:bg-gray-900/85" />
             </div>
           )}
         </div>
