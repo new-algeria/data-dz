@@ -45,6 +45,7 @@ import { chargerFicheDonnee, enregistrerVueDonnee } from "@/lib/catalogue";
 import { texteTraduit } from "@/lib/traduction";
 import { localeNombres, trierFichiers } from "@/lib/fichiers";
 import { useLangue } from "@/hooks/use-langue";
+import { useVueComptee } from "@/hooks/use-vue-comptee";
 import type { Donnee } from "@/lib/types";
 import { urlApercu } from "@/lib/api";
 import { nouvelEssai } from "@/lib/nouvel-essai";
@@ -115,26 +116,8 @@ export const ContenuFiche = ({ donnee }: { donnee: Donnee }) => {
     if (!apercu) noterConsultee(donnee.slug);
   }, [donnee.slug, apercu]);
 
-  const [vuesEnregistrees, setVuesEnregistrees] = useState<{ slug: string; nombre: number } | null>(null);
-  useEffect(() => {
-    if (apercu) return;
-    const slug = donnee.slug;
-    const cle = `data-dz-vue:${slug}`;
-    try {
-      if (window.sessionStorage.getItem(cle)) return;
-      window.sessionStorage.setItem(cle, "1");
-    } catch {
-      // Le suivi est facultatif si le navigateur bloque le stockage de session.
-    }
-    void enregistrerVueDonnee(slug)
-      .then(({ nb_vues }) => setVuesEnregistrees({ slug, nombre: nb_vues }))
-      .catch(() => {
-        try { window.sessionStorage.removeItem(cle); } catch { /* stockage indisponible */ }
-      });
-  }, [donnee.slug, apercu]);
-  const nombreVues = vuesEnregistrees?.slug === donnee.slug
-    ? Math.max(vuesEnregistrees.nombre, donnee.nb_vues ?? 0)
-    : donnee.nb_vues ?? 0;
+  const vuesComptees = useVueComptee(donnee.slug, () => enregistrerVueDonnee(donnee.slug), !apercu);
+  const nombreVues = Math.max(vuesComptees ?? 0, donnee.nb_vues ?? 0);
 
   const titre = texteTraduit(donnee.titre, langue);
   const description = texteTraduit(donnee.description, langue);

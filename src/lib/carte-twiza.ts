@@ -37,6 +37,8 @@ export interface ResumeNettoyage {
   depots: number;
   priorite_haute: number;
   wilayas: number;
+  /** Vues de la page ; `null` ou absent tant que le compteur n'existe pas. */
+  nb_vues?: number | null;
 }
 
 /** Thématique du catalogue où la carte apparaît, à côté des vraies données. */
@@ -47,6 +49,7 @@ export const NOUVEAUTE_NETTOYAGE = { slug: "cleanup", publie_le: "2026-12-31T17:
 export const ILLUSTRATION_NETTOYAGE = { grande: "/illustrations/nettoyage.webp", petite: "/illustrations/nettoyage-600.webp" };
 
 export const chargerResumeNettoyage = () => appelerApi<ResumeNettoyage>("/v1/cleanup-map/summary");
+export const enregistrerVueNettoyage = () => appelerApi<{ nb_vues: number }>("/v1/cleanup-map/view", { method: "POST" });
 export const CLE_RESUME_NETTOYAGE = ["carte-nettoyage", "resume"] as const;
 export const chargerCarteNettoyage = () => appelerApi<CarteNettoyage>("/v1/cleanup-map");
 export const CLE_CARTE_NETTOYAGE = ["carte-nettoyage"] as const;

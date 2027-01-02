@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLangue } from "@/hooks/use-langue";
 import { BOUTONS_VISUEL } from "@/lib/action-visuelle";
-import { ilYA } from "@/lib/carte-catalogue";
+import { compteurVisible, ilYA } from "@/lib/carte-catalogue";
 import { chargerResumeNettoyage, CLE_RESUME_NETTOYAGE, ILLUSTRATION_NETTOYAGE } from "@/lib/carte-twiza";
 import { formaterNombre } from "@/lib/fichiers";
 import { routes } from "@/lib/routes";
@@ -74,6 +75,12 @@ export const CarteNettoyageCatalogue = ({ categorie }: { categorie?: Categorie }
               {t("nettoyage.partenariat")}
               <LogoTwiza className="h-8 px-0 dark:px-2" />
             </p>
+            {compteurVisible(data?.nb_vues) && (
+              <p className="flex items-center gap-1.5 tabular-nums">
+                <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                {formaterNombre(data.nb_vues, langue)} {t("catalogue.carte.vues", { count: data.nb_vues })}
+              </p>
+            )}
             <p className="min-h-4">{fraicheur && t("catalogue.carte.misAJour", { quand: fraicheur })}</p>
           </div>
 
