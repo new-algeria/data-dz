@@ -56,7 +56,7 @@ export const urlApiDonnee = (slug: string) => `${URL_API}/v1/datasets/${slug}`;
  * le JavaScript : `vercel.json` leur sert `/v1/datasets/<slug>/share`, qui pointe vers la même image.
  */
 export const urlApercu = (slug: string, langue: string, version?: string) =>
-  `${urlApiDonnee(slug)}/preview.png?lng=${langue}&v=${encodeURIComponent(version ?? "")}`;
+  `${urlApiDonnee(slug)}/preview.jpg?lng=${langue}&v=${encodeURIComponent(version ?? "")}`;
 
 /** Vignette du visuel (720 × 300, fond transparent) pour le survol des cartes du catalogue ; `version` renouvelle le cache. */
 export const urlVignette = (slug: string, version?: string) =>
