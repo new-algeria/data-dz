@@ -4334,6 +4334,12 @@
     "partenariat": "En partenariat avec",
     "carteLabel": "Carte des dépôts à nettoyer",
     "erreur": "La carte n'a pas pu être chargée.",
+    "film": {
+      "revoir": "Revoir le film des signalements",
+      "pause": "Mettre le film en pause",
+      "reprendre": "Reprendre le film",
+      "frise": "Signalements par jour"
+    },
     "presEcole": "Près d'une école",
     "priorite": {
       "haute": "Priorité haute",
@@ -4390,6 +4396,7 @@
       "titre": "À savoir",
       "classement": "Beaucoup de points au même endroit veut surtout dire que beaucoup de gens y participent. Ce n'est pas un classement des villes.",
       "risque": "La priorité est une aide pour choisir où agir. Elle ne mesure pas un danger, et un dépôt peut avoir été nettoyé depuis.",
+      "film": "Le film montre les dépôts encore à nettoyer, à la date de leur signalement. Ceux qui ont été nettoyés n'y sont plus.",
       "feux": "Les feux sont mesurés par satellite à l'échelle de la wilaya, pas à l'endroit exact du dépôt.",
       "date": "Signalements lus sur Twiza le {{date}}."
     },

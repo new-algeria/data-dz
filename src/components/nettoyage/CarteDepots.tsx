@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "framer-motion";
 import type { GeoJsonObject } from "geojson";
 import type { ZoneAffichee } from "@/components/fiche/GlobeDonnees";
-import { COULEURS_PRIORITE, type DepotTwiza } from "@/lib/carte-twiza";
+import { PARAMETRE_ZONE } from "@/components/fiche/ZoneCarte";
+import { FilmDepots } from "@/components/nettoyage/FilmDepots";
+import { COULEURS_PRIORITE, type DepotTwiza, type PrioriteDepot } from "@/lib/carte-twiza";
+import { avecMoments, chronologie } from "@/lib/film-depots";
 
 /** Fond OpenStreetMap un peu décoloré : ce sont les dépôts qui doivent ressortir. */
 const STYLE: maplibregl.StyleSpecification = {
@@ -29,6 +32,20 @@ const vueDepart = (cadre: HTMLElement): maplibregl.LngLatBoundsLike => [
 const VIDE = { type: "FeatureCollection" as const, features: [] };
 const PAR_PRIORITE = (haute: number | string, moyenne: number | string, normale: number | string) =>
   ["match", ["get", "priorite"], "haute", haute, "moyenne", moyenne, normale] as unknown as maplibregl.ExpressionSpecification;
+/** Rayon d'un point selon le zoom, de la priorité haute à la normale : pour MapLibre et pour le film. */
+const RAYONS: [zoom: number, rayons: [number, number, number]][] = [
+  [5, [5, 4, 3]],
+  [12, [10, 8, 6]],
+  [16, [13, 11, 9]],
+];
+const rayonDepot = (zoom: number, priorite: PrioriteDepot) => {
+  const rang = priorite === "haute" ? 0 : priorite === "moyenne" ? 1 : 2;
+  const suivant = RAYONS.findIndex(([z]) => zoom < z);
+  if (suivant === 0) return RAYONS[0][1][rang];
+  if (suivant < 0) return RAYONS[RAYONS.length - 1][1][rang];
+  const [[z1, r1], [z2, r2]] = [RAYONS[suivant - 1], RAYONS[suivant]];
+  return r1[rang] + ((zoom - z1) / (z2 - z1)) * (r2[rang] - r1[rang]);
+};
 
 interface CarteDepotsProps {
   /** Tous les dépôts : un point de la carte est retrouvé par son rang dans cette liste. */
@@ -51,6 +68,10 @@ const CarteDepots = ({ tous, points, choisi, onChoisir, zone, cadre }: CarteDepo
   const [prete, setPrete] = useState(false);
   const dernier = useRef({ tous, onChoisir });
   dernier.current = { tous, onChoisir };
+  const chrono = useMemo(() => chronologie(tous), [tous]);
+  const pointsDates = useMemo(() => chrono && avecMoments(points, chrono), [points, chrono]);
+  // Lu à l'arrivée : une zone demandée dans l'adresse passe avant le film.
+  const [zoneDemandee] = useState(() => new URLSearchParams(window.location.search).has(PARAMETRE_ZONE));
 
   useEffect(() => {
     if (!conteneur.current) return;
@@ -90,7 +111,7 @@ const CarteDepots = ({ tous, points, choisi, onChoisir, zone, cadre }: CarteDepo
         source: "depots",
         paint: {
           "circle-color": PAR_PRIORITE(COULEURS_PRIORITE.haute, COULEURS_PRIORITE.moyenne, COULEURS_PRIORITE.normale),
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 5, PAR_PRIORITE(5, 4, 3), 12, PAR_PRIORITE(10, 8, 6), 16, PAR_PRIORITE(13, 11, 9)],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], ...RAYONS.flatMap(([zoom, rayons]) => [zoom, PAR_PRIORITE(...rayons)])] as unknown as maplibregl.ExpressionSpecification,
           "circle-stroke-color": "#fff",
           "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 12, 2],
         },
@@ -128,8 +149,8 @@ const CarteDepots = ({ tous, points, choisi, onChoisir, zone, cadre }: CarteDepo
   }, []);
 
   useEffect(() => {
-    if (prete) (carte.current?.getSource("depots") as maplibregl.GeoJSONSource | undefined)?.setData(points as GeoJSON.GeoJSON);
-  }, [prete, points]);
+    if (prete) (carte.current?.getSource("depots") as maplibregl.GeoJSONSource | undefined)?.setData((pointsDates ?? points) as GeoJSON.GeoJSON);
+  }, [prete, points, pointsDates]);
 
   const zonePrecedente = useRef<string | null>(null);
   useEffect(() => {
@@ -161,7 +182,13 @@ const CarteDepots = ({ tous, points, choisi, onChoisir, zone, cadre }: CarteDepo
     }
   }, [prete, choisi, reduit]);
 
-  return <div ref={conteneur} className="h-full w-full" role="region" aria-label={t("nettoyage.carteLabel")} dir="ltr" />;
+  return (
+    <div className="relative flex h-full flex-col">
+      <div ref={conteneur} className="min-h-0 w-full flex-1" role="region" aria-label={t("nettoyage.carteLabel")} dir="ltr" />
+      {/* Place de la frise gardée pendant le chargement : la carte ne change pas de taille. */}
+      {chrono && pointsDates && (prete && carte.current ? <FilmDepots carte={carte.current} points={pointsDates} chrono={chrono} momentChoisi={choisi ? (chrono.moments[tous.indexOf(choisi)] ?? 0) : null} sansFilm={zoneDemandee || zone !== null} rayon={rayonDepot} /> : <div className="h-[4.5rem] shrink-0 border-t bg-white dark:bg-gray-900" />)}
+    </div>
+  );
 };
 
 export default CarteDepots;
