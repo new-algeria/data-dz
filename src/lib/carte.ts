@@ -6,7 +6,7 @@ export const COULEUR_SANS_VALEUR = "#e5e7eb";
 
 // Champs lisibles mis en avant dans la popup, par ordre de préférence ; puis les autres champs texte.
 // `nom_affiche` : nom remis en forme par la synchro OpenStreetMap, préféré à `name`.
-const CLES_LISIBLES = ["nom_affiche", "nom", "name", "name_fr", "nom_fr", "titre", "label", "libelle", "adresse", "address", "commune", "daira", "wilaya", "ville", "operator", "operateur"];
+const CLES_LISIBLES = ["nom_affiche", "nom", "name", "name_fr", "nom_fr", "titre", "label", "libelle", "adresse", "address", "commune", "resume", "daira", "wilaya", "ville", "operator", "operateur"];
 // Identifiants et champs techniques : jamais affichés dans la popup.
 // `@id`, `@geometry`… : propriétés techniques des exports OpenStreetMap (overpass-turbo, synchro data-dz).
 const MOTIF_TECHNIQUE = /^@|^(id|fid|gid|uuid|objectid|source|refs?)$|(^|_)(id|code|ref|refs|osm|wikidata|geo|precision|method|lat|lng|lon|latitude|longitude|doublon)(_|$)/i;

@@ -44,4 +44,9 @@ describe("popup de la carte", () => {
       ["addr:street", "Rue Larbi Ben M'hidi"],
     ]);
   });
+
+  it("montre la phrase « resume » avant la wilaya", () => {
+    const cite = { nom: "Cité 500 logements", resume: "500 logements", commune: "Bir El Djir", wilaya: "Oran", code_wilaya: "31" };
+    expect(champsLisibles(cite, "fr").map(([cle]) => cle)).toEqual(["nom", "commune", "resume"]);
+  });
 });
