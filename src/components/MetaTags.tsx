@@ -25,7 +25,7 @@ export const CustomMetaTags = ({ title, description, path = "", image, donneesSt
   const langue = useLangue();
   // Chaque langue a sa propre adresse (?lng=fr|en|ar) : canonique de la version affichée et liens hreflang.
   const urlComplete = urlCanonique(path ?? "", search, langue);
-  const urlImage = image ?? `${urlSite}/og-data-dz-v2.jpg`;
+  const urlImage = image ?? `${urlSite}/og-data-dz-v3.jpg`;
 
   return (
     <Helmet>

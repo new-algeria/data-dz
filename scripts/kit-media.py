@@ -32,7 +32,7 @@ COPIES = {
     "data-dz-embleme-fond-blanc.png": "public/icon-maskable-512.png",
     "data-dz-api.png": "src/assets/img/data-dz-logo-api-violet.png",
     "data-dz-djazai.png": "src/assets/img/data-dz-logo-djazai-bleu.png",
-    "apercu-data-dz.jpg": "public/og-data-dz-v2.jpg",
+    "apercu-data-dz.jpg": "public/og-data-dz-v3.jpg",
     "apercu-api.jpg": "public/og-api-v2.jpg",
     "apercu-djazai.jpg": "public/og-djazai.jpg",
     "apercu-balade.jpg": "public/og-balade.jpg",
