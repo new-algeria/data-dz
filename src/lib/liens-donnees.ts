@@ -61,6 +61,7 @@ export const LIENS_DONNEES: LienDonnees[] = [
     "barrages-surface-eau",
     "transports-urbains-algerie",
     "noms-de-rues",
+    "cites-de-logements",
     // Robot OpenStreetMap (`scripts/osm/`) : wilaya de chaque objet.
     "gas-stations",
     "dams",
