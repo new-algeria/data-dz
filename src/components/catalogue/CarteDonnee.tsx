@@ -74,7 +74,7 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
         <BorderBeam size={300} duration={20} colorFrom="#1a365d" colorTo="#10b981" className="opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
         {/* 1. Illustration en grand, badges et étoile par-dessus */}
-        <div className="relative h-[125px] w-full shrink-0 overflow-hidden bg-muted sm:h-[150px]">
+        <div className="relative [container-type:inline-size] h-[125px] w-full shrink-0 overflow-hidden bg-muted sm:h-[150px]">
           <img
             src={urlIllustration(donnee, "petite")}
             alt=""
@@ -113,14 +113,14 @@ export function CarteDonnee({ donnee, categorie, zone = null }: CarteDonneeProps
           {/* Place laissée à l'étoile, plus large quand elle affiche le nombre de favoris (à partir de 2). */}
           <div className={`absolute inset-x-3 top-3 flex items-start gap-2 ${donnee.nb_favoris > 1 ? "pe-[4.5rem]" : "pe-11"}`}>
             {categorie && (
-              <BadgeCategorie nom={categorie.nom} icone={categorie.icone} className="shadow-sm dark:bg-gray-900/85" />
+              <BadgeCategorie nom={categorie.nom} icone={categorie.icone} court className="shadow-sm dark:bg-gray-900/85" />
             )}
             {nouvelle && (
               <span
                 className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 shadow-sm dark:bg-amber-400 dark:text-amber-950"
                 title={t("catalogue.carte.nouveauAide", { count: JOURS_NOUVEAU })}
               >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden />
+                <Sparkles className="h-3.5 w-3.5 [@container(max-width:16rem)]:hidden" aria-hidden />
                 {t("catalogue.carte.nouveau")}
               </span>
             )}
