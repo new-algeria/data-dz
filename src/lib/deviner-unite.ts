@@ -2,6 +2,8 @@
  * Unité du grand chiffre (cartes du catalogue, en-tête de la fiche) : « 586 plages », « 2 170 stations ».
  * 1. Table par identifiant pour les données connues (fr / en / ar), écrite à la main d'après le contenu réel.
  * 2. Sinon, unité devinée à partir du titre dans la langue affichée. Repli : « éléments » / « elements » / « عناصر ».
+ *
+ * Fichier identique dans data-dz et data-dz-api (image d'aperçu des fiches) : les deux changent ensemble.
  */
 
 export type LangueUnite = "fr" | "en" | "ar";
@@ -123,6 +125,13 @@ export const UNITES_PAR_SLUG: Record<string, Unites> = {
   "darija-algerienne": { fr: "textes", en: "texts", ar: "نص" },
   "faune-algerie": { fr: "espèces", en: "species", ar: "أنواع" },
   "pollution-atmospherique-algerie": { fr: "mesures", en: "measurements", ar: "قياسات" },
+  "activites-eligibles-au-statut-d-auto-entrepreneur-anae-2026-1-564-activites": { fr: "activités", en: "activities", ar: "نشاطًا" },
+  "nomenclature-cnrc-2026-2-136-codes-d-activite-economique-en-algerie": { fr: "codes d'activité", en: "activity codes", ar: "رمز نشاط" },
+  "index-du-journal-officiel-algerien-5-288-numeros-1962-a-2026": { fr: "numéros", en: "issues", ar: "عددًا" },
+  "inventaire-des-referentiels-nationaux-de-donnees-en-algerie": { fr: "référentiels", en: "registries", ar: "مرجعية" },
+  "prix-alimentaires-wilayas": { fr: "prix relevés", en: "prices recorded", ar: "سعرًا مسجّلًا" },
+  "population-wilayas": { fr: "estimations par wilaya", en: "estimates by wilaya", ar: "تقديرًا حسب الولاية" },
+  "algerie-fmi-previsions": { fr: "valeurs annuelles", en: "yearly values", ar: "قيم سنوية" },
   "equipe-algerie-foot-m": { fr: "matchs", en: "matches", ar: "مباراة" },
 };
 
