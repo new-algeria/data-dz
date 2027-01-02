@@ -152,7 +152,7 @@ const PageNettoyage = () => {
                   <span className="text-[10px] font-medium text-gray-600 md:text-[11px]">{t("nettoyage.partenariat")}</span>
                   <LogoTwiza className="h-8 p-0 md:h-12" />
                 </div>
-                {data && !choisi && <FiltreEcole actif={filtres.presEcole} onChanger={changerEcole} className="absolute bottom-3 left-3 z-10 shadow-lg lg:hidden" />}
+                {data && !choisi && <FiltreEcole actif={filtres.presEcole} onChanger={changerEcole} className="absolute bottom-[5.25rem] left-3 z-10 shadow-lg lg:hidden" />}
               </div>
 
               {data && (
@@ -200,6 +200,7 @@ const PageNettoyage = () => {
           <ul className="mt-2 max-w-3xl list-disc space-y-1.5 ps-5 text-sm text-muted-foreground">
             <li>{t("nettoyage.savoir.classement")}</li>
             <li>{t("nettoyage.savoir.risque")}</li>
+            <li>{t("nettoyage.savoir.film")}</li>
             <li>{t("nettoyage.savoir.feux")}</li>
             {data && <li>{t("nettoyage.savoir.date", { date: new Intl.DateTimeFormat(localeNombres(langue), { dateStyle: "long", timeZone: "Africa/Algiers" }).format(new Date(data.lu_le)) })}</li>}
           </ul>

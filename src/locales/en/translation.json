@@ -4336,6 +4336,12 @@
     "partenariat": "In partnership with",
     "carteLabel": "Map of dumps to clean up",
     "erreur": "The map could not be loaded.",
+    "film": {
+      "revoir": "Replay the reports",
+      "pause": "Pause",
+      "reprendre": "Resume",
+      "frise": "Reports per day"
+    },
     "presEcole": "Near a school",
     "priorite": {
       "haute": "High priority",
@@ -4392,6 +4398,7 @@
       "titre": "Good to know",
       "classement": "Many points in one place mostly means that many people take part there. This is not a ranking of cities.",
       "risque": "Priority helps you choose where to act. It does not measure danger, and a dump may have been cleaned up since.",
+      "film": "The replay shows the dumps still to clean up, on the date they were reported. Those already cleaned up are no longer in it.",
       "feux": "Fires are measured by satellite for the whole wilaya, not at the exact spot of the dump.",
       "date": "Reports read on Twiza on {{date}}."
     },
