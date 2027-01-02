@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { BadgeCategorie } from "@/components/BadgeCategorie";
@@ -8,8 +8,10 @@ import { BoutonPartager, ChiffreCle } from "@/components/fiche/EnTeteFiche";
 import { LogoTwiza } from "@/components/nettoyage/LogoTwiza";
 import { Button } from "@/components/ui/button";
 import { useLangue } from "@/hooks/use-langue";
+import { useVueComptee } from "@/hooks/use-vue-comptee";
 import { BOUTONS_VISUEL } from "@/lib/action-visuelle";
-import { chargerResumeNettoyage, CLE_RESUME_NETTOYAGE, ILLUSTRATION_NETTOYAGE } from "@/lib/carte-twiza";
+import { compteurVisible } from "@/lib/carte-catalogue";
+import { chargerResumeNettoyage, CLE_RESUME_NETTOYAGE, enregistrerVueNettoyage, ILLUSTRATION_NETTOYAGE } from "@/lib/carte-twiza";
 import { formaterNombre } from "@/lib/fichiers";
 import { routes } from "@/lib/routes";
 import { texteTraduit } from "@/lib/traduction";
@@ -22,6 +24,7 @@ export const EnTeteNettoyage = ({ categorie }: { categorie?: Categorie }) => {
   const { t } = useTranslation();
   const langue = useLangue();
   const { data, isError } = useQuery({ queryKey: CLE_RESUME_NETTOYAGE, queryFn: chargerResumeNettoyage, staleTime: 30 * 60 * 1000 });
+  const vues = Math.max(useVueComptee("cleanup", enregistrerVueNettoyage) ?? 0, data?.nb_vues ?? 0);
   const titre = t("nettoyage.titre");
   const chiffres: [number | undefined, string][] = [
     [data?.depots, t("nettoyage.unite")],
@@ -69,6 +72,13 @@ export const EnTeteNettoyage = ({ categorie }: { categorie?: Categorie }) => {
                   <ChiffreCle key={libelle} valeur={valeur === undefined ? "\u00a0" : formaterNombre(valeur, langue)} libelle={libelle} />
                 ))}
               </div>
+            )}
+            {compteurVisible(vues) && (
+              <p className="mt-3 flex items-center gap-1.5 text-sm text-muted-foreground">
+                <Eye className="h-4 w-4" aria-hidden />
+                <span className="font-semibold tabular-nums text-foreground">{formaterNombre(vues, langue)}</span>
+                {t("fiche.entete.vues", { count: vues })}
+              </p>
             )}
             <div className="mt-6 flex flex-wrap items-center gap-2">
               <Button asChild size="lg" className="gap-2 rounded-lg bg-emerald-700 text-white shadow-lg shadow-emerald-700/20 hover:bg-emerald-800 max-sm:px-4">
